@@ -1,4 +1,4 @@
-# GEO Otopilot raporu — 2026-11-28
+# GEO Otopilot raporu — 2026-11-30
 
 Mod: **ücretsiz kontrol** · Harcanan: **0 $** (tavan 0.4 $)
 
