@@ -611,4 +611,67 @@ console.log("ok tanımsız paket atanamıyor");
   await db.query(`delete from workspaces where id=$1`, [G]);
   console.log("ok 0079: TruthGuard Growth Lab rakip kontrolü, kart kaynağı ve 5000 karakter sınırı");
 }
+// 0080 + 0081: bilgi kartı taslağı sütunu; paid_budget aboneye kendi paketinin tavanını ve kendi aylık harcamasını döndürür
+{
+  await db.query(`insert into site_audits (workspace_id, brand_id, url, status, fact_draft) select $1, id, 'https://x.test', 'ok', 'İşletme adı: X' from brands where workspace_id=$1 limit 1`, [A]);
+  await assert.rejects(db.query(`insert into site_audits (workspace_id, brand_id, url, status, fact_draft) select $1, id, 'https://x.test', 'ok', $2 from brands where workspace_id=$1 limit 1`, [A, "x".repeat(2001)]));
+  const prev = (await db.query(`select kind, plan, subscription_status, paid_live_allowed from workspaces where id=$1`, [A])).rows[0];
+  await db.query(`update workspaces set kind='business', plan='starter', subscription_status='active', paid_live_allowed=true where id=$1`, [A]);
+  const G = "80808080-0000-0000-0000-000000000001";
+  await db.query(`insert into workspaces (id,name,kind,plan) values ($1,'GL harcama','growth_lab','agency')`, [G]);
+  // Başka alanın (Growth Lab) büyük harcaması aboneyi etkilemez; abonenin geçen ayki harcaması sayılmaz
+  await db.query(`insert into cost_ledger (workspace_id, task, provider, model, cost_usd, billing) values ($1,'query_engine','openai','m',999,'paid')`, [G]);
+  await db.query(`insert into cost_ledger (workspace_id, task, provider, model, cost_usd, billing, created_at) values ($1,'query_engine','openai','m',2,'paid', now()), ($1,'query_engine','openai','m',50,'paid', date_trunc('month', now()) - interval '1 day')`, [A]);
+  const r = (await as(U1, `select allowed, cap_usd::float, spent_usd::float from paid_budget('${A}')`)).rows[0];
+  const cap = (await db.query(`select monthly_paid_cap_usd::float c from plans where id='starter'`)).rows[0].c;
+  assert.deepEqual(r, { allowed: true, cap_usd: cap, spent_usd: 2 });
+  await db.query(`delete from cost_ledger where workspace_id in ($1,$2) and cost_usd in (999,2,50)`, [A, G]);
+  await db.query(`delete from workspaces where id=$1`, [G]);
+  await db.query(`delete from site_audits where workspace_id=$1 and url='https://x.test'`, [A]);
+  await db.query(`update workspaces set kind=$2, plan=$3, subscription_status=$4, paid_live_allowed=$5 where id=$1`, [A, prev.kind, prev.plan, prev.subscription_status, prev.paid_live_allowed]);
+  console.log("ok 0080/0081: kart taslağı sütunu; paid_budget abonenin kendi tavanı ve aylık harcaması (başka alan ve geçen ay sayılmaz)");
+}
+// 0083: durdurulmuş soru yeniden açılırken paket sınırı; başarısız içerik planı yeniden istenebilir (7 günde en çok 3 başarısız)
+{
+  const W = "83838383-0000-0000-0000-000000000001";
+  await db.query(`insert into workspaces (id,name,kind,plan) values ($1,'Sınır','business','free')`, [W]);
+  const br = (await db.query(`insert into brands (workspace_id,name) values ($1,'Sınır Marka') returning id`, [W])).rows[0].id;
+  const lim = (await db.query(`select max_prompts_per_brand m from plans where id='free'`)).rows[0].m;
+  for (let i = 0; i < lim; i++) await db.query(`insert into prompts (workspace_id, brand_id, text, intent) values ($1,$2,$3,'comparison')`, [W, br, `Soru numarası ${i}`]);
+  await db.query(`update prompts set active=false where brand_id=$1 and text='Soru numarası 0'`, [br]);
+  await db.query(`insert into prompts (workspace_id, brand_id, text, intent) values ($1,$2,'Yeni bir soru','comparison')`, [W, br]);
+  await assert.rejects(db.query(`update prompts set active=true where brand_id=$1 and text='Soru numarası 0'`, [br]), /Paket limiti/);
+  await db.query(`update prompts set text='Soru numarası 1 düzeltildi' where brand_id=$1 and text='Soru numarası 1'`, [br]); // aktif soruyu düzenlemek serbest
+  await db.query(`update prompts set active=false where brand_id=$1 and text='Yeni bir soru'`, [br]);
+  await db.query(`update prompts set active=true where brand_id=$1 and text='Soru numarası 0'`, [br]);
+  // içerik planı: başarısız plan yeniden istenebilir, başarılı plan 7 gün bekler
+  await db.query(`update workspaces set plan='starter' where id=$1`, [W]);
+  await db.query(`insert into workspace_members values ($1,$2,'owner',now())`, [W, U1]);
+  const pr = (await db.query(`select id from prompts where brand_id=$1 limit 1`, [br])).rows[0].id;
+  await db.exec(`grant execute on function request_content_brief(uuid, uuid) to authenticated`); // canlıda 0041/0083 verir (anon rolü varken)
+  await db.query(`insert into content_briefs (workspace_id, brand_id, prompt_id, status) values ($1,$2,$3,'failed')`, [W, br, pr]);
+  await as(U1, `select request_content_brief('${br}','${pr}')`);
+  await db.query(`update content_briefs set status='done' where brand_id=$1 and status='queued'`, [br]);
+  await assert.rejects(as(U1, `select request_content_brief('${br}','${pr}')`), /yakın zamanda/);
+  await db.query(`delete from workspaces where id=$1`, [W]);
+  console.log("ok 0083: yeniden açılan soru paket sınırına takılır; başarısız içerik planı yeniden istenebilir");
+}
+// 0082: cevap alınamayan ücretsiz kontrol hakkı yakmaz; sonuçlanan ya da son 10 dakikada başlayan sayılır
+{
+  const ip = "ip-0082";
+  const res = async () => (await db.query(`select reserve_free_check($1,'tr','Marka','kafe','',5,100000) r`, [ip])).rows[0].r;
+  const a1 = await res(); const a2 = await res();
+  assert.ok(a1.startsWith("ok:") && a2.startsWith("ok:"));
+  assert.equal(await res(), "person_limit", "devam eden iki kontrol varken üçüncüsü başlamaz");
+  await db.query(`update free_checks set created_at = now() - interval '1 hour' where ip_hash=$1`, [ip]); // ikisi de cevapsız bitti
+  const a3 = await res();
+  assert.ok(a3.startsWith("ok:"), "cevapsız kontroller hak yakmaz");
+  await db.query(`update free_checks set total=5 where id=$1`, [a3.slice(3)]);
+  await db.query(`update free_checks set created_at = now() - interval '1 hour' where ip_hash=$1`, [ip]);
+  assert.ok((await res()).startsWith("ok:"));
+  await db.query(`update free_checks set total=5, created_at = now() - interval '1 hour' where ip_hash=$1`, [ip]);
+  assert.equal(await res(), "person_limit");
+  await db.query(`delete from free_checks where ip_hash=$1`, [ip]);
+  console.log("ok 0082: cevap alınamayan ücretsiz kontrol hak yakmaz");
+}
 console.log("TÜM DB TESTLERİ GEÇTİ");

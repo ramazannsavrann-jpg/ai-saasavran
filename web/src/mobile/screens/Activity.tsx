@@ -27,13 +27,13 @@ export function Activity() {
   // İki liste de gelene kadar iskelet: ölçüm geçmişi gelmeden "Henüz ölçüm yok" görünmesin
   if (sel.loading || !alerts.data || !runs.data) return <Spinner />;
   const list = alerts.data ?? [];
-  const done = (runs.data ?? []).filter((r) => r.status === "done" || r.status === "failed").slice(0, 10);
+  const done = (runs.data ?? []).filter((r) => r.status === "done" || r.status === "failed" || r.status === "budget_blocked").slice(0, 10);
 
   return (
     <div className="screen">
-      <Head title={L("Bildirimler", "Alerts")} />
-      <h2 className="label">{L("Sonuçlarınızdaki değişiklikler", "Changes in your results")}</h2>
-      {list.length === 0 ? <p className="muted" style={{ margin: 0 }}>{L("Şu an uyarı yok. Önerilme oranınız belirgin değişirse burada görünür.", "No alerts. If your recommendation rate changes clearly, it shows here.")}</p> : list.map((a) => (
+      <Head title={L("Bildirimler", "Alerts")} right={sel.brand ? <span className="muted small" style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "55vw", display: "inline-block" }}>{sel.brand.name}</span> : undefined} />
+      <h2 className="label">{L("Düşüş uyarıları", "Drop alerts")}</h2>
+      {list.length === 0 ? <p className="muted" style={{ margin: 0 }}>{L("Şu an uyarı yok. Önerilme oranınız belirgin düşerse burada görünür ve bildirim gelir.", "No alerts. If your recommendation rate drops clearly, it shows here and you get notified.")}</p> : list.map((a) => (
         (a.detail?.drops ?? []).map((d, i) => (
           <article key={`${a.run_id}-${i}`} className="card" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             <span style={{ color: "var(--warn)", fontWeight: 700, fontSize: 14 }}>{L("Sonucunuz değişti", "Your result changed")} · {providerLabel(d.provider)}</span>

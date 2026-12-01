@@ -24,9 +24,9 @@ function StartSteps({ brand, doneRuns }: { brand: Brand; doneRuns: number }) {
   if (off || doneRuns >= 4 || !prompts.data || brand.data_origin === "simulated") return null;
   const active = prompts.data.filter((p) => p.active).length;
   const steps = [
-    { done: active >= 10, to: "/rapor?b=sorular", t: L(`Soru sayısını 10'a çıkarın (şu an ${active})`, `Grow to 10 questions (now ${active})`), d: L("Daha çok soru, daha güvenilir sonuç.", "More questions, a more reliable result.") },
-    { done: !!brand.website, to: "/marka-duzenle", t: L("Web sitenizi ekleyin", "Add your website"), d: L("Sitenizin yapay zekâlarda kaynak gösterilip gösterilmediğine bakarız.", "We check whether the AIs cite your site.") },
-    { done: !!brand.fact_card, to: "/marka-duzenle", t: L("Doğru bilgilerinizi yazın", "Write your correct facts"), d: paid
+    { id: "sorular", done: active >= 10, to: "/rapor?b=sorular", t: L(`Soru sayısını 10'a çıkarın (şu an ${active})`, `Grow to 10 questions (now ${active})`), d: L("Daha çok soru, daha güvenilir sonuç.", "More questions, a more reliable result.") },
+    { id: "site", done: !!brand.website, to: "/marka-duzenle", t: L("Web sitenizi ekleyin", "Add your website"), d: L("Sitenizin yapay zekâlarda kaynak gösterilip gösterilmediğine bakarız.", "We check whether the AIs cite your site.") },
+    { id: "bilgi", done: !!brand.fact_card, to: "/marka-duzenle", t: L("Doğru bilgilerinizi yazın", "Write your correct facts"), d: paid
       ? L("Adres, saat ve fiyatlarınızı yazın. Yapay zekâların söyledikleri bunlarla karşılaştırılır.", "Write your address, hours and prices. What the AIs say is checked against them.")
       : L("Adres, saat ve fiyatlarınızı yazın. Ücretli paketlerde yapay zekâların söyledikleri bunlarla karşılaştırılır.", "Write your address, hours and prices. On paid plans, what the AIs say is checked against them.") },
   ];
@@ -41,7 +41,7 @@ function StartSteps({ brand, doneRuns }: { brand: Brand; doneRuns: number }) {
       </div>
       <div className="list">
         {steps.map((x) => (
-          <button key={x.to} className="row" disabled={x.done} onClick={() => nav(x.to)} style={{ alignItems: "center" }}>
+          <button key={x.id} className="row" disabled={x.done} onClick={() => nav(x.to)} style={{ alignItems: "center" }}>
             <span className={`stepmark${x.done ? " done" : ""}`} aria-hidden="true">{x.done ? "✓" : ""}</span>
             <span style={{ display: "flex", flexDirection: "column", gap: 2, textAlign: "left", flex: 1, minWidth: 0 }}>
               <span style={{ fontWeight: 600, color: x.done ? "var(--muted)" : "var(--text)", textDecoration: x.done ? "line-through" : "none" }}>{x.t}</span>
@@ -86,6 +86,12 @@ export function useSelectedBrand() {
   const [id, setId] = useState<string | null>(() => { try { return localStorage.getItem(KEY); } catch { return null; } });
   const brand = own.find((b) => b.id === id) ?? own[0] ?? null;
   const choose = (v: string) => { setId(v); try { localStorage.setItem(KEY, v); } catch { /* yok say */ } };
+  // Bildirime dokununca (push.ts) açık ekran da o markaya geçsin
+  useEffect(() => {
+    const on = (e: Event) => { const v = (e as CustomEvent<string>).detail; if (v) setId(v); };
+    window.addEventListener("mobil-marka", on);
+    return () => window.removeEventListener("mobil-marka", on);
+  }, []);
   // Yükleme hatası "marka yok" sayılmaz: yoksa kullanıcı kurulum ekranına düşüp aynı markayı yeniden ekler
   const failed = wsError || !!brands.error;
   const retry = () => { void reload().catch(() => {}); brands.reload(); };
@@ -96,6 +102,15 @@ export function useSelectedBrand() {
 export function NoBrand({ sel }: { sel: { failed: boolean; retry: () => void } }) {
   if (sel.failed) return <LoadError full retry={sel.retry} />;
   return <Navigate to="/kurulum" replace />;
+}
+
+/** Sade sonuç cümlesi: "her 10 cevabın yaklaşık X'inde". Yargı sıfatı yok (eşik uydurmamak için); yalnız oran sade dille. */
+function plainVerdict(k: number, n: number): string {
+  if (!n) return "";
+  if (k === 0) return L("Yapay zekâlar bu sorularda sizi henüz hiç önermedi.", "The AIs haven't recommended you for these questions yet.");
+  if (k === n) return L("Yapay zekâlar bu sorularda sizi her seferinde önerdi.", "The AIs recommended you every time for these questions.");
+  const ten = Math.max(1, Math.min(9, Math.round((10 * k) / n)));
+  return L(`Yapay zekâlar her 10 cevabın yaklaşık ${ten} tanesinde sizi öneriyor.`, `The AIs recommend you in about ${ten} of every 10 answers.`);
 }
 
 /** Rapor bağlantısını telefonun paylaş menüsüyle paylaşır. Menü yoksa panoya kopyalar; "kopyalandı" yalnız
@@ -124,6 +139,7 @@ export function Home() {
   const runs = useLoad(() => (b ? api.runs(b.id) : Promise.resolve([])), [b?.id], { keepOnError: true });
   const runsReady = !!runs.data;
   const usage = useLoad(() => (current ? api.usage(current.id) : Promise.resolve(null)), [current?.id]);
+  const monthly = useLoad(() => (usage.data?.plan_id === "free" ? api.monthlyRuns("free") : Promise.resolve(null)), [usage.data?.plan_id]);
   const promptsQ = useLoad(() => (b ? api.prompts(b.id) : Promise.resolve([])), [b?.id]);
   const runList = runs.data ?? [];
   const type = shownType(b, runList) as MeasurementType;
@@ -140,6 +156,9 @@ export function Home() {
   const [note, setNote] = useState<string | null>(null);
   const [picker, setPicker] = useState(false);
   const pending = runList.find((r) => r.status === "queued" || r.status === "running");
+  // 1 Aralık: son ölçüm tamamlanamadıysa sessizce kaybolmasın
+  const latest = runList[0];
+  const lastFailed = !pending && latest && (latest.status === "failed" || latest.status === "budget_blocked") ? latest : null;
   // Yeni ölçüm bitince sonuç, hak ve bütçe yeniden okunur; ekrandaki veri yenisi gelene kadar kalır (iskelet yanıp sönmez)
   const prevDone = useRef<string | undefined>(undefined);
   useEffect(() => {
@@ -187,6 +206,12 @@ export function Home() {
   const willLive = canLive && budgetLeft >= 0.05;
   const activeN = (promptsQ.data ?? []).filter((p) => p.active).length;
   const need = activeN * (willLive ? 6 : 2); // canlı: ChatGPT 2 + Gemini 2 + Claude 1 + Perplexity 1 (0077)
+  // Ücretsiz paket ayda 1 ölçüm (0062): hak kullanıldıysa düğme yerine sıradaki tarih
+  const monthStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+  // Sınır veritabanından (plans.monthly_runs); sunucudaki runs_this_month gibi bu ayki tüm ölçümler sayılır
+  const runsThisMonth = runList.filter((r) => r.status !== "failed" && r.status !== "budget_blocked" && !["seed", "recovery"].includes(r.trigger) && new Date(r.created_at) >= monthStart).length;
+  const freeUsed = u?.plan_id === "free" && monthly.data != null && runsThisMonth >= monthly.data;
+  const nextMonth = new Date(monthStart.getFullYear(), monthStart.getMonth() + 1, 1).toLocaleDateString(isEn() ? "en-US" : "tr-TR", { day: "numeric", month: "long" });
 
   async function start() {
     setBusy("run"); setErr(null); haptic.tap();
@@ -239,6 +264,8 @@ export function Home() {
                 <span className={delta < 0 ? "delta-down" : "delta-up"}>{delta < 0 ? L(`${Math.abs(delta)} puan düştü`, `down ${Math.abs(delta)} pts`) : L(`${delta} puan arttı`, `up ${delta} pts`)}</span>
               )}
             </div>
+            {/* 1 Aralık (tartışma masası): sonuç önce sade cümleyle; KOBİ yüzdeyi değil "öneriliyor muyum?" cevabını arıyor */}
+            <span style={{ fontSize: 17, fontWeight: 600, lineHeight: "24px" }}>{plainVerdict(last!.recommend.k, last!.recommend.n)}</span>
             <span style={{ fontSize: 15 }}>{L(`${last!.recommend.n} cevabın ${numLoc(last!.recommend.k)} önerildiniz.`, `Recommended in ${last!.recommend.k} of ${last!.recommend.n} answers.`)}{prelim ? L(" Soru ekledikçe sonuç netleşir.", " Adding questions makes it clearer.") : ""}</span>
             {engines.length > 0 && (
               <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
@@ -253,9 +280,24 @@ export function Home() {
         )}
       </section>
 
+      {lastFailed && (
+        <div className="card" role="status" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <b>{L("Son ölçüm tamamlanamadı", "The last measurement didn't finish")}</b>
+          <span className="small">{lastFailed.status === "budget_blocked"
+            ? L("Bu ayki soru hakkınız ya da kullanım sınırınız yetmedi.", "This month's credits or usage limit ran out.")
+            : L("Yapay zekâ servislerine şu an ulaşılamadı. Birkaç dakika sonra tekrar deneyebilirsiniz.", "The AI services couldn't be reached. You can try again in a few minutes.")}</span>
+        </div>
+      )}
       {rate !== null && (pending
-        ? <p className="ok" role="status">{pending.status === "queued" ? L("Ölçüm sırada.", "Measurement queued.") : L("Ölçüm sürüyor.", "Measurement running.")} {formatDateTime(pending.created_at)}. {L("Bitince bu ekran yenilenir.", "This screen refreshes when it's done.")}</p>
-        : !sim && startBtn(false))}
+        ? <p className="ok" role="status">{pending.status === "queued"
+            ? L(`Ölçüm sırada (başlangıç: ${formatDateTime(pending.created_at)}). Bitince bu ekran kendiliğinden yenilenir; uygulamadan çıkabilirsiniz.`, `Measurement queued (started ${formatDateTime(pending.created_at)}). This screen refreshes when it's done; you can leave the app.`)
+            : L(`Ölçüm sürüyor (başlangıç: ${formatDateTime(pending.created_at)}). Bitince bu ekran kendiliğinden yenilenir; uygulamadan çıkabilirsiniz.`, `Measurement running (started ${formatDateTime(pending.created_at)}). This screen refreshes when it's done; you can leave the app.`)}</p>
+        : freeUsed ? (
+          <div className="card" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <span>{L(`Bu ayki ücretsiz ölçümünüzü kullandınız. Sonraki ölçüm: ${nextMonth}.`, `You've used this month's free measurement. Next one: ${nextMonth}.`)}</span>
+            <button className="btn btn-ghost" onClick={() => nav("/paket")}>{L("Daha sık ölçüm için paketleri gör", "See plans for more frequent measurement")}</button>
+          </div>
+        ) : !sim && startBtn(false))}
       {q?.hybrid
         ? <span className="muted small" style={{ marginTop: -8 }}>{L(`Bu ay ${q.manual_left.toLocaleString("tr-TR")} soru hakkınız kaldı.`, `${q.manual_left.toLocaleString("en-US")} question credits left this month.`)}{!sim && activeN > 0 && L(` "Şimdi ölç" yaklaşık ${need} hak kullanır.`, ` "Measure now" uses about ${need}.`)}</span>
         : u && <span className="muted small" style={{ marginTop: -8 }}>{L(`Bu ay ${u.engine_calls.toLocaleString("tr-TR")} / ${u.engine_call_limit.toLocaleString("tr-TR")} yapay zekâ cevabı kullanıldı.`, `${u.engine_calls.toLocaleString("en-US")} / ${u.engine_call_limit.toLocaleString("en-US")} AI answers used this month.`)}</span>}
@@ -263,7 +305,7 @@ export function Home() {
       {staleNote && (
         <span className="muted small" role="status">
           {L("Son bilgiler alınamadı, ekranda önceki hâli var.", "Couldn't get the latest data; you're seeing the previous view.")}{" "}
-          {pending ? L("Biraz sonra yeniden denenecek.", "It will try again shortly.") : <button className="btn btn-text" style={{ padding: 0, minHeight: 32, fontSize: "inherit" }} onClick={() => { runs.reload(); vis.reload(); }}>{L("Tekrar dene", "Try again")}</button>}
+          {pending ? L("Biraz sonra yeniden denenecek.", "It will try again shortly.") : <button className="btn btn-text" style={{ padding: 0, minHeight: 48, fontSize: "inherit" }} onClick={() => { runs.reload(); vis.reload(); }}>{L("Tekrar dene", "Try again")}</button>}
         </span>
       )}
       {note && <p className="ok" role="status" style={{ overflowWrap: "anywhere" }}>{note}</p>}

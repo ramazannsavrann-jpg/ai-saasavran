@@ -97,14 +97,14 @@ export function Plans() {
       {quota.data?.hybrid && (canPack.data ? (
         <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <h2 className="label">{L("Ek soru hakkı", "Extra question credits")}</h2>
-          <p className="muted small" style={{ margin: 0 }}>{L("Bu ayki soru hakkınız bitti. Ek paket bu ayın sonuna kadar geçerlidir.", "This month's credits are used up. An extra pack is valid until the end of this month.")}</p>
+          <p className="muted small" style={{ margin: 0 }}>{L(`Bu ayki soru hakkınız bitmek üzere (kalan: ${quota.data.manual_left}). Ek paket bu ayın sonuna kadar geçerlidir.`, `This month's credits are almost used up (${quota.data.manual_left} left). An extra pack is valid until the end of this month.`)}</p>
           {PACKS.map((p) => { const pr = prices?.packs[p.id]; return (
             <button key={p.id} className="row card" disabled={!pr || !!busy} onClick={() => pr && run(p.id, async () => { const r = await buyPack(pr, current.id); return r === "ok" ? "pack_ok" : r; })} style={{ justifyContent: "space-between" }}>
               <span style={{ fontWeight: 600 }}>{L(`${p.credits} soru hakkı`, `${p.credits} credits`)}</span>
               <span>{busy === p.id ? L("Bekleyin…", "Wait…") : pr?.priceString ?? "–"}</span>
             </button>); })}
         </section>
-      ) : <p className="muted small" style={{ margin: 0 }}>{L(`Bu ay ${quota.data.manual_left} soru hakkınız kaldı. Ek paket, hakkınız bitince alınabilir.`, `${quota.data.manual_left} credits left this month. Extra packs can be bought once they run out.`)}</p>)}
+      ) : <p className="muted small" style={{ margin: 0 }}>{L(`Bu ay ${quota.data.manual_left} soru hakkınız kaldı. Ek paket, hakkınızın %10'undan azı kalınca alınabilir.`, `${quota.data.manual_left} credits left this month. Extra packs can be bought when less than 10% is left.`)}</p>)}
 
       {!onWeb && (
         <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>

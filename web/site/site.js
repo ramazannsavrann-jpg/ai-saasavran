@@ -26,7 +26,10 @@
   var tr = form.getAttribute("data-lang") === "tr";
   var T = tr ? {
     busy: "Gemini'ye 5 soru soruluyor… (20–30 saniye)", input: "İşletme adını ve ne iş yaptığınızı yazın.",
-    person_limit: "Bu ayki 2 ücretsiz kontrol hakkınızı kullandınız. Düzenli ölçüm için ücretsiz hesap açabilirsiniz.",
+    person_limit: "Bu bağlantıdan son 30 günde 2 ücretsiz kontrol yapıldı. Ücretsiz hesap açarak ölçmeye devam edebilirsiniz.",
+    provider: "Yapay zekâdan şu an cevap alınamadı. Bu deneme hakkınızdan düşülmedi; birkaç dakika sonra tekrar deneyin.",
+    notRec: "Gemini adınızı biliyor ama sizi önermedi: sizi tanıyor ama başkalarını seçiyor. Aşağıdaki diğer adlar, kimi seçtiğini gösteriyor.",
+    see: "Cevabı gör", paidNote: "Haftalık ölçüm ve ChatGPT, Claude, Perplexity canlı araması ücretli paketlerde.",
     daily_limit: "Bugünkü ücretsiz kontrol kapasitesi doldu. Yarın tekrar deneyin ya da ücretsiz hesap açın.",
     err: "Kontrol şu an yapılamadı. Biraz sonra tekrar deneyin.",
     bot: "Lütfen \"robot değilim\" doğrulamasını tamamlayıp tekrar deneyin.",
@@ -37,11 +40,14 @@
     others: "Cevaplarda en çok geçen diğer adlar:", q: "Soru", yes: "Anıldı", rec: "Önerildi", no: "Geçmedi", na: "Cevap alınamadı", miss: function (k) { return k + " soruya yapay zekâdan cevap alınamadı; bunlar sonuca katılmadı. Biraz sonra tekrar deneyebilirsiniz."; },
     engine: "Gemini, model bilgisi (canlı web araması yok). Tek seferlik kontrol; yapay zekâ cevapları sorudan soruya değişir.",
     tag: "Ücretsiz AI Model Bilgisi Kontrolü", tagNote: "Bu sonuç Gemini'nin model bilgisine dayanır; canlı web araması yapılmadı, bugünkü web görünürlüğünüzü göstermez.",
-    next: "Her hafta otomatik ölçmek, rakiplerle karşılaştırmak ve ChatGPT'nin canlı aramasını görmek için", cta: "ücretsiz hesap açın",
+    next: "Sorularınızı ve rakiplerinizi kaydedip her ay otomatik ölçmek için", cta: "ücretsiz hesap açın",
   } : {
     tag: "Free AI Model Knowledge Check", tagNote: "This result is based on Gemini's model knowledge; no live web search was run, so it does not show your current web visibility.",
     busy: "Asking Gemini 5 questions… (20–30 seconds)", input: "Enter your business name and what you do.",
-    person_limit: "You've used your 2 free checks this month. Create a free account for regular measurement.",
+    person_limit: "2 free checks were already run from this connection in the last 30 days. Create a free account to keep measuring.",
+    provider: "No answer came back from the AI right now. This attempt wasn't counted; please try again in a few minutes.",
+    notRec: "Gemini knows your name but didn't recommend you: it recognises you but picks others. The names below show who it chose.",
+    see: "See answer", paidNote: "Weekly measurement and ChatGPT, Claude, Perplexity live search are on paid plans.",
     daily_limit: "Today's free check capacity is used up. Try again tomorrow or create a free account.",
     err: "The check couldn't run right now. Please try again in a moment.",
     bot: "Please complete the \"I'm not a robot\" check and try again.",
@@ -51,7 +57,7 @@
     zero: "The AI didn't mention your business for these questions. That's common for new or local brands; regular measurement shows what moves the needle.",
     others: "Names that came up most in the answers:", q: "Question", yes: "Mentioned", rec: "Recommended", no: "Not mentioned", na: "No answer", miss: function (k) { return "No answer came back for " + k + " question(s); they are not counted. You can try again a little later."; },
     engine: "Gemini, model knowledge (no live web search). A one-off check; AI answers vary from one request to the next.",
-    next: "To measure weekly, compare with competitors and see ChatGPT's live search,", cta: "create a free account",
+    next: "To save your questions and competitors and measure automatically every month,", cta: "create a free account",
   };
   // Bot koruması (Cloudflare Turnstile): site anahtarı config.json'da varsa görünür; yoksa form eskisi gibi çalışır.
   var siteKey = "", widgetId = null;
@@ -97,13 +103,14 @@
         var miss = j.questions.filter(function (q) { return !q.ok; }).length;
         if (miss) h += "<p>" + T.miss(miss) + "</p>";
         if (!j.mentioned && j.total) h += "<p>" + T.zero + "</p>";
+        if (j.mentioned && !j.recommended) h += "<p>" + T.notRec + "</p>";
         if (j.others && j.others.length) h += "<p>" + T.others + " " + j.others.map(esc).join(", ") + "</p>";
         h += '<p class="small">' + T.engine + "</p></div><ol class=\"check-qs\">";
         j.questions.forEach(function (q) {
           var tag = !q.ok ? '<span class="tag na">' + T.na + "</span>" : q.recommended ? '<span class="tag rec">' + T.rec + "</span>" : q.mentioned ? '<span class="tag yes">' + T.yes + "</span>" : '<span class="tag no">' + T.no + "</span>";
-          h += "<li><p><strong>" + esc(q.q) + "</strong> " + tag + "</p>" + (q.excerpt ? "<details><summary>…</summary><p>" + esc(q.excerpt) + "</p></details>" : "") + "</li>";
+          h += "<li><p><strong>" + esc(q.q) + "</strong> " + tag + "</p>" + (q.excerpt ? "<details><summary>" + T.see + "</summary><p>" + esc(q.excerpt) + "</p></details>" : "") + "</li>";
         });
-        h += '</ol><p>' + T.next + ' <a href="/kayit">' + T.cta + "</a>.</p>";
+        h += '</ol><p>' + T.next + ' <a href="/kayit">' + T.cta + "</a>. " + T.paidNote + "</p>";
         out.innerHTML = h;
       })
       .catch(function () { btn.disabled = false; out.innerHTML = '<p class="check-msg">' + T.err + "</p>"; });

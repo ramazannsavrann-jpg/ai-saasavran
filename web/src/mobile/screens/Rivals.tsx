@@ -5,7 +5,7 @@ import { api, type MeasurementType } from "../../lib/data";
 import { friendlyError } from "../../lib/supabase";
 import { competitorsInRun, series } from "../../lib/report";
 import { L } from "../../lib/i18n";
-import { Confirm, Err, Spinner, shownType } from "../ui";
+import { Confirm, Err, LoadError, Spinner, shownType } from "../ui";
 import { useSelectedBrand, NoBrand } from "./Home";
 import { RivalTraits } from "./Insights";
 
@@ -15,7 +15,8 @@ export function RivalsBody() {
   const b = sel.brand;
   const runs = useLoad(() => (b ? api.runs(b.id) : Promise.resolve([])), [b?.id]);
   const type = shownType(b, runs.data) as MeasurementType;
-  const vis = useLoad(() => (b ? api.visibility(b.id, type) : Promise.resolve([])), [b?.id, type]);
+  // 1 Aralık: tür ölçümlerden çıkar; ölçümler gelmeden okunursa ücretli kullanıcı bir an eski aramasız sıralamayı görüyordu
+  const vis = useLoad(() => (b ? api.visibility(b.id, type) : Promise.resolve([])), [b?.id, type], { skip: !runs.data });
   const comps = useLoad(() => (b ? api.competitors(b.id) : Promise.resolve([])), [b?.id]);
   const usage = useLoad(() => (current ? api.usage(current.id) : Promise.resolve(null)), [current?.id]);
   const [err, setErr] = useState<string | null>(null);
@@ -23,6 +24,8 @@ export function RivalsBody() {
   const [rm, setRm] = useState<{ id: string; name: string } | null>(null);
   if (sel.loading) return <Spinner />;
   if (!b) return <NoBrand sel={sel} />;
+  if (runs.error || vis.error || comps.error) return <LoadError retry={() => { runs.reload(); vis.reload(); comps.reload(); }} />;
+  if (!runs.data || !vis.data || !comps.data) return <Spinner />;
 
   const pts = series(vis.data ?? []);
   const last = pts[pts.length - 1];

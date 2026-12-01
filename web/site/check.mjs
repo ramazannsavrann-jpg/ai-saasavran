@@ -4,12 +4,12 @@ export function checkHtml(en) {
     h: "Free AI visibility check", lede: "We ask Gemini 5 questions a customer might ask about your category and show whether your business comes up. No signup.",
     brand: "Business name", brandPh: "e.g. Smile Dental", cat: "What you do", catPh: "e.g. dentist, CRM software, coffee shop",
     city: "City or country (optional)", cityPh: "e.g. Austin, Texas", web: "Website (optional)", webPh: "e.g. smiledental.com",
-    go: "Run the free check", note: "2 free checks per person per month. Uses Gemini's model knowledge without live web search; ChatGPT with live search is in paid plans. The free Gemini check is not available from the European Economic Area, Switzerland or the UK. Don't enter personal data.",
+    go: "Run the free check", note: "2 free checks per connection every 30 days. Uses Gemini's model knowledge without live web search; ChatGPT with live search is in paid plans. The free Gemini check is not available from the European Economic Area, Switzerland or the UK. Don't enter personal data.",
   } : {
     h: "Ücretsiz yapay zekâ görünürlük kontrolü", lede: "Müşterinizin sektörünüzle ilgili sorabileceği 5 soruyu Gemini'ye soruyoruz ve işletmenizin cevaplarda geçip geçmediğini gösteriyoruz. Üyelik gerekmez.",
     brand: "İşletme adı", brandPh: "ör. Gülüş Diş Kliniği", cat: "Ne iş yapıyorsunuz?", catPh: "ör. diş kliniği, muhasebe yazılımı, kafe",
     city: "Şehir veya ülke (isteğe bağlı)", cityPh: "ör. Antalya", web: "Web sitesi (isteğe bağlı)", webPh: "ör. gulusdis.com",
-    go: "Ücretsiz kontrolü başlat", note: "Kişi başına ayda 2 ücretsiz kontrol. Gemini'nin model bilgisi kullanılır, canlı web araması yoktur; ChatGPT canlı arama ücretli paketlerde. Ücretsiz Gemini kontrolü Avrupa Ekonomik Alanı, İsviçre ve Birleşik Krallık'tan kullanılamaz. Kişisel bilgi girmeyin.",
+    go: "Ücretsiz kontrolü başlat", note: "Aynı bağlantıdan 30 günde 2 ücretsiz kontrol. Gemini'nin model bilgisi kullanılır, canlı web araması yoktur; ChatGPT canlı arama ücretli paketlerde. Ücretsiz Gemini kontrolü Avrupa Ekonomik Alanı, İsviçre ve Birleşik Krallık'tan kullanılamaz. Kişisel bilgi girmeyin.",
   };
   return `
 <section class="article check">
@@ -35,14 +35,14 @@ export const CHECK_FAQ_TR = [
   ["Neden yalnız Gemini?", "Ücretsiz kontrol maliyeti düşük tutmak için Gemini'nin ücretsiz katmanını kullanır. ChatGPT, Gemini, Claude ve Perplexity'yi canlı web aramasıyla ölçmek ücretli paketlerde."],
   ["Sonuç neden ChatGPT'de gördüğümden farklı?", "Motorlar aynı soruya farklı markalar önerebilir; ayrıca bu kontrol internete bakmadan (model bilgisiyle) yapılır. Canlı arama yapan ChatGPT bugünkü internete göre farklı cevap verebilir."],
   ["Verdiğim bilgiler saklanıyor mu?", "Girdiğiniz işletme adı, sektör ve şehir ile sonuç sayıları (kaç soruda anıldınız, önerildiniz) kaydedilir. IP adresiniz açık hâliyle saklanmaz; yalnız ayda 2 kontrol sınırı için geri çevrilemez bir özeti (karma) tutulur. Kişisel bilgi girmeyin. Ayrıntı: gizlilik politikası."],
-  ["Kaç kez kontrol yapabilirim?", "Kişi başına ayda 2 ücretsiz kontrol. Düzenli ve daha fazla soruyla ölçüm için ücretsiz hesap açabilirsiniz: 15 soru, ayda 4 otomatik ölçüm."],
+  ["Kaç kez kontrol yapabilirim?", "Aynı bağlantıdan 30 günde 2 ücretsiz kontrol. Düzenli ve daha fazla soruyla ölçüm için ücretsiz hesap açabilirsiniz: 15 soru, ayda 1 otomatik ölçüm."],
 ];
 export const CHECK_FAQ_EN = [
   ["How long does the free check take?", "Usually under a minute. Gemini is asked 5 questions at once and the result appears on this page."],
   ["Why only Gemini?", "The free check uses Gemini's free tier to keep it free. Measuring ChatGPT, Gemini, Claude and Perplexity with live web search is part of the paid plans."],
   ["Why is the result different from what I see in ChatGPT?", "Engines can recommend different brands for the same question, and this check uses model knowledge without web search. ChatGPT with live search can answer differently based on today's web."],
   ["Is what I enter stored?", "The business name, category and city you enter and the result counts (how many answers mentioned or recommended you) are stored. Your IP address is not stored in plain form; only a one-way hash is kept to enforce the limit of 2 checks a month. Don't enter personal data. See the privacy policy."],
-  ["How many checks can I run?", "Two free checks per person per month. For regular measurement with more questions, open a free account: 15 questions and 4 automatic measurements a month."],
+  ["How many checks can I run?", "Two free checks per connection every 30 days. For regular measurement with more questions, open a free account: 15 questions and 1 automatic measurement a month."],
 ];
 
 const faqBlock = (faq, h) => `<section class="article faq"><h2>${h}</h2>${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</section>`;
@@ -71,7 +71,7 @@ const CHECK_INFO_TR = `
   <p>Bu bir ilk bakıştır, tam ölçüm değildir: yalnız Gemini, internete bakmadan (model bilgisiyle) ve her soru bir kez sorulur. Yapay zekâ aynı soruya farklı zamanlarda farklı cevap verebilir. Avrupa Ekonomik Alanı, İsviçre ve Birleşik Krallık'tan ücretsiz Gemini kontrolü yapılamaz. Tam ölçümde her soru birkaç kez, her motor ayrı ve canlı web aramasıyla sorulur; yöntem: <a href="/tr/metodoloji/">metodoloji</a>.</p>
   <h2>Sonra ne yapmalı?</h2>
   <ol>
-    <li>Sonucunuz ne olursa olsun, düzenli ölçüm için <a href="/kayit">ücretsiz hesap</a> açın: 1 marka, 15 soru, 3 rakip, ayda 4 otomatik ölçüm.</li>
+    <li>Sonucunuz ne olursa olsun, düzenli ölçüm için <a href="/kayit">ücretsiz hesap</a> açın: 1 marka, 15 soru, 3 rakip, ayda 1 otomatik ölçüm.</li>
     <li>Görünmüyorsanız nedenlerini okuyun: <a href="/rehber/markam-chatgptde-neden-cikmiyor/">markam ChatGPT'de neden çıkmıyor?</a></li>
     <li>Yerel işletmeyseniz: <a href="/rehber/yerel-isletme-yapay-zeka/">yerel işletmeler yapay zekâda nasıl öne çıkar?</a></li>
     <li>Sektörünüzde yapay zekânın kimi önerdiğine bakın: <a href="/tr/yapay-zeka-gorunurluk-endeksi/">Yapay Zekâ Görünürlük Endeksi</a>.</li>
@@ -103,7 +103,7 @@ const CHECK_INFO_EN = `
   <p>This is a first look, not a full measurement: Gemini only, without web search (model knowledge), each question asked once. AI can answer the same question differently at different times. The free Gemini check isn't available from the European Economic Area, Switzerland or the UK. A full measurement asks each question several times, per engine, with live web search; see the <a href="/methodology/">methodology</a>.</p>
   <h2>What next?</h2>
   <ol>
-    <li>Whatever the result, open a <a href="/kayit">free account</a> for regular measurement: 1 brand, 15 questions, 3 competitors, 4 automatic measurements a month.</li>
+    <li>Whatever the result, open a <a href="/kayit">free account</a> for regular measurement: 1 brand, 15 questions, 3 competitors, 1 automatic measurement a month.</li>
     <li>Not showing up? Read <a href="/guides/why-chatgpt-doesnt-mention-my-brand/">why ChatGPT doesn't mention my brand</a>.</li>
     <li>Local business? See <a href="/guides/local-business-ai-recommendations/">how local businesses get recommended by AI</a>.</li>
     <li>See who AI recommends in your sector: <a href="/ai-visibility-index/">AI Visibility Index</a>.</li>

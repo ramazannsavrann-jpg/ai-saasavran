@@ -43,7 +43,10 @@ function Tabs() {
   // useNavigate her sayfa değişiminde yeni fonksiyon döner: dinleyici bir kez kurulur, güncel nav ref'ten okunur
   const navRef = useRef(nav);
   navRef.current = nav;
-  useEffect(() => initPush((p) => navRef.current(p)), []);
+  const { select } = useApp();
+  const selectRef = useRef(select);
+  selectRef.current = select;
+  useEffect(() => initPush((p) => navRef.current(p), (id) => selectRef.current(id)), []);
   const [gen, setGen] = useState(0);
   const pull = usePullToRefresh(() => setGen((g) => g + 1));
   return (
