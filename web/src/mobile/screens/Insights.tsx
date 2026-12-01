@@ -3,13 +3,13 @@
 import { useState, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { useApp, useLoad } from "../../lib/app";
-import { api, type Brand, type Run } from "../../lib/data";
+import { api, FACT_CARD_MAX, type Brand, type Run } from "../../lib/data";
 import { pct, providerLabel, series, sourceOpportunities } from "../../lib/report";
 import { L, isEn } from "../../lib/i18n";
 import { MIN_SAMPLE } from "../../lib/report";
 import { fanoutQueries, perceptionSummary, rivalTraits } from "../../../../engine/src/insights.ts";
 import { sourceNetwork } from "../../../../engine/src/network.ts";
-import { sourceMix, statSummary, truthSummary, type SourceType } from "../../../../engine/src/truth.ts";
+import { appendToFactCard, sourceMix, statSummary, truthSummary, type SourceType, type TruthClaim } from "../../../../engine/src/truth.ts";
 import { botSummary, snippet, trafficSummary, workerCode, SOURCE_PROVIDER, type AiSource, type BotKind } from "../../../../engine/src/traffic.ts";
 import { Head, Icon, LoadError, Spinner, goBack, haptic, isPaid } from "../ui";
 import { useSelectedBrand, NoBrand } from "./Home";
@@ -83,7 +83,7 @@ function AccuracyBody({ brand }: { brand: Brand }) {
   const [open, setOpen] = useState<string | null>(null);
   if (checks.error || confl.error || live.error) return <LoadError retry={() => { checks.reload(); confl.reload(); live.retry(); }} />;
   if (!checks.data || !confl.data || live.loading) return <Spinner />;
-  const s = truthSummary(checks.data ?? []);
+  const s = truthSummary(checks.data ?? [], { cardUpdatedAt: brand.fact_card_updated_at });
   const total = s.correct + s.wrong + s.outdated + s.unverifiable;
   const okConfl = (confl.data ?? []).filter((c) => !c.failed);
   const conflicts = okConfl.flatMap((c) => c.conflicts).slice(0, 6);
@@ -100,12 +100,14 @@ function AccuracyBody({ brand }: { brand: Brand }) {
               <p style={{ margin: 0 }}>{L("Önce doğru bilgilerinizi yazın: adres, çalışma saatleri, fiyatlar, hizmetler. Yapay zekâların söyledikleri bunlarla karşılaştırılır.", "First write your correct facts: address, hours, prices, services. What the AIs say is compared with them.")}</p>
               <button className="btn btn-primary" onClick={() => nav("/marka-duzenle")}>{L("Doğru bilgileri yaz", "Write your facts")}</button>
             </div>
-          ) : s.checks === 0 ? <Note>{s.failed > 0
+          ) : s.checks === 0 ? <Note>{s.stale > 0
+              ? L("Doğru bilgileriniz güncellendi. Son 7 günün cevapları yeni bilgilerinizle yeniden kontrol ediliyor; sonuç genelde bir saat içinde burada görünür.", "Your facts were updated. Answers from the last 7 days are being re-checked against them; results usually appear here within an hour.")
+              : s.failed > 0
               ? L(`${s.failed} kontrol teknik bir hata yüzünden yapılamadı; sonraki ölçümde yeniden denenir.`, `${s.failed} check(s) failed with a technical error; they're retried with a later measurement.`)
               : L("Henüz kontrol yok. İşletmenizin geçtiği yeni cevaplar bilgilerinizle karşılaştırılır; sonuç burada görünür.", "No checks yet. New answers mentioning your business are compared with your facts; results appear here.")}</Note>
           : (
             <>
-              <Note>{L(`Son 30 gün: ${s.checks} cevap karşılaştırıldı, işletmeniz hakkında ${total} iddia bulundu.`, `Last 30 days: ${s.checks} answers checked, ${total} claims about your business.`)}</Note>
+              <Note>{L(`Son 30 gün (her soru ve yapay zekâ için en güncel kontrol): ${s.checks} cevap karşılaştırıldı, işletmeniz hakkında ${total} iddia bulundu.`, `Last 30 days (latest check per question and AI): ${s.checks} answers checked, ${total} claims about your business.`)}</Note>
               {total > 0 && (
                 <div className="stats3">
                   <div><b className={s.wrong + s.outdated ? "bad" : ""}>{s.wrong + s.outdated}</b><span>{L("Yanlış / eski", "Wrong / outdated")}</span></div>
@@ -127,8 +129,8 @@ function AccuracyBody({ brand }: { brand: Brand }) {
                   <Quote text={w.quote} />
                 </article>
               ))}
-              {s.unverifiable > 0 && <Note>{L("\"Bilgilerinizde yok\" sayısını azaltmak için o konuları doğru bilgilerinize ekleyin.", "Add those topics to your facts to reduce \"not in your facts\".")}</Note>}
-              <Note>{L("Karşılaştırmayı küçük bir yapay zekâ modeli yapar ve yanılabilir; her iddia cevaptan birebir alıntıyla gösterilir.", "A small AI model does the comparison and can make mistakes; every claim comes with an exact quote.")}</Note>
+              {s.unverifiedClaims.length > 0 && <ConfirmClaims brand={brand} items={s.unverifiedClaims.slice(0, 5)} />}
+              <Note>{L("Karşılaştırmayı küçük bir yapay zekâ modeli yapar ve yanılabilir; \"yanlış\" ve \"eski\" kararları ikinci, bağımsız bir kontrolden geçer. Her iddia cevaptan birebir alıntıyla gösterilir.", "A small AI model does the comparison and can make mistakes; \"wrong\" and \"outdated\" verdicts pass a second, independent check. Every claim comes with an exact quote.")}</Note>
             </>
           )}
       </Section>
@@ -184,6 +186,63 @@ function AccuracyBody({ brand }: { brand: Brand }) {
         </Section>
       )}
     </>
+  );
+}
+
+/**
+ * "Bu doğru mu?": kartta olmayan iddiaları marka sahibi tek dokunuşla onaylar ya da düzeltir; cevap doğru bilgi kartına eklenir.
+ * 1 Aralık: gerçek veride iddiaların %85'i "kartta yok" kalıyordu; sahibin bunu düzeltmesinin kolay yolu yoktu.
+ */
+function ConfirmClaims({ brand, items }: { brand: Brand; items: (TruthClaim & { count: number; provider: string })[] }) {
+  const [card, setCard] = useState(brand.fact_card ?? "");
+  const [done, setDone] = useState<Set<string>>(new Set());
+  const [fixing, setFixing] = useState<string | null>(null);
+  const [fix, setFix] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+  const left = items.filter((x) => !done.has(x.claim));
+  async function save(x: TruthClaim, correct: boolean) {
+    const next = appendToFactCard(card, { claim: x.claim, correct, fix }, isEn() ? "en" : "tr", FACT_CARD_MAX);
+    if (next === null) { setMsg(correct ? L("Doğru bilgileriniz dolu (en çok 5.000 karakter). Önce kısaltın.", "Your facts are full (max 5,000 characters). Shorten them first.") : L("Doğrusunu yazın.", "Write the correct version.")); return; }
+    setBusy(true); setMsg(null);
+    try {
+      await api.updateBrand(brand.id, { fact_card: next });
+      haptic.done();
+      setCard(next); setDone(new Set([...done, x.claim])); setFixing(null); setFix("");
+      setMsg(L("Bilgilerinize eklendi. Son cevaplar yeni bilgilerle yeniden kontrol edilecek.", "Added to your facts. Recent answers will be re-checked."));
+    } catch { setMsg(L("Kaydedilemedi. Bağlantınızı kontrol edip tekrar deneyin.", "Couldn't save. Check your connection and try again.")); }
+    finally { setBusy(false); }
+  }
+  if (!left.length && !msg) return null;
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+      <h3 className="label" style={{ margin: "6px 0 0" }}>{L("Bunlar doğru mu?", "Are these right?")}</h3>
+      <Note>{L("Yapay zekâlar bunları söylüyor ama bilgilerinizde yok. Tek dokunuşla cevaplayın; cevabınız doğru bilgilerinize eklenir ve sonraki kontrollerde kullanılır.", "The AIs say these, but they're not in your facts. Answer with one tap; your answer is added to your facts and used in later checks.")}</Note>
+      {left.map((x) => (
+        <article key={x.claim} className="card" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <b>{x.claim}</b>
+          <span className="muted small">{x.count > 1 ? L(`${x.count} cevapta`, `In ${x.count} answers`) : providerLabel(x.provider)}</span>
+          {fixing === x.claim ? (
+            <>
+              <label className="field">{L("Doğrusu ne?", "What's correct?")}
+                <input value={fix} onChange={(e) => setFix(e.target.value)} maxLength={200} autoFocus />
+              </label>
+              <div style={{ display: "flex", gap: 8 }}>
+                <button className="btn btn-primary" disabled={busy || fix.trim().length < 3} onClick={() => save(x, false)}>{L("Kaydet", "Save")}</button>
+                <button className="btn" disabled={busy} onClick={() => { setFixing(null); setFix(""); }}>{L("Vazgeç", "Cancel")}</button>
+              </div>
+            </>
+          ) : (
+            <div style={{ display: "flex", gap: 8 }}>
+              <button className="btn" disabled={busy} onClick={() => save(x, true)}>{L("Doğru", "Correct")}</button>
+              <button className="btn" disabled={busy} onClick={() => { setFixing(x.claim); setFix(""); setMsg(null); }}>{L("Yanlış", "Wrong")}</button>
+              <button className="btn btn-text" disabled={busy} onClick={() => setDone(new Set([...done, x.claim]))}>{L("Bilmiyorum", "Not sure")}</button>
+            </div>
+          )}
+        </article>
+      ))}
+      {msg && <p className="small" role="status" style={{ margin: 0 }}>{msg}</p>}
+    </div>
   );
 }
 

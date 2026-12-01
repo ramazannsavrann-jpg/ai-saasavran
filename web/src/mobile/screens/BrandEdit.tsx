@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { useApp } from "../../lib/app";
-import { api } from "../../lib/data";
+import { api, FACT_CARD_MAX } from "../../lib/data";
 import { friendlyError } from "../../lib/supabase";
 import { SECTORS } from "../../lib/sectors";
 import { L } from "../../lib/i18n";
@@ -42,7 +42,7 @@ export function BrandEdit() {
         sector: String(f.get("sector") || "") || null,
         offering: String(f.get("offering") || "").trim().slice(0, 120) || null,
         city: String(f.get("city") || "").trim().slice(0, 60) || null,
-        ...(!sim ? { auto_weekly: f.get("auto_weekly") === "on", fact_card: fact.length >= 10 ? fact.slice(0, 3000) : null } : {}),
+        ...(!sim ? { auto_weekly: f.get("auto_weekly") === "on", fact_card: fact.length >= 10 ? fact.slice(0, FACT_CARD_MAX) : null } : {}),
       });
       haptic.done();
       goBack(nav);
@@ -75,7 +75,7 @@ export function BrandEdit() {
             <label className="row">{L("Her hafta otomatik ölç", "Measure automatically every week")}<input type="checkbox" role="switch" className="switch" name="auto_weekly" defaultChecked={b.auto_weekly} /></label>
           </div>
           <label className="field">{L("Doğru bilgi kartı", "Fact card")}
-            <textarea name="fact_card" rows={5} maxLength={3000} defaultValue={b.fact_card ?? ""} placeholder={L("Örn. 2009'dan beri açığız. Adres: Muratpaşa, Antalya. Her gün 10:00–02:00. Paket servis var.", "e.g. Open since 2009. Address: Main St, Austin. Daily 10am–2am. Delivery available.")} />
+            <textarea name="fact_card" rows={5} maxLength={FACT_CARD_MAX} defaultValue={b.fact_card ?? ""} placeholder={L("Örn. 2009'dan beri açığız. Adres: Muratpaşa, Antalya. Her gün 10:00–02:00. Paket servis var.", "e.g. Open since 2009. Address: Main St, Austin. Daily 10am–2am. Delivery available.")} />
             <span className="hint">{paid
               ? L("Yapay zekâların işletmeniz hakkında söyledikleri bu bilgilerle karşılaştırılır. Kısa ve kesin cümleler yazın.", "What the AIs say about your business is checked against these facts. Write short, exact sentences.")
               : L("Yapay zekâların söylediklerinin bu bilgilerle karşılaştırılması ücretli paketlerde açık.", "Checking what the AIs say against these facts is available on paid plans.")}</span></label>

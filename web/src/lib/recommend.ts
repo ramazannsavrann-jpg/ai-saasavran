@@ -44,7 +44,7 @@ export function useRecommendations(brand: Brand, type: MeasurementType, runs: Ru
     const shoppingBehind = latest(shops).flatMap((sc) => sc.rivals.filter((r) => sc.own_position == null || r.position < sc.own_position).slice(0, 1)
       .map((r) => ({ product: name(sc.product_id), ownPos: sc.own_position, rival: name(r.id), rivalPos: r.position })));
     const tc = brand.fact_card ? await api.truthChecks(brand.id).catch(() => []) : [];
-    const wrongBrandClaims = truthSummary(tc).wrongClaims.slice(0, 5).map((w) => ({ claim: w.claim, fact: w.fact }));
+    const wrongBrandClaims = truthSummary(tc, { cardUpdatedAt: brand.fact_card_updated_at }).wrongClaims.slice(0, 5).map((w) => ({ claim: w.claim, fact: w.fact }));
     return { engineGap, opportunitySites, wrongClaims, shoppingBehind, ownShare, wrongBrandClaims };
   }, [brand.id, type, lastRun?.id]);
   const loading = audit.loading || prompts.loading || results.loading || prevResults.loading || evidence.loading;

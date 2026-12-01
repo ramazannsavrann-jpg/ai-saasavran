@@ -112,7 +112,10 @@ const SESLER: Record<Ses, (p: string) => Promise<Cevap>> = { ChatGPT: chatgpt, P
 
 // --- Konu ---
 const ham = readFileSync("tartisma/konu.md", "utf8").trim();
-const ARGE = /^MOD:\s*arge\b/i.test(ham);
+// "MOD: arge" = çip Ar-Ge (eski konular aynen çalışır); "MOD: yazilim-arge" = yazılım/ürün Ar-Ge (1 Aralık: TruthGuard konusu
+// çip kurallarıyla sorulunca turların yarısı "sky130 sentezi"ne gitti)
+const YARGE = /^MOD:\s*yaz[iı]l[iı]m-arge\b/i.test(ham);
+const ARGE = !YARGE && /^MOD:\s*arge\b/i.test(ham);
 const konu = ham.replace(/^MOD:.*\n?/i, "").trim();
 if (!konu) { console.log("tartisma/konu.md boş → atlandı."); process.exit(0); }
 
@@ -165,13 +168,35 @@ const TURLAR_URUN: { ses: Ses; gorev: string }[] = [
 Bu turda kelime sınırı 600.` },
 ];
 
+const KOSULLAR_YARGE = `Kurallar (herkes için, yazılım Ar-Ge modu):
+- Bu bir yazılım ürünü Ar-Ge tartışması (çip/donanım değil). Sahibi yazılımda yeni; kodu Claude yazıyor. Bütçe çok düşük.
+- Gerçekçi ol: uydurma makale, uydurma rakam yok. Bir yöntem önerirken kaynağını (makale/ürün adı) yaz; emin değilsen "emin değilim" de.
+- Somut ol: her öneride beklenen etki (aralık), nasıl ölçüleceği, kabul ölçütü ve kabaca maliyeti olsun.
+- En fazla ~400 kelime. Madde işaretleri. Türkçe yaz.`;
+
+const TURLAR_YARGE: { ses: Ses; gorev: string }[] = [
+  { ses: "ChatGPT", gorev: "Sen baş mimarsın. Verilen ölçümlere bakarak hedefi en çok ilerletecek 5 araştırma yönünü öner (yöntem, beklenen etki, maliyet). Eksik ya da yanlış önceliklendirilmiş bir şey görüyorsan söyle. Kurucuya sorulacak en önemli 3 soruyu yaz." },
+  { ses: "Perplexity", gorev: "Sen literatür ve pazar araştırmacısısın. Canlı web aramasıyla önerilen yönler için gerçek kaynakları (makale, açık kaynak proje, rakip ürün) bul: kaynakta ölçülmüş gerçek sonuç ne, bu ürüne uyarlanabilir mi. Kaynak göster; bulamadığını açıkça yaz." },
+  { ses: "Gemini", gorev: "Sen bağımsız denetçisin. Önerileri sert ama adil eleştir: hangisi bu bütçe ve kullanıcı kitlesiyle yapılamaz, hangisi ölçümü yanıltır, hangisi düşük getirili. Her yöne 10 üzerinden puan ver ve gerçekçi bir başarı ölçütü öner." },
+  { ses: "ChatGPT", gorev: "Eleştirileri dikkate alarak öncelikli DENEY PLANI yaz: en fazla 6 deney, sırayla. Her biri: hipotez, değiştirilecek şey, ölçüm, kabul ölçütü, tahmini emek ve maliyet." },
+  { ses: "Perplexity", gorev: "Plandaki ilk 3 deney için canlı web aramasıyla son kontrol: aynı şeyi deneyen var mı, ne buldular, hangi tuzaklar bildirildi. Kaynak göster." },
+  { ses: "Gemini", gorev: `Sen hakemsin. Tartışmanın tamamını oku ve Claude için AR-GE YOL HARİTASI yaz. Başlıklar:
+1. Gerçekçi hedef ve ölçüt
+2. Öncelikli deneyler (en fazla 6, sırayla; hipotez + kabul ölçütü)
+3. Altyapı/araç eksikleri
+4. Riskler (ölçüm hataları, yanıltıcı karşılaştırma)
+5. Kurucuya sorulacak sorular (en fazla 5)
+6. Tartışmada uzlaşılamayan noktalar
+Bu turda kelime sınırı 700.` },
+];
+
 const tutanak: string[] = [];
 const toplamlar: Record<Ses, number> = { ChatGPT: 0, Perplexity: 0, Gemini: 0 };
 let harcanan = 0;
 let durdu = "";
 
-const TURLAR = ARGE ? TURLAR_ARGE : TURLAR_URUN;
-const KURAL = ARGE ? KOSULLAR_ARGE : KOSULLAR;
+const TURLAR = YARGE ? TURLAR_YARGE : ARGE ? TURLAR_ARGE : TURLAR_URUN;
+const KURAL = YARGE ? KOSULLAR_YARGE : ARGE ? KOSULLAR_ARGE : KOSULLAR;
 for (const [i, t] of TURLAR.entries()) {
   const gecmis = tutanak.length ? `\n\nŞimdiye kadarki tartışma:\n${tutanak.join("\n\n")}` : "";
   const prompt = `${KURAL}\n\nKONU:\n${konu}${gecmis}\n\nSENİN GÖREVİN (${t.ses}, tur ${i + 1}/${TURLAR.length}):\n${t.gorev}`;

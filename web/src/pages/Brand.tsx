@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { SECTORS, allQuestionIdeas, competitorSuggestions, sectorDef } from "../lib/sectors";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useApp, useLoad } from "../lib/app";
-import { api, INTENT_LABEL, type Brand, type BrandAction, type PromptResult, type Intent, type MeasurementType, type Prompt, type Run, type Product, type ShoppingCheck, type VisRow } from "../lib/data";
+import { api, FACT_CARD_MAX, INTENT_LABEL, type Brand, type BrandAction, type PromptResult, type Intent, type MeasurementType, type Prompt, type Run, type Product, type ShoppingCheck, type VisRow } from "../lib/data";
 import { friendlyError, sb } from "../lib/supabase";
 import { L, isEn } from "../lib/i18n";
 import { ERROR_CLASS_TEXT, STOP_TEXT, runStatusText } from "../lib/messages";
@@ -21,7 +21,7 @@ import { useRecommendations } from "../lib/recommend";
 import { guessIntent } from "../../../engine/src/discovery.ts";
 import { sourceNetwork } from "../../../engine/src/network.ts";
 import { botSummary, snippet, SOURCE_PROVIDER, trafficSummary, visibilityVsVisits, workerCode, type AiSource, type BotKind } from "../../../engine/src/traffic.ts";
-import { sourceMix, statSummary, truthSummary, type SourceMix, type SourceType } from "../../../engine/src/truth.ts";
+import { appendToFactCard, sourceMix, statSummary, truthSummary, type SourceMix, type SourceType, type TruthClaim } from "../../../engine/src/truth.ts";
 
 const TABS = [
   ["rapor", L("Rapor", "Report")], ["oneriler", L("Öneriler", "Recommendations")], ["rakipler", L("Rakipler", "Competitors")], ["sorular", L("Sorular", "Questions")], ["urunler", L("Ürünler", "Products")], ["olcumler", L("Ölçümler", "Runs")],
@@ -553,7 +553,7 @@ function BrandEditForm({ brand, onDone }: { brand: Brand; onDone: (changed: bool
         city: String(f.get("city") || "").trim() || null,
         country: /^[A-Za-z]{2}$/.test(String(f.get("country") || "").trim()) ? String(f.get("country")).trim().toUpperCase() : null,
         ...(brand.data_origin !== "simulated" ? { auto_weekly: f.get("auto_weekly") === "on" } : {}),
-        ...(f.has("fact_card") ? { fact_card: String(f.get("fact_card") || "").trim().length >= 10 ? String(f.get("fact_card")).trim().slice(0, 3000) : null } : {}),
+        ...(f.has("fact_card") ? { fact_card: String(f.get("fact_card") || "").trim().length >= 10 ? String(f.get("fact_card")).trim().slice(0, FACT_CARD_MAX) : null } : {}),
       });
       onDone(true);
     } catch (e) { setErr(friendlyError(e)); setBusy(false); }
@@ -583,7 +583,7 @@ function BrandEditForm({ brand, onDone }: { brand: Brand; onDone: (changed: bool
       {brand.data_origin !== "simulated" && (
         <label className="field" htmlFor="fact_card">
           <span className="field-label">{L("Doğru bilgi kartı (TruthGuard)", "Fact card (TruthGuard)")}</span>
-          <textarea id="fact_card" name="fact_card" rows={5} maxLength={3000} defaultValue={brand.fact_card ?? ""}
+          <textarea id="fact_card" name="fact_card" rows={5} maxLength={FACT_CARD_MAX} defaultValue={brand.fact_card ?? ""}
             placeholder={L("Örn. Kuruluş: 2009. Merkez: Kadıköy, İstanbul. Şubeler: Kadıköy, Moda. Hafta içi 08:00–22:00. Filtre kahve 85 TL. Paket servis var, rezervasyon yok.", "e.g. Founded 2009. HQ: Austin, TX. Locations: Austin, Dallas. Mon–Fri 8am–10pm. Drip coffee $4. Delivery yes, no reservations.")} />
           <span className="field-hint">{L("Yapay zekânın markanız hakkında söyledikleri bu bilgilerle karşılaştırılır (ücretli paketler). Kısa ve kesin cümleler yazın; yazmadığınız konular \"doğrulanamadı\" sayılır.", "What the AI says about your brand is checked against these facts (paid plans). Write short, exact sentences; anything you leave out counts as \"can't verify\".")}</span>
         </label>
@@ -1494,6 +1494,56 @@ function topicLabel(t: string): string {
   return L(...(m[t] ?? m.other));
 }
 
+/** "Bu doğru mu?": kartta olmayan iddialar tek tıkla onaylanır ya da düzeltilir; cevap bilgi kartına eklenir (1 Aralık). */
+function ConfirmClaimsWeb({ brand, items }: { brand: Brand; items: (TruthClaim & { count: number; provider: string })[] }) {
+  const [card, setCard] = useState(brand.fact_card ?? "");
+  const [done, setDone] = useState<Set<string>>(new Set());
+  const [fixing, setFixing] = useState<string | null>(null);
+  const [fix, setFix] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+  const left = items.filter((x) => !done.has(x.claim));
+  async function save(x: TruthClaim, correct: boolean) {
+    const next = appendToFactCard(card, { claim: x.claim, correct, fix }, isEn() ? "en" : "tr", FACT_CARD_MAX);
+    if (next === null) { setMsg(correct ? L("Bilgi kartınız dolu (en çok 5.000 karakter). Önce kısaltın.", "Your fact card is full (max 5,000 characters). Shorten it first.") : L("Doğrusunu yazın.", "Write the correct version.")); return; }
+    setBusy(true); setMsg(null);
+    try {
+      await api.updateBrand(brand.id, { fact_card: next });
+      setCard(next); setDone(new Set([...done, x.claim])); setFixing(null); setFix("");
+      setMsg(L("Bilgi kartınıza eklendi. Son cevaplar yeni kartla yeniden kontrol edilecek.", "Added to your fact card. Recent answers will be re-checked."));
+    } catch { setMsg(L("Kaydedilemedi. Bağlantınızı kontrol edip tekrar deneyin.", "Couldn't save. Check your connection and try again.")); }
+    finally { setBusy(false); }
+  }
+  if (!left.length && !msg) return null;
+  return (
+    <div className="truth-confirm">
+      <h3>{L("Bunlar doğru mu?", "Are these right?")}</h3>
+      <p className="src-sup muted">{L("Yapay zekâ bunları söylüyor ama bilgi kartınızda yok. Cevabınız karta eklenir ve sonraki kontrollerde kullanılır.", "The AI says these, but they're not in your fact card. Your answer is added to the card and used in later checks.")}</p>
+      <ul className="src-dom">
+        {left.map((x) => (
+          <li key={x.claim} className="truth-item">
+            <p className="src-head"><strong>{x.claim}</strong> <span className="muted">{x.count > 1 ? L(`${x.count} cevapta`, `in ${x.count} answers`) : providerLabel(x.provider)}</span></p>
+            {fixing === x.claim ? (
+              <form onSubmit={(e) => { e.preventDefault(); void save(x, false); }} style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "flex-end" }}>
+                <label style={{ flex: "1 1 240px" }}>{L("Doğrusu ne?", "What's correct?")} <input value={fix} onChange={(e) => setFix(e.target.value)} maxLength={200} autoFocus /></label>
+                <Button busy={busy} disabled={fix.trim().length < 3}>{L("Kaydet", "Save")}</Button>
+                <Button type="button" variant="quiet" onClick={() => { setFixing(null); setFix(""); }}>{L("Vazgeç", "Cancel")}</Button>
+              </form>
+            ) : (
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                <Button type="button" variant="quiet" busy={busy} onClick={() => save(x, true)}>{L("Doğru", "Correct")}</Button>
+                <Button type="button" variant="quiet" disabled={busy} onClick={() => { setFixing(x.claim); setFix(""); setMsg(null); }}>{L("Yanlış", "Wrong")}</Button>
+                <Button type="button" variant="quiet" disabled={busy} onClick={() => setDone(new Set([...done, x.claim]))}>{L("Bilmiyorum", "Not sure")}</Button>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+      {msg && <p className="src-sup" role="status">{msg}</p>}
+    </div>
+  );
+}
+
 function TruthGuardPanel({ brand, paid, mix, stats }: { brand: Brand; paid: boolean; mix: SourceMix | null; stats: ReturnType<typeof statSummary> | null }) {
   const checks = useLoad(() => (paid && brand.fact_card ? api.truthChecks(brand.id) : Promise.resolve([])), [brand.id, paid, brand.fact_card ?? ""]);
   const confl = useLoad(() => (paid ? api.engineConflicts(brand.id) : Promise.resolve([])), [brand.id, paid]);
@@ -1506,7 +1556,7 @@ function TruthGuardPanel({ brand, paid, mix, stats }: { brand: Brand; paid: bool
       <p className="muted">{L("Yapay zekâ markanız hakkında yanlış bilgi veriyor mu? Fiyat, adres, kuruluş yılı, hizmetler gibi iddialar sizin bilgilerinizle karşılaştırılır; kaynakların güvenilirliği gösterilir. Ücretli paketlerde.", "Is the AI saying wrong things about your brand? Claims about prices, address, founding year and services are checked against your facts, and source reliability is shown. On paid plans.")} <Link to="/hesap#paket">{L("Paketler", "Plans")}</Link></p>
     </section>
   );
-  const s = truthSummary(checks.data ?? []);
+  const s = truthSummary(checks.data ?? [], { cardUpdatedAt: brand.fact_card_updated_at });
   const total = s.correct + s.wrong + s.outdated + s.unverifiable;
   return (
     <section className="panel" id="truthguard">
@@ -1516,11 +1566,13 @@ function TruthGuardPanel({ brand, paid, mix, stats }: { brand: Brand; paid: bool
       ) : null}
       {!brand.fact_card ? null : checks.loading ? <Loading /> : s.checks === 0 && s.failed > 0 ? (
         <p className="muted">{isEn() ? `${s.failed} check(s) could not be completed because of a technical error. The same question and engine are tried again about a week later; nothing is counted as correct or wrong until then.` : `${s.failed} kontrol teknik bir hata yüzünden yapılamadı. Aynı soru ve motor yaklaşık bir hafta sonra yeniden denenir; o zamana kadar hiçbir iddia doğru ya da yanlış sayılmaz.`}</p>
+      ) : s.checks === 0 && s.stale > 0 ? (
+        <p className="muted">{L("Bilgi kartınız güncellendi. Son 7 günün cevapları yeni kartla yeniden kontrol ediliyor; sonuç genelde bir saat içinde burada görünür.", "Your fact card was updated. Answers from the last 7 days are being re-checked against it; results usually appear here within an hour.")}</p>
       ) : s.checks === 0 ? (
         <p className="muted">{L("Henüz kontrol yok. Markanızın geçtiği yeni cevaplar birkaç saat içinde (soru ve motor başına haftada bir) bilgi kartınızla karşılaştırılır.", "No checks yet. New answers that mention your brand are compared with your fact card within hours (once a week per question and engine).")}</p>
       ) : (
         <>
-          <p className="muted">{isEn() ? `Last 30 days: ${s.checks} answers checked against your fact card, ${total} claims about your brand.` : `Son 30 gün: ${s.checks} cevap bilgi kartınızla karşılaştırıldı, markanız hakkında ${total} iddia bulundu.`}</p>
+          <p className="muted">{isEn() ? `Last 30 days (latest check per question and engine): ${s.checks} answers checked against your fact card, ${total} claims about your brand.` : `Son 30 gün (her soru ve motor için en güncel kontrol): ${s.checks} cevap bilgi kartınızla karşılaştırıldı, markanız hakkında ${total} iddia bulundu.`}</p>
           {total === 0 ? (
             <p>{L("Bu cevaplarda markanız hakkında kontrol edilecek somut bir iddia (fiyat, adres, yıl, hizmet gibi) bulunmadı. Bu bir hata değil: yapay zekâ markanızı yalnızca adıyla anmış.", "These answers made no concrete claim about your brand (such as price, address, year or services) to check. This is not an error: the AI only named your brand.")}</p>
           ) : (
@@ -1555,7 +1607,8 @@ function TruthGuardPanel({ brand, paid, mix, stats }: { brand: Brand; paid: bool
             </ul>
           )}
           {s.unverifiable > 0 && <p className="src-sup muted">{L("\"Doğrulanamadı\" iddiaları azaltmak için bilgi kartınıza o konuları ekleyin", "Add those topics to your fact card to reduce \"can't verify\" claims")}{s.gaps.length ? `${L(". En çok eksik kalan konular: ", ". Most missing topics: ")}${s.gaps.slice(0, 3).map((g) => `${topicLabel(g.topic)} (${g.count})`).join(", ")}` : ""}.</p>}
-          <p className="src-sup muted">{L("Karşılaştırmayı küçük bir yapay zekâ modeli yapar ve yanılabilir; her iddia cevaptan birebir alıntıyla gösterilir.", "A small AI model does the comparison and can make mistakes; every claim is shown with an exact quote from the answer.")}</p>
+          {s.unverifiedClaims.length > 0 && <ConfirmClaimsWeb brand={brand} items={s.unverifiedClaims.slice(0, 5)} />}
+          <p className="src-sup muted">{L("Karşılaştırmayı küçük bir yapay zekâ modeli yapar ve yanılabilir; \"yanlış\" ve \"eski bilgi\" kararları ikinci, bağımsız bir kontrolden geçer. Her iddia cevaptan birebir alıntıyla gösterilir.", "A small AI model does the comparison and can make mistakes; \"wrong\" and \"outdated\" verdicts pass a second, independent check. Every claim is shown with an exact quote from the answer.")}</p>
         </>
       )}
       {checked > 0 && (
