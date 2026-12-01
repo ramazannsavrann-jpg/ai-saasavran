@@ -1,14 +1,15 @@
-MOD: yazilim-arge
-AI SaaSavran: site + Android uygulaması KOBİ'ler için nasıl daha kullanıcı dostu olur, hangi özellik eksik?
+MOD: arge
+SAVRAN Virtual Chip (açık PDK'da sanal SHA-256d madenci çekirdeği): düşük voltaj ve latch kaldıraçlarını doğru yorumlamak için literatür lazım.
 
-Ürün: markaların ChatGPT, Gemini, Claude, Perplexity cevaplarında önerilip önerilmediğini ölçen SaaS (Türkiye önce, sonra global).
-Kullanıcı: yazılımdan anlamayan KOBİ sahibi ve ajanslar, çoğu telefondan. Fiyat: ücretsiz paket + ücretli paketler (Google Play aboneliği).
-Uygulamada şunlar var: ana sayfada "Yapay zekâlar sizi önerdi %X" ve motor kırılımı; "Bu hafta ne yapabilirsiniz" (en çok 3 iş);
-Rapor (sorular, neden önerildiniz/önerilmediniz, alıntılar); Öneriler (yapılacaklar, yaptıklarım önce/sonra, içerik planı, site kontrolü);
-Rakipler; Ürünler; Bilgi doğruluğu (TruthGuard: yapay zekânın marka hakkında yanlış/eski bilgisi, "Bu doğru mu?" tek dokunuş);
-Kaynaklar (yapay zekânın baktığı siteler); Ziyaretçi ve botlar; bildirimler (ölçüm bitti, düşüş uyarısı); soru hakkı (aylık kota).
-Rakipler: Peec AI, Otterly.AI, Profound, AthenaHQ, Semrush AI Toolkit (çoğu İngilizce, masaüstü, ajans odaklı).
-Sorular: (1) Telefon kullanan, teknik bilgisi olmayan KOBİ için en büyük 5 kullanılabilirlik sorunu ne olabilir ve çözümü;
-(2) rakiplerde olup bizde olmayan, KOBİ için en değerli 3 özellik (kaynaklı); (3) ilk ölçümden sonra kullanıcıyı geri getiren (elde tutma) 3 fikir;
-(4) her öneri için ölçülebilir başarı ölçütü ve 0 bütçeyle yapılabilirlik.
+Ölçtüklerimiz (özet, kod yok):
+- sky130hd, OpenROAD tam PNR, RPS=4 çekirdek (4 SHA turu/aşama): tt 1,80 V'ta 41,7 MHz, 2,30 mm², izli 5,98 nJ/hash.
+- Aynı netlistin STA'sı (SPEF aynı) sky130_fd_sc_hd ss_n40C köşelerinde: 1,76 V → 1,28 V arasında döngü başı enerji %-57,5,
+  saat periyodu ×4,8 (39,7 ns → 191,7 ns). tt köşesinin düşük voltaj kütüphanesi yok; yalnız ss_n40C (1,28–1,76 V) ve ff var.
+- RPS=2 çekirdek aynı taramada %-59; RPS=4 her voltajda RPS=2'den daha az enerji/hash veriyor.
+- sky130 hd kütüphanesinde latch (dlxtp_1) flip-flop'a (dfxtp_1) göre: alan -%25, saat pini iç enerjisi -%33, saat pini kapasitansı ≈ aynı.
 
+Sorular (kaynaklı, sayılarla):
+1) sky130 (veya 130 nm) dijital mantığın tt köşesinde 1,1–1,5 V çalışmasıyla ilgili ölçülmüş silikon verisi var mı (gecikme ve enerji/işlem, minimum güvenilir VDD)? ss_n40C sonuçlarını tt'ye taşımak için tipik tt/ss gecikme oranı nedir?
+2) Bitcoin SHA-256d ASIC'lerin çekirdek voltajları (ör. ASICMiner 130 nm 1,05 V; modern 5/3 nm çiplerde ~0,3–0,4 V) ve enerji-voltaj eğrisi hakkında yayınlanmış veriler; neden bu kadar düşük voltajda çalıştırılıyorlar?
+3) Darbe (pulsed) latch veya iki fazlı latch boru hattının flip-flop'a göre ölçülmüş güç/alan kazancı (yayın), hold-time düzeltme maliyeti dahil.
+4) sky130 üzerinde silikonda ölçülmüş açık SHA-256 çekirdeği (Tiny Tapeout, Caravel vb.) ve enerji verisi var mı?
