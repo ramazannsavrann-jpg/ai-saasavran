@@ -11,3 +11,4 @@ Rakipler: Peec AI, Otterly.AI, Profound, AthenaHQ, Semrush AI Toolkit (çoğu İ
 Sorular: (1) Telefon kullanan, teknik bilgisi olmayan KOBİ için en büyük 5 kullanılabilirlik sorunu ne olabilir ve çözümü;
 (2) rakiplerde olup bizde olmayan, KOBİ için en değerli 3 özellik (kaynaklı); (3) ilk ölçümden sonra kullanıcıyı geri getiren (elde tutma) 3 fikir;
 (4) her öneri için ölçülebilir başarı ölçütü ve 0 bütçeyle yapılabilirlik.
+
