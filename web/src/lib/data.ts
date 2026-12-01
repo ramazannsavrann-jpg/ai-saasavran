@@ -29,6 +29,8 @@ export interface Run {
   trigger: "manual" | "weekly" | "seed";
   /** Yöntem kaydı (0051); eski ölçümlerde null */
   method_version?: string | null; prompt_set_hash?: string | null; engines?: string[] | null;
+  /** Kısa haftalık ölçüm (0072): ChatGPT + Gemini, tek tekrar; tam ölçümle doğrudan kıyaslanmaz */
+  light?: boolean;
 }
 export interface Quota { hybrid: boolean; total: number; weekly_cap: number; weekly_used: number; manual_cap: number; manual_used: number; manual_left: number }
 export interface Usage {

@@ -58,12 +58,27 @@ const NEGATIVE = [
   // 19 Kasım (pilot): güven sorusuna "dolandırıcılık şüphesi" cevabı önerildi sayılıyordu
   "dolandiricilik", "dolandirici", "supheli", "suphesi", "sahte", "guvenilir degil", "dikkatli olun", "dikkatli olmaniz", "dikkatli olunmasi",
   "scam", "fraud", "be careful", "not trustworthy", "untrustworthy",
+  // 1 Aralık denetimi: "pek tavsiye edilmez", "not a good choice" kaçıyordu
+  "tavsiye edilmez", "tavsiye etmeyiz", "not a good choice", "not a good option", "isn t recommended",
 ];
+// Dolandırıcılık kelimeleri koruma özelliği anlatılırken de geçer ("sahte sitelere karşı uyarır", "fraud protection"):
+// cümle parçasında koruma bağlamı varsa ve olumsuzluk yalnız bu kelimelerden geliyorsa olumsuz sayılmaz (1 Aralık denetimi).
+const FRAUD_WORDS = new Set(["dolandiricilik", "dolandirici", "supheli", "suphesi", "sahte", "scam", "fraud"]);
+const PROTECT = /(karsi|koruma|korur|uyari|uyarir|bildirim|tespit|engelle|onle|protection|protect|alert|detection|detect|prevent|guard|monitor)/;
 // Tek kelime olarak (sonrasında ek olmadan) geçerse olumsuz: "avoid" evet, "avoids/avoiding" hayır
 const NEGATIVE_WORDS = /(^| )(avoid|kacinilmali|kacinilacaklar)( |$)/;
-const isNegative = (normalizedClause: string) => NEGATIVE.some((w) => normalizedClause.includes(w)) || NEGATIVE_WORDS.test(normalizedClause);
+const isNegative = (normalizedClause: string) => {
+  if (NEGATIVE_WORDS.test(normalizedClause)) return true;
+  const hits = NEGATIVE.filter((w) => normalizedClause.includes(w));
+  if (!hits.length) return false;
+  return !(hits.every((w) => FRAUD_WORDS.has(w)) && PROTECT.test(normalizedClause));
+};
 // Olumsuz bölüm başlığı: altındaki liste maddeleri öneri sayılmaz ("Kaçınmanız gerekenler:", "Brands to avoid")
 const NEGATIVE_HEADING = /(kacin|uzak dur|onermedig|tavsiye etmedig|dikkat edilmesi gereken|avoid|not recommend|steer clear|stay away)/;
+// "Masraflardan kaçınmak için öneriler", "How to avoid fees": başlık olumsuz değil, altındaki maddeler öneri olabilir (1 Aralık denetimi)
+const NEGATIVE_HEADING_EXCEPT = /(kacinmak icin|kacinmanin yol|kacinma yol|kacinabilirsiniz|how to avoid|ways to avoid|tips to avoid|to avoid (?:fees|charges|costs|mistakes|scams|delays))/;
+// Kaynak listesi başlığı: altındaki maddeler öneri değil, yalnız anılmadır ("Kaynaklar:", "Sources:")
+const SOURCE_HEADING = /^(kaynaklar|kaynakca|kaynak|referanslar|sources|source|references|citations)$/;
 // Yan bölüm başlığı: "Diğer markaların durumu", "Other brands", "Honorable mention". Altındaki madde tek başına öneri sayılmaz
 // (27 Kasım Samsung incelemesi: "Google ve Samsung kadar istikrarlı değiller" diyen Oppo maddesi önerildi sayılıyordu).
 // Bu maddeler belirsiz kabul edilir; açık öneri cümlesi varsa yine önerilir.
@@ -73,7 +88,11 @@ const insteadOf = (normalizedSentence: string, needle: string) =>
   normalizedSentence.includes(`${needle} yerine`) || normalizedSentence.includes(`instead of ${needle}`) || normalizedSentence.includes(`rather than ${needle}`);
 // Cümleyi parçalara böl: noktalı virgül, tire, "ama/fakat/ancak/but/however/while"
 // (ham metinde bölünür; normalize noktalama işaretlerini sildiği için önce bölünür, sonra her parça normalize edilir)
-const clauses = (rawLine: string) => rawLine.split(/[;,]|\s[-—–]\s|\s(?:ama|fakat|ancak|lakin|but|however|while|whereas)\s/i);
+// 1 Aralık: önce cümlelere bölünür; "Enpara iyi. Akbank kapandı." cümlesinde olumsuzluk Enpara'ya sızmasın
+const CLAUSE_SPLIT = /[;,]|\s[-—–]\s|\s(?:ama|fakat|ancak|lakin|but|however|while|whereas)\s/i;
+const clauses = (rawLine: string) => sentences(rawLine).flatMap((s) => s.split(CLAUSE_SPLIT));
+// Liste maddesinin başı ("2. Akbank – …", "- **Akbank**: …"): maddenin geri kalanı bu markayı anlatır
+const ITEM_HEAD = /\s[-—–]\s|:\s|：/;
 
 // Türkçe çekim ekleri (normalize edilmiş hâlde): "Garantinin", "Akbanka", "Enparadan", "Migroslar"
 const TR_SUFFIX = /^(?:y?[iu]|[nsy]?[iu]n|y?[ae]|[dt][ae]n?|l[ae]r(?:[iu]n?)?|l[iu]|s[iu]|y?l[ae]|ki|c[ae])$/;
@@ -95,6 +114,22 @@ export function hasName(normalizedText: string, needle: string): boolean {
     if (rest === "" || rest.startsWith(".") || (needle.length >= 4 && TR_SUFFIX.test(rest))) return true;
     from = i + 1;
   }
+}
+
+// Markdown tablo satırı ("| **Otterly.AI** | … |"). Ayraç satırı ve başlık satırı (ayraçtan önceki) madde sayılmaz.
+// 1 Aralık denetimi: 1.031 LLM etiketli anılmada kaçan önerilerin önemli kısmı tablo satırlarındaydı.
+const TABLE_ROW = /^\s*\|/;
+const TABLE_SEP = /^\s*\|?\s*:?-{3,}/;
+/** Tablo gövde satırlarının indeksleri ve ilk hücreleri */
+function tableBody(lines: string[]): Map<number, { head: string; rest: string }> {
+  const out = new Map<number, { head: string; rest: string }>();
+  lines.forEach((l, i) => {
+    if (!TABLE_ROW.test(l) || TABLE_SEP.test(l) || (i + 1 < lines.length && TABLE_SEP.test(lines[i + 1]))) return;
+    const cells = l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|");
+    if (cells.length < 2) return;
+    out.set(i, { head: cells[0], rest: cells.slice(1).join(" ; ") });
+  });
+  return out;
 }
 
 // Satır başı listeleme ("1. X", "- X", "**X**", "### X") → öneri listesi işareti
@@ -159,40 +194,65 @@ function sentences(line: string): string[] {
   return line.split(/(?<=[!?])\s+|(?<=[a-zçğıöşü)\]*][.])\s+/i).filter(Boolean);
 }
 
+/** Marka adı / takma adları metinde geçiyor mu? Peec yöntemi: yalnız tam ad ve tanımlı takma adlar sayılır;
+ *  çok kelimeli adın ilk kelimesi tek başına marka sayılmaz ("Seattle", "Garanti" gibi). */
+function brandMatcher(b: BrandRef): (text: string) => boolean {
+  const caps = commonWordCaps(b.name);
+  const aliasCaps = countableAliases(b.aliases).map(commonWordCaps).filter((x): x is RegExp => !!x);
+  const needles = [...(caps ? [] : [b.name]), ...countableAliases(b.aliases).filter((a) => !commonWordCaps(a))].map(normalize).filter((n) => n.length >= 2);
+  return (text: string) => {
+    const t = normalize(text);
+    return needles.some((n) => hasName(t, n)) || (!!caps && caps.test(text)) || aliasCaps.some((r) => r.test(text));
+  };
+}
+
 /** opts.question: soru metni. Marka adı sorunun kendisinde geçiyorsa ("X güvenilir mi?") cevap zaten markayı anlatır;
  *  bu durumda "önerildi" yalnız açık öneri cümlesiyle sayılır (liste/başlık satırı yetmez). 19 Kasım pilot bulgusu. */
 export function analyzeResponse(resp: AIResponse, brands: BrandRef[], opts: { question?: string | null } = {}): BrandHit[] {
   const lines = resp.answerText.split(/\n+/);
+  const table = tableBody(lines);
+  const rowByLine = new Map([...table].map(([i, r]) => [lines[i], r]));
 
-  const hits = brands.map((b): BrandHit => {
-    const caps = commonWordCaps(b.name);
-    const aliasCaps = countableAliases(b.aliases).map(commonWordCaps).filter((x): x is RegExp => !!x);
-    const needles = [...(caps ? [] : [b.name]), ...countableAliases(b.aliases).filter((a) => !commonWordCaps(a))].map(normalize).filter((n) => n.length >= 2);
-    // Peec yöntemi: yalnız tam ad ve tanımlı takma adlar sayılır; çok kelimeli adın ilk kelimesi tek başına marka sayılmaz ("Seattle", "Garanti" gibi)
-    const containsBrand = (text: string) => {
-      const t = normalize(text);
-      return needles.some((n) => hasName(t, n)) || (!!caps && caps.test(text)) || aliasCaps.some((r) => r.test(text));
+  const matchers = brands.map((b) => brandMatcher(b));
+  const hits = brands.map((b, bi): BrandHit => {
+    const containsBrand = matchers[bi];
+    const otherBrand = (text: string) => matchers.some((m, j) => j !== bi && m(text));
+    // Markanın başta olduğu liste maddesinde geri kalan olumsuz mu? ("2. Akbank – I don't recommend it")
+    const itemNegative = (line: string) => {
+      const row = rowByLine.get(line);
+      if (row) return containsBrand(row.head) && !otherBrand(row.head) && clauses(row.rest).some((c) => !otherBrand(c) && isNegative(normalize(c)));
+      if (!LIST_LINE.test(line)) return false;
+      const m = line.match(ITEM_HEAD);
+      if (!m || m.index === undefined) return false;
+      const head = line.slice(0, m.index), rest = line.slice(m.index + m[0].length);
+      return containsBrand(head) && !otherBrand(head) && clauses(rest).some((c) => !otherBrand(c) && isNegative(normalize(c)));
     };
     // Markanın geçtiği cümle parçası olumsuz mu? (aynı satırdaki başka markanın olumsuzluğu bulaşmaz)
-    const clauseNegative = (line: string) => clauses(line).some((c) => containsBrand(c) && isNegative(normalize(c))) ||
+    const clauseNegative = (line: string) => clauses(line).some((c) => containsBrand(c) && isNegative(normalize(c))) || itemNegative(line) ||
       [b.name, ...countableAliases(b.aliases)].map(normalize).some((n) => n.length >= 2 && insteadOf(normalize(line), n));
 
     const mentionIdx = lines.map((l, i) => (containsBrand(l) ? i : -1)).filter((i) => i >= 0);
     const mentionLines = mentionIdx.map((i) => lines[i]);
     const mentioned = mentionLines.length > 0;
     // Liste maddesi olumsuz bir başlığın altındaysa ("Kaçınmanız gerekenler:") o madde olumsuz sayılır
-    const underHeading = (i: number, re: RegExp) => {
+    const underHeading = (i: number, re: { test: (s: string) => boolean }) => {
       for (let j = i - 1; j >= 0; j--) {
+        if (TABLE_ROW.test(lines[j])) continue; // tablo satırı: başlığa kadar yukarı devam
         if (LIST_LINE.test(lines[j]) && !/^\s*(#{2,4}\s|\*\*[^*]+\*\*:?\s*$)/.test(lines[j])) continue; // önceki madde: yukarı devam
         return re.test(normalize(lines[j]));
       }
       return false;
     };
-    const underNegativeHeading = (i: number) => underHeading(i, NEGATIVE_HEADING);
+    const underNegativeHeading = (i: number) => underHeading(i, { test: (h) => NEGATIVE_HEADING.test(h) && !NEGATIVE_HEADING_EXCEPT.test(h) });
+    // Kaynak listesindeki madde ("Kaynaklar:" altında): öneri ya da belirsiz değil, yalnız anılma
+    const sourceItem = (i: number) => LIST_LINE.test(lines[i]) && underHeading(i, SOURCE_HEADING);
     // Satırın kendisi "**Honorable Mention:** X" biçimindeyse ya da yan bölüm başlığının altındaysa
     const sideItem = (i: number) => SIDE_HEADING.test(normalize(lines[i].split(/[:：]/)[0] ?? "")) || underHeading(i, SIDE_HEADING);
     const negative = mentionIdx.some((i) => clauseNegative(lines[i]) || (LIST_LINE.test(lines[i]) && underNegativeHeading(i)));
-    const inList = mentionIdx.some((i) => LIST_LINE.test(lines[i]) && !sideItem(i));
+    // Tablo gövdesinde ilk hücrede (seçenek sütunu) geçen marka liste maddesi gibi sayılır
+    const tableItem = (i: number) => { const r = table.get(i); return !!r && containsBrand(r.head) && !otherBrand(r.head); };
+    const inList = mentionIdx.some((i) => (LIST_LINE.test(lines[i]) && !sideItem(i) && !sourceItem(i)) || (tableItem(i) && !underNegativeHeading(i)));
+    const onlySources = mentionIdx.length > 0 && mentionIdx.every(sourceItem);
     const cueSentence = mentionLines.some((l) => sentences(l).some((sn) => {
       const n = normalize(sn);
       return containsBrand(sn) && RECOMMEND_CUES.some((c) => n.includes(c)) && !clauseNegative(sn);
@@ -210,7 +270,7 @@ export function analyzeResponse(resp: AIResponse, brands: BrandRef[], opts: { qu
     const askedByName = !!opts.question && containsBrand(opts.question);
     if (mentioned && cueSentence && !(askedByName && negative)) recommended = true;
     else if (mentioned && !negative && inList && !askedByName) recommended = true;
-    else if (mentioned && !negative && !inList) ambiguous = true; // düz metinde ya da yalnız yan bölümde geçiyor: öneri mi, bilgi mi?
+    else if (mentioned && !negative && !inList && !onlySources) ambiguous = true; // düz metinde ya da yalnız yan bölümde geçiyor: öneri mi, bilgi mi?
 
     return { brandId: b.id, mentioned, recommended, ambiguous, cited, rank: null };
   });
@@ -237,7 +297,9 @@ function listItems(answerText: string): Array<[string, number]> {
   }
   const bullets = lines.filter((l) => /^\s{0,1}[-*•]\s+/.test(l));
   const headings = lines.filter((l) => /^\s{0,1}(\*\*|#{2,4}\s)/.test(l));
-  return (bullets.length > 0 ? bullets : headings).map((l, i) => [l, i + 1] as [string, number]);
+  const rows = [...tableBody(lines).values()].map((r) => r.head);
+  const base = bullets.length > 0 ? bullets : headings.length > 0 ? headings : rows;
+  return base.map((l, i) => [l, i + 1] as [string, number]);
 }
 function rankInItems(items: Array<[string, number]>, b: BrandRef): number | null {
   const caps = commonWordCaps(b.name);

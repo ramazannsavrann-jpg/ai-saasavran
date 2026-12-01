@@ -21,3 +21,11 @@ test("İlerleme: yalnız bir ölçüm varsa önceki yok; tamamlanmamış ölçü
   const runs = [r("R1", "live_search"), r("R2", "live_search", "running"), r("R3", "live_search", "failed")];
   assert.equal(previousSameTypeRun(runs, "live_search"), undefined);
 });
+
+test("İlerleme: kısa haftalık ölçüm tam ölçümle kıyaslanmaz; motor seti farklıysa atlanır (1 Aralık)", () => {
+  const L = (id: string, light: boolean, engines: string[] | null = null) => ({ id, status: "done", measurement_type: "live_search", light, engines });
+  assert.equal(previousSameTypeRun([L("F2", false), L("W1", true), L("F1", false)], "live_search")?.id, "F1");
+  assert.equal(previousSameTypeRun([L("W2", true), L("F1", false), L("W1", true)], "live_search")?.id, "W1");
+  assert.equal(previousSameTypeRun([L("A", false, ["openai", "gemini", "claude"]), L("B", false, ["openai"]), L("C", false, ["gemini", "openai", "claude"])], "live_search")?.id, "C");
+  assert.equal(previousSameTypeRun([L("A", false, ["openai"]), L("B", false, null)], "live_search")?.id, "B");
+});
