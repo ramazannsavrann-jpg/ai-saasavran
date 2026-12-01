@@ -7,6 +7,7 @@ import { api, type Brand, type MeasurementType } from "../../lib/data";
 import { friendlyError } from "../../lib/supabase";
 import { formatDateTime, numLoc, providerLabel, series } from "../../lib/report";
 import { L, isEn } from "../../lib/i18n";
+import { isTie } from "../../../../engine/src/metrics.ts";
 import { SITE_ORIGIN } from "../../lib/env";
 import { Err, Icon, LoadError, Sheet, Spinner, greeting, haptic, isPaid, shownType } from "../ui";
 
@@ -163,9 +164,15 @@ export function Home() {
   const staleNote = !!(runs.error || vis.error);
 
   const pts = series(vis.data ?? []);
-  const last = pts[pts.length - 1], prev = pts[pts.length - 2];
+  const last = pts[pts.length - 1];
+  // 1 Aralık: önceki nokta yalnız aynı yapay zekâ setiyle yapılmış ölçümden seçilir (kısa haftalık ölçüm 2, tam ölçüm 4 motor);
+  // fark gürültü içindeyse (10 puandan az ya da güven aralıkları çakışıyor) "düştü/arttı" denmez
+  const key = (ps: string[]) => [...ps].sort().join(",");
+  const prev = last ? [...pts.slice(0, -1)].reverse().find((p) => key(p.providers) === key(last.providers)) : undefined;
   const rate = last ? Math.round(last.recommend.value * 100) : null;
-  const delta = last && prev ? Math.round((last.recommend.value - prev.recommend.value) * 100) : null;
+  const rawDelta = last && prev ? Math.round((last.recommend.value - prev.recommend.value) * 100) : null;
+  const tie = !!last && !!prev && isTie(last.recommend, prev.recommend);
+  const delta = tie ? null : rawDelta;
   const prelim = !!last && last.recommend.n < PRELIM;
   const engines = last ? Object.entries((vis.data ?? []).filter((r) => r.run_id === last.runId && r.is_target).reduce<Record<string, { k: number; n: number }>>((acc, r) => {
     const a = acc[r.provider] ?? { k: 0, n: 0 }; a.k += r.recommended; a.n += r.n; acc[r.provider] = a; return acc;
@@ -228,7 +235,7 @@ export function Home() {
                 <span className="sub">{sim ? L("SİMÜLASYON · gerçek ölçüm değil", "SIMULATION · not a real measurement") : L("Yapay zekâlar sizi önerdi", "AIs recommended you")}</span>
                 <span className={`big${prelim ? " prelim" : ""}`}>%{rate}</span>
               </div>
-              {prelim ? <span className="chip-on">{L("Ön sonuç", "Early result")}</span> : delta !== null && delta !== 0 && (
+              {prelim ? <span className="chip-on">{L("Ön sonuç", "Early result")}</span> : tie && rawDelta !== 0 ? <span className="chip-on">{L("Belirgin değişim yok", "No clear change")}</span> : delta !== null && delta !== 0 && (
                 <span className={delta < 0 ? "delta-down" : "delta-up"}>{delta < 0 ? L(`${Math.abs(delta)} puan düştü`, `down ${Math.abs(delta)} pts`) : L(`${delta} puan arttı`, `up ${delta} pts`)}</span>
               )}
             </div>

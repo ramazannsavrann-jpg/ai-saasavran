@@ -16,7 +16,7 @@ import { auditSite } from "./audit.ts";
 import { classifyAnswer, CLASSIFY_WORST_USD, type Perception } from "./classify.ts";
 import { writeBrief } from "./brief.ts";
 import { cleanQuestions, discoverySeeds, parseDiscovery, serpGoogle, type FoundQuestion } from "./discovery.ts";
-import { buildWrongInfoEmail, findConflicts, judgeTruth, newWrongClaims, type TruthClaim } from "./truth.ts";
+import { buildWrongInfoEmail, findConflicts, judgeTruth, newWrongClaims, verifyFlagged, type TruthClaim } from "./truth.ts";
 import { SITE } from "./email.ts";
 import { buildProductQuestion, judgeProduct } from "./product.ts";
 import { matchShopping, searchShopping, shoppingQuery, shoppingSearchesLeft, ShoppingError, type ShoppingTarget } from "./shopping.ts";
@@ -484,6 +484,14 @@ export async function processTruthChecks(deps: { db: SupabaseClient; env: Record
     try {
       const j = await judgeTruth({ apiKey: env.OPENAI_API_KEY, model, price: OPENAI_DEFAULT.price, brand: r.brand_name, factCard: r.fact_card, answer: r.answer_text, fetchFn: deps.fetchFn });
       claims = j.claims; cost = j.costUsd; tin = j.inputTokens; tout = j.outputTokens;
+      // Bağımsız ikinci kontrol: yalnız "yanlış"/"eski bilgi" işaretli iddialar (yanlış alarm e-posta ve öneriye gitmesin).
+      // İkinci kontrol hata verirse ilk karar korunur.
+      if (claims?.some((c) => c.status === "wrong" || c.status === "outdated")) {
+        try {
+          const v = await verifyFlagged({ apiKey: env.OPENAI_API_KEY, model, price: OPENAI_DEFAULT.price, brand: r.brand_name, factCard: r.fact_card, answer: r.answer_text, claims, fetchFn: deps.fetchFn });
+          claims = v.claims; cost += v.costUsd; tin += v.inputTokens; tout += v.outputTokens;
+        } catch { /* ilk karar geçerli */ }
+      }
     } catch (e) {
       failed++;
       if (/HTTP (401|403|429)/.test(String((e as Error).message))) break;

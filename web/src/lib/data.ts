@@ -6,6 +6,9 @@ import { L } from "./i18n";
 export type MeasurementType = "live_search" | "model_knowledge" | "simulated";
 export type WorkspaceKind = "business" | "agency" | "demo_lab" | "growth_lab";
 
+/** Doğru bilgi kartı üst sınırı: veritabanı kısıtıyla aynı (0079). 1 Aralık: arayüz 3000'de kesiyordu. */
+export const FACT_CARD_MAX = 5000;
+
 export interface Workspace { id: string; name: string; kind: WorkspaceKind; plan: string; status: "active" | "paused"; paused_reason: string | null; paid_live_allowed: boolean }
 export interface Brand {
   id: string; workspace_id: string; name: string; aliases: string[]; website: string | null;
@@ -132,9 +135,9 @@ export const api = {
   async updateBrand(id: string, patch: Partial<Brand>) {
     must(await sb().from("brands").update(patch).eq("id", id));
   },
-  async truthChecks(brandId: string): Promise<{ provider: string; created_at: string; failed: boolean; claims: { claim: string; status: "correct" | "wrong" | "outdated" | "unverifiable"; fact: string; quote: string; topic?: "company" | "lineup" | "spec" | "support" | "price" | "availability" | "other" }[] }[]> {
+  async truthChecks(brandId: string): Promise<{ provider: string; created_at: string; failed: boolean; prompt_id: string | null; claims: { claim: string; status: "correct" | "wrong" | "outdated" | "unverifiable"; fact: string; quote: string; topic?: "company" | "lineup" | "spec" | "support" | "price" | "availability" | "other" }[] }[]> {
     const since = new Date(Date.now() - 30 * 86_400_000).toISOString();
-    return must(await sb().from("truth_checks").select("provider,created_at,failed,claims").eq("brand_id", brandId).gte("created_at", since).order("created_at", { ascending: false }).limit(200));
+    return must(await sb().from("truth_checks").select("provider,created_at,failed,claims,prompt_id").eq("brand_id", brandId).gte("created_at", since).order("created_at", { ascending: false }).limit(200));
   },
   async engineConflicts(brandId: string): Promise<{ created_at: string; failed: boolean; conflicts: { topic: string; sides: { provider: string; quote: string }[] }[] }[]> {
     const since = new Date(Date.now() - 30 * 86_400_000).toISOString();

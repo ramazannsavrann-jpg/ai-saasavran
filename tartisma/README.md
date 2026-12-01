@@ -22,3 +22,6 @@
 `tartisma/konu.md` ilk satırı `MOD: arge` ise turlar Ar-Ge için değişir: baş mimar (ChatGPT) → literatür (Perplexity) → denetçi (Gemini) → deney planı → literatür kontrolü → Ar-Ge yol haritası.
 Kural (28 Kasım, sahibin isteği): çip işinde takılınca, hangi sohbette olunursa olunsun bu masaya sorulur. Dış yapay zekâlara kod gönderilmez, yalnız özet ve ölçümler.
 Günlük tavan: 0,50 $ (aynı UTC günündeki sonuç dosyalarının toplamı; kodda kontrol edilir).
+
+## Yazılım Ar-Ge modu
+`tartisma/konu.md` ilk satırı `MOD: yazilim-arge` ise turlar çip kuralları olmadan yazılım/ürün Ar-Ge'si için çalışır (baş mimar → literatür/pazar → denetçi → deney planı → son kontrol → yol haritası). 1 Aralık: TruthGuard konusu `MOD: arge` ile sorulunca turların yarısı çip terimlerine gitmişti.
