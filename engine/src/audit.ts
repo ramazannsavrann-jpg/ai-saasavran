@@ -6,7 +6,7 @@ import { normalize } from "./metrics.ts";
 
 export type Severity = "high" | "medium" | "low" | "info";
 export interface AuditCheck { id: string; ok: boolean; severity: Severity; title: string; detail: string; title_en?: string; detail_en?: string }
-export interface AuditResult { url: string; status: "ok" | "unreachable"; checks: AuditCheck[] }
+export interface AuditResult { url: string; status: "ok" | "unreachable"; checks: AuditCheck[]; factDraft?: string | null }
 
 /** Yapay zekâ ile ilgili tarayıcılar ve sahipleri. */
 export const AI_BOTS: { agent: string; owner: string }[] = [
@@ -101,6 +101,67 @@ export function analyzeHtml(html: string, brandNames: string[]) {
   return { title, metaDesc, viewport, lang, h1, types, nameInTitle, textLen };
 }
 
+// ---------------- Bilgi kartı taslağı (1 Aralık) ----------------
+// Gerçek veri: müşterilerin hiçbiri doğru bilgi kartı yazmamıştı (0/6), bu yüzden TruthGuard çalışmıyordu. Sitenin kendi makine okunur
+// işletme bilgisinden (schema.org JSON-LD) taslak çıkarılır; sahip okuyup onaylar. Yapay zekâ yok, tahmin yok: yalnız sitede yazan.
+const DAYS: Record<string, [string, string]> = { Mo: ["Pzt", "Mon"], Tu: ["Sal", "Tue"], We: ["Çar", "Wed"], Th: ["Per", "Thu"], Fr: ["Cum", "Fri"], Sa: ["Cmt", "Sat"], Su: ["Paz", "Sun"],
+  Monday: ["Pazartesi", "Monday"], Tuesday: ["Salı", "Tuesday"], Wednesday: ["Çarşamba", "Wednesday"], Thursday: ["Perşembe", "Thursday"], Friday: ["Cuma", "Friday"], Saturday: ["Cumartesi", "Saturday"], Sunday: ["Pazar", "Sunday"] };
+const clean = (v: unknown, max = 160) => (typeof v === "string" || typeof v === "number" ? String(v) : "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+
+/** Sayfadaki işletme (Organization/LocalBusiness…) JSON-LD bilgisinden kısa, satır satır bilgi kartı taslağı. Bilgi yoksa null. */
+export function extractFactDraft(html: string, lang: "tr" | "en" = "tr"): string | null {
+  const tr = lang === "tr";
+  const nodes: Record<string, unknown>[] = [];
+  for (const m of html.matchAll(/<script[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      const walk = (v: unknown): void => {
+        if (Array.isArray(v)) v.forEach(walk);
+        else if (v && typeof v === "object") {
+          const o = v as Record<string, unknown>;
+          const t = o["@type"]; const ts = (Array.isArray(t) ? t : [t]).filter((x): x is string => typeof x === "string");
+          // schema.org'da yüzlerce işletme alt türü var (CafeOrCoffeeShop, Bakery, HairSalon…): tür listesi ya da ad + adres/telefon/saat
+          const nonBiz = ts.some((x) => /^(WebSite|WebPage|Person|Product|ProductGroup|Offer|BreadcrumbList|ImageObject|Article|BlogPosting|FAQPage|Question|Answer|PostalAddress|ListItem|SearchAction)$/.test(x));
+          const bizShape = !!o.name && !!(o.address || o.telephone || o.openingHours || o.openingHoursSpecification);
+          if (!nonBiz && (ts.some((x) => ORG_TYPES.includes(x) || /Business|Store|Restaurant|Organization|Clinic|Agency|Service$/.test(x)) || bizShape)) nodes.push(o);
+          if (o["@graph"]) walk(o["@graph"]);
+        }
+      };
+      walk(JSON.parse(m[1].trim()));
+    } catch { /* geçersiz blok atlanır */ }
+  }
+  if (!nodes.length) return null;
+  const o = nodes[0];
+  const lines: string[] = [];
+  const add = (label: [string, string], v: string) => { if (v) lines.push(`${tr ? label[0] : label[1]}: ${v}`); };
+  add(["İşletme adı", "Business name"], clean(o.name));
+  if (o.legalName && clean(o.legalName) !== clean(o.name)) add(["Resmî unvan", "Legal name"], clean(o.legalName));
+  add(["Ne yapıyoruz", "What we do"], clean(o.description, 240));
+  add(["Kuruluş", "Founded"], clean(o.foundingDate, 20));
+  const a = (Array.isArray(o.address) ? o.address[0] : o.address) as Record<string, unknown> | string | undefined;
+  const addr = typeof a === "string" ? clean(a) : a ? [a.streetAddress, a.addressLocality, a.addressRegion, a.postalCode, typeof a.addressCountry === "object" ? (a.addressCountry as Record<string, unknown>)?.name : a.addressCountry].map((x) => clean(x, 80)).filter(Boolean).join(", ") : "";
+  add(["Adres", "Address"], addr);
+  add(["Telefon", "Phone"], clean(o.telephone, 40));
+  add(["E-posta", "Email"], clean(o.email, 80).replace(/^mailto:/i, ""));
+  const dayName = (d: string) => { const k = d.replace(/^https?:\/\/schema\.org\//, ""); return DAYS[k] ? DAYS[k][tr ? 0 : 1] : k; };
+  const oh = o.openingHours;
+  let hours = "";
+  if (typeof oh === "string" || Array.isArray(oh)) hours = (Array.isArray(oh) ? oh : [oh]).map((x) => clean(x, 60)).filter(Boolean).map((x) => x.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, (d) => dayName(d))).join("; ");
+  else if (o.openingHoursSpecification) {
+    const specs = (Array.isArray(o.openingHoursSpecification) ? o.openingHoursSpecification : [o.openingHoursSpecification]) as Record<string, unknown>[];
+    hours = specs.map((sp) => {
+      const days = (Array.isArray(sp.dayOfWeek) ? sp.dayOfWeek : [sp.dayOfWeek]).filter((x): x is string => typeof x === "string").map(dayName).join(", ");
+      const t = [clean(sp.opens, 8), clean(sp.closes, 8)].filter(Boolean).join("–");
+      return [days, t].filter(Boolean).join(" ");
+    }).filter(Boolean).slice(0, 7).join("; ");
+  }
+  add(["Çalışma saatleri", "Opening hours"], hours.slice(0, 240));
+  add(["Fiyat aralığı", "Price range"], clean(o.priceRange, 40));
+  const area = o.areaServed; add(["Hizmet bölgesi", "Service area"], (Array.isArray(area) ? area : [area]).map((x) => clean(typeof x === "object" && x ? (x as Record<string, unknown>).name : x, 60)).filter(Boolean).slice(0, 5).join(", "));
+  // Yalnız ad varsa taslak işe yaramaz
+  if (lines.length < 2) return null;
+  return lines.join("\n").slice(0, 2000);
+}
+
 const ORG_TYPES = ["Organization", "LocalBusiness", "Corporation", "Restaurant", "Store", "Hotel", "MedicalBusiness", "Dentist", "AutoDealer", "AutoRepair", "RealEstateAgent", "FinancialService", "BankOrCreditUnion", "InsuranceAgency", "FoodEstablishment", "LodgingBusiness", "EducationalOrganization"];
 
 export async function auditSite(website: string, brandNames: string[], fetchFn: FetchLike = fetch): Promise<AuditResult> {
@@ -163,5 +224,6 @@ export async function auditSite(website: string, brandNames: string[], fetchFn: 
     detail: llms.status > 0 && llms.status < 400 && llms.text.length > 20 ? "llms.txt bulundu." : "llms.txt yok. Yeni bir öneri; henüz tüm asistanlar kullanmıyor, etkisi kanıtlanmış değil.",
     title_en: "llms.txt file", detail_en: llms.status > 0 && llms.status < 400 && llms.text.length > 20 ? "llms.txt found." : "No llms.txt. A new proposal; not all assistants use it yet and its effect isn't proven." });
 
-  return { url: base, status: "ok", checks };
+  const pageLang = /^en\b/i.test(h.lang) ? "en" : "tr";
+  return { url: base, status: "ok", checks, factDraft: extractFactDraft(home.text, pageLang) };
 }

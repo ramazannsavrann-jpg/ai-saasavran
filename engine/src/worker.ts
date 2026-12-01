@@ -260,7 +260,8 @@ export async function processAudits(deps: WorkerDeps, max = 10): Promise<{ brand
     let res;
     try { res = await auditSite(p.website, [b.name, ...(b.aliases ?? [])], deps.fetchFn); }
     catch (e) { res = { url: p.website, status: "unreachable" as const, checks: [{ id: "reachable", ok: false, severity: "high" as const, title: "Siteye ulaşılamadı", detail: (e as Error).message.slice(0, 200) }] }; }
-    must(await db.from("site_audits").insert({ workspace_id: p.workspace_id, brand_id: p.brand_id, url: res.url, status: res.status, checks: res.checks }), "site_audits");
+    must(await db.from("site_audits").insert({ workspace_id: p.workspace_id, brand_id: p.brand_id, url: res.url, status: res.status, checks: res.checks,
+      ...("factDraft" in res && res.factDraft ? { fact_draft: res.factDraft } : {}) }), "site_audits");
     out.push({ brandId: p.brand_id, status: res.status });
   }
   return out;

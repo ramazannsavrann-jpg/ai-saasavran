@@ -164,3 +164,32 @@ const pick = (n: number, u: string[], t: string[], hundred: string, zero: string
   n === 0 ? zero : n % 10 ? u[n % 10] : n % 100 ? t[(n % 100) / 10] : hundred;
 export const trAbl = (n: number) => `${n}'${pick(n, ABL_U, ABL_T, "den", "dan")}`;
 export const trDat = (n: number) => `${n}'${pick(n, DAT_U, DAT_T, "e", "a")}`;
+
+/** Metni telefonun paylaş menüsüyle gönderir (WhatsApp, e-posta…); menü yoksa panoya kopyalar; ikisi de olmazsa "manual". */
+export async function shareText(title: string, text: string): Promise<"shared" | "copied" | "manual" | "cancelled"> {
+  if (navigator.share) {
+    try { await navigator.share({ title, text }); return "shared"; }
+    catch (e) { if ((e as Error)?.name === "AbortError") return "cancelled"; }
+  }
+  try { await navigator.clipboard.writeText(text); return "copied"; } catch { return "manual"; }
+}
+
+/**
+ * "Sitenizi yapana gönder" (1 Aralık): önerilerin çoğu web sitesinde değişiklik ister; telefon kullanan işletme sahibi bunu
+ * yapamaz. Liste düz Türkçe metin olarak WhatsApp/e-postayla gönderilir. Paylaşılamazsa metin seçilebilir biçimde gösterilir.
+ */
+export function SendToDev({ title, text, label }: { title: string; text: string; label?: string }) {
+  const [state, setState] = useState<"idle" | "copied" | "manual">("idle");
+  return (
+    <>
+      <button className="btn btn-ghost" onClick={async () => { haptic.tap(); const r = await shareText(title, text); if (r === "copied" || r === "manual") setState(r); }}>
+        {label ?? L("Sitenizi yapana gönder", "Send to your web person")}
+      </button>
+      {state === "copied" && <p className="ok" role="status" style={{ margin: 0 }}>{L("Metin kopyalandı. WhatsApp ya da e-postaya yapıştırıp gönderin.", "Text copied. Paste it into WhatsApp or email and send.")}</p>}
+      <Sheet open={state === "manual"} onClose={() => setState("idle")} title={L("Bu metni gönderin", "Send this text")}>
+        <p className="muted small" style={{ margin: 0 }}>{L("Kopyalamak için metne basılı tutun.", "Press and hold the text to copy it.")}</p>
+        <pre style={{ margin: 0, whiteSpace: "pre-wrap", fontFamily: "inherit", fontSize: 14, userSelect: "text" }}>{text}</pre>
+      </Sheet>
+    </>
+  );
+}

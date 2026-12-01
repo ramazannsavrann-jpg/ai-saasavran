@@ -2,7 +2,7 @@
 // Sitedeki "Markayı düzenle" formuyla aynı alanları aynı kurallarla yazar.
 import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { useApp } from "../../lib/app";
+import { useApp, useLoad } from "../../lib/app";
 import { api, FACT_CARD_MAX } from "../../lib/data";
 import { friendlyError } from "../../lib/supabase";
 import { SECTORS } from "../../lib/sectors";
@@ -20,6 +20,9 @@ export function BrandEdit() {
   const [err, setErr] = useState<string | null>(null);
   const [del, setDel] = useState(false);
   const b = sel.brand;
+  // Kart boşsa sitenin işletme bilgisinden çıkarılan taslak (0080) hazır gelir
+  const audit = useLoad(() => (b && !b.fact_card && b.website ? api.latestAudit(b.id) : Promise.resolve(null)), [b?.id]);
+  const draft = !b?.fact_card ? audit.data?.fact_draft ?? null : null;
   if (sel.loading) return <div className="app"><Spinner /></div>;
   if (!b) return <NoBrand sel={sel} />;
   const sim = b.data_origin === "simulated";
@@ -75,10 +78,11 @@ export function BrandEdit() {
             <label className="row">{L("Her hafta otomatik ölç", "Measure automatically every week")}<input type="checkbox" role="switch" className="switch" name="auto_weekly" defaultChecked={b.auto_weekly} /></label>
           </div>
           <label className="field">{L("Doğru bilgi kartı", "Fact card")}
-            <textarea name="fact_card" rows={5} maxLength={FACT_CARD_MAX} defaultValue={b.fact_card ?? ""} placeholder={L("Örn. 2009'dan beri açığız. Adres: Muratpaşa, Antalya. Her gün 10:00–02:00. Paket servis var.", "e.g. Open since 2009. Address: Main St, Austin. Daily 10am–2am. Delivery available.")} />
+            <textarea key={draft ? "taslak" : "kart"} name="fact_card" rows={5} maxLength={FACT_CARD_MAX} defaultValue={b.fact_card ?? draft ?? ""} placeholder={L("Örn. 2009'dan beri açığız. Adres: Muratpaşa, Antalya. Her gün 10:00–02:00. Paket servis var.", "e.g. Open since 2009. Address: Main St, Austin. Daily 10am–2am. Delivery available.")} />
             <span className="hint">{paid
               ? L("Yapay zekâların işletmeniz hakkında söyledikleri bu bilgilerle karşılaştırılır. Kısa ve kesin cümleler yazın.", "What the AIs say about your business is checked against these facts. Write short, exact sentences.")
-              : L("Yapay zekâların söylediklerinin bu bilgilerle karşılaştırılması ücretli paketlerde açık.", "Checking what the AIs say against these facts is available on paid plans.")}</span></label>
+              : L("Yapay zekâların söylediklerinin bu bilgilerle karşılaştırılması ücretli paketlerde açık.", "Checking what the AIs say against these facts is available on paid plans.")}
+              {draft && <> {L("Bilgiler web sitenizden bulundu; kontrol edip kaydedin.", "These were found on your website; check them and save.")}</>}</span></label>
         </>
       )}
       <p className="muted small" style={{ margin: 0 }}>{L("Ad veya yazılışlar değişirse yeni ölçümler yeni bilgilerle yapılır.", "If the name or spellings change, new measurements use the new details.")}</p>

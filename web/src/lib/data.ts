@@ -55,6 +55,8 @@ export interface PromptResult {
 export interface SiteAudit {
   id: string; brand_id: string; url: string; status: "ok" | "unreachable"; created_at: string;
   checks: { id: string; ok: boolean; severity: "high" | "medium" | "low" | "info"; title: string; detail: string; title_en?: string; detail_en?: string }[];
+  /** Sitenin schema.org işletme bilgisinden çıkarılan bilgi kartı taslağı (0080) */
+  fact_draft?: string | null;
 }
 
 export interface BrandAction { id: string; brand_id: string; title: string; note: string | null; done_on: string; created_at: string; rec_id: string | null; tasks: { t: string; done: boolean }[] | null }

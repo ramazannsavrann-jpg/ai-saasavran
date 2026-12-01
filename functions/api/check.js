@@ -45,6 +45,15 @@ async function humanCheck(env, token, ip) {
   } catch { return false; } // doğrulanamayan istek geçmez: ücretsiz kota botlara harcanmasın
 }
 
+/** 1 Aralık: "Anıldı" etiketi gösterilen metinde de görünsün; markanın ilk geçtiği yerin çevresi (yoksa baştan) 1500 karakter. */
+export function excerptAround(text, brand, size = 1500) {
+  if (text.length <= size) return text;
+  const i = text.toLocaleLowerCase("tr-TR").indexOf(String(brand).toLocaleLowerCase("tr-TR"));
+  if (i < 0) return text.slice(0, size) + "…";
+  const start = Math.max(0, Math.min(i - 300, text.length - size));
+  return (start > 0 ? "…" : "") + text.slice(start, start + size) + (start + size < text.length ? "…" : "");
+}
+
 export async function onRequestPost({ request, env }) {
   if (!env.GEMINI_API_KEY || !env.SUPABASE_URL) return json({ error: "unavailable" }, 503);
   // AEA, İsviçre ve Birleşik Krallık ziyaretçilerine ücretsiz Gemini ile hizmet verilmez (Google koşulları)
@@ -79,7 +88,7 @@ export async function onRequestPost({ request, env }) {
   return json({
     engine: "Gemini (model knowledge, no live web search)",
     total: a.total, mentioned: a.mentioned, recommended: a.recommended,
-    questions: a.rows.map((r) => ({ q: questions[r.i], ok: r.ok, mentioned: r.mentioned ?? false, recommended: r.recommended ?? false, excerpt: (answers[r.i].text || "").slice(0, 600) })),
+    questions: a.rows.map((r) => ({ q: questions[r.i], ok: r.ok, mentioned: r.mentioned ?? false, recommended: r.recommended ?? false, excerpt: excerptAround(answers[r.i].text || "", input.brand) })),
     others: a.others.map((o) => o.name),
   });
 }

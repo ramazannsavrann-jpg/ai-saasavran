@@ -4,7 +4,8 @@ name: Mobil uygulama (Android)
 on:
   push:
     branches: [main]
-    paths: ["web/src/mobile/**", "web/android/**", "web/capacitor.config.json"]
+    # 1 Aralık: uygulama ortak kodu da kullanır (web/src/lib, engine/src); yalnız mobile izlenince düzeltmeler telefona gitmiyordu
+    paths: ["web/src/mobile/**", "web/src/lib/**", "engine/src/**", "web/android/**", "web/capacitor.config.json", "web/package.json"]
   workflow_dispatch:
 permissions:
   contents: write

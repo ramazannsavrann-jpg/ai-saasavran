@@ -48,11 +48,23 @@ export async function disablePush(): Promise<void> {
 }
 
 /** Uygulama açılışında (bir kez): izin önceden verildiyse anahtarı tazeler; bildirime dokununca yönlendirir. Dönen: temizlik. */
-export function initPush(go: (path: string) => void): (() => void) | undefined {
+export function initPush(go: (path: string) => void, selectWorkspace?: (id: string) => void): (() => void) | undefined {
   if (!PUSH_AVAILABLE) return undefined;
   const h = PushNotifications.addListener("pushNotificationActionPerformed", (a) => {
-    const path = String((a.notification.data as { path?: string } | undefined)?.path ?? "/ana");
-    go(path.startsWith("/") ? path : "/ana");
+    const d = (a.notification.data ?? {}) as { path?: string; run?: string };
+    const path = String(d.path ?? "/ana");
+    const open = () => go(path.startsWith("/") ? path : "/ana");
+    // 1 Aralık: bildirim bir markanın ölçümünü anlatır ("Ali Usta: ölçüm bitti"); uygulama o markayı ve çalışma alanını seçsin
+    // (önce son seçili marka açılıyordu). Ölçüm okunamazsa yine ana sayfa açılır.
+    if (!d.run) { open(); return; }
+    void Promise.resolve(sb().from("runs").select("brand_id,workspace_id").eq("id", d.run).maybeSingle())
+      .then(({ data }) => {
+        const r = data as { brand_id?: string; workspace_id?: string } | null;
+        if (r?.brand_id) { try { localStorage.setItem("mobil-marka", r.brand_id); } catch { /* yok say */ } window.dispatchEvent(new CustomEvent("mobil-marka", { detail: r.brand_id })); }
+        if (r?.workspace_id && selectWorkspace) selectWorkspace(r.workspace_id);
+      })
+      .catch(() => undefined)
+      .finally(open);
   });
   void pushState().then((s) => { if (s === "on") void enablePush().catch(() => undefined); }).catch(() => undefined);
   return () => { void h.then((x) => x.remove()).catch(() => undefined); };

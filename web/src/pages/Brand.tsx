@@ -678,6 +678,14 @@ function nextWeekly(runs: Run[]): string | null {
   return d < new Date() ? L("bir saat içinde", "within an hour") : d.toLocaleDateString(isEn() ? "en-US" : "tr-TR", { day: "numeric", month: "long", weekday: "long" });
 }
 
+/** Ücretsiz paket: bu ay ölçüm yapıldıysa sıradaki ay başı, yapılmadıysa bir saat içinde. */
+function nextMonthly(runs: Run[]): string | null {
+  const now = new Date();
+  const thisMonth = runs.some((r) => r.status === "done" && new Date(r.created_at) >= new Date(now.getFullYear(), now.getMonth(), 1));
+  if (!thisMonth) return runs.length ? L("bir saat içinde", "within an hour") : L("ilk ölçümden sonra", "after the first measurement");
+  return new Date(now.getFullYear(), now.getMonth() + 1, 1).toLocaleDateString(isEn() ? "en-US" : "tr-TR", { day: "numeric", month: "long" });
+}
+
 function RunControl({ brand, runs, onChange, paidAllowed, workspaceId }: { brand: Brand; runs: Run[]; onChange: () => void; paidAllowed: boolean; workspaceId: string }) {
   const [busy, setBusy] = useState<"free" | "live" | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -697,18 +705,27 @@ function RunControl({ brand, runs, onChange, paidAllowed, workspaceId }: { brand
           {isEn()
             ? <>Measurement {pending.status === "queued" ? "queued" : "running"} ({formatDateTime(pending.created_at)}). Measurements run in order on the server; this page updates when results arrive.</>
             : <>Ölçüm {pending.status === "queued" ? "sırada" : "çalışıyor"} ({formatDateTime(pending.created_at)}). Ölçümler sunucuda sırayla işlenir; sonuç gelince bu sayfa güncellenir.</>}
-          <button className="link-btn" onClick={onChange}>Yenile</button>
+          <button className="link-btn" onClick={onChange}>{L("Yenile", "Refresh")}</button>
         </p>
       ) : paidAllowed && brand.data_origin !== "simulated" ? (
         <div className="run-buttons">
-          <Button busy={busy === "free"} disabled={!!busy} onClick={() => start(false)}>{L("Ölçüm başlat (aramasız, ücretsiz)", "Start measurement (no search, free)")}</Button>
-          <Button variant="quiet" busy={busy === "live"} disabled={!!busy || left < 0.05} onClick={() => start(true)}>{L("Canlı aramalı ölçüm (ücretli)", "Live-search measurement (paid)")}</Button>
-          {b && <p className="muted paid-note">{isEn()
+          {quota.data?.hybrid ? (() => {
+            // 1 Aralık: abonede iki ölçüm de paketin içinde; "ücretsiz/ücretli" etiketi ve $ bütçe satırı yanıltıcıydı
+            const np = Math.max(runs.find((r) => r.trigger !== "weekly")?.prompts_total ?? runs[0]?.prompts_total ?? 10, 1);
+            return <>
+              <Button busy={busy === "live"} disabled={!!busy || left < 0.05} onClick={() => start(true)}>{L(`Tam ölçüm (4 yapay zekâ, canlı arama · ~${np * 6} hak)`, `Full measurement (4 AIs, live search · ~${np * 6} credits)`)}</Button>
+              <Button variant="quiet" busy={busy === "free"} disabled={!!busy} onClick={() => start(false)}>{L(`Hızlı ölçüm (Gemini, aramasız · ${np * 2} hak)`, `Quick measurement (Gemini, no search · ${np * 2} credits)`)}</Button>
+            </>;
+          })() : <>
+            <Button busy={busy === "free"} disabled={!!busy} onClick={() => start(false)}>{L("Ölçüm başlat (aramasız, ücretsiz)", "Start measurement (no search, free)")}</Button>
+            <Button variant="quiet" busy={busy === "live"} disabled={!!busy || left < 0.05} onClick={() => start(true)}>{L("Canlı aramalı ölçüm (ücretli)", "Live-search measurement (paid)")}</Button>
+          </>}
+          {b && !quota.data?.hybrid && <p className="muted paid-note">{isEn()
             ? <>Paid trial budget: {usd(Number(b.spent_usd))} of {usd(Number(b.cap_usd))} used. One measurement costs about {usd(0.019 * 2 * Math.max(runs[0]?.prompts_total ?? 10, 1))}. It stops automatically at the cap.</>
             : <>Ücretli deneme bütçesi: {usd(Number(b.spent_usd))} / {usd(Number(b.cap_usd))} kullanıldı. Bir ölçüm yaklaşık {usd(0.019 * 2 * Math.max(runs[0]?.prompts_total ?? 10, 1))} tutar. Tavana gelince kendiliğinden durur.</>}</p>}
           {quota.data?.hybrid && <p className="muted paid-note">{(() => {
             const np = Math.max(runs.find((r) => r.trigger !== "weekly")?.prompts_total ?? runs[0]?.prompts_total ?? 10, 1);
-            return L(`Bu ay ${quota.data.manual_left} soru hakkınız kaldı. Canlı aramalı ölçüm yaklaşık ${np * 6}, aramasız ölçüm ${np * 2} hak kullanır.`, `${quota.data.manual_left} question credits left this month. A live-search measurement uses about ${np * 6}, a no-search one ${np * 2}.`);
+            return L(`Bu ay ${quota.data.manual_left} soru hakkınız kaldı.${quota.data.manual_left < np * 6 ? ` Tam ölçüm için yaklaşık ${np * 6} hak gerekir.` : ""}`, `${quota.data.manual_left} question credits left this month.${quota.data.manual_left < np * 6 ? ` A full measurement needs about ${np * 6}.` : ""}`);
           })()}</p>}
         </div>
       ) : (
@@ -716,7 +733,10 @@ function RunControl({ brand, runs, onChange, paidAllowed, workspaceId }: { brand
       )}
       {brand.data_origin !== "simulated" && (
         <p className="muted weekly-note">
-          {brand.auto_weekly ? <>{L("Haftalık otomatik ölçüm açık", "Weekly automatic measurement on")}{nextWeekly(runs) && <>{L(", sıradaki: ", ", next: ")}{nextWeekly(runs)}</>}.</> : L("Haftalık otomatik ölçüm kapalı.", "Weekly automatic measurement off.")}
+          {!paidAllowed
+            // 1 Aralık: ücretsiz pakette ayda 1 ölçüm; "haftalık, sıradaki: …" sözü tutulmuyordu
+            ? (brand.auto_weekly ? <>{L("Aylık otomatik ölçüm açık (ücretsiz pakette ayda 1 ölçüm)", "Monthly automatic measurement on (1 a month on the free plan)")}{nextMonthly(runs) && <>{L(", sıradaki: ", ", next: ")}{nextMonthly(runs)}</>}.</> : L("Otomatik ölçüm kapalı.", "Automatic measurement off."))
+            : brand.auto_weekly ? <>{L("Haftalık otomatik ölçüm açık", "Weekly automatic measurement on")}{nextWeekly(runs) && <>{L(", sıradaki: ", ", next: ")}{nextWeekly(runs)}</>}.</> : L("Haftalık otomatik ölçüm kapalı.", "Weekly automatic measurement off.")}
         </p>
       )}
       <ErrorBox message={err} />

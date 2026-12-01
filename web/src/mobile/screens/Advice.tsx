@@ -1,6 +1,6 @@
 // Öneriler: iyileştirme rehberi (kampanya başlatma), yaptıklarım ve sonuçları (önce/sonra), içerik planları, site kontrolü.
 // Öneriler sitedekiyle aynı kurallardan çıkar (lib/recommend.ts + engine/src/recommendations.ts); yapay zekâ ile üretilmez.
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useApp, useLoad } from "../../lib/app";
 import { api, type Brand, type BrandAction, type MeasurementType, type Run } from "../../lib/data";
@@ -10,7 +10,7 @@ import { useRecommendations } from "../../lib/recommend";
 import { campaignFor, taskProgress } from "../../../../engine/src/campaign.ts";
 import { actionImpact } from "../../../../engine/src/insights.ts";
 import { L, isEn } from "../../lib/i18n";
-import { Confirm, Err, Head, Icon, LoadError, Sheet, Spinner, haptic, isPaid, shownType } from "../ui";
+import { Confirm, Err, Head, Icon, LoadError, SendToDev, Sheet, Spinner, haptic, isPaid, shownType } from "../ui";
 import { useSelectedBrand, NoBrand } from "./Home";
 
 /** Telefonun kendi saatine göre bugünün tarihi (toISOString UTC verir; Türkiye'de gece yarısından sonra bir gün geri kalır). */
@@ -60,16 +60,20 @@ function AdviceBody({ brand, type, runs, tab, goTab }: { brand: Brand; type: Mea
   const camps = useLoad(() => api.actions(brand.id), [brand.id]);
   const [err, setErr] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
+  const [starting, setStarting] = useState<string | null>(null);
+  // 1 Aralık: "Yapılan" sekmesinde görev işaretlenince buradaki "Görevleriniz sürüyor" durumu güncellensin
+  useEffect(() => { camps.reload(); }, [tab]); // eslint-disable-line react-hooks/exhaustive-deps
   if (rec.error) return <LoadError retry={() => { rec.prompts.reload(); rec.results.reload(); rec.prevResults.reload(); rec.evidence.reload(); }} />;
   if (rec.loading || !rec.recInput) return <Spinner />;
   const activeRecs = new Set((camps.data ?? []).filter((a) => a.rec_id && a.tasks && taskProgress(a.tasks).done < a.tasks.length).map((a) => a.rec_id!));
 
   async function startCampaign(r: (typeof rec.recs)[number], tasks: string[]) {
-    setErr(null); setMsg(null); haptic.tap();
+    if (starting) return; // çift dokunuş iki kampanya açmasın
+    setStarting(r.id); setErr(null); setMsg(null); haptic.tap();
     try {
       await api.addAction({ workspace_id: brand.workspace_id, brand_id: brand.id, title: r.title.slice(0, 200), note: r.check ? r.check.slice(0, 1000) : null, done_on: localDay(), rec_id: r.id, tasks: tasks.map((t) => ({ t, done: false })) });
       camps.reload(); goTab("yaptiklarim");
-    } catch (e) { setErr(friendlyError(e)); }
+    } catch (e) { setErr(friendlyError(e)); } finally { setStarting(null); }
   }
 
   if (tab === "yaptiklarim") return <Done brandId={brand.id} workspaceId={brand.workspace_id} />;
@@ -95,9 +99,9 @@ function AdviceBody({ brand, type, runs, tab, goTab }: { brand: Brand; type: Mea
             {r.check && <p className="muted small" style={{ margin: 0 }}>{L("İşe yaradığını nasıl anlarsınız: ", "How you'll know it worked: ")}{r.check}</p>}
             {r.progress && <p className="small" style={{ margin: 0, color: r.progress.status === "improved" ? "var(--accent)" : r.progress.status === "worse" ? "var(--warn)" : "var(--muted)" }}>{r.progress.text}</p>}
             {GO[r.id] && <button className="btn btn-ghost" onClick={() => { haptic.tap(); nav(GO[r.id].to); }}>{L(GO[r.id].tr, GO[r.id].en)}</button>}
-            {tasks && (activeRecs.has(r.id)
+            {tasks && !camps.data ? null : tasks && (activeRecs.has(r.id)
               ? <button className="btn btn-text" style={{ alignSelf: "flex-start", padding: 0 }} onClick={() => goTab("yaptiklarim")}>{L("Görevleriniz sürüyor", "Your tasks are in progress")} {Icon.chevron}</button>
-              : <button className="btn btn-ghost" onClick={() => startCampaign(r, tasks)}>{L(`Adım adım yap (${tasks.length} görev)`, `Do it step by step (${tasks.length} tasks)`)}</button>)}
+              : <button className="btn btn-ghost" disabled={!!starting} onClick={() => startCampaign(r, tasks)}>{L(`Adım adım yap (${tasks.length} görev)`, `Do it step by step (${tasks.length} tasks)`)}</button>)}
           </article>
         );
       })}
@@ -115,6 +119,8 @@ function Done({ brandId, workspaceId }: { brandId: string; workspaceId: string }
   const [rm, setRm] = useState<string | null>(null);
   // Görevler yerelde hemen işaretlenir; kayıt sırayla yapılır, böylece art arda iki dokunuş birbirini silmez
   const [local, setLocal] = useState<Record<string, BrandAction["tasks"]>>({});
+  const latest = useRef<Record<string, BrandAction["tasks"]>>({});
+  const queue = useRef<Record<string, Promise<void>>>({});
   const today = localDay();
   if (actions.loading && !actions.data) return <Spinner />;
   const toPoints = (rows: typeof live.data) => series(rows ?? []).map((p) => ({ at: p.at, k: p.recommend.k, n: p.recommend.n }));
@@ -133,11 +139,16 @@ function Done({ brandId, workspaceId }: { brandId: string; workspaceId: string }
     catch (x) { setErr(friendlyError(x)); } finally { setBusy(false); }
   }
   const tasksOf = (a: BrandAction) => local[a.id] ?? a.tasks;
+  // 1 Aralık: kayıtlar gerçekten sırayla gider ve her kayıt en son yerel durumu yazar (önce art arda iki dokunuşta biri kaybolabiliyordu)
   async function toggle(a: BrandAction, ix: number) {
-    const tasks = (tasksOf(a) ?? []).map((t, j) => (j === ix ? { ...t, done: !t.done } : t));
+    const tasks = (latest.current[a.id] ?? tasksOf(a) ?? []).map((t, j) => (j === ix ? { ...t, done: !t.done } : t));
+    latest.current[a.id] = tasks;
     setLocal((m) => ({ ...m, [a.id]: tasks }));
     haptic.tap();
-    try { await api.updateActionTasks(a.id, tasks!); } catch (x) { setErr(friendlyError(x)); setLocal((m) => { const n = { ...m }; delete n[a.id]; return n; }); }
+    queue.current[a.id] = (queue.current[a.id] ?? Promise.resolve()).then(async () => {
+      try { await api.updateActionTasks(a.id, latest.current[a.id]!); }
+      catch (x) { setErr(friendlyError(x)); delete latest.current[a.id]; setLocal((m) => { const n = { ...m }; delete n[a.id]; return n; }); actions.reload(); }
+    });
   }
   async function remove(id: string) { setRm(null); try { await api.deleteAction(id); actions.reload(); } catch (x) { setErr(friendlyError(x)); } }
   const rate = (p: { k: number; n: number }) => (p.n ? pct(p.k / p.n) : "%0");
@@ -208,7 +219,9 @@ function Briefs({ brandId, results }: { brandId: string; results: { prompt_id: s
   const lost = results.filter((r) => r.answers > 0 && r.target_recommended === 0);
   const latest = new Map<string, NonNullable<typeof briefs.data>[number]>();
   for (const b of briefs.data ?? []) if (!latest.has(b.prompt_id)) latest.set(b.prompt_id, b);
-  const req = async (pid: string) => { setErr(null); haptic.tap(); try { await api.requestBrief(brandId, pid); briefs.reload(); } catch (e) { setErr(friendlyError(e)); } };
+  const [reqBusy, setReqBusy] = useState<string | null>(null);
+  // Çift dokunuş iki istek göndermesin (ikincisi "yakın zamanda hazırlandı" hatası gösteriyordu)
+  const req = async (pid: string) => { if (reqBusy) return; setReqBusy(pid); setErr(null); haptic.tap(); try { await api.requestBrief(brandId, pid); briefs.reload(); } catch (e) { setErr(friendlyError(e)); } finally { setReqBusy(null); } };
   const openBrief = [...latest.values()].find((x) => x.id === open)?.brief ?? null;
   return (
     <>
@@ -240,11 +253,24 @@ function Briefs({ brandId, results }: { brandId: string; results: { prompt_id: s
             {openBrief.mustInclude.length > 0 && <><h3 style={{ fontSize: 16 }}>{L("Mutlaka yazın", "Be sure to include")}</h3><ul style={{ margin: 0, paddingLeft: 20 }}>{openBrief.mustInclude.map((x) => <li key={x.item}>{x.item}{x.verify && <span className="muted small"> {L("(kendi doğru bilginizle)", "(with your own accurate facts)")}</span>}</li>)}</ul></>}
             {openBrief.faq.length > 0 && <><h3 style={{ fontSize: 16 }}>{L("Sık sorulan sorular", "FAQ")}</h3><ul style={{ margin: 0, paddingLeft: 20 }}>{openBrief.faq.map((x) => <li key={x}>{x}</li>)}</ul></>}
             {openBrief.sites.length > 0 && <p className="small" style={{ margin: 0 }}><span className="muted">{L("Yapay zekânın baktığı siteler: ", "Sites the AI relied on: ")}</span>{openBrief.sites.join(", ")}</p>}
+            <SendToDev title={openBrief.title} text={briefText(openBrief)} />
           </>
         )}
       </Sheet>
     </>
   );
+}
+
+/** İçerik planını web sitesini yapan kişiye gönderilecek düz metne çevirir. */
+function briefText(b: { title: string; angle?: string | null; outline: string[]; mustInclude: { item: string; verify?: boolean }[]; faq: string[] }): string {
+  return [
+    L(`Sitemize şu sayfayı ekleyelim: "${b.title}"`, `Let's add this page to our website: "${b.title}"`),
+    ...(b.angle ? [b.angle] : []), "",
+    L("Bölümler:", "Sections:"), ...b.outline.map((x, i) => `${i + 1}. ${x}`),
+    ...(b.mustInclude.length ? ["", L("Mutlaka yazılacaklar:", "Must include:"), ...b.mustInclude.map((x) => `- ${x.item}${x.verify ? L(" (doğru bilgiyi benden alın)", " (get the exact facts from me)") : ""}`)] : []),
+    ...(b.faq.length ? ["", L("Sık sorulan sorular:", "FAQ:"), ...b.faq.map((x) => `- ${x}`)] : []),
+    "", L("(AI SaaSavran içerik planı)", "(AI SaaSavran content plan)"),
+  ].join("\n");
 }
 
 function Website({ brandId, website, audit, pendingSince, reload }: { brandId: string; website: string | null; audit: { status: string; created_at: string; checks: { id: string; ok: boolean; severity: string; title: string; detail: string; title_en?: string; detail_en?: string }[] } | null; pendingSince: string | null; reload: () => void }) {
@@ -269,6 +295,11 @@ function Website({ brandId, website, audit, pendingSince, reload }: { brandId: s
           <span style={{ fontWeight: 600 }}>{isEn() ? c.title_en ?? c.title : c.title}</span>
           <span className="muted small">{isEn() ? c.detail_en ?? c.detail : c.detail}</span>
         </div>))}</div></>}
+      {failing.length > 0 && <SendToDev title={L("Web sitemizde düzeltilecekler", "Fixes for our website")} text={[
+        L(`${website.replace(/^https?:\/\//, "")} sitemizde yapay zekâ asistanlarının (ChatGPT, Gemini…) sitemizi doğru okuyabilmesi için şu düzeltmeler gerekiyor:`, `To let AI assistants (ChatGPT, Gemini…) read ${website.replace(/^https?:\/\//, "")} correctly, these fixes are needed:`),
+        "", ...failing.map((c, i) => `${i + 1}. ${isEn() ? c.title_en ?? c.title : c.title}: ${isEn() ? c.detail_en ?? c.detail : c.detail}`),
+        "", L("(AI SaaSavran site kontrolü)", "(AI SaaSavran website check)"),
+      ].join("\n")} />}
       {ok.length > 0 && <p className="muted small" style={{ margin: 0 }}>{L(`${ok.length} kontrol sorunsuz.`, `${ok.length} checks passed.`)}</p>}
       {!audit && !pending && <p className="muted" style={{ margin: 0 }}>{L("Henüz kontrol yapılmadı.", "Not checked yet.")}</p>}
       <Err msg={err} />

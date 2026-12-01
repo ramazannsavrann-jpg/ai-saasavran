@@ -2,7 +2,7 @@
 // Her adımın durumu gerçek veriden okunur (soru, rakip ve ölçüm sayısı); hiçbir şey varsayılmaz.
 import { useEffect, useState, type ReactNode } from "react";
 import { api, CHANGED, type Brand, type Run } from "../lib/data";
-import { useLoad } from "../lib/app";
+import { useApp, useLoad } from "../lib/app";
 import { offeringTemplates, questionTemplates } from "../lib/sectors";
 import { friendlyError } from "../lib/supabase";
 import { L, isEn } from "../lib/i18n";
@@ -15,6 +15,9 @@ const isOff = (id: string) => { try { return localStorage.getItem(offKey(id)) ==
 
 export function StartGuide({ brand, runs, onRunsChange, goTab }: { brand: Brand; runs: Run[]; onRunsChange: () => void; goTab: (tab: "rapor" | "oneriler" | "rakipler" | "sorular") => void }) {
   const prompts = useLoad(() => api.prompts(brand.id), [brand.id]);
+  // 1 Aralık: ücretli abonenin ilk ölçümü de 4 yapay zekâyla canlı aramalı olsun (önce herkese aramasız Gemini başlıyordu)
+  const { current } = useApp();
+  const live = !!current?.paid_live_allowed && brand.data_origin !== "simulated";
   const rivals = useLoad(() => api.competitors(brand.id), [brand.id]);
   const [off, setOff] = useState(() => isOff(brand.id));
   const [busy, setBusy] = useState<"q" | "run" | null>(null);
@@ -59,7 +62,7 @@ export function StartGuide({ brand, runs, onRunsChange, goTab }: { brand: Brand;
   }
   async function start() {
     setBusy("run"); setErr(null);
-    try { await api.requestRun(brand.id, false); onRunsChange(); } catch (e) { setErr(friendlyError(e)); } finally { setBusy(null); }
+    try { await api.requestRun(brand.id, live); onRunsChange(); } catch (e) { setErr(friendlyError(e)); } finally { setBusy(null); }
   }
   let fast = false;
   try { fast = sessionStorage.getItem("aisv-fast-run") === "1"; } catch { /* yok say */ }
@@ -108,7 +111,9 @@ export function StartGuide({ brand, runs, onRunsChange, goTab }: { brand: Brand;
         {row(4, "olcum", L("İlk ölçümü başlatın", "Start your first measurement"), <>
           <p>{failedOnly
             ? L("Önceki ölçüm tamamlanamadı. Yeniden başlatabilirsiniz; nedeni Ölçümler sekmesinde yazar.", "The previous measurement didn't finish. You can start again; the reason is on the Runs tab.")
-            : L("Sorularınızı yapay zekâya birkaç kez sorar, cevapları sayarız. Ücretsizdir.", "We ask your questions to the AI several times and count the answers. It's free.")}</p>
+            : live
+              ? L(`Sorularınızı ChatGPT, Gemini, Claude ve Perplexity'ye canlı web aramasıyla sorarız. Bu ölçüm yaklaşık ${active * 6} soru hakkı kullanır.`, `We ask your questions to ChatGPT, Gemini, Claude and Perplexity with live web search. This uses about ${active * 6} question credits.`)
+              : L("Sorularınızı Gemini'ye sorar, cevapları sayarız. Ücretsiz pakette ayda 1 ölçüm hakkınız var; başlatmadan önce sorularınızı tamamlayın.", "We ask your questions to Gemini and count the answers. The free plan includes 1 measurement a month; finish your questions before you start.")}</p>
           <div className="guide-actions"><Button busy={busy === "run"} onClick={start}>{L("İlk ölçümü başlat", "Start first measurement")}</Button></div>
         </>)}
         {row(5, "rapor", L("Raporu okuyun", "Read your report"), <>

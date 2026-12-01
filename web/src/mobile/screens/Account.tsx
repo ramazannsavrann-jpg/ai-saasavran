@@ -142,7 +142,7 @@ export function Account() {
       <h2 className="label">{L("Ayarlar", "Settings")}</h2>
       <div className="list">
         <label className="row">{L("Dil", "Language")}
-          <select value={getLang()} onChange={(e) => switchLang(e.target.value as "tr" | "en")} style={{ background: "transparent", border: 0, color: "var(--muted)", fontSize: 15, minHeight: 44 }}>
+          <select value={getLang()} onChange={(e) => switchLang(e.target.value as "tr" | "en")} style={{ background: "transparent", border: 0, color: "var(--muted)", fontSize: 15, minHeight: 48 }}>
             <option value="tr">Türkçe</option><option value="en">English</option>
           </select>
         </label>

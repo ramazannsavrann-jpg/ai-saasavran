@@ -11,7 +11,7 @@ import { fanoutQueries, perceptionSummary, rivalTraits } from "../../../../engin
 import { sourceNetwork } from "../../../../engine/src/network.ts";
 import { appendToFactCard, sourceMix, statSummary, truthSummary, type SourceType, type TruthClaim } from "../../../../engine/src/truth.ts";
 import { botSummary, snippet, trafficSummary, workerCode, SOURCE_PROVIDER, type AiSource, type BotKind } from "../../../../engine/src/traffic.ts";
-import { Head, Icon, LoadError, Spinner, goBack, haptic, isPaid } from "../ui";
+import { Head, Icon, LoadError, SendToDev, Sheet, Spinner, goBack, haptic, isPaid, shareText } from "../ui";
 import { useSelectedBrand, NoBrand } from "./Home";
 
 
@@ -95,12 +95,7 @@ function AccuracyBody({ brand }: { brand: Brand }) {
       <Note>{L("Yapay zekâların işletmeniz hakkında söyledikleri sizin yazdığınız doğru bilgilerle karşılaştırılır.", "What the AIs say about your business is checked against the facts you wrote.")}</Note>
       <Section title={L("Doğru mu söylüyorlar?", "Are they right?")}>
         {!paid ? <PaidOnly text={L("Fiyat, adres, çalışma saati gibi iddiaların sizin bilgilerinizle karşılaştırılması.", "Checking claims like prices, address and opening hours against your facts.")} />
-          : !brand.fact_card ? (
-            <div className="card" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              <p style={{ margin: 0 }}>{L("Önce doğru bilgilerinizi yazın: adres, çalışma saatleri, fiyatlar, hizmetler. Yapay zekâların söyledikleri bunlarla karşılaştırılır.", "First write your correct facts: address, hours, prices, services. What the AIs say is compared with them.")}</p>
-              <button className="btn btn-primary" onClick={() => nav("/marka-duzenle")}>{L("Doğru bilgileri yaz", "Write your facts")}</button>
-            </div>
-          ) : s.checks === 0 ? <Note>{s.stale > 0
+          : !brand.fact_card ? <FactDraftCard brand={brand} onWrite={() => nav("/marka-duzenle")} /> : s.checks === 0 ? <Note>{s.stale > 0
               ? L("Doğru bilgileriniz güncellendi. Son 7 günün cevapları yeni bilgilerinizle yeniden kontrol ediliyor; sonuç genelde bir saat içinde burada görünür.", "Your facts were updated. Answers from the last 7 days are being re-checked against them; results usually appear here within an hour.")
               : s.failed > 0
               ? L(`${s.failed} kontrol teknik bir hata yüzünden yapılamadı; sonraki ölçümde yeniden denenir.`, `${s.failed} check(s) failed with a technical error; they're retried with a later measurement.`)
@@ -129,6 +124,11 @@ function AccuracyBody({ brand }: { brand: Brand }) {
                   <Quote text={w.quote} />
                 </article>
               ))}
+              {s.wrongClaims.length + s.outdatedClaims.length > 0 && <SendToDev title={L("Yapay zekâların yanlış bildiği bilgiler", "Facts the AIs get wrong")} text={[
+                L(`Yapay zekâ asistanları ${brand.name} hakkında şu yanlış/eski bilgileri veriyor. Sitemizde (hakkımızda, iletişim, fiyat sayfaları) ve işletme profillerimizde doğrusunu açıkça yazalım:`, `AI assistants say these wrong/outdated things about ${brand.name}. Let's state the correct facts clearly on our website (about, contact, pricing pages) and business profiles:`),
+                "", ...[...s.wrongClaims, ...s.outdatedClaims].slice(0, 10).map((w, i) => `${i + 1}. ${L("Yanlış", "Wrong")}: "${w.claim}"${w.fact ? ` → ${L("Doğrusu", "Correct")}: ${w.fact}` : ""}`),
+                "", L("(AI SaaSavran TruthGuard)", "(AI SaaSavran TruthGuard)"),
+              ].join("\n")} />}
               {s.unverifiedClaims.length > 0 && <ConfirmClaims brand={brand} items={s.unverifiedClaims.slice(0, 5)} />}
               <Note>{L("Karşılaştırmayı küçük bir yapay zekâ modeli yapar ve yanılabilir; \"yanlış\" ve \"eski\" kararları ikinci, bağımsız bir kontrolden geçer. Her iddia cevaptan birebir alıntıyla gösterilir.", "A small AI model does the comparison and can make mistakes; \"wrong\" and \"outdated\" verdicts pass a second, independent check. Every claim comes with an exact quote.")}</Note>
             </>
@@ -152,7 +152,9 @@ function AccuracyBody({ brand }: { brand: Brand }) {
       )}
 
       <Section title={L("Sizi nasıl anlatıyorlar?", "How do they describe you?")}>
-        {!per || per.answers === 0 ? <Note>{L("Algı, ücretli paketlerde canlı aramalı ölçümlerde çıkarılır.", "Perception comes from live-search measurements on paid plans.")}</Note> : (
+        {!per || per.answers === 0 ? <Note>{paid
+            ? L("İlk canlı aramalı ölçümünüz bitince burada görünür.", "This appears after your first live-search measurement.")
+            : L("Algı, ücretli paketlerde canlı aramalı ölçümlerde çıkarılır.", "Perception comes from live-search measurements on paid plans.")}</Note> : (
           <>
             <div className="senti" role="img" aria-label={L("Duygu dağılımı", "Sentiment split")}>
               <i className="pos" style={{ flex: per.sentiment.positive }} /><i className="mix" style={{ flex: per.sentiment.mixed }} /><i className="neu" style={{ flex: per.sentiment.neutral }} /><i className="neg" style={{ flex: per.sentiment.negative }} />
@@ -186,6 +188,39 @@ function AccuracyBody({ brand }: { brand: Brand }) {
         </Section>
       )}
     </>
+  );
+}
+
+/** Kart yokken: siteden çıkarılan taslak varsa göster ve tek dokunuşla kaydet; yoksa "yaz" düğmesi (1 Aralık). */
+function FactDraftCard({ brand, onWrite }: { brand: Brand; onWrite: () => void }) {
+  const audit = useLoad(() => (brand.website ? api.latestAudit(brand.id) : Promise.resolve(null)), [brand.id]);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+  const draft = audit.data?.fact_draft ?? null;
+  async function useDraft() {
+    if (!draft) return;
+    setBusy(true); setMsg(null);
+    try { await api.updateBrand(brand.id, { fact_card: draft.slice(0, FACT_CARD_MAX) }); haptic.done(); setMsg(L("Kaydedildi. Kontroller birkaç saat içinde başlar; bu ekranı sonra yenileyin.", "Saved. Checks start within a few hours; refresh this screen later.")); }
+    catch { setMsg(L("Kaydedilemedi. Bağlantınızı kontrol edip tekrar deneyin.", "Couldn't save. Check your connection and try again.")); }
+    finally { setBusy(false); }
+  }
+  if (audit.loading) return <Spinner />;
+  return (
+    <div className="card" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+      {draft && !msg ? (
+        <>
+          <p style={{ margin: 0 }}>{L("Web sitenizde şu bilgileri bulduk. Doğruysa kaydedin; yapay zekâların söyledikleri bunlarla karşılaştırılır.", "We found these details on your website. If they're right, save them; what the AIs say is compared with them.")}</p>
+          <pre style={{ margin: 0, whiteSpace: "pre-wrap", fontFamily: "inherit", fontSize: 14, color: "var(--soft)" }}>{draft}</pre>
+          <button className="btn btn-primary" disabled={busy} onClick={useDraft}>{busy ? L("Kaydediliyor…", "Saving…") : L("Doğru, kaydet", "Correct, save")}</button>
+          <button className="btn btn-ghost" disabled={busy} onClick={onWrite}>{L("Düzenleyip kaydet", "Edit, then save")}</button>
+        </>
+      ) : msg ? <p style={{ margin: 0 }} role="status">{msg}</p> : (
+        <>
+          <p style={{ margin: 0 }}>{L("Önce doğru bilgilerinizi yazın: adres, çalışma saatleri, fiyatlar, hizmetler. Yapay zekâların söyledikleri bunlarla karşılaştırılır.", "First write your correct facts: address, hours, prices, services. What the AIs say is compared with them.")}</p>
+          <button className="btn btn-primary" onClick={onWrite}>{L("Doğru bilgileri yaz", "Write your facts")}</button>
+        </>
+      )}
+    </div>
   );
 }
 
@@ -346,6 +381,7 @@ function TrafficBody({ brand }: { brand: Brand }) {
   const bots = useLoad(() => api.aiBots(brand.id), [brand.id]);
   const vis = useLoad(() => api.visibility(brand.id, "live_search"), [brand.id]);
   const [copied, setCopied] = useState<string | null>(null);
+  const [manual, setManual] = useState<string | null>(null);
   if (visits.error || bots.error || vis.error) return <LoadError retry={() => { visits.reload(); bots.reload(); vis.reload(); }} />;
   if (!visits.data || !bots.data || !vis.data) return <Spinner />;
   const today = new Date(Date.now() + 3 * 3600_000).toISOString().slice(0, 10);
@@ -357,8 +393,10 @@ function TrafficBody({ brand }: { brand: Brand }) {
   async function share(k: string, text: string) {
     haptic.tap();
     const subject = L("Sitemize eklenecek kod (AI SaaSavran)", "Code for our website (AI SaaSavran)");
-    if (navigator.share) { await navigator.share({ title: subject, text }).catch(() => undefined); return; }
-    try { await navigator.clipboard.writeText(text); setCopied(k); } catch { /* yok say */ }
+    // 1 Aralık: paylaş menüsü ve pano yoksa sessizce hiçbir şey olmuyordu; artık metin gösterilir
+    const r = await shareText(subject, text);
+    if (r === "copied") setCopied(k);
+    else if (r === "manual") setManual(text);
   }
   const code = brand.track_key ? snippet(brand.track_key) : null;
   return (
@@ -407,6 +445,10 @@ function TrafficBody({ brand }: { brand: Brand }) {
         ) : <Note>{L("Yapay zekâ botlarının sitenizde hangi sayfaları okuduğunu görmek için sitenize küçük bir eklenti kurulur (WordPress eklentisi veya Cloudflare kodu). Kurulum bilgisini sitenizi yapan kişiye gönderebilirsiniz.", "To see which pages AI bots read on your site, a small add-on is installed (WordPress plugin or Cloudflare code). You can send the setup info to whoever runs your website.")}</Note>}
         {brand.track_key && <button className="btn btn-ghost" onClick={() => share("b", `${L("Site anahtarı", "Site key")}: ${brand.track_key}\n\nWordPress: https://aisaasavran.com/downloads/ai-saasavran-bot-sayaci.zip\n\nCloudflare Worker:\n${workerCode(brand.track_key!)}`)}>{copied === "b" ? L("Kopyalandı", "Copied") : L("Kurulum bilgisini gönder", "Send setup info")}</button>}
       </Section>
+      <Sheet open={!!manual} onClose={() => setManual(null)} title={L("Bu metni gönderin", "Send this text")}>
+        <p className="muted small" style={{ margin: 0 }}>{L("Kopyalamak için metne basılı tutun.", "Press and hold the text to copy it.")}</p>
+        <pre style={{ margin: 0, whiteSpace: "pre-wrap", fontSize: 13, userSelect: "text" }}>{manual}</pre>
+      </Sheet>
     </>
   );
 }

@@ -69,7 +69,7 @@ export function Login() {
     if (error) setErr(friendlyError(error)); else nav("/panel");
   }
   return (
-    <AuthLayout title={L("Markanız yapay zekâ cevaplarında nerede?", "Where does your brand stand in AI answers?")} lead={L("Gemini'ye müşterilerinizin sorduğu soruları sorar, markanızın anılıp anılmadığını ve önerilip önerilmediğini ölçeriz.", "We ask AI assistants the questions your customers ask, and measure whether your brand is mentioned and recommended.")}>
+    <AuthLayout title={L("Markanız yapay zekâ cevaplarında nerede?", "Where does your brand stand in AI answers?")} lead={L("Müşterilerinizin sorduğu soruları yapay zekâ asistanlarına sorar, markanızın anılıp anılmadığını ve önerilip önerilmediğini ölçeriz.", "We ask AI assistants the questions your customers ask, and measure whether your brand is mentioned and recommended.")}>
       <form onSubmit={submit} noValidate>
         {deleted && <p className="success-box" role="status">{L("Hesabınız ve verileriniz silindi.", "Your account and data have been deleted.")}</p>}
         <h2>{t("auth.login")}</h2>
