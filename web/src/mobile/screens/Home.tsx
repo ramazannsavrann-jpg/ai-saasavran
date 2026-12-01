@@ -105,12 +105,15 @@ export function NoBrand({ sel }: { sel: { failed: boolean; retry: () => void } }
 }
 
 /** Sade sonuç cümlesi: "her 10 cevabın yaklaşık X'inde". Yargı sıfatı yok (eşik uydurmamak için); yalnız oran sade dille. */
-function plainVerdict(k: number, n: number): string {
+function plainVerdict(k: number, n: number, engines: string[]): string {
   if (!n) return "";
-  if (k === 0) return L("Yapay zekâlar bu sorularda sizi henüz hiç önermedi.", "The AIs haven't recommended you for these questions yet.");
-  if (k === n) return L("Yapay zekâlar bu sorularda sizi her seferinde önerdi.", "The AIs recommended you every time for these questions.");
+  // Tek yapay zekâ ölçtüyse adı yazılır ("Gemini … önerdi"); birden çoksa "Yapay zekâlar"
+  const one = engines.length === 1 ? engines[0] : null;
+  const who = one ?? L("Yapay zekâlar", "The AIs");
+  if (k === 0) return L(`${who} bu sorularda sizi henüz hiç önermedi.`, `${who} ${one ? "hasn't" : "haven't"} recommended you for these questions yet.`);
+  if (k === n) return L(`${who} bu sorularda sizi her seferinde önerdi.`, `${who} recommended you every time for these questions.`);
   const ten = Math.max(1, Math.min(9, Math.round((10 * k) / n)));
-  return L(`Yapay zekâlar her 10 cevabın yaklaşık ${ten} tanesinde sizi öneriyor.`, `The AIs recommend you in about ${ten} of every 10 answers.`);
+  return L(`${who} her 10 cevabın yaklaşık ${ten} tanesinde sizi öneriyor.`, `${who} ${one ? "recommends" : "recommend"} you in about ${ten} of every 10 answers.`);
 }
 
 /** Rapor bağlantısını telefonun paylaş menüsüyle paylaşır. Menü yoksa panoya kopyalar; "kopyalandı" yalnız
@@ -265,7 +268,7 @@ export function Home() {
               )}
             </div>
             {/* 1 Aralık (tartışma masası): sonuç önce sade cümleyle; KOBİ yüzdeyi değil "öneriliyor muyum?" cevabını arıyor */}
-            <span style={{ fontSize: 17, fontWeight: 600, lineHeight: "24px" }}>{plainVerdict(last!.recommend.k, last!.recommend.n)}</span>
+            <span style={{ fontSize: 17, fontWeight: 600, lineHeight: "24px" }}>{plainVerdict(last!.recommend.k, last!.recommend.n, engines.map((e) => e.name))}</span>
             <span style={{ fontSize: 15 }}>{L(`${last!.recommend.n} cevabın ${numLoc(last!.recommend.k)} önerildiniz.`, `Recommended in ${last!.recommend.k} of ${last!.recommend.n} answers.`)}{prelim ? L(" Soru ekledikçe sonuç netleşir.", " Adding questions makes it clearer.") : ""}</span>
             {engines.length > 0 && (
               <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
