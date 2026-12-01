@@ -172,7 +172,11 @@ export async function auditSite(website: string, brandNames: string[], fetchFn: 
       return { status: r.status, text: r.status < 400 ? (await r.text()).slice(0, 2_000_000) : "", finalUrl: r.url || base + path };
     } catch { return { status: 0, text: "", finalUrl: base + path }; }
   };
-  const home = await get("/");
+  // 1 Aralık: "samsung.com/tr" gibi alt yollu adreste ana sayfa o yoldan okunur (önce yol siliniyor, hep kök sayfaya bakılıyordu);
+  // robots.txt, sitemap.xml ve llms.txt her zaman alan adının kökündedir
+  let homePath = "/";
+  try { const u = new URL(/^https?:\/\//i.test(website.trim()) ? website.trim() : `https://${website.trim()}`); homePath = (u.pathname || "/") + u.search; } catch { /* kök */ }
+  const home = await get(homePath);
   if (home.status === 0 || home.status >= 400) {
     return { url: base, status: "unreachable", checks: [{ id: "reachable", ok: false, severity: "high", title: "Siteye ulaşılamadı", detail: home.status ? `Sunucu ${home.status} hatası döndü.` : "Bağlantı kurulamadı veya zaman aşımı oldu.", title_en: "Site unreachable", detail_en: home.status ? `The server returned error ${home.status}.` : "Couldn't connect, or the request timed out." }] };
   }
@@ -189,9 +193,12 @@ export async function auditSite(website: string, brandNames: string[], fetchFn: 
     detail: blocked.length === 0 ? "robots.txt yapay zekâ tarayıcılarını engellemiyor." : `robots.txt şu tarayıcıları engelliyor: ${blocked.map((b) => `${b.agent} (${b.owner})`).join(", ")}. Bu asistanlar sitenizi okuyamaz.`,
     title_en: "AI crawlers allowed", detail_en: blocked.length === 0 ? "robots.txt doesn't block AI crawlers." : `robots.txt blocks: ${blocked.map((b) => `${b.agent} (${b.owner})`).join(", ")}. These assistants can't read your site.` });
 
-  add({ id: "title", ok: h.title.length >= 10 && h.title.length <= 70, severity: "medium", title: "Sayfa başlığı",
-    detail: h.title ? `"${h.title.slice(0, 80)}" (${h.title.length} karakter${h.title.length > 70 ? ", uzun" : h.title.length < 10 ? ", çok kısa" : ""})` : "Ana sayfada başlık (title) yok.",
-    title_en: "Page title", detail_en: h.title ? `"${h.title.slice(0, 80)}" (${h.title.length} characters${h.title.length > 70 ? ", long" : h.title.length < 10 ? ", too short" : ""})` : "The home page has no title." });
+  // 1 Aralık: 70 karakter sınırı arama sonucu görünümünden kalma; yapay zekânın siteyi anlamasını etkilemez. Yalnız başlık yok,
+  // çok kısa ya da aşırı uzunsa (100+) uyarılır ve düşük önceliktedir (74 karakterlik Samsung başlığı en önemli iş görünüyordu).
+  const titleOk = h.title.length >= 10 && h.title.length <= 100;
+  add({ id: "title", ok: titleOk, severity: h.title ? "low" : "medium", title: "Sayfa başlığı",
+    detail: h.title ? `"${h.title.slice(0, 80)}" (${h.title.length} karakter${h.title.length > 100 ? ", çok uzun" : h.title.length < 10 ? ", çok kısa" : ""})` : "Ana sayfada başlık (title) yok.",
+    title_en: "Page title", detail_en: h.title ? `"${h.title.slice(0, 80)}" (${h.title.length} characters${h.title.length > 100 ? ", very long" : h.title.length < 10 ? ", too short" : ""})` : "The home page has no title." });
   add({ id: "brand_in_title", ok: h.nameInTitle, severity: "medium", title: "Marka adı başlıkta", detail: h.nameInTitle ? "Marka adı sayfa başlığında geçiyor." : "Marka adınız ana sayfa başlığında geçmiyor.",
     title_en: "Brand name in title", detail_en: h.nameInTitle ? "Your brand name appears in the page title." : "Your brand name isn't in the home page title." });
   add({ id: "meta_description", ok: h.metaDesc.length >= 50, severity: "medium", title: "Sayfa açıklaması (meta description)",
