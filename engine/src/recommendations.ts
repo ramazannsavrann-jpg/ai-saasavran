@@ -240,7 +240,9 @@ export function buildRecommendations(i: RecInput): Recommendation[] {
       // 20 Kasım denetimi: "o zaman da yoktunuz" yalnız önceki ölçümde de anılmayan sorular; kazanılan ve kaybedilen ayrı ayrı yazılır
       const stillAbsent = absent.filter((p) => { const b = prev.get(p.prompt_text); return b && b.target_mentioned === 0; }).length;
       const wasAbsent = [...prev.values()].filter((p) => p.target_mentioned === 0);
-      if (prev.size > 0) {
+      // Ortak soru yoksa (soru seti değişti) kıyas yapılmaz; "önceki ölçümle aynı" denmez
+      const overlap = measured.filter((p) => prev.has(p.prompt_text)).length;
+      if (prev.size > 0 && overlap > 0) {
         const fixed = wasAbsent.filter((p) => measured.some((m) => m.prompt_text === p.prompt_text && m.target_mentioned > 0)).length;
         const newly = absent.filter((p) => { const b = prev.get(p.prompt_text); return b && b.target_mentioned > 0; }).length;
         const both = fixed > 0 && newly > 0
@@ -250,6 +252,7 @@ export function buildRecommendations(i: RecInput): Recommendation[] {
           ? { status: "improved", text: en ? `Since the previous measurement you appear in ${fixed - newly} more question${fixed - newly > 1 ? "s" : ""}${both}.` : `Önceki ölçüme göre ${fixed - newly} soruda daha anılıyorsunuz${both}.` }
           : newly > fixed
             ? { status: "worse", text: en ? `You dropped out of ${newly - fixed} more question${newly - fixed > 1 ? "s" : ""} than you gained since the previous measurement${both}.` : `Önceki ölçüme göre ${newly - fixed} soruda daha az anılıyorsunuz${both}.` }
+            : fixed === 0 && stillAbsent === 0 ? undefined // eksik sorular yeni eklenmiş: kıyas yok
             : { status: "same", text: fixed > 0
               ? (en ? `Net unchanged since the previous measurement${both}.` : `Önceki ölçüme göre net değişim yok${both}.`)
               : (en ? `Same as the previous measurement (${stillAbsent} of these were missing then too).` : `Önceki ölçümle aynı (bunların ${stillAbsent} tanesinde o zaman da yoktunuz).`) };
@@ -265,9 +268,15 @@ export function buildRecommendations(i: RecInput): Recommendation[] {
 }
 
 /**
- * İlerleme kontrolü için önceki ölçüm: yalnız aynı ölçüm türündeki tamamlanmış ölçümler arasından, mevcut (en son) ölçümden sonraki.
- * Runs en yeniden en eskiye sıralı beklenir. Tür karıştırılırsa (ör. canlı arama ile aramasız) veya aynı ölçüm kendisiyle kıyaslanırsa ilerleme yanlış çıkar.
+ * İlerleme kontrolü için önceki ölçüm: aynı ölçüm türünde, mevcut (en son) ölçümle KIYASLANABİLİR tamamlanmış ölçüm.
+ * Kıyaslanabilir = aynı "kısa haftalık" (light) durumu ve (ikisinde de kayıtlıysa) aynı motor seti.
+ * 1 Aralık denetimi: kısa haftalık ölçüm (ChatGPT + Gemini, tek tekrar) tam ölçümle (4 motor) kıyaslanınca motor sayısı arttığı için
+ * "daha çok soruda anılıyorsunuz" gibi sahte ilerleme çıkıyordu. Runs en yeniden en eskiye sıralı beklenir.
  */
-export function previousSameTypeRun<T extends { status: string; measurement_type: string }>(runs: T[], type: string): T | undefined {
-  return runs.filter((r) => r.status === "done" && r.measurement_type === type)[1];
+export function previousSameTypeRun<T extends { status: string; measurement_type: string; light?: boolean | null; engines?: string[] | null }>(runs: T[], type: string): T | undefined {
+  const done = runs.filter((r) => r.status === "done" && r.measurement_type === type);
+  const cur = done[0];
+  if (!cur) return undefined;
+  const key = (e?: string[] | null) => (e && e.length ? [...e].sort().join(",") : null);
+  return done.slice(1).find((r) => !!r.light === !!cur.light && (key(r.engines) === null || key(cur.engines) === null || key(r.engines) === key(cur.engines)));
 }
