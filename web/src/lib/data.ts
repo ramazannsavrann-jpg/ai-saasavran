@@ -118,6 +118,11 @@ export const api = {
     const rows = must(await sb().rpc("my_quota", { p_workspace: ws })) as Quota[];
     return rows[0] ?? null;
   },
+  /** Paketin aylık ölçüm sınırı (plans.monthly_runs; null = sınırsız). Ücretsiz paket için ekranda "hak bitti" durumu. */
+  async monthlyRuns(planId: string): Promise<number | null> {
+    const rows = must(await sb().from("plans").select("monthly_runs").eq("id", planId).limit(1)) as { monthly_runs: number | null }[];
+    return rows[0]?.monthly_runs ?? null;
+  },
   async usage(ws: string): Promise<Usage | null> {
     const rows = must(await sb().rpc("workspace_usage", { p_workspace: ws })) as Usage[];
     return rows[0] ?? null;

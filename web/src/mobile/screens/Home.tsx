@@ -139,6 +139,7 @@ export function Home() {
   const runs = useLoad(() => (b ? api.runs(b.id) : Promise.resolve([])), [b?.id], { keepOnError: true });
   const runsReady = !!runs.data;
   const usage = useLoad(() => (current ? api.usage(current.id) : Promise.resolve(null)), [current?.id]);
+  const monthly = useLoad(() => (usage.data?.plan_id === "free" ? api.monthlyRuns("free") : Promise.resolve(null)), [usage.data?.plan_id]);
   const promptsQ = useLoad(() => (b ? api.prompts(b.id) : Promise.resolve([])), [b?.id]);
   const runList = runs.data ?? [];
   const type = shownType(b, runList) as MeasurementType;
@@ -207,7 +208,9 @@ export function Home() {
   const need = activeN * (willLive ? 6 : 2); // canlı: ChatGPT 2 + Gemini 2 + Claude 1 + Perplexity 1 (0077)
   // Ücretsiz paket ayda 1 ölçüm (0062): hak kullanıldıysa düğme yerine sıradaki tarih
   const monthStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
-  const freeUsed = u?.plan_id === "free" && runList.some((r) => r.status !== "failed" && r.status !== "budget_blocked" && new Date(r.created_at) >= monthStart);
+  // Sınır veritabanından (plans.monthly_runs); sunucudaki runs_this_month gibi bu ayki tüm ölçümler sayılır
+  const runsThisMonth = runList.filter((r) => r.status !== "failed" && r.status !== "budget_blocked" && !["seed", "recovery"].includes(r.trigger) && new Date(r.created_at) >= monthStart).length;
+  const freeUsed = u?.plan_id === "free" && monthly.data != null && runsThisMonth >= monthly.data;
   const nextMonth = new Date(monthStart.getFullYear(), monthStart.getMonth() + 1, 1).toLocaleDateString(isEn() ? "en-US" : "tr-TR", { day: "numeric", month: "long" });
 
   async function start() {
