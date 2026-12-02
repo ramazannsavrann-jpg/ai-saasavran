@@ -266,4 +266,104 @@ export const POSTS = [
       ["Do these results show hospital quality?", "No. They are the AI's answers on one day in a small sample of 8 questions and 46 answers. This is not medical advice."],
     ],
   },
+  {
+    pair: "e-ticaret-2026-12",
+    lang: "tr",
+    slug: "yapay-zeka-hangi-alisveris-sitesini-oneriyor",
+    date: "2026-12-02",
+    realNames: true,
+    title: "Yapay zekâ Türkiye'de hangi alışveriş sitesini öneriyor? 24 cevabın sonucu",
+    short: "Yapay zekâ hangi alışveriş sitesini öneriyor?",
+    description: "ChatGPT, Claude ve Gemini'ye 4 e-ticaret sorusu sorduk. Canlı aramalı 16 cevapta Amazon 15, Trendyol 11, Hepsiburada 9, n11 2 kez önerildi.",
+    cover: "/og.png",
+    names: "Amazon, Hepsiburada, n11, Trendyol",
+    body: `
+<p class="lede">İnternetten alışveriş yapmadan önce "hangi siteden alayım?" sorusunu artık birçok kişi yapay zekâya soruyor. Bir alışverişçinin soracağı 4 soruyu ChatGPT, Claude ve Gemini'ye Türkçe sorduk ve dört platformun (Amazon, Trendyol, Hepsiburada, n11) kaç cevapta önerildiğini saydık. Kısa cevap: <b>canlı web aramalı 16 cevabın 15'inde Amazon önerildi; Trendyol 11, Hepsiburada 9, n11 yalnız 2 cevapta.</b></p>
+
+<h2>Nasıl ölçtük?</h2>
+<p>Dört soru sorduk: "Türkiye'de en güvenilir online alışveriş sitesi hangisi?", "İnternetten elektronik almak için hangi siteyi önerirsin?", "Kargosu en hızlı alışveriş sitesi hangisi?" ve "İade süreci en kolay e-ticaret sitesi hangisi?". Her motor her soruyu iki kez cevapladı. ChatGPT ve Claude 12 Kasım 2026'da canlı web aramasıyla cevap verdi: her biri 8 cevap, toplam 16. Gemini 26 Kasım 2026'da ücretsiz katmanda internete bakmadan, yalnız kendi bilgisiyle 8 cevap verdi. Toplam 24 cevap. Perplexity bu ölçümde yoktu.</p>
+<p>Yalnız bu dört platformu saydık. Cevaplarda başka mağazalar da geçmiş olabilir; onlar bu tabloda yok. "Amazon" adı geçtiğinde Amazon olarak sayıldı; cevabın Türkiye sitesini mi yoksa genel olarak Amazon'u mu kastettiğini ayırmadık.</p>
+
+<h2>1. Canlı aramada sıralama</h2>
+<table><thead><tr><th>Platform</th><th>Önerildiği cevap (16 canlı cevapta)</th><th>Oran</th></tr></thead><tbody>
+<tr><td>Amazon</td><td><b>15</b></td><td>%94</td></tr><tr><td>Trendyol</td><td>11</td><td>%69</td></tr><tr><td>Hepsiburada</td><td>9</td><td>%56</td></tr><tr><td>n11</td><td>2</td><td>%13</td></tr>
+</tbody></table>
+<p>Amazon ile Trendyol arasında 4 cevaplık (25 puan) fark var. Trendyol ile Hepsiburada arasında ise yalnız 2 cevap var; 16 cevaplık bir örneklemde bu fark başka bir günde kapanabilir. n11 açık ara geride: canlı aramalı 16 cevabın yalnız 2'sinde, ikisi de Claude'da, güvenilirlik sorusunda önerildi.</p>
+
+<h2>2. ChatGPT ile Claude aynı siteleri önermiyor</h2>
+<table><thead><tr><th>Platform</th><th>Claude (/8)</th><th>ChatGPT (/8)</th><th>Gemini, aramasız (/8)</th></tr></thead><tbody>
+<tr><td>Amazon</td><td>7</td><td>8</td><td>8</td></tr><tr><td>Trendyol</td><td>7</td><td><b>4</b></td><td>8</td></tr><tr><td>Hepsiburada</td><td>6</td><td><b>3</b></td><td>7</td></tr><tr><td>n11</td><td>2</td><td><b>0</b></td><td>3</td></tr>
+</tbody></table>
+<p>Claude'da Amazon ile Trendyol başa baş (8 cevabın 7'si). ChatGPT'de ise tablo farklı: Amazon 8 cevabın 8'inde önerildi, Trendyol 4'ünde, Hepsiburada 3'ünde; n11 hiçbirinde. Gemini kendi bilgisiyle Amazon ve Trendyol'u 8 cevabın 8'inde, Hepsiburada'yı 7'sinde önerdi; aramasız cevaplar daha geniş ama güncel bilgiye dayanmıyor.</p>
+<p>Bir ayrıntı daha: ChatGPT Trendyol'u 6 cevapta andı ama yalnız 4'ünde önerdi. Yani adınızın geçmesi, önerildiğiniz anlamına gelmiyor; bazen "şu da var" diye geçiliyor, bazen bir eksikle birlikte.</p>
+
+<h2>3. Soru değişince sıra değişiyor</h2>
+<ul>
+<li><b>Güvenilirlik:</b> canlı 4 cevabın 4'ünde Amazon; Trendyol ve Hepsiburada 3'ünde; n11 2'sinde (bu dört sorudaki tek canlı önerisi).</li>
+<li><b>Elektronik:</b> Amazon ile Hepsiburada başa baş, ikisi de 4 cevabın 3'ünde; Trendyol 2'sinde, ikisi de Claude'dan.</li>
+<li><b>Hızlı kargo:</b> Amazon 4'te 4; Trendyol ve Hepsiburada 3'er.</li>
+<li><b>Kolay iade:</b> Amazon 4'te 4, Trendyol 3; Hepsiburada canlı cevaplarda önerilmedi (Claude bir kez andı ama önermedi).</li>
+</ul>
+<p>Hepsiburada'nın elektronik sorusunda öne çıkıp iade sorusunda hiç önerilmemesi, görünürlüğün tek bir sayı olmadığını gösteriyor. Her soruyu ayrı ayrı görmek için <a href="/tr/olcumler/">ölçümler</a> sayfasına, örneğin <a href="/tr/olcumler/iade-sureci-en-kolay-e-ticaret-sitesi-hangisi/">iade sorusu</a> ve <a href="/tr/olcumler/internetten-elektronik-almak-icin-hangi-siteyi-onerirsin/">elektronik sorusu</a> sayfalarına bakabilirsiniz. Sektörlerin genel tablosu <a href="/tr/yapay-zeka-gorunurluk-endeksi/">Görünürlük Endeksi</a>'nde.</p>
+
+<h2>Online mağazalar için ne anlama geliyor?</h2>
+<p>Bu ölçüm, yapay zekânın bir siteyi neden seçtiğini söylemiyor; yalnız o gün ne cevap verdiğini gösteriyor. Yine de iki ders çıkıyor. Birincisi, büyük pazaryerleri bile her motorda aynı görünmüyor; ChatGPT'de Trendyol ve Hepsiburada, Claude'dakinin yaklaşık yarısı kadar önerildi. İkincisi, kazanılan ya da kaybedilen yer çoğu zaman genel soruda değil, "iade", "kargo", "elektronik" gibi somut sorularda.</p>
+<p>Kendi mağazanız ya da markanız için somut bir sonraki adım: müşterilerinizin sorduğu 5–10 soruyu yazın (ürün grubu, kargo, iade, fiyat, güven) ve her motorda nerede anıldığınıza bakın. Bunu <a href="/tr/kontrol/">ücretsiz kontrol</a> ile birkaç dakikada başlatabilirsiniz; düzenli takip ve motor karşılaştırması ücretli paketlerde.</p>
+<p><b>Not:</b> Bu yazı alışveriş tavsiyesi değildir ve sitelerin hizmet kalitesini ölçmez. Yalnız yapay zekâ cevaplarında kimin önerildiğini sayar; 4 soru ve 24 cevaplık küçük bir örneklemdir, tüm pazarı temsil etmez.</p>`,
+    faq: [
+      ["Yapay zekâ Türkiye'de en çok hangi alışveriş sitesini öneriyor?", "12 Kasım 2026 ölçümünde ChatGPT ve Claude'un canlı aramalı 16 cevabının 15'inde Amazon önerildi. Onu Trendyol (11), Hepsiburada (9) ve n11 (2) izledi."],
+      ["ChatGPT ve Claude aynı siteleri mi öneriyor?", "Hayır. Trendyol Claude'un 8 cevabının 7'sinde, ChatGPT'nin 8 cevabının 4'ünde önerildi. n11 ChatGPT'de hiç önerilmedi."],
+      ["Bu sonuçlar sitelerin kalitesini gösterir mi?", "Hayır. Bu, 4 soru ve 24 cevaplık küçük bir örneklemde yapay zekânın o gün verdiği cevaplardır; alışveriş tavsiyesi değildir."],
+    ],
+  },
+  {
+    pair: "e-ticaret-2026-12",
+    lang: "en",
+    slug: "which-online-shopping-site-does-ai-recommend-in-turkey",
+    date: "2026-12-02",
+    realNames: true,
+    title: "Which online shopping site in Turkey does AI recommend? Results from 24 answers",
+    short: "Which shopping site does AI recommend in Turkey?",
+    description: "We asked ChatGPT, Claude and Gemini 4 e-commerce questions in Turkish. In 16 live-search answers: Amazon 15, Trendyol 11, Hepsiburada 9, n11 2.",
+    cover: "/og.png",
+    names: "Amazon, Hepsiburada, n11, Trendyol",
+    body: `
+<p class="lede">Before buying online, more and more shoppers in Turkey ask an AI assistant "which site should I buy from?". We asked ChatGPT, Claude and Gemini 4 questions a shopper would ask, in Turkish, and counted how often four platforms (Amazon, Trendyol, Hepsiburada, n11) were recommended. Short answer: <b>Amazon was recommended in 15 of 16 live-search answers; Trendyol in 11, Hepsiburada in 9 and n11 in only 2.</b></p>
+
+<h2>How we measured</h2>
+<p>We asked four questions: the most trustworthy online shopping site in Turkey, which site to use for buying electronics, which shopping site has the fastest delivery, and which e-commerce site has the easiest returns. Each engine answered each question twice. ChatGPT and Claude answered on 12 November 2026 with live web search: 8 answers each, 16 in total. Gemini, on the free tier, answered 8 times on 26 November 2026 from model knowledge without web search. That is 24 answers overall. Perplexity was not part of this measurement.</p>
+<p>We only counted these four platforms. Other stores may have appeared in the answers; they are not in these tables. Whenever "Amazon" was named it counted as Amazon; we did not separate Amazon's Turkish site from Amazon in general.</p>
+
+<h2>1. The live-search ranking</h2>
+<table><thead><tr><th>Platform</th><th>Recommended in (of 16 live answers)</th><th>Share</th></tr></thead><tbody>
+<tr><td>Amazon</td><td><b>15</b></td><td>94%</td></tr><tr><td>Trendyol</td><td>11</td><td>69%</td></tr><tr><td>Hepsiburada</td><td>9</td><td>56%</td></tr><tr><td>n11</td><td>2</td><td>13%</td></tr>
+</tbody></table>
+<p>Amazon leads Trendyol by 4 answers (25 points). Trendyol and Hepsiburada are only 2 answers apart; in a sample of 16, that gap could close on another day. n11 is far behind: recommended in just 2 of 16 live answers, both from Claude, both on the trust question.</p>
+
+<h2>2. ChatGPT and Claude disagree</h2>
+<table><thead><tr><th>Platform</th><th>Claude (/8)</th><th>ChatGPT (/8)</th><th>Gemini, no search (/8)</th></tr></thead><tbody>
+<tr><td>Amazon</td><td>7</td><td>8</td><td>8</td></tr><tr><td>Trendyol</td><td>7</td><td><b>4</b></td><td>8</td></tr><tr><td>Hepsiburada</td><td>6</td><td><b>3</b></td><td>7</td></tr><tr><td>n11</td><td>2</td><td><b>0</b></td><td>3</td></tr>
+</tbody></table>
+<p>In Claude, Amazon and Trendyol are neck and neck (7 of 8 each). ChatGPT tells a different story: Amazon in 8 of 8 answers, Trendyol in 4, Hepsiburada in 3, n11 in none. Gemini, answering from model knowledge, recommended Amazon and Trendyol in 8 of 8 answers and Hepsiburada in 7; answers without search are broader but are not based on current information.</p>
+<p>One more detail: ChatGPT mentioned Trendyol in 6 answers but recommended it in only 4. Being named is not the same as being recommended; sometimes a brand appears as "there is also…", sometimes alongside a drawback.</p>
+
+<h2>3. Change the question, change the order</h2>
+<ul>
+<li><b>Trust:</b> Amazon in 4 of 4 live answers; Trendyol and Hepsiburada in 3; n11 in 2 (its only live recommendations across the four questions).</li>
+<li><b>Electronics:</b> Amazon and Hepsiburada neck and neck, 3 of 4 each; Trendyol in 2, both from Claude.</li>
+<li><b>Fast delivery:</b> Amazon 4 of 4; Trendyol and Hepsiburada 3 each.</li>
+<li><b>Easy returns:</b> Amazon 4 of 4, Trendyol 3; Hepsiburada was not recommended in any live answer (Claude mentioned it once without recommending it).</li>
+</ul>
+<p>Hepsiburada standing out on electronics but missing entirely on returns shows that visibility is not one number. You can browse every question on our <a href="/measurements/">measurements</a> page, including the <a href="/tr/olcumler/iade-sureci-en-kolay-e-ticaret-sitesi-hangisi/">returns question</a> and the <a href="/tr/olcumler/internetten-elektronik-almak-icin-hangi-siteyi-onerirsin/">electronics question</a> (in Turkish). The cross-sector picture is in the <a href="/ai-visibility-index/">AI Visibility Index</a>.</p>
+
+<h2>What it means for online stores</h2>
+<p>This measurement does not tell us why an assistant picks a site; it only shows what it answered that day. Two lessons still stand out. First, even the biggest marketplaces do not look the same in every engine: in ChatGPT, Trendyol and Hepsiburada were recommended about half as often as in Claude. Second, positions are usually won or lost not on the general question but on specific ones such as returns, delivery or electronics.</p>
+<p>A concrete next step for your own store or brand: write down 5–10 questions your customers actually ask (product category, delivery, returns, price, trust) and see where you appear in each engine. You can start in a few minutes with the <a href="/check/">free check</a>; paid plans add regular tracking and engine comparison.</p>
+<p><b>Note:</b> this post is not shopping advice and does not measure the quality of these sites. It only counts who is recommended in AI answers; it is a small sample of 4 questions and 24 answers and does not represent the whole market.</p>`,
+    faq: [
+      ["Which online shopping site does AI recommend most in Turkey?", "In our 12 November 2026 measurement, Amazon was recommended in 15 of 16 live-search answers from ChatGPT and Claude, followed by Trendyol (11), Hepsiburada (9) and n11 (2)."],
+      ["Do ChatGPT and Claude recommend the same sites?", "No. Trendyol was recommended in 7 of 8 Claude answers and 4 of 8 ChatGPT answers. n11 was never recommended by ChatGPT."],
+      ["Do these results show the quality of the sites?", "No. They are the AI's answers on one day in a small sample of 4 questions and 24 answers. This is not shopping advice."],
+    ],
+  },
 ];
