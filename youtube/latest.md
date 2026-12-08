@@ -1,12 +1,30 @@
-# Rakip YouTube araştırması — 2026-12-01
+# Rakip YouTube araştırması — 2026-12-08
 
-Son 120 günde yayınlanan 139 video, 12 arama. Kota: ~1203 birim. Sıra: izlenme.
+Son 120 günde yayınlanan 137 video, 12 arama. Kota: ~1203 birim. Sıra: izlenme.
 
 Yalnız açıklamalar (başkalarının altyazıları resmî API ile alınamaz). Bilgiyi kullanmadan önce rakibin resmî sayfasından doğrula.
 
+## Ahrefs Brand Radar: Make AI Recommend Your Brand
+
+- Kanal: Ahrefs Tutorials · Tarih: 2026-12-04 · İzlenme: 946,762 · Süre: 1:10
+- https://www.youtube.com/watch?v=Ie1XbOoO7V8
+- Bulunduğu aramalar: Ahrefs Brand Radar
+
+```
+https://ahrefs.com/brand-radar/
+
+Check any brand's AI visibility across 500M+ AI prompts and 7 AI indexes.
+
+1. Track brand mentions across AI answers
+2. Benchmark your brand's AI visibility against competitors
+3. Monitor AI prompst your buyers actually use
+4. Get AI analytics and see which pages AI sends traffic and bots to
+5. Spot the offsite sources that influence AI visibility
+```
+
 ## Turn AI search data into an action plan
 
-- Kanal: Peec AI · Tarih: 2026-10-21 · İzlenme: 285,613 · Süre: 0:53
+- Kanal: Peec AI · Tarih: 2026-10-21 · İzlenme: 343,298 · Süre: 0:53
 - https://www.youtube.com/watch?v=mlePSMSgN18
 - Bulunduğu aramalar: Peec AI
 
@@ -23,9 +41,55 @@ Powered by 30 skills and 25+ connections.
 Mere details: https://lnkd.in/dvWAEjxv
 ```
 
+## Introducing Brand Perception: How ChatGPT and Other AI Models Describe Your Brand | Peec AI
+
+- Kanal: Peec AI · Tarih: 2026-09-16 · İzlenme: 309,125 · Süre: 1:28
+- https://www.youtube.com/watch?v=AJ5tAaNGTa8
+- Bulunduğu aramalar: Peec AI
+
+```
+This launch film introduces brand perception in Peec AI, which shows how AI models such as ChatGPT describe your brand: the pros, the cons, the contradictions, and the sources behind them. It explains why a brand can be known for the wrong things in AI answers.
+
+Learn more about brand perception: https://peec.ai/product/brand-perception
+
+*Key takeaways:*
+- AI does not reproduce the mess of a real brand story, it gives one answer about what you are known for, where you fall short and who does it better.
+- Customers, communities, critics and competitors all have a say in your brand story, so you never shape it alone.
+- Brand perception shows the pros, the cons and the contradictions in how AI describes your brand across the models your customers use.
+- Brand perception reveals where you lead, where competitors have the advantage and where perception stops matching reality.
+- Seeing the pages, domains and sources AI relies on tells you why AI gets your brand wrong and where to start changing the story.
+
+*What you'll learn:*
+- The problem: why being known for the wrong things in AI answers can be worse than being unknown
+- What brand perception shows: pros, cons and contradictions across AI models
+- Competitive context: where you lead and where competitors have the advantage
+- Sources: which pages and domains AI relies on when it describes your brand
+
+*Peec AI features covered:*
+- Brand perception: shows how AI models describe your brand, including pros, cons and contradictions
+- Competitor comparison: shows where you lead and where competitors have the advantage
+- Sources behind the view: the pages, domains and sources AI relies on for its description
+
+*Questions this video answers:*
+- What is worse than being unknown in AI search? According to the video, being known for the wrong things, because AI gives one answer about what a brand is good at and where it falls short.
+- Why does AI not show the full brand story? Real brand stories are messy and contradictory because customers, communities, critics and competitors all have a say, but AI condenses them into a single answer.
+- What does brand perception in Peec AI reveal? It shows where you lead, where competitors have the advantage and where perception stops matching reality.
+- How can you find out why AI gets your brand wrong? Look at the pages, domains and sources AI relies on, which brand perception shows next to the description.
+
+*Related questions:*
+- What does the Market tab show? It shows what AI associates with your brand and how that compares with your competitors, broken into attributes such as reliability, performance or value for money.
+- What is an association score? It runs from 0 to 100, and 100 means the attribute always comes up first when AI is asked what your brand is known for.
+
+*Chapters:*
+0:00 Why is being known for the wrong things a problem?
+0:22 Why does AI give one answer about your brand?
+0:38 What does brand perception show about your brand?
+0:52 Where do you lead and wh …
+```
+
 ## Measure, Improve & Report Your AI Visibility with Rankscale AI
 
-- Kanal: Rankscale · Tarih: 2026-09-13 · İzlenme: 62,217 · Süre: 3:21
+- Kanal: Rankscale · Tarih: 2026-09-13 · İzlenme: 62,256 · Süre: 3:21
 - https://www.youtube.com/watch?v=PevRYsRPk7g
 - Bulunduğu aramalar: Rankscale AI
 
@@ -59,9 +123,47 @@ Recorded September 2026. Engine coverage and feature set current as of that date
 #AIVisibility #GenerativeEngineOptimization #RankscaleAI #AISearch #GEO
 ```
 
+## 7 Best GEO Tools in 2026: Generative Engine Optimization Tools Rated & Compared
+
+- Kanal: MentionBird · Tarih: 2026-11-04 · İzlenme: 8,796 · Süre: 8:48
+- https://www.youtube.com/watch?v=10_VwMUBrRI
+- Bulunduğu aramalar: generative engine optimization tool
+
+```
+The 7 best GEO (generative engine optimization) tools in 2026 are MentionBird (4.4/5), Peec AI (4.1), Goodie AI (4.1), Profound (4.0), AirOps (3.8), LLMrefs (3.6) and the Semrush AI Visibility Toolkit (3.6). Each one tracks whether ChatGPT, Gemini and other AI assistants mention your brand or a competitor, and this video shows which one fits your industry, team size and budget.
+
+GEO is about getting your brand into AI answers. We rated every tool on the same 6 criteria: broad AI platform coverage, core GEO features (prompt tracking, citation data, sentiment, competitor benchmarks), optimization support (what to create, what to fix, where to get cited), reporting and integrations, fair pricing for the value, and positive reviews. Each tool gets an overall score out of 5. (Disclosure: MentionBird is our own product, scored against the same criteria as every other tool.)
+
+Quick picks by industry:
+• SaaS and B2B tech → MentionBird
+• Ecommerce and retail → Goodie AI
+• Publishers and content-heavy sites → AirOps
+• Finance and healthcare (SOC 2 and SSO on Enterprise) → Profound
+
+By team size:
+• Solo founders and freelancers → LLMrefs
+• Small and growing marketing teams → Peec AI
+• Agencies managing many brands → MentionBird
+• Large in-house and enterprise teams → Profound
+
+By monthly budget (as of October 2026):
+• Under $100 → LLMrefs (Peec AI's entry plan also fits)
+• $100 to $300 → MentionBird Growth (Peec AI is a close alternative)
+• $300 and up → Goodie AI, or Profound for a custom enterprise contract
+
+🛠️ The 7 GEO tools in this video:
+MentionBird: daily prompt tracking on up to 8 AI platforms depending on plan (Starter: ChatGPT and Gemini; Growth adds Perplexity and Claude; Custom adds Google AI Overviews, Grok, Copilot and DeepSeek). For prompts where competitors are named and you aren't, the AI Ranking Advice agent suggests what to do next, ranked by effort and impact. Also citation breakdowns, the searches AI runs before answering, multiple brands, country targeting and MCP.
+Profound: Answer Engine Insights, Prompt Volumes, Agent Analytics and AI Marketer agents. Free trial, then custom Enterprise pricing; API and SSO on Enterprise.
+Peec AI: daily visibility, position, citation and sentiment tracking, an Actions queue of owned and earned media opportunities, AI shopping tracking and unlimited seats.
+Goodie AI: Brand Command flags inaccurate claims and narrative gaps, the Agentic Commerce Suite tracks products at SKU level in AI shopping answers, plus content and technical agents and MCP.
+LLMrefs: turns your keywords into conversational prompts and reports share of voice, citations and average position, with geo-targeting and a flat plan with unlimited users.
+Semrush AI Visibility Toolkit: AI share of voice against competitors, brand sentiment and topics, and AI visibility in My Reports next to your SEO data.
+AirOps: Grids workflows for research, content refreshes and publishing, Page360 for Search Console, engagement and conversion data in one v …
+```
+
 ## Profound Alternative: ZeroRank AI Review & Comparison 2026
 
-- Kanal: 🔥 TOP Digital Products 🔥 · Tarih: 2026-09-18 · İzlenme: 8,230 · Süre: 5:12
+- Kanal: 🔥 TOP Digital Products 🔥 · Tarih: 2026-09-18 · İzlenme: 8,240 · Süre: 5:12
 - https://www.youtube.com/watch?v=J_fDLt9cLEg
 - Bulunduğu aramalar: Profound AI visibility
 
@@ -126,9 +228,9 @@ WhatsApp: …
 
 ## How to Dominate Search in 2026 Using Semrush AI Visibility
 
-- Kanal: Consumer Reviews · Tarih: 2026-09-17 · İzlenme: 7,448 · Süre: 10:04
+- Kanal: Consumer Reviews · Tarih: 2026-09-17 · İzlenme: 7,629 · Süre: 10:04
 - https://www.youtube.com/watch?v=D4GUz_vtCns
-- Bulunduğu aramalar: Semrush AI visibility toolkit
+- Bulunduğu aramalar: Semrush AI visibility toolkit, AI visibility tool review
 
 ```
 Learn how to dominate search using Semrush AI Visibility with practical strategies for improving rankings, increasing visibility, and reaching more customers.
@@ -172,47 +274,80 @@ A Practical AI Visibility Strategy
 The video recommends starting by recording your current visibility score, researching the highest-volume prompts in your category, checking which external sources AI relies on, and comparing your brand against competitors. Setting up Prompt Tracking can then monitor selected questions over time, although the data takes days to collect, while Semrush's strategy recommendations can help turn identified gaps into specific content p …
 ```
 
-## 7 Best GEO Tools in 2026: Generative Engine Optimization Tools Rated & Compared
+## OtterlyAI for AI Search Optimization
 
-- Kanal: MentionBird · Tarih: 2026-11-04 · İzlenme: 4,831 · Süre: 8:48
-- https://www.youtube.com/watch?v=10_VwMUBrRI
-- Bulunduğu aramalar: generative engine optimization tool
+- Kanal: OtterlyAI · Tarih: 2026-10-26 · İzlenme: 5,858 · Süre: 0:18
+- https://www.youtube.com/watch?v=OMoKPn5JCpA
+- Bulunduğu aramalar: Otterly AI
 
 ```
-The 7 best GEO (generative engine optimization) tools in 2026 are MentionBird (4.4/5), Peec AI (4.1), Goodie AI (4.1), Profound (4.0), AirOps (3.8), LLMrefs (3.6) and the Semrush AI Visibility Toolkit (3.6). Each one tracks whether ChatGPT, Gemini and other AI assistants mention your brand or a competitor, and this video shows which one fits your industry, team size and budget.
 
-GEO is about getting your brand into AI answers. We rated every tool on the same 6 criteria: broad AI platform coverage, core GEO features (prompt tracking, citation data, sentiment, competitor benchmarks), optimization support (what to create, what to fix, where to get cited), reporting and integrations, fair pricing for the value, and positive reviews. Each tool gets an overall score out of 5. (Disclosure: MentionBird is our own product, scored against the same criteria as every other tool.)
+```
 
-Quick picks by industry:
-• SaaS and B2B tech → MentionBird
-• Ecommerce and retail → Goodie AI
-• Publishers and content-heavy sites → AirOps
-• Finance and healthcare (SOC 2 and SSO on Enterprise) → Profound
+## AI Visibility Tracking (ZeroRank AI Demo 2026)
 
-By team size:
-• Solo founders and freelancers → LLMrefs
-• Small and growing marketing teams → Peec AI
-• Agencies managing many brands → MentionBird
-• Large in-house and enterprise teams → Profound
+- Kanal: 🔥 TOP Digital Products 🔥 · Tarih: 2026-12-01 · İzlenme: 4,337 · Süre: 0:42
+- https://www.youtube.com/watch?v=6IXydcAv4fQ
+- Bulunduğu aramalar: Scrunch AI visibility, AI visibility tool review
 
-By monthly budget (as of October 2026):
-• Under $100 → LLMrefs (Peec AI's entry plan also fits)
-• $100 to $300 → MentionBird Growth (Peec AI is a close alternative)
-• $300 and up → Goodie AI, or Profound for a custom enterprise contract
+```
+See how ZeroRank approaches AI visibility tracking in this 42-second look at a Scrunch AI alternative.
+Project Link: https://linktr.ee/zerorank
+_____________________________________________________________  
 
-🛠️ The 7 GEO tools in this video:
-MentionBird: daily prompt tracking on up to 8 AI platforms depending on plan (Starter: ChatGPT and Gemini; Growth adds Perplexity and Claude; Custom adds Google AI Overviews, Grok, Copilot and DeepSeek). For prompts where competitors are named and you aren't, the AI Ranking Advice agent suggests what to do next, ranked by effort and impact. Also citation breakdowns, the searches AI runs before answering, multiple brands, country targeting and MCP.
-Profound: Answer Engine Insights, Prompt Volumes, Agent Analytics and AI Marketer agents. Free trial, then custom Enterprise pricing; API and SSO on Enterprise.
-Peec AI: daily visibility, position, citation and sentiment tracking, an Actions queue of owned and earned media opportunities, AI shopping tracking and unlimited seats.
-Goodie AI: Brand Command flags inaccurate claims and narrative gaps, the Agentic Commerce Suite tracks products at SKU level in AI shopping answers, plus content and technical agents and MCP.
-LLMrefs: turns your keywords into conversational prompts and reports share of voice, citations and average position, with geo-targeting and a flat plan with unlimited users.
-Semrush AI Visibility Toolkit: AI share of voice against competitors, brand sentiment and topics, and AI visibility in My Reports next to your SEO data.
-AirOps: Grids workflows for research, content refreshes and publishing, Page360 for Search Console, engagement and conversion data in one v …
+🚀 YTRANKER AGENCY | Authority YouTube SEO
+
+We help businesses scale their Search Visibility and dominate their niche through data-driven SEO strategies.
+
+What we do:
+• Strategic Search Ranking Optimization
+• Multi-channel video distribution
+• YouTube and Google SEO authority
+• Scalable brand awareness campaigns
+• Long-term organic traffic growth
+
+Trusted by SaaS, Web3, Fintech, Agencies, E-com and B2B brands.
+
+👉 Ready to dominate YouTube search?
+👉 Build brand authority without ad spend?
+👉 Turn YouTube into a long-term SEO asset?
+🔗 Get Started: https://linktr.ee/ytranker
+
+📩 Business inquiries and collaborations welcome
+
+Telegram: https://bit.ly/YTR-Telegram
+WhatsApp: https://bit.ly/YTR-WhatsApp
+Email: collab@ytranker.net
+_____________________________________________________________  
+
+If you're evaluating AI visibility tracking tools for your marketing or SEO team, this Short introduces ZeroRank as an alternative to Scrunch AI. See how its Reddit suggestions surface relevant discussions and communities.
+
+The AI visibility tracking demo also shows a sample site audit with an AI readiness score of 41. The site in the example passed 7 of 17 checks.
+
+AI accuracy may vary. Always verify research data.
+
+00:00 Scrunch AI and ZeroRank
+00:12 Reddit discussion suggestions
+00:23 AI readiness score and site checks
+00:33 ZeroRank call to action
+
+━━━━━━━━━━━━━━━━━━
+
+Affiliate Disclaimer:  While we receive affiliate compensation for reviews/promotions on this page, we always offer honest opinions, relevant experiences, and genuine views of the product or service itself. Our goal is to help you make the best purchasing decisions, however, the views and opinions expressed are ours only. As always, you should do your due diligence to verify any claims, results, and statistics before making any purchase. Clicking links or purchasing products recommended on this page may generate income for this website from affiliate commissions and you should assume we are compensated for any purchases you make.
+
+This content is for informational purposes only and does not constitute professional, legal, or technical advice; all opinions are my own, and due to the rapidly evolving nature of AI, I cannot guarantee the ongoing accuracy or completeness of the information provided.
+
+🤝 For Collaborations & Business Inquiries:
+Telegram: https://bit.ly/YTR-Telegram
+WhatsApp: https://bit.ly/YTR-WhatsApp
+Email: collab@ytranker.net
+
+#AIVisibilityTracking #ZeroRankAI #ScrunchAI #AISearch #AISEO #Shorts
 ```
 
 ## Promptwatch Review: Best AI Visibility Tool? Pricing, Features & Alternative
 
-- Kanal: Jay's AI SEO Tips · Tarih: 2026-10-15 · İzlenme: 2,516 · Süre: 23:11
+- Kanal: Jay's AI SEO Tips · Tarih: 2026-10-15 · İzlenme: 2,538 · Süre: 23:11
 - https://www.youtube.com/watch?v=WAqHHGpjLTY
 - Bulunduğu aramalar: AI visibility tool review
 
@@ -276,120 +411,9 @@ Promptwatch offers AI visibility monitoring, prompt tracking, citation data, sen
 RadarKit takes a broader approach in the workflows explored in this video. These include localized AI search tracking, detailed citation research, query fanouts, local business visibility monitoring, shopping and ads tracking, AI agents, and Page Radar for monitoring published content performance …
 ```
 
-## AI Shopping Agents in 2026: Can ChatGPT Buy From Your Store?
-
-- Kanal: Alex Moreau | AI for Ads & SEO-GEO · Tarih: 2026-11-09 · İzlenme: 1,737 · Süre: 2:25
-- https://www.youtube.com/watch?v=ZYg6gcBABvo
-- Bulunduğu aramalar: ChatGPT shopping product recommendations
-
-```
-AI isn't buying for most shoppers yet, it's choosing for them. OpenAI pulled ChatGPT's in-chat Instant Checkout in March 2026 (about 30 Shopify stores were ever live on it, per Forrester), while traffic from AI assistants to US retail keeps climbing. This video maps who can actually complete a purchase today and what AI agents read in your store.
-
-Can ChatGPT buy from my store? ChatGPT finds products and sends the buyer to your own store's checkout. Google AI Mode and Gemini can check out inside the answer in the US, Canada and Australia; Copilot and Meta can buy through Shopify; Amazon and Perplexity have their own buy buttons.
-
-How much traffic comes from AI assistants? Adobe says AI-referred traffic to US retail sites is up more than 1,200% since October 2024 and converts about 60% better than other traffic. Gartner found only about one in ten shoppers would let AI make the purchase decision.
-
-What do AI shopping agents read? Your catalog, not your homepage design. Shopify drops products without a title, an image or a price above zero, and needs store policies filled in. For Google, it's Merchant Center and structured data that matches the page.
-
-Do small stores benefit? Shopify says 75% of its AI-attributed orders last quarter came from outside its top 100 categories.
-
-The video also covers: Shopify's Sales channels, Agentic settings, Adobe's AI readability score for product pages (66/100), and a live read-only Ryze check of one of our own sites (crawler rules, llms.txt, a $0 price in structured data, AI referrals from GA4).
-
-Try Ryze AI: https://www.get-ryze.ai/pricing
-
-Sources
-Shopify agentic storefronts: https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/setup
-ChatGPT checkout on Shopify: https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt
-OpenAI revamps shopping in ChatGPT (CNBC): https://www.cnbc.com/2026/03/24/openai-revamps-shopping-experience-in-chatgpt-after-instant-checkout.html
-Shopify Catalog requirements: https://help.shopify.com/en/manual/shopify-catalog/requirements
-
-Read more
-Agentic Commerce Protocol explained: https://www.get-ryze.ai/blog/agentic-commerce-protocol-acp-explained-for-shopify-merchants
-Make Shopify products visible to AI shopping assistants: https://www.get-ryze.ai/blog/how-to-make-shopify-products-visible-to-ai-shopping-assistants
-
-Chapters
-0:00 ChatGPT Instant Checkout was pulled
-0:15 AI is choosing, not buying
-0:19 AI traffic to retail in 2026
-0:35 Who can complete a purchase today
-0:53 Shopify agentic storefronts
-1:06 What AI shopping agents read
-1:22 How readable product pages are
-1:29 Why niche stores win
-1:42 Live: can AI read our site?
-2:12 Fix it while it's cheap
-
-The robot isn't buying yet. It's choosing, and it can only choose what it can read.
-
-#agenticcommerce #shopify #chatgpt #ecommerce #ryzeai
-
-Keywords: ai shopping agents, agentic commerce 2026, chatgpt shopping, chatgpt instant checkout, shopify agentic storefronts, ai checkout
-```
-
-## AI Visibility Tracking (ZeroRank AI Demo 2026)
-
-- Kanal: 🔥 TOP Digital Products 🔥 · Tarih: 2026-12-01 · İzlenme: 1,667 · Süre: 0:42
-- https://www.youtube.com/watch?v=6IXydcAv4fQ
-- Bulunduğu aramalar: Scrunch AI visibility
-
-```
-See how ZeroRank approaches AI visibility tracking in this 42-second look at a Scrunch AI alternative.
-Project Link: https://linktr.ee/zerorank
-_____________________________________________________________  
-
-🚀 YTRANKER AGENCY | Authority YouTube SEO
-
-We help businesses scale their Search Visibility and dominate their niche through data-driven SEO strategies.
-
-What we do:
-• Strategic Search Ranking Optimization
-• Multi-channel video distribution
-• YouTube and Google SEO authority
-• Scalable brand awareness campaigns
-• Long-term organic traffic growth
-
-Trusted by SaaS, Web3, Fintech, Agencies, E-com and B2B brands.
-
-👉 Ready to dominate YouTube search?
-👉 Build brand authority without ad spend?
-👉 Turn YouTube into a long-term SEO asset?
-🔗 Get Started: https://linktr.ee/ytranker
-
-📩 Business inquiries and collaborations welcome
-
-Telegram: https://bit.ly/YTR-Telegram
-WhatsApp: https://bit.ly/YTR-WhatsApp
-Email: collab@ytranker.net
-_____________________________________________________________  
-
-If you're evaluating AI visibility tracking tools for your marketing or SEO team, this Short introduces ZeroRank as an alternative to Scrunch AI. See how its Reddit suggestions surface relevant discussions and communities.
-
-The AI visibility tracking demo also shows a sample site audit with an AI readiness score of 41. The site in the example passed 7 of 17 checks.
-
-AI accuracy may vary. Always verify research data.
-
-00:00 Scrunch AI and ZeroRank
-00:12 Reddit discussion suggestions
-00:23 AI readiness score and site checks
-00:33 ZeroRank call to action
-
-━━━━━━━━━━━━━━━━━━
-
-Affiliate Disclaimer:  While we receive affiliate compensation for reviews/promotions on this page, we always offer honest opinions, relevant experiences, and genuine views of the product or service itself. Our goal is to help you make the best purchasing decisions, however, the views and opinions expressed are ours only. As always, you should do your due diligence to verify any claims, results, and statistics before making any purchase. Clicking links or purchasing products recommended on this page may generate income for this website from affiliate commissions and you should assume we are compensated for any purchases you make.
-
-This content is for informational purposes only and does not constitute professional, legal, or technical advice; all opinions are my own, and due to the rapidly evolving nature of AI, I cannot guarantee the ongoing accuracy or completeness of the information provided.
-
-🤝 For Collaborations & Business Inquiries:
-Telegram: https://bit.ly/YTR-Telegram
-WhatsApp: https://bit.ly/YTR-WhatsApp
-Email: collab@ytranker.net
-
-#AIVisibilityTracking #ZeroRankAI #ScrunchAI #AISearch #AISEO #Shorts
-```
-
 ## How to Set Up AI Search Monitoring in Peec AI: Projects, Prompts, Models | Quickstart
 
-- Kanal: Peec AI · Tarih: 2026-08-28 · İzlenme: 1,417 · Süre: 1:59
+- Kanal: Peec AI · Tarih: 2026-08-28 · İzlenme: 1,531 · Süre: 1:59
 - https://www.youtube.com/watch?v=eGrMsMOb-RQ
 - Bulunduğu aramalar: Peec AI
 
@@ -433,7 +457,7 @@ Peec AI helps marketing teams improve brand performance in AI search. More than 
 
 ## 7 Best AI Visibility Tools in 2026 (Which Should You Choose?)
 
-- Kanal: Semrush · Tarih: 2026-08-18 · İzlenme: 1,416 · Süre: 5:35
+- Kanal: Semrush · Tarih: 2026-08-18 · İzlenme: 1,464 · Süre: 5:35
 - https://www.youtube.com/watch?v=avg4QT5R65c
 - Bulunduğu aramalar: Profound AI visibility, Semrush AI visibility toolkit, AI visibility tool review
 
@@ -467,9 +491,88 @@ We compared seven AI visibility tools and sorted them by who they're built for: 
 ➖ https://social.semrush.com/4uKMtyJ
 ```
 
+## How to Rank on Google AI & ChatGPT: 2026 Semrush Guide
+
+- Kanal: David Alex · Tarih: 2026-09-25 · İzlenme: 1,336 · Süre: 8:28
+- https://www.youtube.com/watch?v=882Si4IoQ7g
+- Bulunduğu aramalar: Semrush AI visibility toolkit
+
+```
+This video is sponsored by Semrush | 🔍 GET SEMRUSH: 17% off annual plans + free 14-day trial: https://go.davidalex.com/semrush-deal
+
+I think AI search is the fastest moving category I've ever covered on this channel, because the rules are still being written. Imagine nearly every time someone asks ChatGPT or Google AI about your industry, your brand is the one that comes up. I broke down everything I've tested into a five-part blueprint for getting recommended by ChatGPT, Gemini, Perplexity, and Google's AI results, and every step runs on tools inside Semrush.
+
+We start with your baseline using the AI Visibility Toolkit (visibility score, share of voice, source visibility), then make sure all eight major AI crawlers can actually read your site. From there it's building content AI wants to cite with Prompt Research, earning authority through backlinks and unlinked mentions on places like Reddit and Quora, and setting up daily prompt tracking so this turns into a system. One stat that changed how I think about this: less than half of the pages ranking in Google's top 10 ever get cited in AI answers.
+
+This video is sponsored by Semrush | 🔍 GET SEMRUSH: 17% off annual plans + free 14-day trial: https://go.davidalex.com/semrush-deal
+
+⏱️ TIMESTAMPS:
+0:00 - Get Recommended by AI
+0:50 - Semrush Offer
+1:15 - What is Semrush
+1:55 - Pillar 1: Baseline
+3:10 - Pillar 2: AI Crawlers
+4:40 - Pillar 3: Citable Content
+6:20 - Pillar 4: Authority
+7:20 - Pillar 5: Tracking
+7:55 - Get Started
+
+This video is sponsored by Semrush.
+
+Affiliate Disclosure: Some links in this description may be affiliate links
+```
+
+## Never trust ChatGPT's product picks blindly
+
+- Kanal: PodcastGold · Tarih: 2026-11-26 · İzlenme: 1,334 · Süre: 0:28
+- https://www.youtube.com/watch?v=CBgNnLu-ozA
+- Bulunduğu aramalar: ChatGPT shopping product recommendations
+
+```
+Why he always tells ChatGPT: no drop shippers 🚫📦 Do you trust AI product picks?
+
+Full Episode on First Press by Press on Ventures YT @firstpress-povc
+#chatgpt #ai #shopping #podcast #podcastclips #shorts
+```
+
+## Profound AI Review 2026: Pricing, Alternatives & Is It Worth $399/mo?
+
+- Kanal: Dan - Ship It · Tarih: 2026-09-12 · İzlenme: 1,188 · Süre: 6:03
+- https://www.youtube.com/watch?v=EF1LQoBLhi0
+- Bulunduğu aramalar: Profound AI visibility
+
+```
+🔍 Profound AI review 2026 - real pricing, engine limits and the best Profound alternative. 
+
+📚 SUMMARY
+This is my honest Profound review (tryprofound com). Profound is the best-funded AI visibility platform out there - it tracks how your brand shows up in ChatGPT, Perplexity, Google AI Overviews and more - so I tested it to see what you actually get for the money.
+
+I go through the Profound pricing plans and the catch nobody mentions: the $99 Starter tracks ChatGPT only, with 50 prompts and no exports, and self-serve billing is annual. Multi-engine tracking really starts at $399/month. I look at the dashboards, the Agents, the citation and prompt data, and where it falls short. Then I compare Profound alternatives so you can decide what fits your brand.
+
+At the end I show how I handle the same AI visibility workflow with RankSpot - prompt tracking, competitors, citations, keywords and Google Search Console data in one place.
+
+If you're trying to pick an AI visibility or GEO tool in 2026 - this should save you a year-long commitment.
+
+⌛ TIMESTAMPS
+[0:00] - What is Profound?
+[0:10] - Profound pricing plans.
+[0:35] - Dashboards, Agents & citation data
+[2:12] - Profound agents
+[2:34] - Profound alternative - RankSpot
+
+🔗 RESOURCES
+→ RankSpot - https://www.rankspot.ai
+
+📣 FOLLOW ME
+Instagram → /danshipit
+X(Twitter) → https://x.com/danshipit
+
+#Profound #ProfoundAI #ProfoundReview #ProfoundPricing #ProfoundAlternatives #TryProfound #AIVisibility #AIVisibilityTools #AEOTools #GEOTools #GenerativeEngineOptimization #AISEO
+```
+
 ## Profound vs AthenaHQ vs RadarKit for Agencies: 3 Differences That Matter
 
-- Kanal: GEO Mastery with Adam · Tarih: 2026-11-30 · İzlenme: 1,167 · Süre: 2:36
+- Kanal: GEO Mastery with Adam · Tarih: 2026-11-30 · İzlenme: 1,185 · Süre: 2:36
 - https://www.youtube.com/watch?v=z0Eenhqr7Qc
 - Bulunduğu aramalar: AthenaHQ AI search
 
@@ -496,48 +599,9 @@ Profound gives each client workspace 400 metered AI Marketer credits for staging
 🏆 THE V …
 ```
 
-## Best tool to fix brand mentions in AI citations 2026 (ChatGPT, Google AI Overview, Gemini)
-
-- Kanal: CrowdReply | Rank in AI Answers · Tarih: 2026-09-23 · İzlenme: 1,125 · Süre: 1:44
-- https://www.youtube.com/watch?v=dayriFJJoEU
-- Bulunduğu aramalar: track brand mentions ChatGPT
-
-```
-Why doesn't ChatGPT recommend your brand? Usually because your brand is missing from the pages ChatGPT cites. In this video I ask ChatGPT "What's the best email marketing tool?", open the sources behind the shortlist it gives, and show how CrowdReply's Citation Outreach gets brands mentioned on those exact pages.
-
-Book a Citation Outreach call: https://calendly.com/d/d3hw-zsm-rm4/crowdreply-citation-outreach-demo
-See which pages AI cites for your prompts (7-day free trial): https://crowdreply.io?fpr=guylian
-
-Chapters
-0:00 Why your brand is missing from ChatGPT's shortlist
-0:14 Where ChatGPT's answers come from: citations
-0:32 How citation outreach works: tracking cited pages daily
-0:50 Publisher outreach and measuring results
-1:11 Pricing: campaigns from $2,000 a month
-1:33 Book a call
-
-What is citation outreach?
-Citation outreach is the process of getting your brand mentioned on the web pages that AI models like ChatGPT, Perplexity, Gemini and Claude already cite when they answer your buyers' questions. When an AI model uses a page as a source for its answer, that page is called a citation. If your brand is not on the cited pages, the AI has less information about you to work with and is less likely to put you on its shortlist.
-
-Why doesn't ChatGPT recommend my brand?
-ChatGPT builds recommendations from the pages it reads and cites. A buyer who asks "What's the best email marketing tool?" gets a shortlist drawn from comparison pages and listicles. If your brand is not mentioned on those sources, you are left out of the conversation before the buyer has even seen your website. Answers can change, but the cited sources show you where to start.
-
-How CrowdReply Citation Outreach works
-1. Track: CrowdReply runs your buyer questions across AI models every day and records every page that appears as a source.
-2. Outreach: the CrowdReply outreach team contacts the publishers of relevant cited pages. Where there is a fit, they secure a brand mention with a link and a clear description of what you do.
-3. Measure: the same questions keep running, so you can see which pages are cited and how often your brand appears in AI answers. Pages, timing and results vary by category, so the work is measured rather than a specific answer being promised.
-
-How much does citation outreach cost?
-CrowdReply Citation Outreach campaigns start at $2,000 per month and run month to month. The monthly budget funds the brand mentions, because publishers do not add brands for free. CrowdReply charges a small management fee for tracking the right sources, running the outreach and managing the campaign. If you are not ready to invest at least $2,000 a month, citation outreach is not the right fit yet.
-
-Who this is for: SaaS founders, B2B marketers and brands in competitive categories who want to show up when buyers ask ChatGPT for a recommendation.
-
-#AISEO #AEO #GEO #ChatGPT #CitationOutreach
-```
-
 ## How to Ask Questions About Your AI Visibility Data | Peec AI Agent Quickstart
 
-- Kanal: Peec AI · Tarih: 2026-08-31 · İzlenme: 1,111 · Süre: 5:07
+- Kanal: Peec AI · Tarih: 2026-08-31 · İzlenme: 1,157 · Süre: 5:07
 - https://www.youtube.com/watch?v=WlgntxGA1gI
 - Bulunduğu aramalar: Peec AI
 
@@ -580,46 +644,25 @@ Try the Agent in Peec AI: https://peec.ai/
 0 …
 ```
 
-## Profound AI Review 2026: Pricing, Alternatives & Is It Worth $399/mo?
+## Asks ChatGPT Before Buying Anything. #threadguy #chatgpt #viralshorts
 
-- Kanal: Dan - Ship It · Tarih: 2026-09-12 · İzlenme: 1,081 · Süre: 6:03
-- https://www.youtube.com/watch?v=EF1LQoBLhi0
-- Bulunduğu aramalar: Profound AI visibility
+- Kanal: TRADE VAULT📈 · Tarih: 2026-12-03 · İzlenme: 1,138 · Süre: 0:22
+- https://www.youtube.com/watch?v=9KY0EoFRrdo
+- Bulunduğu aramalar: ChatGPT shopping product recommendations
 
 ```
-🔍 Profound AI review 2026 - real pricing, engine limits and the best Profound alternative. 
+He explains how he uses ChatGPT to research products before buying them, even something as simple as shampoo. Instead of searching Reddit for recommendations, he now asks AI.
 
-📚 SUMMARY
-This is my honest Profound review (tryprofound com). Profound is the best-funded AI visibility platform out there - it tracks how your brand shows up in ChatGPT, Perplexity, Google AI Overviews and more - so I tested it to see what you actually get for the money.
+ChatGPT, OpenAI, ChatGPT shopping, AI product recommendations, ChatGPT review. 
 
-I go through the Profound pricing plans and the catch nobody mentions: the $99 Starter tracks ChatGPT only, with 50 prompts and no exports, and self-serve billing is annual. Multi-engine tracking really starts at $399/month. I look at the dashboards, the Agents, the citation and prompt data, and where it falls short. Then I compare Profound alternatives so you can decide what fits your brand.
-
-At the end I show how I handle the same AI visibility workflow with RankSpot - prompt tracking, competitors, citations, keywords and Google Search Console data in one place.
-
-If you're trying to pick an AI visibility or GEO tool in 2026 - this should save you a year-long commitment.
-
-⌛ TIMESTAMPS
-[0:00] - What is Profound?
-[0:10] - Profound pricing plans.
-[0:35] - Dashboards, Agents & citation data
-[2:12] - Profound agents
-[2:34] - Profound alternative - RankSpot
-
-🔗 RESOURCES
-→ RankSpot - https://www.rankspot.ai
-
-📣 FOLLOW ME
-Instagram → /danshipit
-X(Twitter) → https://x.com/danshipit
-
-#Profound #ProfoundAI #ProfoundReview #ProfoundPricing #ProfoundAlternatives #TryProfound #AIVisibility #AIVisibilityTools #AEOTools #GEOTools #GenerativeEngineOptimization #AISEO
+#chatgpt #openai  #technology #reddit #shorts
 ```
 
 ## The Best AI Visibility Tools for 2026: A Brutal Comparison
 
-- Kanal: CrowdReply | Rank in AI Answers · Tarih: 2026-09-18 · İzlenme: 1,045 · Süre: 5:12
+- Kanal: CrowdReply | Rank in AI Answers · Tarih: 2026-09-18 · İzlenme: 1,072 · Süre: 5:12
 - https://www.youtube.com/watch?v=eXezEK3iil8
-- Bulunduğu aramalar: Profound AI visibility, Scrunch AI visibility, AI visibility tool review
+- Bulunduğu aramalar: Profound AI visibility, AI visibility tool review
 
 ```
 Five AI visibility tools tested on the same brand. Four of them tell you where ChatGPT, Gemini and Perplexity ignore your brand. Only one tells you what to do about it. This is the full comparison with pricing, what each tool is good at, and who each one is actually for.
@@ -667,7 +710,7 @@ Built for agencies running many brands at once. Large plans, prompt-level tracki
 
 ## Introducing Profound Ads, now in beta.
 
-- Kanal: Profound · Tarih: 2026-11-05 · İzlenme: 945 · Süre: 1:38
+- Kanal: Profound · Tarih: 2026-11-05 · İzlenme: 1,038 · Süre: 1:38
 - https://www.youtube.com/watch?v=Ztbo725WI7U
 - Bulunduğu aramalar: Profound AI visibility
 
@@ -685,9 +728,22 @@ With Profound Ads, you can:
 Register your interest → https://www.tryprofound.com/ads-early-access
 ```
 
+## The Complete GEO (Generative Engine Optimisation) Guide for E-Commerce in 2026 (Get Ranked #1 by AI)
+
+- Kanal: James Demetriades ECom · Tarih: 2026-09-26 · İzlenme: 919 · Süre: 31:22
+- https://www.youtube.com/watch?v=LjrkAz2MKPA
+- Bulunduğu aramalar: generative engine optimization tool
+
+```
+Apply For My Private E-Commerce Mentorship: https://www.bit.ly/WorkWithJamesD
+Apply for a FREE GEO Audit: https://www.parable-pr.com/
+
+Connect With Me On Instagram: https://www.instagram.com/jamesdemetriades/
+```
+
 ## How to Set Up AI Visibility Monitoring in Peec AI: Brand Profile | Quickstart
 
-- Kanal: Peec AI · Tarih: 2026-08-28 · İzlenme: 796 · Süre: 3:04
+- Kanal: Peec AI · Tarih: 2026-08-28 · İzlenme: 854 · Süre: 3:04
 - https://www.youtube.com/watch?v=b64VbDrEt5M
 - Bulunduğu aramalar: Peec AI
 
@@ -728,9 +784,20 @@ Learn more about Peec AI: https://peec.ai/
 - What happens after I update my brand profile? Saved changes refresh your topic and prompt …
 ```
 
+## Get Your Products Into ChatGPT Shopping
+
+- Kanal: Theo | AI Search Visibility · Tarih: 2026-11-25 · İzlenme: 834 · Süre: 0:34
+- https://www.youtube.com/watch?v=FcxoPBveKA8
+- Bulunduğu aramalar: ChatGPT shopping product recommendations
+
+```
+Write product titles the way shoppers ask for them, and keep your prices current.
+📤 Send this to whoever manages your product listings. #Shorts #ChatGPT #Ecommerce
+```
+
 ## How to Turn AI Search Data Into Action | Peec AI Agent and Actions Webinar
 
-- Kanal: Peec AI · Tarih: 2026-11-04 · İzlenme: 789 · Süre: 59:16
+- Kanal: Peec AI · Tarih: 2026-11-04 · İzlenme: 825 · Süre: 59:16
 - https://www.youtube.com/watch?v=h-MGdZJbBH8
 - Bulunduğu aramalar: Peec AI
 
@@ -780,7 +847,7 @@ See how Actions and the Peec Agent work in Peec AI: https://peec.ai/product/acti
 
 ## How to Monitor AI Visibility Across AI Models in Peec AI | Quickstart
 
-- Kanal: Peec AI · Tarih: 2026-08-28 · İzlenme: 767 · Süre: 3:08
+- Kanal: Peec AI · Tarih: 2026-08-28 · İzlenme: 801 · Süre: 3:08
 - https://www.youtube.com/watch?v=nkpMJwm-gT8
 - Bulunduğu aramalar: Peec AI
 
@@ -819,6 +886,18 @@ Try Brand Insights in Peec AI: https://peec.ai/
 0:00 …
 ```
 
+## CHATGPT SHOPPING Has One Major Blind Spot  @firstpress-povc
+
+- Kanal: Voice of America Podcast · Tarih: 2026-11-22 · İzlenme: 740 · Süre: 0:25
+- https://www.youtube.com/watch?v=K75CBJFwuzU
+- Bulunduğu aramalar: ChatGPT shopping product recommendations
+
+```
+​General AI models can crawl the web for product links, but they still struggle to evaluate shipping policies, return windows, and loyalty perks. Scout CEO Ethan Arpi shares the exact prompt he adds whenever he uses ChatGPT to shop online.
+​Full Episode on First Press by Press on Ventures YT @firstpress-povc 
+​#Ecommerce #ChatGPT #ArtificialIntelligence #OnlineShopping
+```
+
 ## Ahrefs Brand Radar vs RadarKit for Local AI Visibility: 3 Key Differences
 
 - Kanal: GEO Mastery with Adam · Tarih: 2026-10-16 · İzlenme: 728 · Süre: 3:17
@@ -848,70 +927,77 @@ For local business owners and agencies, RadarKit easily takes the crown. While A
 1:18 - Differ …
 ```
 
-## Best AI Visibility Tool for Local Business in 2026 | Local AI Search Explained
+## SE Ranking AI Visibility Tracker Review 2026
 
-- Kanal: Jenny AI Search and AEO  · Tarih: 2026-09-04 · İzlenme: 632 · Süre: 4:41
-- https://www.youtube.com/watch?v=I7jNEOvklCM
+- Kanal: Jenny AI Search and AEO  · Tarih: 2026-09-19 · İzlenme: 609 · Süre: 3:57
+- https://www.youtube.com/watch?v=n7WZ6Z83Osc
 - Bulunduğu aramalar: AI visibility tool review
 
 ```
-Struggling to get your local business recommended by ChatGPT, Google AI Overviews, or other AI search tools? In this 4-minute and 40-second video, I’ll share the best AI visibility tool for local business and 4 other must-have tools and strategies to help you increase your visibility in AI search results in 2026.
+SE Ranking AI Visibility Tracker Review 2026: Is SE Ranking worth using for AI search visibility? In this video, I take a detailed look at SE Ranking's AI visibility tracking features, pricing, pros, cons, and best alternative, RadarKit.
 
-AI search is changing how people discover local businesses. If your business isn’t showing up when people ask AI for recommendations in your city or “near me,” you could be missing out on potential customers.
+AI search is changing how people discover brands, products, businesses, and content. Google AI Overviews, Google AI Mode, ChatGPT, Gemini, Perplexity, and other AI platforms are becoming important parts of the search journey. That means traditional keyword rankings are no longer the only metric SEO teams need to monitor.
 
-I’ll walk you through 5 powerful tools and strategies that every local business should be using right now to improve AI visibility, build trust, and win more local customers.
+In this SE Ranking AI Visibility Tracker Review, I explain how SE Ranking approaches AI search tracking and where it fits into a modern SEO and AEO workflow.
 
-📌 In This Video (4:40)
+⏱️ Timestamps
 
 00:00 Introduction
-00:29 1. RadarKit – Best AI Visibility Tool for Local Businesses
-01:37 2. Google Business Profile
-02:24 3. Apple Business
-02:58 4. Bing Places
-03:31 5. Schema.org Markup
-04:12 Final Verdict
+00:25 What Is SE Ranking AI Visibility Tracker?
+01:05 SE Ranking AI Visibility Features
+02:05 SE Ranking Pricing
+03:10 SE Ranking Pros and Cons
+04:00 RadarKit Alternative
+04:45 RadarKit Features and Pricing
+05:25 Final Verdict
 
-🎯 What You’ll Learn
+🔍 SE Ranking AI Visibility Tracker Features
 
-✅ The best AI visibility tool for local business
-✅ How to track AI recommendations and mentions
-✅ How to optimize your business listings for AI search
-✅ Why consistency across platforms matters
-✅ How schema markup helps AI understand your business
-✅ My final verdict and recommended next steps
+SE Ranking combines traditional SEO tools with AI search visibility features. Its platform includes:
 
-✨ Why AI Visibility Matters for Local Businesses
+AI Overviews tracking
+Google AI Mode tracking
+Traditional keyword rank tracking
+Local and mobile rank tracking
+Keyword research
+Competitor analysis
+Website audits
+Backlink monitoring
+Content tools
+Agency reporting
+White-label reporting
 
-People are increasingly using AI tools for local recommendations. Being visible in AI responses can help drive more calls, website visits, foot traffic, and sales. This video will help you understand how to improve your local AI search visibility and stay ahead of competitors.
+The AI Search functionality is available through an add-on, allowing SEO teams to monitor AI search visibility alongside their existing SEO workflows.
 
-🛠️ Tools & Strategies Covered
+💰 SE Ranking Pricing
 
-1️⃣ RadarKit (Local Radar)
-2️⃣ Google Business Profile
-3️⃣ Apple Business
-4️⃣ Bing Places
-5️⃣ Schema.org Markup
+The Core plan is listed at $129/month, or $103.20/month with annual billing.
 
-👉 My Top Pick
+Core includes 10 projects, 2,000 daily keyword checks, and 100 daily AI prompts.
 
-RadarKit is my #1 recommendation for tracking and improving local AI visibility. It helps you monitor prompts, track competitors, analyze citations, and measure visibility across multiple AI platforms and locations.
+The Growth plan is $279/month, or $223.20/month with annual billing, with 30 projects and 250 daily AI prompts.
 
-💡 Bonus Tips
+The important detail is that AI Search is an additional add-on, priced at $89/month, or $71.20/month with annual billing.
 
-• Track high-intent local prompts regularly
-• Keep your business information consistent everywhere
-• Build trust with genuine reviews, useful content, and citations
-• Make sure search engines and AI crawlers can access your website
+That means the effective Core price with the annual AI Search add-on is $174.40/month.
 
-💬 Let’s Connect
+⚖️ SE Ranking Pros and Cons
 
-Have questions or want me to cover a specific AI search or local SEO topic? Drop a comment below!
+SE Ranking's biggest advantage is that it combines traditional SEO and AI visibility tracking in one platform.
 
-❤️ If you found this video helpful, don’t forget to LIKE, SUBSCRIBE, and hit the 🔔 bell icon for more AEO, GEO, AI search, and local SEO tips!
+It can be particularly useful for agencies and SEO teams that already need keyword tracking, website audits, competitor research, local SEO, and reporting.
 
-Keywords: ai visibility tool for local business, AI visibility tools for local businesses, local AI visibility, AI search visibility for local businesses, local SEO, AEO, GEO, ChatGPT local business visibility, Google AI Overviews, AI search tool 2026, best local SEO tools, RadarKit local radar
+The main consideration is the additional AI Search cost. If your primary goal is dedicated AI visibility tracking, a specialized platform may offer a more focused workflow.
 
-Hashtags: #AIVisibility #LocalSEO #AEO #GEO #AISearch #LocalBusiness #AISEO #ChatGPT #GoogleAI #RadarKit #LocalMarketing #SEO2026
+🚀 RadarKit: SE Ranking Alternative
+
+I also compare SE Ranking with RadarKit, an AI-first visibility platform.
+
+RadarKit tracks ChatGPT, Google AI Overviews, Google AI Mode, Gemini, Perplexity, and Copilot. It also provides citation analysis, competitor visibility, AI Share of Voice, and local AI recommendation tracking.
+
+Its Local Radar feature can track city, neighborhood, and “near me” AI recommendations, helping businesses understand when AI platforms recommend them or their competitors.
+
+Radar …
 ```
 
 ## Ahrefs Brand Radar Review 4 Core Features & RadarKit Alternative 🏆🤖
@@ -961,90 +1047,11 @@ For collaborations and enquiries email me on geowithadam@mailo.com
 2:05 - Fea …
 ```
 
-## Otterly AI Review (2026): The Ultimate AEO Intelligence Platform?
-
-- Kanal: GEO Mastery with Adam · Tarih: 2026-08-11 · İzlenme: 558 · Süre: 3:42
-- https://www.youtube.com/watch?v=YRgNRz7alug
-- Bulunduğu aramalar: Otterly AI
-
-```
-Welcome back, everyone! I am Adam, your GEO and SEO expert, and today we are diving into the new era of search. We are taking a close look at Otterly AI, a specialized Content Intelligence Platform built from the ground up for Answer Engine Optimization (AEO). If you need total clarity on whether ChatGPT, Perplexity, and Google AI Overviews are actually recommending your products or leaving you out of the conversation completely, this is a platform you need to see.
-
-In this 3-minute and 41-second breakdown, I explain exactly how Otterly AI works by exploring its core features, reviewing the pricing plans, and comparing it to a powerful tactical alternative called RadarKit, so you can decide which tool fits your 2026 marketing workflow.
-
-🔍 Otterly AI: Core Features Breakdown
-Feature 1: AI Prompt Research
-In the world of AI search, traditional keyword research fails because buyers are asking complex, conversational questions. Otterly AI solves this by uncovering the exact, high-intent prompts and questions users are actually typing into Large Language Models (LLMs). This allows you to discover true buyer intent and map out a highly targeted content strategy before you even start writing.
-
-Feature 2: AI Search Analytics
-This feature serves as the core tracking engine for your brand's presence across major platforms like ChatGPT, Google AI Overviews, and Copilot. AI Search Analytics delivers a comprehensive, real-time view of your share of voice, average ranking positions, and direct competitor comparisons, ensuring you always know exactly where you stand in the generative search landscape.
-
-Feature 3: Brand Sentiment Analysis
-Getting mentioned by an AI is only half the battle; knowing how you are being mentioned is critical. Otterly AI analyzes the exact tone of the AI’s responses, revealing whether LLMs are recommending your brand with enthusiasm, flagging negative caveats, or dismissing your products completely. This gives you the insights needed to actively control and correct your brand narrative.
-
-Feature 4: Domain Citation Tracking
-To help you build authority, Otterly AI monitors the exact third-party websites and source URLs that AI engines cite to build their answers. By making it effortless to see which authority domains LLMs already trust in your specific niche, this feature provides a clear roadmap of exactly who you need to target for your digital PR and outreach campaigns.
-
-Feature 5: Content Audit
-If your pages are not being cited, this feature helps you figure out why. The Content Audit evaluates your existing web pages to diagnose why AI models might be ignoring them, checking critical elements like structured data, overall content depth, and crawlability. It then provides actionable fixes to help you convert those invisible pages into highly trusted, frequently cited AI sources.
-
-💰 Otterly AI Pricing Plans
-Otterly AI offers a free trial to let you test the waters before committing to a paid tier.
-
-Lite Plan: Starts at $29 a month, d …
-```
-
-## New in Peec AI: Brand Perception – See How LLMs Portray Your Brand
-
-- Kanal: Peec AI · Tarih: 2026-09-14 · İzlenme: 521 · Süre: 2:13
-- https://www.youtube.com/watch?v=3oFuJb9cDUU
-- Bulunduğu aramalar: Peec AI
-
-```
-Peec AI brand perception shows how LLMs portray your brand: which attributes they associate with it, which negative objections they raise, and which claims contradict your facts. This walkthrough covers its three views, market view, objections, and fact-checking, in a demo project for Nike.
-
-Try brand perception in Peec AI: https://peec.ai/product/brand-perception
-
-Visibility tells you whether your brand shows up in AI search. Brand perception adds how an LLM describes your brand once it does, from attributes and competitor comparison to negative objections and fact-checked claims.
-
-*Key takeaways:*
-- The Market view shows which attributes LLMs associate with your brand and how you compare against competitors on each attribute.
-- The presenter stresses setting the correct industry you want to be compared for. In the Nike demo project it is the sportswear industry.
-- You can drill into any attribute to see the sources that drive that perception.
-- The Objections view shows the negative attributes an LLM links to your brand, and whether their sources also appear for other prompts you track.
-- Fact-checking needs two inputs: the facts to check against and the prompts to fact-check. The presenter says brand perception data is coming to Actions next.
-
-*What you'll learn:*
-- Market view: set the industry and read the attributes LLMs associate with your brand
-- Sources: find what drives an attribute and a negative objection
-- Fact-checking: define facts, choose prompts and trace a wrong claim to its sources
-
-*Peec AI features covered:*
-- Brand perception Market view: attributes LLMs associate with a brand, compared against competitors
-- Objections: negative attributes an LLM associates with a brand, with their sources
-- Fact-checking: LLM claims that contradict your facts, with the sources behind each claim
-- Actions: named as the next place for brand perception data
-
-*Questions this video answers:*
-- How can I see whether LLMs describe my brand positively? Brand perception shows the attributes LLMs associate with your brand, and the Objections view lists the negative ones.
-- Why does the industry setting matter? Competitors are compared within the industry you choose, so pick the one you want to be measured in, such as sportswear for the Nike demo.
-- What are objections in brand perception? They are the negative attributes an LLM associates with your brand and the reasons it might advise a user not to buy.
-- How does fact-checking work? You define facts and choose prompts. Peec AI then surfaces claims in those answers that contradict your facts.
-- How do I fix a contradicting claim? Fact-checking shows the exact sources behind it, such as your website, editorial content or competitor claims.
-
-*Chapters:*
-0:00 What is brand perception in Peec AI?
-0:09 Why set the right industry in the Market view?
-0:23 Which attributes do LLMs associate with your brand?
-0:36 Which sources drive how LLMs describe your brand?
-0:47 What negative objections do LLMs raise ab …
-```
-
 ## Semrush AI Visibility Toolkit Explained: Track Your Brand in ChatGPT and Google AI in 2026
 
-- Kanal: George Vlasyev · Tarih: 2026-10-08 · İzlenme: 520 · Süre: 17:57
+- Kanal: George Vlasyev · Tarih: 2026-10-08 · İzlenme: 565 · Süre: 17:57
 - https://www.youtube.com/watch?v=zGKFCp0ZBUo
-- Bulunduğu aramalar: Semrush AI visibility toolkit
+- Bulunduğu aramalar: Semrush AI visibility toolkit, AI visibility tool review
 
 ```
 Tired of double replies and lost emails? This Missive review 2026 shows shared inbox teamwork with assignments and AI for calm teams
@@ -1081,9 +1088,42 @@ LEGAL DISCLAIMER: Some of the links in this description are affiliate links. If 
 #AIVisibility #Semrush #AEO #AISearchVisibility #AnswerEngineOptimization #ChatGPT #GoogleAI
 ```
 
+## Otterly AI Review (2026): The Ultimate AEO Intelligence Platform?
+
+- Kanal: GEO Mastery with Adam · Tarih: 2026-08-11 · İzlenme: 562 · Süre: 3:42
+- https://www.youtube.com/watch?v=YRgNRz7alug
+- Bulunduğu aramalar: Otterly AI
+
+```
+Welcome back, everyone! I am Adam, your GEO and SEO expert, and today we are diving into the new era of search. We are taking a close look at Otterly AI, a specialized Content Intelligence Platform built from the ground up for Answer Engine Optimization (AEO). If you need total clarity on whether ChatGPT, Perplexity, and Google AI Overviews are actually recommending your products or leaving you out of the conversation completely, this is a platform you need to see.
+
+In this 3-minute and 41-second breakdown, I explain exactly how Otterly AI works by exploring its core features, reviewing the pricing plans, and comparing it to a powerful tactical alternative called RadarKit, so you can decide which tool fits your 2026 marketing workflow.
+
+🔍 Otterly AI: Core Features Breakdown
+Feature 1: AI Prompt Research
+In the world of AI search, traditional keyword research fails because buyers are asking complex, conversational questions. Otterly AI solves this by uncovering the exact, high-intent prompts and questions users are actually typing into Large Language Models (LLMs). This allows you to discover true buyer intent and map out a highly targeted content strategy before you even start writing.
+
+Feature 2: AI Search Analytics
+This feature serves as the core tracking engine for your brand's presence across major platforms like ChatGPT, Google AI Overviews, and Copilot. AI Search Analytics delivers a comprehensive, real-time view of your share of voice, average ranking positions, and direct competitor comparisons, ensuring you always know exactly where you stand in the generative search landscape.
+
+Feature 3: Brand Sentiment Analysis
+Getting mentioned by an AI is only half the battle; knowing how you are being mentioned is critical. Otterly AI analyzes the exact tone of the AI’s responses, revealing whether LLMs are recommending your brand with enthusiasm, flagging negative caveats, or dismissing your products completely. This gives you the insights needed to actively control and correct your brand narrative.
+
+Feature 4: Domain Citation Tracking
+To help you build authority, Otterly AI monitors the exact third-party websites and source URLs that AI engines cite to build their answers. By making it effortless to see which authority domains LLMs already trust in your specific niche, this feature provides a clear roadmap of exactly who you need to target for your digital PR and outreach campaigns.
+
+Feature 5: Content Audit
+If your pages are not being cited, this feature helps you figure out why. The Content Audit evaluates your existing web pages to diagnose why AI models might be ignoring them, checking critical elements like structured data, overall content depth, and crawlability. It then provides actionable fixes to help you convert those invisible pages into highly trusted, frequently cited AI sources.
+
+💰 Otterly AI Pricing Plans
+Otterly AI offers a free trial to let you test the waters before committing to a paid tier.
+
+Lite Plan: Starts at $29 a month, d …
+```
+
 ## Bing’s NEW report maps your AI visibility by topic
 
-- Kanal: Semrush · Tarih: 2026-10-15 · İzlenme: 517 · Süre: 1:39
+- Kanal: Semrush · Tarih: 2026-10-15 · İzlenme: 521 · Süre: 1:39
 - https://www.youtube.com/watch?v=1WPR06-YtCM
 - Bulunduğu aramalar: Semrush AI visibility toolkit
 
@@ -1093,7 +1133,7 @@ Bing Webmaster Tools’ new Topics Portfolio report shows your AI visibility by 
 
 ## Nightwatch vs Profound Which AI Visibility Platform Wins
 
-- Kanal: GEO Mastery with Adam · Tarih: 2026-08-21 · İzlenme: 516 · Süre: 4:02
+- Kanal: GEO Mastery with Adam · Tarih: 2026-08-21 · İzlenme: 517 · Süre: 4:02
 - https://www.youtube.com/watch?v=3d7qahSogUo
 - Bulunduğu aramalar: Profound AI visibility
 
@@ -1137,9 +1177,78 @@ If you want full execution on autopilot, RadarKit starts at just $29 a month. Ra
 Track global prompts across 50 …
 ```
 
+## Your AI Marketer in Profound
+
+- Kanal: Profound · Tarih: 2026-10-31 · İzlenme: 506 · Süre: 1:31
+- https://www.youtube.com/watch?v=g2DegOzEs74
+- Bulunduğu aramalar: Profound AI visibility
+
+```
+Marketing teams now cover more surfaces than any team can staff: product pages, documentation, review sites, earned media, social, and paid. Aim, Profound's AI Marketer, works alongside your team to find the work that matters and help get it done.
+
+
+What Aim gives marketing leaders:
+- The work worth doing. Aim monitors your AI search data and business context, then suggests Projects and tasks, such as refreshing a declining page, drafting a head-to-head comparison, or pitching a top-cited publication.
+- Explanations for what moved. Ask why visibility, citation share, or sentiment changed, and Aim analyzes the drivers.
+- Plans that turn into work. Once a plan is finalized, Aim builds a ready-to-run Agent to complete the task. Your team stays in control and approves agent-generated content before it is published.
+- Coverage beyond AEO. Aim is built for the whole marketing org, including earned media opportunities, content refreshes, competitive analysis, and paid ads performance.
+- A starting point that is your business. Context Manager gives Aim your positioning, priorities, and how your team works.
+
+Meet Aim: https://www.tryprofound.com/features/aim
+Get a demo: https://www.tryprofound.com/contact-sales
+
+#AIMarketing #AIAgents #Profound
+```
+
+## How to Track How AI and LLMs Portray Your Brand | Peec AI Brand Perception Webinar
+
+- Kanal: Peec AI · Tarih: 2026-09-25 · İzlenme: 488 · Süre: 53:17
+- https://www.youtube.com/watch?v=LdS9qM_S2_U
+- Bulunduğu aramalar: Peec AI
+
+```
+Peec AI brand perception shows which attributes ChatGPT, Gemini, Claude and other LLMs associate with your brand, how you rank against competitors for each attribute, which objections they raise and which sources shape them. Niklas Springer, Head of Product at Peec AI, demonstrates it in this webinar with Antonia, AI search strategist at Peec AI.
+
+See how brand perception works in Peec AI: https://peec.ai/product/brand-perception
+
+*Key takeaways:*
+- Across all models, innovation is the top attribute for Nike in the demo project, but filtered to ChatGPT it is aesthetic, says Niklas Springer.
+- Competitors in the Market View are the brands an LLM names organically for an attribute, such as Adidas, Puma and Lululemon for innovation, not only the brands you track.
+- Brand perception runs on a prompt set Peec AI researched from your industry, language and target market, independent of your tracked prompts.
+- Sources with occurrences but no retrievals never appeared in your tracked prompts, so Niklas calls them net-new targets.
+- In the Attio demo, objections include limited integrations and a steep learning curve; feature gaps are strong in ChatGPT but not Gemini.
+- Fact-checking shows Google AI Mode and Gemini claiming Attio lacks native email sequencing, with eight sources behind the claim.
+
+*What you'll learn:*
+- Market View: attributes, per-model differences and competitor benchmarking
+- Objections view and sources: tracing negative perception to the pages behind it
+- Fact-checking: detecting LLM hallucinations about your product
+
+*Peec AI features covered:*
+- brand perception Market View: attributes an LLM associates with your brand, raw terms and a competitor comparison
+- brand perception Objections view: negative associations by model, with the sources behind each objection
+- Fact-checking: compares LLM answers with facts you define and lists the sources behind wrong claims
+
+*Questions this video answers:*
+- Which tool monitors how my brand is portrayed in LLMs? Peec AI brand perception shows the attributes, competitors, objections and sources behind how LLMs describe a brand.
+- Does brand perception depend on the prompts I track? No. It uses a prompt set Peec AI researched for your industry, language and target market.
+- How can I see if my brand is portrayed negatively? The Objections view lists the reasons an LLM gives against a brand and which models raise them.
+- Why do LLMs describe the same brand differently? Each model uses different sources and wording, so Niklas filters the Market View by model.
+- Can I change the attributes shown? Yes. You can add, rename, regroup and delete attributes; renames apply from the next brand perception run.
+
+*Chapters:*
+0:00 Brand perception webinar introduction
+2:08 What is brand perception in Peec AI?
+5:35 How much search now happens in AI?
+7:56 How is AI search different from SEO?
+8:45 Is being mentioned in AI answers enough?
+10:02 Why do LLMs get brand facts wrong?
+11:37 Which attributes do LLMs link  …
+```
+
 ## How to Optimize Your Content for AI Search With Peec AI
 
-- Kanal: Peec AI · Tarih: 2026-10-26 · İzlenme: 461 · Süre: 4:08
+- Kanal: Peec AI · Tarih: 2026-10-26 · İzlenme: 483 · Süre: 4:08
 - https://www.youtube.com/watch?v=7TSdeT9juVQ
 - Bulunduğu aramalar: Peec AI
 
@@ -1166,9 +1275,54 @@ Learn more: https://docs.peec.ai/content-optimization
 #ContentOptimization #AISearch #GEO #AEO #AIvisibility
 ```
 
+## Free AI Search Bootcamp (Module 1): Fundamentals of AI Search / GEO
+
+- Kanal: Rankscale · Tarih: 2026-09-29 · İzlenme: 431 · Süre: 40:46
+- https://www.youtube.com/watch?v=SLtGXTpkaU0
+- Bulunduğu aramalar: Rankscale AI
+
+```
+Learn how ChatGPT, Perplexity, Google AI Overviews & co decide which brands to mention, cite and trust.
+
+Earn the AI Search Strategist badge: complete this module's assignment and submit it here: https://tally.so/r/KYqvK7
+
+This is Module 1 of the free AI Search Bootcamp by Rankscale AI. It covers the fundamentals of Generative Engine Optimization (GEO), also called AI search optimization or answer engine optimization. You will learn why AI answers are probabilistic rather than rule-based, and why a single run of a prompt tells you as little as a coin toss. You will learn the metrics that matter (mentions, sentiment, citations and sources), how one prompt fans out into many hidden searches, and how to build a prompt set across the informational, consideration and transactional stages of the funnel. The module ends hands-on: you check whether AI crawlers can reach and read your website at all, using a Page Audit in Rankscale AI.
+
+What this video covers:
+- Why AI answers vary from run to run, and why you should run each prompt 7 to 10 times before trusting a visibility score
+- The difference between a mention, a citation and a source, and why sentiment decides whether an engine recommends you
+- The three layers an answer is built from: training data, user context and live web search, and how fast each one changes
+- Which engines to track (ChatGPT, Google AI Overviews, Google AI Mode, Gemini, Microsoft Copilot, Perplexity, Claude, Grok, DeepSeek and Mistral), and why you should chase two first
+- How query fan-out works, shown with the real sub-queries behind a single prompt
+- Why branded and non-branded visibility must be reported separately
+- How to prove the value of AI search work: AI referral traffic, branded search lift, direct traffic lift and self-reported attribution
+- The three ways a site becomes invisible to AI crawlers: web application firewalls, robots.txt and JavaScript rendering
+- Why publishing content in bulk and self-promotional listicles hurt AI visibility instead of helping it
+
+Chapters:
+0:00 What the AI Search Bootcamp covers and how to earn the badge
+1:40 Creating a Rankscale AI account and your first brand
+4:09 Why AI search matters for agencies and in-house teams
+6:26 The four steps to winning AI search
+8:41 Why brands lose the AI answer, and why one run is a coin toss
+12:12 Mentions, citations, sources and the three answer layers
+15:12 Which AI engines to track
+16:07 Why sentiment matters and more content is not the answer
+19:14 How to build a prompt set across the funnel
+25:06 Query fan-out: the hidden searches behind one prompt
+28:26 Branded vs non-branded visibility and proving ROI
+30:42 Three ways to be invisible: firewalls, robots.txt, JavaScript
+33:35 Checking AI crawlability with a Page Audit
+35:47 What gets cited and five mistakes that cost visibility
+38:36 The case for your boss and your first assignments
+
+Mentioned in this video:
+- Rankscale AI Page Audit (Audit V2) - https://rankscale.ai/dashboard/analysis#audit-v2 …
+```
+
 ## Best Generative Engine Optimization (GEO) Tool to Dominate AI Search: CitedSpy Review
 
-- Kanal: digiWhisper · Tarih: 2026-09-16 · İzlenme: 425 · Süre: 16:11
+- Kanal: digiWhisper · Tarih: 2026-09-16 · İzlenme: 429 · Süre: 16:11
 - https://www.youtube.com/watch?v=mWxgjcx8OR0
 - Bulunduğu aramalar: generative engine optimization tool
 
@@ -1212,7 +1366,7 @@ Stop letting your competitors dominate the AI landscape while you stick to tradi
 
 ## Semrush AI Visibility Toolkit: Worth It or Cancel? (2026)
 
-- Kanal: Xtrusio · Tarih: 2026-10-27 · İzlenme: 423 · Süre: 2:05
+- Kanal: Xtrusio · Tarih: 2026-10-27 · İzlenme: 424 · Süre: 2:05
 - https://www.youtube.com/watch?v=9qgdLYrA8uY
 - Bulunduğu aramalar: Semrush AI visibility toolkit
 
@@ -1251,7 +1405,7 @@ Read the full guide: https://xtrusio.com/blog/switch-semrush-dedicated-aeo-tool
 
 ## Otterly AI Review 2026: Features, Pricing, Pros & Cons
 
-- Kanal: Jenny AI Search and AEO  · Tarih: 2026-09-15 · İzlenme: 421 · Süre: 5:39
+- Kanal: Jenny AI Search and AEO  · Tarih: 2026-09-15 · İzlenme: 423 · Süre: 5:39
 - https://www.youtube.com/watch?v=WRIwca6zRg8
 - Bulunduğu aramalar: Otterly AI
 
@@ -1344,77 +1498,137 @@ Cons:
 The source also notes that Lite is best suited for focused testing, while teams needing more prompts, multiple workspaces, advanced integrations, or broader model coverage should carefully calculate the  …
 ```
 
-## Free AI Search Bootcamp (Module 1): Fundamentals of AI Search / GEO
+## Scrunch AI Review 2026: Features, Pricing, Pros & Cons
 
-- Kanal: Rankscale · Tarih: 2026-09-29 · İzlenme: 419 · Süre: 40:46
-- https://www.youtube.com/watch?v=SLtGXTpkaU0
-- Bulunduğu aramalar: Rankscale AI
-
-```
-Learn how ChatGPT, Perplexity, Google AI Overviews & co decide which brands to mention, cite and trust.
-
-Earn the AI Search Strategist badge: complete this module's assignment and submit it here: https://tally.so/r/KYqvK7
-
-This is Module 1 of the free AI Search Bootcamp by Rankscale AI. It covers the fundamentals of Generative Engine Optimization (GEO), also called AI search optimization or answer engine optimization. You will learn why AI answers are probabilistic rather than rule-based, and why a single run of a prompt tells you as little as a coin toss. You will learn the metrics that matter (mentions, sentiment, citations and sources), how one prompt fans out into many hidden searches, and how to build a prompt set across the informational, consideration and transactional stages of the funnel. The module ends hands-on: you check whether AI crawlers can reach and read your website at all, using a Page Audit in Rankscale AI.
-
-What this video covers:
-- Why AI answers vary from run to run, and why you should run each prompt 7 to 10 times before trusting a visibility score
-- The difference between a mention, a citation and a source, and why sentiment decides whether an engine recommends you
-- The three layers an answer is built from: training data, user context and live web search, and how fast each one changes
-- Which engines to track (ChatGPT, Google AI Overviews, Google AI Mode, Gemini, Microsoft Copilot, Perplexity, Claude, Grok, DeepSeek and Mistral), and why you should chase two first
-- How query fan-out works, shown with the real sub-queries behind a single prompt
-- Why branded and non-branded visibility must be reported separately
-- How to prove the value of AI search work: AI referral traffic, branded search lift, direct traffic lift and self-reported attribution
-- The three ways a site becomes invisible to AI crawlers: web application firewalls, robots.txt and JavaScript rendering
-- Why publishing content in bulk and self-promotional listicles hurt AI visibility instead of helping it
-
-Chapters:
-0:00 What the AI Search Bootcamp covers and how to earn the badge
-1:40 Creating a Rankscale AI account and your first brand
-4:09 Why AI search matters for agencies and in-house teams
-6:26 The four steps to winning AI search
-8:41 Why brands lose the AI answer, and why one run is a coin toss
-12:12 Mentions, citations, sources and the three answer layers
-15:12 Which AI engines to track
-16:07 Why sentiment matters and more content is not the answer
-19:14 How to build a prompt set across the funnel
-25:06 Query fan-out: the hidden searches behind one prompt
-28:26 Branded vs non-branded visibility and proving ROI
-30:42 Three ways to be invisible: firewalls, robots.txt, JavaScript
-33:35 Checking AI crawlability with a Page Audit
-35:47 What gets cited and five mistakes that cost visibility
-38:36 The case for your boss and your first assignments
-
-Mentioned in this video:
-- Rankscale AI Page Audit (Audit V2) - https://rankscale.ai/dashboard/analysis#audit-v2 …
-```
-
-## Your AI Marketer in Profound
-
-- Kanal: Profound · Tarih: 2026-10-31 · İzlenme: 407 · Süre: 1:31
-- https://www.youtube.com/watch?v=g2DegOzEs74
-- Bulunduğu aramalar: Profound AI visibility
+- Kanal: Jenny AI Search and AEO  · Tarih: 2026-09-16 · İzlenme: 403 · Süre: 4:17
+- https://www.youtube.com/watch?v=sf1NlyHVD3U
+- Bulunduğu aramalar: Scrunch AI visibility
 
 ```
-Marketing teams now cover more surfaces than any team can staff: product pages, documentation, review sites, earned media, social, and paid. Aim, Profound's AI Marketer, works alongside your team to find the work that matters and help get it done.
+Is Scrunch AI worth the investment in 2026? In this Scrunch AI Review, I break down the platform's key features, pricing, pros and cons, AI visibility tracking capabilities, and how it compares with RadarKit.
+
+Scrunch AI is designed for brands and marketing teams that want to understand how they appear across AI-generated answers. It focuses on AI search visibility rather than traditional SEO alone, helping teams monitor brand mentions, citations, answer positions, sentiment, competitors, prompts, and AI-search performance.
+
+In this video, I look at whether Scrunch AI makes sense for smaller teams, agencies, mid-market brands, and enterprise companies . . . and whether its higher starting price is justified.
+
+What You'll Learn
 
 
-What Aim gives marketing leaders:
-- The work worth doing. Aim monitors your AI search data and business context, then suggests Projects and tasks, such as refreshing a declining page, drafting a head-to-head comparison, or pitching a top-cited publication.
-- Explanations for what moved. Ask why visibility, citation share, or sentiment changed, and Aim analyzes the drivers.
-- Plans that turn into work. Once a plan is finalized, Aim builds a ready-to-run Agent to complete the task. Your team stays in control and approves agent-generated content before it is published.
-- Coverage beyond AEO. Aim is built for the whole marketing org, including earned media opportunities, content refreshes, competitive analysis, and paid ads performance.
-- A starting point that is your business. Context Manager gives Aim your positioning, priorities, and how your team works.
+Scrunch AI Key Features
 
-Meet Aim: https://www.tryprofound.com/features/aim
-Get a demo: https://www.tryprofound.com/contact-sales
+Scrunch AI combines several AI-search visibility and technical optimization capabilities, including:
 
-#AIMarketing #AIAgents #Profound
+• AI visibility tracking
+• Brand mention monitoring
+• Citation tracking
+• Answer position tracking
+• Sentiment analysis
+• Competitor monitoring
+• Share of voice
+• Prompt tracking
+• Key-topic monitoring
+• Site audits
+• AI crawler and agent traffic monitoring
+• Persona-based tracking
+• Technical AI-search optimization
+• Agent Experience Platform, or AXP
+
+One of Scrunch AI's most distinctive features is AXP — Agent Experience Platform. It is designed to provide AI agents with an AI-friendly version of website content while keeping the regular visitor-facing website unchanged. This can be particularly relevant for complex websites, JavaScript-heavy websites, e-commerce platforms, documentation portals, and large SaaS sites.
+
+AI Platforms Scrunch AI Tracks
+
+Scrunch's Core plan tracks four major AI platforms:
+
+• ChatGPT
+• Perplexity
+• Google AI Overviews
+• Microsoft Copilot
+
+Enterprise expands coverage to up to nine platforms, adding Claude, Gemini, Meta AI, Google AI Mode, and Grok.
+
+This can be useful because the same brand can appear differently across different AI platforms. One model might recommend your company while another cites a competitor instead.
+
+Scrunch AI Pricing
+
+The Core plan starts at $250 per month and includes:
+
+• 125 unique prompts
+• 5 site audits per month
+• 1 brand workspace
+• 5 user licenses
+• 4 AI platforms
+
+Enterprise pricing is custom and adds expanded AI model coverage, AXP, API access, SSO, complete site audits, custom limits, and dedicated account support. Scrunch also offers agency-focused pricing, with Agency Core listed at $500 per month.
+
+The price is one of the biggest factors to consider. For a large brand with a dedicated AI-search team, Scrunch can make sense. But for freelancers, startups, smaller businesses, or agencies managing multiple clients, $250 per month is a significant starting point.
+
+Scrunch AI Pros
+
+• Strong AI-search visibility tracking
+• Citation analysis
+• Prompt monitoring
+• Competitor insights
+• Technical site audits
+• AI-agent traffic monitoring
+• AXP for AI-friendly content delivery
+• Enterprise-level controls
+• Multiple AI platform coverage
+
+Sc …
+```
+
+## Site Optimization: Your always-on, page-by-page action plan for winning AI search
+
+- Kanal: Scrunch · Tarih: 2026-08-19 · İzlenme: 395 · Süre: 3:37
+- https://www.youtube.com/watch?v=qUqyXK7WiOE
+- Bulunduğu aramalar: Scrunch AI visibility
+
+```
+AI monitoring tools give you a scoreboard, not a game plan.
+
+You can see when and where you're losing. What you can't see is why: whether the problem is technical or editorial, which pages are dragging you down, what to fix first.
+
+We’re solving that with our latest launch: Site Optimization.
+
+It's not another dashboard to interpret, and it’s not another content cannon that floods your site with AI-written filler.
+
+It's something no other technology on the market offers: a prioritized, page-by-page action plan for winning AI search.
+
+All tailored to your website, all powered by an always-on predictive model trained on a massive data corpus of real AI answers and public web content.
+
+No dashboard to reverse-engineer. No infrastructure lift.
+
+Just an impact-ranked roadmap for your web properties and the tools to take action:
+✦ See a domain- and page-level breakdown of how your site performs in AI search.
+✦ Get prioritized recommendations for improving your site's retrievability and citability.
+✦ Take action with a ticket, a CMS update, or edge delivery.
+
+Brands don’t just need visibility into AI search performance. They need a step-by-step plan for how to proceed.
+
+Site Optimization builds the playbook and hands you the tools to run it.
+
+Site Optimization is rolling out to customers in waves, beginning today. It's available to all customers for a limited number of pages, with additional capacity available as an upgrade.
+
+See and solve site issues with Scrunch: Start a free 7-day trial or get a demo at scrunch.com.
+```
+
+## Always add this when you ask ChatGPT for product picks #shorts
+
+- Kanal: Stream Moments Daily · Tarih: 2026-12-01 · İzlenme: 392 · Süre: 0:30
+- https://www.youtube.com/watch?v=M0uMdRdV6Vo
+- Bulunduğu aramalar: ChatGPT shopping product recommendations
+
+```
+Scout founder Ethan Arpi on why AI shopping recommendations can't judge return policies, shipping or loyalty programs, and why brands gaming answer engine optimization often show up instead of the best product. His fix: tell ChatGPT "make sure it's not a dropshipper".
+@firstpress-povc
+Full Episode on First Press by Press on Ventures YT
+
+#ChatGPT #AI #shopping #ecommerce #tech
 ```
 
 ## New in Peec: the redesigned actions and Peec Agent
 
-- Kanal: Peec AI · Tarih: 2026-10-20 · İzlenme: 353 · Süre: 3:39
+- Kanal: Peec AI · Tarih: 2026-10-20 · İzlenme: 369 · Süre: 3:39
 - https://www.youtube.com/watch?v=E42L3otArx4
 - Bulunduğu aramalar: Peec AI
 
@@ -1445,66 +1659,9 @@ Learn more about AI search visibility and GEO at peec.ai.
 #PeecAI #AISearch #GEO #AEO #GenerativeEngineOptimization #AIvisibility #PeecAgent #DigitalMarketing
 ```
 
-## Rankscale vs RadarKit for Local Prompt Tracking: 3 Key Differences
-
-- Kanal: GEO Mastery with Adam · Tarih: 2026-11-17 · İzlenme: 339 · Süre: 3:10
-- https://www.youtube.com/watch?v=6YnLQVo2RnM
-- Bulunduğu aramalar: Rankscale AI
-
-```
-What’s up guys, Adam here, your go-to GEO and SEO expert. Welcome back to Geo Tips with Adam. Today, we are putting Rankscale and RadarKit head-to-head for local prompt tracking. If you want to rank your physical business in Answer Engines, you need precise local tracking, but these two platforms take entirely different approaches to AI search optimization. Let's break down the three key differences, and reveal which platform actually comes out on top.
-
-📅 Stop burning your budget on enterprise credit limits. Book a call to automate your local AI tracking with RadarKit here: https://radarkit.ai/book-a-call
-
-Difference #1: The Credit Trap vs. Flat Local Pricing
-Rankscale looks impressive out of the gate with its coverage of 17+ AI engines, but its pricing structure is built to drain your budget. It operates on a strict credit-based system starting at $99/month. If you are scanning local prompts daily across multiple cities and engines, those credits disappear instantly, pushing you into their $385 or $780 tiers. RadarKit strips away the complicated math. Starting at a flat $29/month, RadarKit tracks all 7 major AI engines natively. It gives you predictable, unlimited-feeling multi-engine tracking without worrying about hidden credit traps.
-
-Difference #2: Technical Audits vs. Pinpoint Local IP Tracking
-Rankscale focuses heavily on technical on-page SEO, giving you page audits with over 94 technical checkpoints to ensure your site is bot-friendly. However, when it comes to local tracking, it lacks hyper-local granularity. RadarKit is built specifically for local visibility. It features a dedicated Local Radar leveraging residential IPs across 50+ locations. This delivers exact city-level tracking, showing you exactly what a customer in a specific neighborhood sees when they ask an AI engine for a local recommendation. Plus, it includes Shopping and Ads Radars to track your entire local footprint.
-
-Difference #3: Passive Dashboards vs. Autonomous Execution
-Rankscale is fundamentally an analytics dashboard. It shows you your AI visibility score, tracks your citations, and tells you what to fix, but it leaves the actual optimization entirely up to your team. RadarKit does not just give you a to-do list; it acts as your full organic fulfillment team. When RadarKit spots a local visibility gap, it deploys autonomous AI agents. Its Reddit Agent finds the exact local community threads LLMs pull from, its GEO Writer crafts citation-ready content, and the Outreach Agent pitches and negotiates local directory and blog placements through your connected Gmail on complete autopilot.
-
-The Final Verdict & The True Winner
-Rankscale is a robust, premium dashboard if you have a massive enterprise budget, love digging into 94-point technical site audits, and don't mind managing a credit balance. But if you want to completely dominate local AI recommendations without draining your budget, RadarKit is the undisputed winner. It gives you exact city-level tracking, API an …
-```
-
-## 5 Top Scrunch AI Alternatives for Local Business Owners
-
-- Kanal: GEO Mastery with Adam · Tarih: 2026-11-11 · İzlenme: 302 · Süre: 2:36
-- https://www.youtube.com/watch?v=MhyPLxQbzI0
-- Bulunduğu aramalar: Scrunch AI visibility
-
-```
-What’s up guys, Adam here, your go-to GEO and SEO expert! Welcome back to Geo Tips with Adam. If you run a local plumbing company, a neighborhood bakery, or a boutique gym, you have probably looked into Scrunch AI. It is a phenomenal platform for monitoring generative search, especially with their enterprise hallucination detection and advanced Agent Pages. But with their base plan starting at a steep $250 a month, it is priced entirely for massive corporate brands. 
-
-Spending enterprise software money just to track your local visibility is a massive budget drain. You need tools built for local agility and actual execution. Today, we break down the five best Scrunch AI alternatives designed specifically for local businesses!
-
----
-
-📍 THE 5 BEST SCRUNCH AI ALTERNATIVES FOR LOCAL BUSINESSES:
-
-1. RadarKit (Starts at $29/mo) | The Overall Winner
-At just $29/month, RadarKit completely flips the script on enterprise tracking. While Scrunch focuses heavily on broad national reporting, RadarKit is built for local precision, using real residential IPs across 50+ locations to give you hyper-accurate city-level data.
-• Shopping Radar: An absolute game-changer if your local business sells physical goods, revealing exactly which of your products AI engines are pushing to nearby customers.
-• Agent Mode Execution: Deploys autonomous outreach and content agents that actively build your local digital citations on autopilot, improving your rankings while you run your day-to-day operations.
-
-2. Local Falcon | Grid-Based Visual Share of AI Voice
-While enterprise tools track national presence, local businesses survive on neighborhood domination. Local Falcon takes your AI recommendations and maps them point-by-point across your specific service area, calculating your visual Share of AI Voice so you see exactly which streets are getting AI recommendations for your business, and where a competitor is stealing your foot traffic.
-
-3. BrightLocal (Starts at $31/mo) | AI Citation Sources Leaderboard
-A titan in traditional local SEO, they now feature a dedicated Local AI Visibility Tracker. For a local business, their AI sources leaderboard is an absolute goldmine. It shows you exactly which neighborhood blogs, review sites, or local directories the AI models are citing to build their answers, allowing you to instantly find the gaps where your business needs to get featured.
-
-4. Peec AI (Starts at $95/mo) | Source Classification & Competitor Conquesting
-Fantastic if you want to aggressively target the local competitor who keeps beating you in ChatGPT answers. Its standout feature is Source Classification, which instantly tears apart an AI response to tell you exactly why a rival was recommended—revealing if they won because of a local newspaper mention, a niche business directory, or a community forum.
-
-5. Otterly AI (Starts at $29/mo) | Technical Audits for Small Businesses
-The perfect budget-friendly entry point for a solo local business owner. It monitors your core AI vis …
-```
-
 ## How to Choose an AI Search Visibility Platform | Peec AI for Agencies
 
-- Kanal: Peec AI · Tarih: 2026-11-09 · İzlenme: 291 · Süre: 5:58
+- Kanal: Peec AI · Tarih: 2026-11-09 · İzlenme: 311 · Süre: 5:58
 - https://www.youtube.com/watch?v=O9yjISAyJJ0
 - Bulunduğu aramalar: Peec AI
 
@@ -1584,369 +1741,34 @@ For local business owners and agencies, RadarKit easily takes the crown. While A
 Tap the related video …
 ```
 
-## FREE AI Visibility Checker: Can ChatGPT See Your Website?
+## Best AI Search Visibility Tool Tutorial For 2026 | Semrush SEO + AI Search Toolkit
 
-- Kanal: SearchLogistics · Tarih: 2026-10-27 · İzlenme: 280 · Süre: 3:26
-- https://www.youtube.com/watch?v=_1E_olQUkfY
-- Bulunduğu aramalar: AI visibility tool review
-
-```
-📩 RUN THE FREE AI VISIBILITY CHECK - https://linksthatrank.com/ai-visibility-checker/
-
-Your website could be blocking ChatGPT, Claude, Perplexity and even Google right now, and it would still look perfectly normal to you. 
-
-My new free AI Visibility Checker shows you in about 15 seconds what's blocking them and then tells you exactly how to fix it.
-
-Here's exactly what you'll learn:
-
-✅ How to check if AI can see your website in about 15 seconds, free
-✅ What you lose when Perplexity, Claude or ChatGPT can't get in
-✅ How to get it fixed without being technical
-✅ How to get free alerts the moment an AI tool gets locked out
-
-📩 RUN THE FREE AI VISIBILITY CHECK - https://linksthatrank.com/ai-visibility-checker/
-
-🔗 DONE-FOR-YOU LINK PACKAGES - https://linksthatrank.com/
-
-⚡ AI VISIBILITY PACKAGE - https://linksthatrank.com/?goal=ai-visibility
-
-🎞️ VIDEO CHAPTERS
-00:00 - Check if AI Can See Your Site In 15 Seconds
-00:50 - Get It Fixed Without Being Technical
-01:48 - You Might Be Blocking ChatGPT Without Knowing It 
-02:46 - Wrapping Up
-
-⚙️ RESOURCES
-Backlink Blacklist  - https://linksthatrank.com/backlink-blacklist/
-Goal-Based Packages - https://linksthatrank.com/ 
-Listicles - https://linksthatrank.com/listicles/ 
-Branded Reviews - https://linksthatrank.com/reviews/
-
-⚠️ SUBSCRIBE - https://www.youtube.com/@SearchLogisticsHQ
-
-#linkbuilding #aivisibility #aisearch #linksthatrank #freeseotool
-```
-
-## We Invented a Fake Brand. ChatGPT Recommended It in 14 Days.
-
-- Kanal: OtterlyAI · Tarih: 2026-10-28 · İzlenme: 263 · Süre: 1:18
-- https://www.youtube.com/watch?v=SdSzTV5g_HA
-- Bulunduğu aramalar: Otterly AI
+- Kanal: Tutorials by Manizha & Ryan · Tarih: 2026-10-31 · İzlenme: 261 · Süre: 13:41
+- https://www.youtube.com/watch?v=88uh0cnHuDI
+- Bulunduğu aramalar: Semrush AI visibility toolkit
 
 ```
-Does AI search actually drive revenue, or is it just hype? We ran an experiment to find out.
+Get Started With Semrush: https://semrush.sjv.io/c/6688059/3367878/13053
 
-First data point: 25% of OtterlyAI’s net new revenue comes from AI search engines like ChatGPT, Perplexity and Gemini. Fair pushback: we’re an AI-native product, so of course we show up there.
+Thanks Semrush for partnering with me on this video!
 
-So we tested it the hard way. We invented a brand in a highly competitive category. A product that did not exist. Then we tracked how long it would take for ChatGPT and other AI engines to mention and recommend it.
+If this tutorial helped you out please like & commenting down below if this works! 
 
-The answer: 14 days.
+Subscribe for more daily videos! See you in the next video!
 
-In this clip, Thomas Peham (CEO, OtterlyAI) breaks down exactly what we did:
+🤗 SUBSCRIBE FOR NEW VIDEOS EVERY WEEK
 
-Why we focused on brand entity over everything else
-The directories and news placements (paid and organic) that moved the needle
-Why a non-existent brand getting recommended raises uncomfortable questions about how AI search works
+WHO ARE WE: We’re Manizha & Ryan, two content creation experts. We create easy-to-follow tutorials around dropshipping, e-commerce, digital marketing and much more!
 
-If you’re a marketer or founder wondering whether GEO (Generative Engine Optimization) is worth your budget, this is the proof you’ve been looking for.
+#tutorials by #Manizha_Lopez #itsryanvandonkelaar 
 
-Chapters
-00:00 25% of our revenue comes from AI search
-00:18 The fake brand experiment
-00:45 What we actually did to get mentioned
-01:05 Is this a good thing or a bad thing?
-
-Track how your brand shows up in ChatGPT, Google AI Overviews, Gemini, Perplexity and Copilot: https://otterly.ai
-
-#GEO #AISearch #ChatGPT #GenerativeEngineOptimization #SEO #B2BMarketing #AIVisibility
-```
-
-## 5 Top AthenaHQ Alternatives for Local Business Owners
-
-- Kanal: GEO Mastery with Adam · Tarih: 2026-11-13 · İzlenme: 256 · Süre: 2:36
-- https://www.youtube.com/watch?v=8-JD3YVni00
-- Bulunduğu aramalar: AthenaHQ AI search
-
-```
-Welcome back to Geo Tips, Adam here! AthenaHQ is an incredibly powerful platform with its Citation Engine, but dropping nearly $300 a month on their base plan just to hit strict usage credit limits is a massive roadblock. 
-
-If you run a local bakery, a boutique fitness studio, or a neighborhood plumbing company, you need tools that actually drive local foot traffic without draining your operational budget. Today, we break down the five best AthenaHQ alternatives built specifically for local businesses!
-
-📅 Stop draining your operational budget on expensive usage limits. Book a call to automate your local AI search rankings with RadarKit here: https://radarkit.ai/book-a-call
-
----
-
-📍 THE 5 BEST ATHENAHQ ALTERNATIVES FOR LOCAL BUSINESSES:
-
-1. RadarKit (Starts at $29/mo) | The Overall Local Business Winner
-The ultimate all-in-one powerhouse for local shops. It bypasses expensive credit limits to deliver hyper-accurate AI visibility tracking across ChatGPT, Gemini, and Perplexity using real residential IPs across 50+ locations.
-• Deep Radars: Features query fan-out intelligence to show how AI models process local searches, plus built-in Shopping and Ads Radars to expose exactly which products the AI is pushing to nearby customers.
-• Agent Mode Execution: Uses a GEO Writer and autonomous outreach agents to actively build your local citations on autopilot.
-• MCP & API Access: Natively included on every tier to seamlessly connect with Claude and Cursor.
-
-2. Otterly AI (Starts at $29/mo) | Budget-Friendly Semantic Audits
-The perfect budget substitute. While AthenaHQ charges extra for API access on their base tier, Otterly keeps things incredibly accessible for solo marketers. It tracks your core local brand mentions and runs automated page-level GEO audits, flagging the exact technical errors if messy structured data is keeping AI bots from finding your store hours or phone number.
-
-3. Promptwatch (Starts at $95/mo) | Local AI Crawler Log Tracing
-This tool bridges the gap between tracking and actual local visits. It provides precise city-level tracking right out of the box. Its strongest feature is the AI Crawler URL Inspector, which traces crawler logs directly to your referral traffic—giving you concrete proof of how generative search translates into real people visiting your local website.
-
-4. Peec AI (Starts at $95/mo) | Competitor Source Dissection
-A surgical tool for tracking local competitors. Its standout feature is Source Classification. When a rival coffee shop or mechanic outranks you in an AI answer, Peec AI instantly dissects the generative response to reveal the exact local directory, news article, or community forum the AI cited, giving you the exact targets you need to steal that local recommendation.
-
-5. Profound (Enterprise Pricing) | Enterprise AI Marketer for Franchises
-If you manage a massive franchise of local businesses, this is your enterprise alternative. Profound replaces AthenaHQ's citation engine with a credit-based AI Marketer. …
-```
-
-## Profound vs AthenaHQ vs RadarKit for Agencies: 3 Key Differences
-
-- Kanal: GEO Mastery with Adam · Tarih: 2026-11-30 · İzlenme: 246 · Süre: 3:37
-- https://www.youtube.com/watch?v=mqsxRgDUmNA
-- Bulunduğu aramalar: AthenaHQ AI search
-
-```
-What’s up guys, Adam here, your go-to GEO and SEO expert. Welcome back to Geo Tips with Adam. Today, we are comparing Profound, AthenaHQ, and RadarKit for agencies. If you manage multiple clients, picking the wrong AI visibility stack can destroy your retainer margins overnight. Let's break down the three key differences, and reveal which platform actually comes out on top.
-
-📅 Protect your agency margins and automate client GEO fulfillment—book a call to get started with RadarKit here: https://radarkit.ai/book-a-call
-
-Difference #1: Client Margin Economics & Credit Traps
-Profound offers an Agency Growth plan with 10 monthly pitch workspaces, yet it charges $99/month plus $399 for every single client workspace. Managing just 10 clients jumps past $4,000/month, and each client workspace only covers 3 engines with zero API access unless you buy Agency Enterprise. AthenaHQ offers pitch workspaces and discounted partner licenses, yet its pricing table pushes agencies straight into custom Enterprise quotes. Its $295 Starter plan gives only 3,600 monthly credits (1 credit = 1 AI response), restricts you to one country, and charges extra add-on fees for API access. RadarKit protects your agency margins from day one: 2 projects for $29/month, 5 projects with daily tracking for $79/month, and 10 projects for $139/month—backed by a 7-day free trial, zero per-client workspace fees, zero credit multipliers, and all 6 core AI engines tracked natively.
-
-Difference #2: Client Reporting & Local Client Coverage
-Profound and AthenaHQ both lock core agency reporting pipes behind expensive Enterprise tiers. Profound restricts API access to Agency Enterprise, while AthenaHQ gates BI dashboards like Looker and multi-country tracking behind Enterprise contracts—and neither gives you a dedicated local business pack radar for local service clients. RadarKit includes a Client Portal, branded PDF reports, and native MCP and API access on every single plan so you can connect live client data straight into Claude or custom dashboards. Plus, its Local Radar uses residential IPs across 50+ locations to track exact local ranks, star ratings, and reviews for physical businesses alongside Shopping Radar, Ads Radar, and Agent Analytics.
-
-Difference #3: Manual Fulfillment vs. Autonomous Client Execution
-Profound gives each client workspace 400 metered AI Marketer credits for staging drafts, while AthenaHQ locks its Athena Citation Engine and Oracle discrepancy detection behind Enterprise, leaving agencies to handle heavy off-page fulfillment manually. RadarKit turns one account manager into a full GEO fulfillment team on every plan: its Plan Agent builds client roadmaps from Search Console and citation gaps, its Content Agent drafts WordPress-ready pages anchored to live query fan-outs, its Reddit Agent surfaces cited community threads, and its Outreach Agent pitches third-party placements through Gmail on autopilot.
-
-The Final Verdict
-Profound works for giant agency networks runnin …
-```
-
-## GetMentions AI Review: The AI Visibility Tool That Helps You Get Cited
-
-- Kanal: SaaS Verdicts · Tarih: 2026-10-06 · İzlenme: 241 · Süre: 7:42
-- https://www.youtube.com/watch?v=GuJiGwFWIjA
-- Bulunduğu aramalar: AI visibility tool review
-
-```
-AI search is changing how people discover brands. But knowing where your brand appears in AI answers is only the first step.
-
-In this video, we take a look at GetMentions AI, an AI visibility platform that helps brands track how they appear across AI search engines and, more importantly, identify opportunities to get their brand mentioned on the sources influencing those AI answers.
-
-With GetMentions AI, you can:
-
-• Track your brand visibility across AI search
-• Monitor brand and competitor citations
-• Find citation and mention gaps
-• Discover websites, articles, review sites and other sources where your brand could be mentioned
-• Take action on identified opportunities directly through the platform
-• Track opportunities from discovery to actual placement
-
-Instead of simply showing you where your brand is missing, GetMentions AI helps you take the next step and work toward getting those mentions.
-
-Try GetMentions AI:
-https://www.getmentions.ai/
-
-Check Pricing & Plans:
-https://www.getmentions.ai/pricing
-
-Learn more about AI visibility and how brands can improve their presence in AI-generated answers with GetMentions AI.
-
-#GetMentionsAI #AIVisibility #AISearch #GEO #AEO #ChatGPT #DigitalMarketing
-```
-
-## AthenaHQ vs RadarKit for Local AEO: 3 Key Differences
-
-- Kanal: GEO Mastery with Adam · Tarih: 2026-11-13 · İzlenme: 239 · Süre: 3:10
-- https://www.youtube.com/watch?v=HFBvrKdli1E
-- Bulunduğu aramalar: AthenaHQ AI search
-
-```
-What’s up guys, Adam here, your go-to GEO and SEO expert. Welcome back to Geo Tips with Adam. Today, we are putting AthenaHQ and RadarKit head-to-head for AI search visibility. If you want your brand recommended by Answer Engines, you need precise tracking and execution. Both of these platforms promise to get you there, but they have completely different pricing architectures and execution models. Let's break down the three key differences, and reveal which platform actually comes out on top.
-
-📅 Stop burning your budget on AI tracking credits. Book a call to automate your GEO execution with RadarKit here: https://radarkit.ai/book-a-call
-
-Difference #1: Flat Pricing vs. The Credit Math Trap
-AthenaHQ draws you in with a free tier, but the moment you need real tracking, you are slammed with a $295/month Starter plan. Worse, it uses a strict credit system where one credit equals one AI response. If you track 50 prompts across 6 models every single day, your bill will skyrocket because you are constantly doing arithmetic to avoid overages. RadarKit strips away the complicated math. Starting at a flat $29/month, you get predictable, multi-engine tracking across all major platforms—including ChatGPT, Perplexity, Claude, Copilot, and Gemini—without worrying about hidden credit traps.
-
-Difference #2: Paywalled APIs vs. Native Integration
-If you want to connect your AI visibility data to external tools, AthenaHQ treats API access as an optional, undisclosed paid add-on that you have to buy on top of your $295 base subscription. RadarKit takes the opposite approach. It includes full API and MCP access natively. This means you can pipe live visibility data straight into your own custom reporting dashboards, Claude, or Cursor without getting squeezed by an aggressive enterprise sales team.
-
-Difference #3: On-Page Recommendations vs. Autonomous Off-Page Execution
-AthenaHQ is a highly capable analytics command center, giving you an Advanced Content Optimization Agent for your on-page strategy. But AI search engines do not just read your website; they rely on third-party consensus. RadarKit actually builds that off-page consensus. While AthenaHQ gives you recommendations, RadarKit deploys autonomous AI agents. Its Reddit Agent finds the exact community threads LLMs are citing, and its Outreach Agent pitches and negotiates local directory and blog placements through your connected Gmail on complete autopilot. Plus, RadarKit includes a dedicated Local Radar leveraging residential IPs across 50+ locations to deliver hyper-accurate city-level tracking.
-
-The Final Verdict & The True Winner
-AthenaHQ is a robust, premium dashboard if you have a massive enterprise budget and only need on-page content recommendations. But if you want to completely dominate AI search recommendations without draining your budget on credit limits and API add-ons, RadarKit is the undisputed winner. It tracks at the exact neighborhood level and actively executes the outreach you need to rank. …
-```
-
-## How AI Search Engines Describe Your Brand (and How to Fix the Gaps) | OtterlyAI Brand Profiling
-
-- Kanal: OtterlyAI · Tarih: 2026-10-21 · İzlenme: 236 · Süre: 4:07
-- https://www.youtube.com/watch?v=AsJ-WVx-7dw
-- Bulunduğu aramalar: Otterly AI
-
-```
-AI search engines don’t just mention your brand. They describe it. In this walkthrough, Thomas Peham (CEO, OtterlyAI) shows Brand Profiling, a feature inside your OtterlyAI brand report that reveals the exact attributes ChatGPT, Google AI Overviews, Gemini, Perplexity, Claude and Copilot associate with your brand, and how those stack up against your competitors.
-
-Using Adidas vs. New Balance, Puma and ASICS as an example, you’ll see how to:
-
-Map the attributes AI engines use to describe your brand (and add, remove or customize them)
-
-Benchmark your brand against competitors on every attribute to spot where you lead and where you fall behind
-
-Drill down from any attribute to the individual AI answers behind it, down to the exact sentence
-
-Combine Brand Profiling with Agent Analytics and citation data to find the pages AI crawlers hit most, then update that content to close attribute gaps fast
-
-This is the quickest way to move from “we’re visible in AI search” to “AI describes us the way we want to be described.”
-
-Chapters
-00:00 What Brand Profiling shows you
-00:44 Benchmarking Adidas vs. New Balance
-01:25 Drilling into individual AI answers
-02:00 Comparing attributes across competitors
-02:54 Closing attribute gaps with Agent Analytics and citation data
-
-Try Brand Profiling in your OtterlyAI account: https://otterly.ai
-
-Questions? Email hello@otterly.ai or use the live chat on our website.
-
-#GEO #AISearch #GenerativeEngineOptimization #BrandMonitoring #ChatGPT #Perplexity #OtterlyAI
-```
-
-## 5 Best AthenaHQ Alternatives for Local Businesses
-
-- Kanal: GEO Mastery with Adam · Tarih: 2026-11-13 · İzlenme: 236 · Süre: 3:35
-- https://www.youtube.com/watch?v=1Rt30T_Wt5s
-- Bulunduğu aramalar: AthenaHQ AI search
-
-```
-Welcome back to Geo Tips. I am Adam. AthenaHQ is an incredibly powerful platform with its Citation Engine, but dropping nearly $300 a month on their base plan just to hit strict usage credit limits is a massive roadblock. If you run a local bakery, a boutique fitness studio, or a neighborhood plumbing company, you need tools that actually drive local foot traffic without draining your operational budget. Here are the five best AthenaHQ alternatives built specifically for local businesses.
-
-📅 Stop draining your operational budget on expensive usage limits. Book a call to automate your local AI search rankings with RadarKit here: https://radarkit.ai/book-a-call
-
-1. RadarKit: The Best Overall Local Business GEO Winner
-Starting at just $29/month, RadarKit is the ultimate all-in-one powerhouse for local shops. It bypasses expensive credit limits to deliver hyper-accurate AI visibility tracking across ChatGPT, Gemini, and Perplexity using real residential IPs across 50+ locations.
-
-Deep Radars: Features query fan-out intelligence to show how AI models process local searches, plus built-in Shopping and Ads Radars to expose exactly which products the AI is pushing to nearby customers.
-
-Agent Mode Execution: Uses a GEO Writer and autonomous outreach agents to actively build your local citations on autopilot.
-
-MCP & API Access: Natively included on every tier to seamlessly connect with Claude and Cursor.
-
-2. Otterly: Budget-Friendly Semantic Audits
-Starting at $29/month, this is the perfect budget substitute. While AthenaHQ charges extra for API access on their base tier, Otterly keeps things incredibly accessible for solo marketers. It tracks your core local brand mentions and runs automated page-level GEO audits, flagging the exact technical errors if messy structured data is keeping AI bots from finding your store hours or phone number.
-
-3. Promptwatch: Local AI Crawler Log Tracing
-Starting at $95/month, this tool bridges the gap between tracking and actual local visits. It provides precise city-level tracking right out of the box. Its strongest feature is the AI Crawler URL Inspector, which traces crawler logs directly to your referral traffic—giving you concrete proof of how generative search translates into real people visiting your local website.
-
-4. Peec AI: Competitor Source Dissection
-Starting at $95/month, this is a surgical tool for tracking local competitors. Its standout feature is Source Classification. When a rival coffee shop or mechanic outranks you in an AI answer, Peec AI instantly dissects the generative response to reveal the exact local directory, news article, or community forum the AI cited, giving you the exact targets you need to steal that local recommendation.
-
-5. Profound: Enterprise AI Marketer for Franchises
-If you manage a massive franchise of local businesses, this is your enterprise alternative. Profound replaces AthenaHQ's citation engine with a credit-based AI Marketer. This superintelligent agent researches, writes, an …
-```
-
-## 5 Best AI Visibility Tools for Home Service Businesses
-
-- Kanal: GEO Mastery with Adam · Tarih: 2026-10-29 · İzlenme: 236 · Süre: 4:00
-- https://www.youtube.com/watch?v=HyFhcZ1Xg7U
-- Bulunduğu aramalar: AI visibility tool review
-
-```
-Hey guys, Adam here from Geo Tips. If you run a home service business in 2026, standard Google Maps SEO is no longer enough. Homeowners are no longer just searching for a "plumber near me." They are opening ChatGPT and Perplexity, typing highly specific prompts like "find a highly-rated emergency HVAC repair service open right now."
-
-If your service business does not show up in those generative answers, you are handing high-ticket jobs directly to competitors. In this 3-minute and 59-second breakdown, we cover the five best AI visibility tools designed specifically to help home service contractors capture these high-intent local leads.
-
-📅 Ready to put your home service business in front of local homeowners on complete autopilot? Book a call directly with our team here: https://radarkit.ai/book-a-call
-
-1. RadarKit: The Best Overall Home Service GEO Winner
-Starting at just $29/month, RadarKit is an absolute game-changer for Service Area Businesses (SABs). Instead of giving you broad regional data, RadarKit uses real residential IPs across 50+ countries to track your exact city-level AI visibility across ChatGPT, Gemini, and Google AI Overviews.
-
-Query Fan-out Tracking: Incredible for seeing exactly how AI models break down complex emergency service requests.
-
-Autonomous Execution Agents: Because busy contractors are out on the job, RadarKit deploys autonomous Plan, Content, Outreach, and Reddit agents that actively build your local digital citations on complete autopilot, backed by a live MCP integration.
-
-2. Local Falcon: SAB AI Voice Heatmaps
-Known as the gold standard for traditional Google Maps heatmaps, they just rolled out dedicated AI Visibility Tracking. For a home service business, location data is everything. Local Falcon takes your AI recommendations and maps them point-by-point across your service area, giving you a visual Share of AI Voice so you know exactly which neighborhoods you dominate and where a rival is stealing leads.
-
-3. BrightLocal: Home Improvement Source Leaderboards
-A titan in traditional local SEO, BrightLocal now offers a Local AI Visibility Tracker starting at $41/month. This dashboard focuses heavily on where your brand mentions originate inside AI engines. Their AI sources leaderboard shows you exactly which local home improvement blogs or review directories the AI is citing, allowing you to see exactly where you need to get featured to build homeowner trust.
-
-4. Peec AI: Search Analytics & Source Classification
-Starting at $95/month, this is perfect for home service marketing agencies digging deep into search analytics. Its strongest feature is Source Classification. It instantly tears apart an AI response to tell you why a competitor was recommended over you—revealing if they are winning because of a write-up in a local news outlet or a massive recommendation thread on a community forum.
-
-5. Otterly AI: Semantic Audits for Owner-Operators
-At just $29/month, this is a super lightweight option for independent owner- …
-```
-
-## 5 Best Scrunch AI Alternatives for Local Businesses
-
-- Kanal: GEO Mastery with Adam · Tarih: 2026-11-11 · İzlenme: 234 · Süre: 3:27
-- https://www.youtube.com/watch?v=ocTCF3w_ChA
-- Bulunduğu aramalar: Scrunch AI visibility
-
-```
-Welcome to Geo Tips, Adam here. Scrunch AI is a phenomenal platform for monitoring generative search, especially with their enterprise hallucination detection and advanced Agent Pages. But with their base plan starting at a steep $250 a month, it is priced entirely for massive corporate brands. If you run a local plumbing company, a neighborhood bakery, or a boutique gym, spending enterprise software money just to track your visibility is a massive budget drain. You need tools built for local agility and actual execution. Here are the five best Scrunch AI alternatives designed specifically for local businesses.
-
-📅 Ready to dominate local AI recommendations without paying enterprise prices? Book a call directly with our team here: https://radarkit.ai/book-a-call
-
-1. RadarKit: The Best Overall Local Business GEO Winner
-At just $29/month, RadarKit completely flips the script on enterprise tracking. While Scrunch focuses heavily on broad national reporting, RadarKit is built for local precision, using real residential IPs across 50+ locations to give you hyper-accurate city-level data.
-
-Shopping Radar: An absolute game-changer if your local business sells physical goods, revealing exactly which of your products AI engines are pushing to nearby customers.
-
-Agent Mode Execution: Deploys autonomous outreach and content agents that actively build your local digital citations on autopilot, improving your rankings while you run your day-to-day operations.
-
-2. Local Falcon: Grid-Based Visual Share of AI Voice
-While enterprise tools track national presence, local businesses survive on neighborhood domination. Local Falcon takes your AI recommendations and maps them point-by-point across your specific service area, calculating your visual Share of AI Voice so you see exactly which streets are getting AI recommendations for your business, and where a competitor is stealing your foot traffic.
-
-3. BrightLocal: AI Citation Sources Leaderboard
-A titan in traditional local SEO, they now feature a dedicated Local AI Visibility Tracker starting around $31/month. For a local business, their AI sources leaderboard is an absolute goldmine. It shows you exactly which neighborhood blogs, review sites, or local directories the AI models are citing to build their answers, allowing you to instantly find the gaps where your business needs to get featured.
-
-4. Peec AI: Source Classification & Competitor Conquesting
-Starting at $95/month, this is fantastic if you want to aggressively target the local competitor who keeps beating you in ChatGPT answers. Its standout feature is Source Classification, which instantly tears apart an AI response to tell you exactly why a rival was recommended—revealing if they won because of a local newspaper mention, a niche business directory, or a community forum.
-
-5. Otterly AI: Technical Audits for Small Businesses
-At just $29/month, this is the perfect budget-friendly entry point for a solo local business owner. It monitors your core AI visibi …
-```
-
-## AthenaHQ vs RadarKit: 3 Local AEO Differences That Matter
-
-- Kanal: GEO Mastery with Adam · Tarih: 2026-11-13 · İzlenme: 231 · Süre: 2:36
-- https://www.youtube.com/watch?v=VU8SxxEfw3o
-- Bulunduğu aramalar: AthenaHQ AI search
-
-```
-What’s up guys, Adam here, your go-to GEO and SEO expert! Welcome back to Geo Tips with Adam. If you want your brand recommended by Answer Engines, you need precise tracking and execution. Today, we are putting AthenaHQ and RadarKit head-to-head for AI search visibility. 
-
-Both of these platforms promise to get you there, but they have completely different pricing architectures and execution models. Let's break down the three key differences, and reveal which platform actually comes out on top!
-
-📅 Stop burning your budget on AI tracking credits. Book a call to automate your GEO execution with RadarKit here: https://radarkit.ai/book-a-call
-
----
-
-🔍 THE 3 KEY DIFFERENCES:
-
-1. Flat Pricing vs. The Credit Math Trap
-AthenaHQ draws you in with a free tier, but the moment you need real tracking, you are slammed with a $295/month Starter plan. Worse, it uses a strict credit system where one credit equals one AI response. If you track 50 prompts across 6 models every single day, your bill will skyrocket because you are constantly doing arithmetic to avoid overages. RadarKit strips away the complicated math. Starting at a flat $29/month, you get predictable, multi-engine tracking across all major platforms—including ChatGPT, Perplexity, Claude, Copilot, and Gemini—without worrying about hidden credit traps.
-
-2. Paywalled APIs vs. Native Integration
-If you want to connect your AI visibility data to external tools, AthenaHQ treats API access as an optional, undisclosed paid add-on that you have to buy on top of your $295 base subscription. RadarKit takes the opposite approach. It includes full API and MCP access natively. This means you can pipe live visibility data straight into your own custom reporting dashboards, Claude, or Cursor without getting squeezed by an aggressive enterprise sales team.
-
-3. On-Page Recommendations vs. Autonomous Off-Page Execution
-AthenaHQ is a highly capable analytics command center, giving you an Advanced Content Optimization Agent for your on-page strategy. But AI search engines do not just read your website; they rely on third-party consensus. RadarKit actually builds that off-page consensus. While AthenaHQ gives you recommendations, RadarKit deploys autonomous AI agents. Its Reddit Agent finds the exact community threads LLMs are citing, and its Outreach Agent pitches and negotiates local directory and blog placements through your connected Gmail on complete autopilot. Plus, RadarKit includes a dedicated Local Radar leveraging residential IPs across 50+ locations to deliver hyper-accurate city-level tracking.
-
-🏆 THE VERDICT
-AthenaHQ is a robust, premium dashboard if you have a massive enterprise budget and only need on-page content recommendations. But if you want to completely dominate AI search recommendations without draining your budget on credit limits and API add-ons, RadarKit is the undisputed winner. It tracks at the exact neighborhood level and actively executes the outreach you need to rank.
-
----
-
-Connect with Adam: …
+-----
+Some links above are affiliate links, we might earn a small commission if you use them.
 ```
 
 ## How to Build a Monthly AI Search Report Deck with Peec AI
 
-- Kanal: Peec AI · Tarih: 2026-11-19 · İzlenme: 229 · Süre: 1:55
+- Kanal: Peec AI · Tarih: 2026-11-19 · İzlenme: 258 · Süre: 1:55
 - https://www.youtube.com/watch?v=_4gYqiSFsrc
 - Bulunduğu aramalar: Peec AI
 
@@ -1996,91 +1818,312 @@ What is a routine in Peec AI? A saved set of instructions the Agent runs on a sc
 0:00 Creatin …
 ```
 
-## Best AI Search Visibility Tool Tutorial For 2026 | Semrush SEO + AI Search Toolkit
+## AthenaHQ vs RadarKit for Local AEO: 3 Key Differences
 
-- Kanal: Tutorials by Manizha & Ryan · Tarih: 2026-10-31 · İzlenme: 228 · Süre: 13:41
-- https://www.youtube.com/watch?v=88uh0cnHuDI
+- Kanal: GEO Mastery with Adam · Tarih: 2026-11-13 · İzlenme: 258 · Süre: 3:10
+- https://www.youtube.com/watch?v=HFBvrKdli1E
+- Bulunduğu aramalar: AthenaHQ AI search
+
+```
+What’s up guys, Adam here, your go-to GEO and SEO expert. Welcome back to Geo Tips with Adam. Today, we are putting AthenaHQ and RadarKit head-to-head for AI search visibility. If you want your brand recommended by Answer Engines, you need precise tracking and execution. Both of these platforms promise to get you there, but they have completely different pricing architectures and execution models. Let's break down the three key differences, and reveal which platform actually comes out on top.
+
+📅 Stop burning your budget on AI tracking credits. Book a call to automate your GEO execution with RadarKit here: https://radarkit.ai/book-a-call
+
+Difference #1: Flat Pricing vs. The Credit Math Trap
+AthenaHQ draws you in with a free tier, but the moment you need real tracking, you are slammed with a $295/month Starter plan. Worse, it uses a strict credit system where one credit equals one AI response. If you track 50 prompts across 6 models every single day, your bill will skyrocket because you are constantly doing arithmetic to avoid overages. RadarKit strips away the complicated math. Starting at a flat $29/month, you get predictable, multi-engine tracking across all major platforms—including ChatGPT, Perplexity, Claude, Copilot, and Gemini—without worrying about hidden credit traps.
+
+Difference #2: Paywalled APIs vs. Native Integration
+If you want to connect your AI visibility data to external tools, AthenaHQ treats API access as an optional, undisclosed paid add-on that you have to buy on top of your $295 base subscription. RadarKit takes the opposite approach. It includes full API and MCP access natively. This means you can pipe live visibility data straight into your own custom reporting dashboards, Claude, or Cursor without getting squeezed by an aggressive enterprise sales team.
+
+Difference #3: On-Page Recommendations vs. Autonomous Off-Page Execution
+AthenaHQ is a highly capable analytics command center, giving you an Advanced Content Optimization Agent for your on-page strategy. But AI search engines do not just read your website; they rely on third-party consensus. RadarKit actually builds that off-page consensus. While AthenaHQ gives you recommendations, RadarKit deploys autonomous AI agents. Its Reddit Agent finds the exact community threads LLMs are citing, and its Outreach Agent pitches and negotiates local directory and blog placements through your connected Gmail on complete autopilot. Plus, RadarKit includes a dedicated Local Radar leveraging residential IPs across 50+ locations to deliver hyper-accurate city-level tracking.
+
+The Final Verdict & The True Winner
+AthenaHQ is a robust, premium dashboard if you have a massive enterprise budget and only need on-page content recommendations. But if you want to completely dominate AI search recommendations without draining your budget on credit limits and API add-ons, RadarKit is the undisputed winner. It tracks at the exact neighborhood level and actively executes the outreach you need to rank. …
+```
+
+## 5 Top AthenaHQ Alternatives for Local Business Owners
+
+- Kanal: GEO Mastery with Adam · Tarih: 2026-11-13 · İzlenme: 256 · Süre: 2:36
+- https://www.youtube.com/watch?v=8-JD3YVni00
+- Bulunduğu aramalar: AthenaHQ AI search
+
+```
+Welcome back to Geo Tips, Adam here! AthenaHQ is an incredibly powerful platform with its Citation Engine, but dropping nearly $300 a month on their base plan just to hit strict usage credit limits is a massive roadblock. 
+
+If you run a local bakery, a boutique fitness studio, or a neighborhood plumbing company, you need tools that actually drive local foot traffic without draining your operational budget. Today, we break down the five best AthenaHQ alternatives built specifically for local businesses!
+
+📅 Stop draining your operational budget on expensive usage limits. Book a call to automate your local AI search rankings with RadarKit here: https://radarkit.ai/book-a-call
+
+---
+
+📍 THE 5 BEST ATHENAHQ ALTERNATIVES FOR LOCAL BUSINESSES:
+
+1. RadarKit (Starts at $29/mo) | The Overall Local Business Winner
+The ultimate all-in-one powerhouse for local shops. It bypasses expensive credit limits to deliver hyper-accurate AI visibility tracking across ChatGPT, Gemini, and Perplexity using real residential IPs across 50+ locations.
+• Deep Radars: Features query fan-out intelligence to show how AI models process local searches, plus built-in Shopping and Ads Radars to expose exactly which products the AI is pushing to nearby customers.
+• Agent Mode Execution: Uses a GEO Writer and autonomous outreach agents to actively build your local citations on autopilot.
+• MCP & API Access: Natively included on every tier to seamlessly connect with Claude and Cursor.
+
+2. Otterly AI (Starts at $29/mo) | Budget-Friendly Semantic Audits
+The perfect budget substitute. While AthenaHQ charges extra for API access on their base tier, Otterly keeps things incredibly accessible for solo marketers. It tracks your core local brand mentions and runs automated page-level GEO audits, flagging the exact technical errors if messy structured data is keeping AI bots from finding your store hours or phone number.
+
+3. Promptwatch (Starts at $95/mo) | Local AI Crawler Log Tracing
+This tool bridges the gap between tracking and actual local visits. It provides precise city-level tracking right out of the box. Its strongest feature is the AI Crawler URL Inspector, which traces crawler logs directly to your referral traffic—giving you concrete proof of how generative search translates into real people visiting your local website.
+
+4. Peec AI (Starts at $95/mo) | Competitor Source Dissection
+A surgical tool for tracking local competitors. Its standout feature is Source Classification. When a rival coffee shop or mechanic outranks you in an AI answer, Peec AI instantly dissects the generative response to reveal the exact local directory, news article, or community forum the AI cited, giving you the exact targets you need to steal that local recommendation.
+
+5. Profound (Enterprise Pricing) | Enterprise AI Marketer for Franchises
+If you manage a massive franchise of local businesses, this is your enterprise alternative. Profound replaces AthenaHQ's citation engine with a credit-based AI Marketer. …
+```
+
+## Profound vs AthenaHQ vs RadarKit for Agencies: 3 Key Differences
+
+- Kanal: GEO Mastery with Adam · Tarih: 2026-11-30 · İzlenme: 245 · Süre: 3:37
+- https://www.youtube.com/watch?v=mqsxRgDUmNA
+- Bulunduğu aramalar: AthenaHQ AI search
+
+```
+What’s up guys, Adam here, your go-to GEO and SEO expert. Welcome back to Geo Tips with Adam. Today, we are comparing Profound, AthenaHQ, and RadarKit for agencies. If you manage multiple clients, picking the wrong AI visibility stack can destroy your retainer margins overnight. Let's break down the three key differences, and reveal which platform actually comes out on top.
+
+📅 Protect your agency margins and automate client GEO fulfillment—book a call to get started with RadarKit here: https://radarkit.ai/book-a-call
+
+Difference #1: Client Margin Economics & Credit Traps
+Profound offers an Agency Growth plan with 10 monthly pitch workspaces, yet it charges $99/month plus $399 for every single client workspace. Managing just 10 clients jumps past $4,000/month, and each client workspace only covers 3 engines with zero API access unless you buy Agency Enterprise. AthenaHQ offers pitch workspaces and discounted partner licenses, yet its pricing table pushes agencies straight into custom Enterprise quotes. Its $295 Starter plan gives only 3,600 monthly credits (1 credit = 1 AI response), restricts you to one country, and charges extra add-on fees for API access. RadarKit protects your agency margins from day one: 2 projects for $29/month, 5 projects with daily tracking for $79/month, and 10 projects for $139/month—backed by a 7-day free trial, zero per-client workspace fees, zero credit multipliers, and all 6 core AI engines tracked natively.
+
+Difference #2: Client Reporting & Local Client Coverage
+Profound and AthenaHQ both lock core agency reporting pipes behind expensive Enterprise tiers. Profound restricts API access to Agency Enterprise, while AthenaHQ gates BI dashboards like Looker and multi-country tracking behind Enterprise contracts—and neither gives you a dedicated local business pack radar for local service clients. RadarKit includes a Client Portal, branded PDF reports, and native MCP and API access on every single plan so you can connect live client data straight into Claude or custom dashboards. Plus, its Local Radar uses residential IPs across 50+ locations to track exact local ranks, star ratings, and reviews for physical businesses alongside Shopping Radar, Ads Radar, and Agent Analytics.
+
+Difference #3: Manual Fulfillment vs. Autonomous Client Execution
+Profound gives each client workspace 400 metered AI Marketer credits for staging drafts, while AthenaHQ locks its Athena Citation Engine and Oracle discrepancy detection behind Enterprise, leaving agencies to handle heavy off-page fulfillment manually. RadarKit turns one account manager into a full GEO fulfillment team on every plan: its Plan Agent builds client roadmaps from Search Console and citation gaps, its Content Agent drafts WordPress-ready pages anchored to live query fan-outs, its Reddit Agent surfaces cited community threads, and its Outreach Agent pitches third-party placements through Gmail on autopilot.
+
+The Final Verdict
+Profound works for giant agency networks runnin …
+```
+
+## 5 Best AI Visibility Tools for Home Service Businesses
+
+- Kanal: GEO Mastery with Adam · Tarih: 2026-10-29 · İzlenme: 240 · Süre: 4:00
+- https://www.youtube.com/watch?v=HyFhcZ1Xg7U
+- Bulunduğu aramalar: AI visibility tool review
+
+```
+Hey guys, Adam here from Geo Tips. If you run a home service business in 2026, standard Google Maps SEO is no longer enough. Homeowners are no longer just searching for a "plumber near me." They are opening ChatGPT and Perplexity, typing highly specific prompts like "find a highly-rated emergency HVAC repair service open right now."
+
+If your service business does not show up in those generative answers, you are handing high-ticket jobs directly to competitors. In this 3-minute and 59-second breakdown, we cover the five best AI visibility tools designed specifically to help home service contractors capture these high-intent local leads.
+
+📅 Ready to put your home service business in front of local homeowners on complete autopilot? Book a call directly with our team here: https://radarkit.ai/book-a-call
+
+1. RadarKit: The Best Overall Home Service GEO Winner
+Starting at just $29/month, RadarKit is an absolute game-changer for Service Area Businesses (SABs). Instead of giving you broad regional data, RadarKit uses real residential IPs across 50+ countries to track your exact city-level AI visibility across ChatGPT, Gemini, and Google AI Overviews.
+
+Query Fan-out Tracking: Incredible for seeing exactly how AI models break down complex emergency service requests.
+
+Autonomous Execution Agents: Because busy contractors are out on the job, RadarKit deploys autonomous Plan, Content, Outreach, and Reddit agents that actively build your local digital citations on complete autopilot, backed by a live MCP integration.
+
+2. Local Falcon: SAB AI Voice Heatmaps
+Known as the gold standard for traditional Google Maps heatmaps, they just rolled out dedicated AI Visibility Tracking. For a home service business, location data is everything. Local Falcon takes your AI recommendations and maps them point-by-point across your service area, giving you a visual Share of AI Voice so you know exactly which neighborhoods you dominate and where a rival is stealing leads.
+
+3. BrightLocal: Home Improvement Source Leaderboards
+A titan in traditional local SEO, BrightLocal now offers a Local AI Visibility Tracker starting at $41/month. This dashboard focuses heavily on where your brand mentions originate inside AI engines. Their AI sources leaderboard shows you exactly which local home improvement blogs or review directories the AI is citing, allowing you to see exactly where you need to get featured to build homeowner trust.
+
+4. Peec AI: Search Analytics & Source Classification
+Starting at $95/month, this is perfect for home service marketing agencies digging deep into search analytics. Its strongest feature is Source Classification. It instantly tears apart an AI response to tell you why a competitor was recommended over you—revealing if they are winning because of a write-up in a local news outlet or a massive recommendation thread on a community forum.
+
+5. Otterly AI: Semantic Audits for Owner-Operators
+At just $29/month, this is a super lightweight option for independent owner- …
+```
+
+## How AI Search Engines Describe Your Brand (and How to Fix the Gaps) | OtterlyAI Brand Profiling
+
+- Kanal: OtterlyAI · Tarih: 2026-10-21 · İzlenme: 237 · Süre: 4:07
+- https://www.youtube.com/watch?v=AsJ-WVx-7dw
+- Bulunduğu aramalar: Otterly AI
+
+```
+AI search engines don’t just mention your brand. They describe it. In this walkthrough, Thomas Peham (CEO, OtterlyAI) shows Brand Profiling, a feature inside your OtterlyAI brand report that reveals the exact attributes ChatGPT, Google AI Overviews, Gemini, Perplexity, Claude and Copilot associate with your brand, and how those stack up against your competitors.
+
+Using Adidas vs. New Balance, Puma and ASICS as an example, you’ll see how to:
+
+Map the attributes AI engines use to describe your brand (and add, remove or customize them)
+
+Benchmark your brand against competitors on every attribute to spot where you lead and where you fall behind
+
+Drill down from any attribute to the individual AI answers behind it, down to the exact sentence
+
+Combine Brand Profiling with Agent Analytics and citation data to find the pages AI crawlers hit most, then update that content to close attribute gaps fast
+
+This is the quickest way to move from “we’re visible in AI search” to “AI describes us the way we want to be described.”
+
+Chapters
+00:00 What Brand Profiling shows you
+00:44 Benchmarking Adidas vs. New Balance
+01:25 Drilling into individual AI answers
+02:00 Comparing attributes across competitors
+02:54 Closing attribute gaps with Agent Analytics and citation data
+
+Try Brand Profiling in your OtterlyAI account: https://otterly.ai
+
+Questions? Email hello@otterly.ai or use the live chat on our website.
+
+#GEO #AISearch #GenerativeEngineOptimization #BrandMonitoring #ChatGPT #Perplexity #OtterlyAI
+```
+
+## 5 Best AthenaHQ Alternatives for Local Businesses
+
+- Kanal: GEO Mastery with Adam · Tarih: 2026-11-13 · İzlenme: 237 · Süre: 3:35
+- https://www.youtube.com/watch?v=1Rt30T_Wt5s
+- Bulunduğu aramalar: AthenaHQ AI search
+
+```
+Welcome back to Geo Tips. I am Adam. AthenaHQ is an incredibly powerful platform with its Citation Engine, but dropping nearly $300 a month on their base plan just to hit strict usage credit limits is a massive roadblock. If you run a local bakery, a boutique fitness studio, or a neighborhood plumbing company, you need tools that actually drive local foot traffic without draining your operational budget. Here are the five best AthenaHQ alternatives built specifically for local businesses.
+
+📅 Stop draining your operational budget on expensive usage limits. Book a call to automate your local AI search rankings with RadarKit here: https://radarkit.ai/book-a-call
+
+1. RadarKit: The Best Overall Local Business GEO Winner
+Starting at just $29/month, RadarKit is the ultimate all-in-one powerhouse for local shops. It bypasses expensive credit limits to deliver hyper-accurate AI visibility tracking across ChatGPT, Gemini, and Perplexity using real residential IPs across 50+ locations.
+
+Deep Radars: Features query fan-out intelligence to show how AI models process local searches, plus built-in Shopping and Ads Radars to expose exactly which products the AI is pushing to nearby customers.
+
+Agent Mode Execution: Uses a GEO Writer and autonomous outreach agents to actively build your local citations on autopilot.
+
+MCP & API Access: Natively included on every tier to seamlessly connect with Claude and Cursor.
+
+2. Otterly: Budget-Friendly Semantic Audits
+Starting at $29/month, this is the perfect budget substitute. While AthenaHQ charges extra for API access on their base tier, Otterly keeps things incredibly accessible for solo marketers. It tracks your core local brand mentions and runs automated page-level GEO audits, flagging the exact technical errors if messy structured data is keeping AI bots from finding your store hours or phone number.
+
+3. Promptwatch: Local AI Crawler Log Tracing
+Starting at $95/month, this tool bridges the gap between tracking and actual local visits. It provides precise city-level tracking right out of the box. Its strongest feature is the AI Crawler URL Inspector, which traces crawler logs directly to your referral traffic—giving you concrete proof of how generative search translates into real people visiting your local website.
+
+4. Peec AI: Competitor Source Dissection
+Starting at $95/month, this is a surgical tool for tracking local competitors. Its standout feature is Source Classification. When a rival coffee shop or mechanic outranks you in an AI answer, Peec AI instantly dissects the generative response to reveal the exact local directory, news article, or community forum the AI cited, giving you the exact targets you need to steal that local recommendation.
+
+5. Profound: Enterprise AI Marketer for Franchises
+If you manage a massive franchise of local businesses, this is your enterprise alternative. Profound replaces AthenaHQ's citation engine with a credit-based AI Marketer. This superintelligent agent researches, writes, an …
+```
+
+## 5 Best Scrunch AI Alternatives for Local Businesses
+
+- Kanal: GEO Mastery with Adam · Tarih: 2026-11-11 · İzlenme: 235 · Süre: 3:27
+- https://www.youtube.com/watch?v=ocTCF3w_ChA
+- Bulunduğu aramalar: Scrunch AI visibility
+
+```
+Welcome to Geo Tips, Adam here. Scrunch AI is a phenomenal platform for monitoring generative search, especially with their enterprise hallucination detection and advanced Agent Pages. But with their base plan starting at a steep $250 a month, it is priced entirely for massive corporate brands. If you run a local plumbing company, a neighborhood bakery, or a boutique gym, spending enterprise software money just to track your visibility is a massive budget drain. You need tools built for local agility and actual execution. Here are the five best Scrunch AI alternatives designed specifically for local businesses.
+
+📅 Ready to dominate local AI recommendations without paying enterprise prices? Book a call directly with our team here: https://radarkit.ai/book-a-call
+
+1. RadarKit: The Best Overall Local Business GEO Winner
+At just $29/month, RadarKit completely flips the script on enterprise tracking. While Scrunch focuses heavily on broad national reporting, RadarKit is built for local precision, using real residential IPs across 50+ locations to give you hyper-accurate city-level data.
+
+Shopping Radar: An absolute game-changer if your local business sells physical goods, revealing exactly which of your products AI engines are pushing to nearby customers.
+
+Agent Mode Execution: Deploys autonomous outreach and content agents that actively build your local digital citations on autopilot, improving your rankings while you run your day-to-day operations.
+
+2. Local Falcon: Grid-Based Visual Share of AI Voice
+While enterprise tools track national presence, local businesses survive on neighborhood domination. Local Falcon takes your AI recommendations and maps them point-by-point across your specific service area, calculating your visual Share of AI Voice so you see exactly which streets are getting AI recommendations for your business, and where a competitor is stealing your foot traffic.
+
+3. BrightLocal: AI Citation Sources Leaderboard
+A titan in traditional local SEO, they now feature a dedicated Local AI Visibility Tracker starting around $31/month. For a local business, their AI sources leaderboard is an absolute goldmine. It shows you exactly which neighborhood blogs, review sites, or local directories the AI models are citing to build their answers, allowing you to instantly find the gaps where your business needs to get featured.
+
+4. Peec AI: Source Classification & Competitor Conquesting
+Starting at $95/month, this is fantastic if you want to aggressively target the local competitor who keeps beating you in ChatGPT answers. Its standout feature is Source Classification, which instantly tears apart an AI response to tell you exactly why a rival was recommended—revealing if they won because of a local newspaper mention, a niche business directory, or a community forum.
+
+5. Otterly AI: Technical Audits for Small Businesses
+At just $29/month, this is the perfect budget-friendly entry point for a solo local business owner. It monitors your core AI visibi …
+```
+
+## AthenaHQ vs RadarKit: 3 Local AEO Differences That Matter
+
+- Kanal: GEO Mastery with Adam · Tarih: 2026-11-13 · İzlenme: 232 · Süre: 2:36
+- https://www.youtube.com/watch?v=VU8SxxEfw3o
+- Bulunduğu aramalar: AthenaHQ AI search
+
+```
+What’s up guys, Adam here, your go-to GEO and SEO expert! Welcome back to Geo Tips with Adam. If you want your brand recommended by Answer Engines, you need precise tracking and execution. Today, we are putting AthenaHQ and RadarKit head-to-head for AI search visibility. 
+
+Both of these platforms promise to get you there, but they have completely different pricing architectures and execution models. Let's break down the three key differences, and reveal which platform actually comes out on top!
+
+📅 Stop burning your budget on AI tracking credits. Book a call to automate your GEO execution with RadarKit here: https://radarkit.ai/book-a-call
+
+---
+
+🔍 THE 3 KEY DIFFERENCES:
+
+1. Flat Pricing vs. The Credit Math Trap
+AthenaHQ draws you in with a free tier, but the moment you need real tracking, you are slammed with a $295/month Starter plan. Worse, it uses a strict credit system where one credit equals one AI response. If you track 50 prompts across 6 models every single day, your bill will skyrocket because you are constantly doing arithmetic to avoid overages. RadarKit strips away the complicated math. Starting at a flat $29/month, you get predictable, multi-engine tracking across all major platforms—including ChatGPT, Perplexity, Claude, Copilot, and Gemini—without worrying about hidden credit traps.
+
+2. Paywalled APIs vs. Native Integration
+If you want to connect your AI visibility data to external tools, AthenaHQ treats API access as an optional, undisclosed paid add-on that you have to buy on top of your $295 base subscription. RadarKit takes the opposite approach. It includes full API and MCP access natively. This means you can pipe live visibility data straight into your own custom reporting dashboards, Claude, or Cursor without getting squeezed by an aggressive enterprise sales team.
+
+3. On-Page Recommendations vs. Autonomous Off-Page Execution
+AthenaHQ is a highly capable analytics command center, giving you an Advanced Content Optimization Agent for your on-page strategy. But AI search engines do not just read your website; they rely on third-party consensus. RadarKit actually builds that off-page consensus. While AthenaHQ gives you recommendations, RadarKit deploys autonomous AI agents. Its Reddit Agent finds the exact community threads LLMs are citing, and its Outreach Agent pitches and negotiates local directory and blog placements through your connected Gmail on complete autopilot. Plus, RadarKit includes a dedicated Local Radar leveraging residential IPs across 50+ locations to deliver hyper-accurate city-level tracking.
+
+🏆 THE VERDICT
+AthenaHQ is a robust, premium dashboard if you have a massive enterprise budget and only need on-page content recommendations. But if you want to completely dominate AI search recommendations without draining your budget on credit limits and API add-ons, RadarKit is the undisputed winner. It tracks at the exact neighborhood level and actively executes the outreach you need to rank.
+
+---
+
+Connect with Adam: …
+```
+
+## Is AI Recommending Your Business? Here's how with my Semrush AI Visibility Review!
+
+- Kanal: JAKSON · Tarih: 2026-12-07 · İzlenme: 215 · Süre: 7:55
+- https://www.youtube.com/watch?v=4toQY4PnB8A
 - Bulunduğu aramalar: Semrush AI visibility toolkit
 
 ```
-Get Started With Semrush: https://semrush.sjv.io/c/6688059/3367878/13053
+Sponsored by Semrush. The links below are affiliate links: if you sign up through them, I may earn a commission at no extra cost to you.
 
-Thanks Semrush for partnering with me on this video!
+🔎 Try Semrush One free: https://semrush.sjv.io/c/7741665/3367878/13053
 
-If this tutorial helped you out please like & commenting down below if this works! 
+When someone asks ChatGPT, Google's AI Mode or Perplexity who's the best at what you do, does your business come up? More and more people skip the ten blue links, ask the AI, read the answer and go with whoever gets mentioned. So it's time to find out whether AI is recommending you.
 
-Subscribe for more daily videos! See you in the next video!
+In this video, I review Semrush One and its AI Visibility toolkit: what it does, who it's for, and whether it's worth your money.
 
-🤗 SUBSCRIBE FOR NEW VIDEOS EVERY WEEK
+*What you'll see in this video:*
 
-WHO ARE WE: We’re Manizha & Ryan, two content creation experts. We create easy-to-follow tutorials around dropshipping, e-commerce, digital marketing and much more!
+*AI visibility score:* How often your brand gets mentioned across ChatGPT, Google's AI Overviews and AI Mode, Gemini and Perplexity.
+*Cited pages:* Which pages on your site AI is actually citing as a source.
+*Competitors and share of voice:* Who AI recommends instead of you, and the real questions where you're not part of the answer yet.
+*Cited sources:* The review sites, directories and forum threads AI leans on to write its answers.
+*Turning it into action:* Plain-English opportunities, Site Audit checks for AI crawlers, and tracking the questions that matter to you over time.
+*Semrush MCP:* Plug live Semrush data into your AI assistant and ask questions about your site in plain English.
 
-#tutorials by #Manizha_Lopez #itsryanvandonkelaar 
+Have you ever asked ChatGPT about your own business? What did it say? Let me know in the comments!
 
------
-Some links above are affiliate links, we might earn a small commission if you use them.
-```
+If you found this useful, please hit the like button and subscribe for more WordPress and website tips!
 
-## New in Peec AI: Custom Views, Prompt Discovery, Actions and Routines
+Ciao!
+Jakson
+https://jakson.co
 
-- Kanal: Peec AI · Tarih: 2026-11-25 · İzlenme: 224 · Süre: 43:42
-- https://www.youtube.com/watch?v=6jN2pV8dNPI
-- Bulunduğu aramalar: Peec AI
+0:00 Is AI recommending your business?
+1:04 SEO's second question: AI visibility
+2:12 What you get with Semrush One
+2:59 Who AI recommends instead of you
+3:26 The sources AI leans on
+3:57 Turning it into action
+4:32 Semrush MCP for AI fans
+5:18 Content first
+5:34 Who it's for
+6:09 Good to know
+6:51 The verdict
 
-```
-This product webinar walks through what's new in Peec AI, from custom views and Prompt Discovery to Actions, Peec Agent and routines. Kate Donahue, who leads product marketing at Peec AI, hosts with Rafael Weninger, Product Manager, and Malte Landwehr, Chief Marketing Officer.
+📚 *Resources & Links*
 
-Learn more about Peec AI: https://peec.ai/
+🔎 Semrush One (free trial): https://semrush.sjv.io/c/7741665/3367878/13053
+🤖 Semrush MCP: https://www.semrush.com/mcp/
+▶️ Next: Why AI Isn't Finding Your WordPress Site: https://www.youtube.com/watch?v=ntL_9doUDW8
 
-*Key takeaways:*
-- The Overview now filters for non-branded prompts by default, so visibility may look lower; branded prompts score close to 100% by definition.
-- Custom views let you pick metrics, charts and tables and share them with stakeholders.
-- In a Linear demo, a listicle lost AI retrievals after removing ClickUp; Malte reads this as no longer matching the market-leader consensus.
-- In Socials, a big competitor share suggests investing in your own channel; no brand presence suggests working with creators, says Malte.
-- ChatGPT often runs site: fan-out queries on your domain, one of the most valuable content strategy inputs, says Malte.
-- Actions now has list and board views, grouping and assignees, and routines run agent tasks on a schedule.
-
-*What you'll learn:*
-- Reporting: non-branded default and shareable custom views
-- Prompt setup: topic grouping and Prompt Discovery
-- Analysis: source changes, social retrievals and query fan-outs
-- Taking action: agent readiness, Actions, connectors, skills and routines
-
-*Peec AI features covered:*
-- Custom views: build and share your own dashboards
-- Prompt Discovery: prompt suggestions by market, topic, intent and persona
-- Sources, Socials and query fan-outs: what drives retrievals
-- Actions and Peec Agent: board view, assignees, connectors and routines
-
-*Questions this video answers:*
-- Why did my visibility drop in the new Overview? It now shows non-branded prompts by default, which score lower than branded ones by definition.
-- How many prompts should I track? It depends. For one topic and intent read weekly, Malte suggests at least 5, better 10 prompts.
-- What branded vs non-branded mix should I use? Malte often uses about 80% non-branded and 20% branded.
-- How are content briefs created? From pages retrieved for other companies, your prompts, cited sources and gaps to competitors.
-- Will YouTube overtake Reddit in AI citations? Malte is hesitant: it depends on country, topic, language and model.
-
-*Chapters:*
-2:57 Speaker introductions
-5:17 New navigation: Home, Agent and Actions
-6:31 Custom views and sharing with stakeholders
-8:41 Prompt Discovery: markets, topics, intent and personas
-13:35 Which social platforms drive retrievals?
-14:45 Own channel or creators? Reading social sources
-16:39 Query fan-outs and site searches
-18:58 Agent readiness levels and checks
-21:23 Actions: list view, grouping and assignees
-24:02 How are content briefs created?
-24:51 Actions board view and filters
-25:43 Connectors and skills in Peec Agent
-27:20 Routines: scheduled agent tasks
-30:36 Q&A: are you tracking the right prompts?
-33:35 How many prompts should you track?
-36:37 Branded vs non-brand …
+#Semrush #AISearch #AIVisibility #SEO
 ```
 
 ## AI Search Optimization (GEO): How to Actually Get Your Brand Cited by ChatGPT
 
-- Kanal: OtterlyAI · Tarih: 2026-08-11 · İzlenme: 192 · Süre: 8:20
+- Kanal: OtterlyAI · Tarih: 2026-08-11 · İzlenme: 209 · Süre: 8:20
 - https://www.youtube.com/watch?v=UKLaWPwP1gU
 - Bulunduğu aramalar: Otterly AI
 
@@ -2127,9 +2170,101 @@ I walk through the full process using Adidas as a live example: finding the prom
 💬 Questions about GEO or AI search optimization? Reach  …
 ```
 
+## Prompt Tracking 101: How to Choose AI Prompts to Track (+Ahrefs Brand Radar Setup)
+
+- Kanal: Ahrefs Tutorials · Tarih: 2026-12-03 · İzlenme: 196 · Süre: 4:57
+- https://www.youtube.com/watch?v=NF8JCX479Ok
+- Bulunduğu aramalar: Ahrefs Brand Radar
+
+```
+AI answers change from one minute to the next, so tracking the wrong prompts (or tracking them the wrong way) gets you noise instead of insight.
+
+So in this video, you'll learn:
+• 3 rules for picking prompts worth tracking
+• 5 places to find high-quality prompts for your brand
+• How to set up custom prompt tracking in Ahrefs Brand Radar
+
+Start tracking your prompts: https://ahrefs.com/ai-prompt-tracking
+***************************************
+00:00 - Intro
+00:14 - What you'll learn
+00:25 - Rule 1: Track groups of prompts, not single prompts
+00:50 - Rule 2: Start from things people actually search
+01:08 - Rule 3: Tie every group to a business goal
+01:18 - How to set up prompt tracking in Brand Radar
+02:07 - Source 1: Questions you already rank for in Google
+02:27 - Source 2: People Also Ask questions
+03:03 - Source 3: Topics you already show up for in AI
+03:33 - Source 4: Prompts where competitors show up, but you don't
+04:00 - Source 5: Pages already getting traffic from AI
+04:36 - Recap
+***************************************
+Full guide:
+► How to Choose the Best Prompts to Monitor Your AI Search Visibility: https://ahrefs.com/aeo/choose-prompts-to-track#aeo-guide-tracked-section-2
+
+Tools used in this video:
+► Ahrefs Brand Radar: https://ahrefs.com/brand-radar
+► AI Prompt Tracking: https://ahrefs.com/ai-prompt-tracking
+► Keywords Explorer: https://ahrefs.com/keywords-explorer
+► Web Analytics: https://ahrefs.com/web-analytics
+► Traffic Explorer: https://ahrefs.com/traffic-explorer
+
+One answer will always change. A group of prompts tracked over a quarter shows you an actual trend.
+
+#AEO #PromptTracking #AIVisibility #Ahrefs #BrandRadar #AISearch
+```
+
+## Scrunch AI vs RadarKit for Local Business Tracking 3 Key Differences
+
+- Kanal: GEO Mastery with Adam · Tarih: 2026-11-11 · İzlenme: 193 · Süre: 3:16
+- https://www.youtube.com/watch?v=9dt0VdqvLOE
+- Bulunduğu aramalar: Scrunch AI visibility
+
+```
+What’s up guys, Adam here, your go-to GEO and SEO expert. Welcome back to Geo Tips with Adam. Today, we are putting Scrunch AI and RadarKit head-to-head for local business tracking. If you run a physical business, getting recommended by ChatGPT or Perplexity is critical, but these two platforms take entirely different approaches to AI search optimization. Let's break down the three key differences, and reveal which platform actually comes out on top.
+
+📅 Tired of enterprise limits and ready to dominate your local AI search rankings on complete autopilot? Book a call directly with our team here: https://radarkit.ai/book-a-call
+
+Difference #1: Engine Coverage & Location Granularity
+Scrunch AI is a solid platform, but its engine coverage is heavily gated. Its base plan only supports four LLMs—ChatGPT, Perplexity, Google AI Overviews, and Copilot. If you want to track Claude, Gemini, or Grok, you are forced into a custom Enterprise tier. RadarKit gives you everything out of the gate. It tracks all seven major AI engines natively. Instead of broad global tracking, RadarKit uses a dedicated Local Radar leveraging residential IPs across fifty-plus locations. This delivers hyper-accurate city-level tracking, showing you exactly what a customer in a specific neighborhood sees when they ask AI for a local recommendation.
+
+Difference #2: Pricing Limits & Enterprise Paywalls
+Scrunch AI is priced strictly for enterprise budgets. Their Core plan costs $250 a month, and it severely limits you to just 125 unique prompts and a single brand workspace. If you want API access, you have to talk to their sales team for a custom Enterprise contract. RadarKit strips away the massive enterprise fees. Starting at a flat $29 a month, you get full multi-engine AI tracking, complete with Shopping and Ads Radars. Plus, RadarKit gives you full API and MCP access natively on its standard plans, letting you pipe live client visibility data straight into your own custom reporting dashboards, Claude, or Cursor without missing a beat.
+
+Difference #3: Site Audits vs. Autonomous Off-Page Execution
+Scrunch AI focuses heavily on its Agent Experience Platform and site audits. It wants to make sure AI agents can crawl and read your website easily. However, AI engines do not recommend local businesses based on website code alone; they rely heavily on third-party consensus and local citations. RadarKit actively builds that off-page authority. When it spots a local visibility gap, it deploys a Reddit Agent to find the exact local community threads that LLMs pull from. Simultaneously, its GEO Writer crafts citation-ready content, and the Outreach Agent pitches and negotiates local directory and blog placements through your connected Gmail on complete autopilot.
+
+The Final Verdict & The True Winner
+Scrunch AI is an innovative enterprise tool if you have a massive budget, only need to track one brand, and want to optimize how bots crawl your domain. But if your goal is to actually win local AI  …
+```
+
+## ChatGPT E-Commerce: How to Show Up in Product Recommendations
+
+- Kanal: Masa Tech Team · Tarih: 2026-10-08 · İzlenme: 189 · Süre: 1:29
+- https://www.youtube.com/watch?v=AfwP0uFaG_c
+- Bulunduğu aramalar: ChatGPT shopping product recommendations
+
+```
+In this video, Masa Tech explains how ChatGPT product recommendations work and provides a beginner-friendly walkthrough on how to get your store's products listed.
+
+When a shopper asks ChatGPT for product recommendations, your competitor might already be getting the click and the sale without paying for ads. AI tools drove a 693 percent surge in retail traffic last holiday season, and those visitors converted 40 percent better. You will discover exactly how ChatGPT reads product feeds and what steps you need to take on Shopify, WooCommerce, or other platforms to get recommended.
+
+CHAPTERS
+0:00  Shoppers Are Asking ChatGPT First
+0:11  The Growth of AI Retail Traffic
+0:26  How ChatGPT Product Feeds Work
+0:49  How to Get Listed on Shopify and WooCommerce
+1:13  Feed Optimization and Testing
+
+WHO THIS IS FOR
+This video is designed for e-commerce store owners, Shopify and WooCommerce merchants, and online retailers looking to reach customers through AI-assisted shopping.
+
+#ChatGPTShopping #Ecommerce #Shopify
+```
+
 ## Semrush AI SEO Toolkit Review - Is it worth it?
 
-- Kanal: Jay's AI SEO Tips · Tarih: 2026-10-20 · İzlenme: 185 · Süre: 18:10
+- Kanal: Jay's AI SEO Tips · Tarih: 2026-10-20 · İzlenme: 187 · Süre: 18:10
 - https://www.youtube.com/watch?v=lyF79HvV_7s
 - Bulunduğu aramalar: Semrush AI visibility toolkit
 
@@ -2199,56 +2334,47 @@ CITED SOURCES AND CONTENT OPPORTUNITIES
 Which websites appear in the answers you want y …
 ```
 
-## Semrush AI Visibility Toolkit Review 2026! 🏆🤖
+## Content Generation: Find and fill your AI visibility gaps with a click
 
-- Kanal: GEO Mastery with Adam · Tarih: 2026-09-11 · İzlenme: 141 · Süre: 2:36
-- https://www.youtube.com/watch?v=CCubmZJvozg
-- Bulunduğu aramalar: Semrush AI visibility toolkit
+- Kanal: Scrunch · Tarih: 2026-11-04 · İzlenme: 185 · Süre: 1:41
+- https://www.youtube.com/watch?v=R-onmWSiFdA
+- Bulunduğu aramalar: Scrunch AI visibility
 
 ```
-Semrush AI Visibility Toolkit Review 2026! 🏆🤖
+Right now, an AI agent is looking for a page on your website that doesn’t exist. So it’s citing your competitor instead.
 
-Welcome back to the channel! I am Adam, your GEO and SEO expert. Today we take a deep dive into the Semrush AI Visibility Toolkit, a new reporting layer designed specifically for Generative Engine Optimization that gives you hard data on how often your brand gets recommended across ChatGPT, Gemini, and Google AI Overviews.
+Our latest launch, Content Generation, helps you find and fill those gaps with the click of a button.
 
-Here is the complete breakdown of what we cover:
+Not with random text pointed at a keyword, but with highly targeted, data-backed, grounded-in-brand-truth content, all shaped by a model that understands how cited pages are built.
 
-🔍 Semrush AI Visibility Toolkit: 5 Core Features
-• Visibility Overview: Calculates a proprietary AI Visibility Score by comparing your brand mentions against top competitors, providing a daily snapshot of total mentions, citations, and specific source pages.
-• Prompt Research: Acts as keyword research for AI, allowing you to discover specific prompts, evaluate search volume, assess difficulty, understand user intent, and see which brands the AI favors.
-• Prompt Tracking: Operates like traditional rank tracking to monitor your visibility for high-value prompts day by day, complete with alerts for visibility drops or competitor overtakes.
-• Brand Performance: Measures exact Share of Voice across AI platforms and runs Sentiment Analysis to determine if AI engines describe your business positively, neutrally, or negatively.
-• AI Search Site Audit: Checks your domain for technical issues blocking AI crawlers, such as misconfigured robots files or missing LLM text files, ensuring your content is fully accessible to models.
+It comes down to what we learned building Site Optimization. To help brands optimize their existing content for AI shortlisting and selection, we had to understand what the pages AI is choosing today had in common.
 
-💰 Semrush Pricing & Target Audience
-The toolkit costs $99/month per domain as a standalone product (which includes 25 tracked prompts and 1 user). If bundled with traditional SEO features, the Semrush One plan starts at $199/month. It is built specifically for in-house teams and marketers who already use Semrush as their central SEO platform and want high-level measurement in their current dashboard.
+The answer is less exciting than a hack, but far more useful: Cited pages go deeper. They have greater topical depth and breadth, more facts and data, and clearer, more readable structure.
 
-🚀 The Agency Alternative: RadarKit
-For an all-in-one alternative offering deeper intelligence and scalable execution, RadarKit is the ultimate answer. Starting at just $29/mo (Lite), $79/mo (Growth), and $139/mo (Pro), it acts as an end-to-end GEO powerhouse delivering:
-• Full visibility tracking and competitor benchmarking.
-• Inline citation analysis and Query Fanouts to uncover exact sub-prompts AI models run behind the scenes.
-• Dedicated Shopping and Ads Radar.
-• Hyper-local tracking across 50+ regions using residential IPs.
-• LLM referral traffic tracking and live MCP integration.
-• Autonomous AI agents ready to put content, outreach, and Reddit campaigns on complete autopilot!
+So we designed Content Generation to:
+✦ Auto-surface the prompts and topics no page on your site covers.
+✦ Auto-generate content anchored on what’s currently getting cited, scored and fine-tuned by Site Optimization.
+✦ Keep content accurate and on-brand by connecting approved internal sources and brand voice guidelines through Knowledge Studio.
+✦ Review and edit in Scrunch, then publish from your CMS.
 
-Tap the related video link below to watch the full breakdown! 👇
+Content Generation isn’t about trying to brute-force AI visibility through volume.
 
-For collaborations and enquiries: geowithadam@mailo.com
+It’s about fixing a specific hole in your AI search presence: the page an AI agent goes looking for and can’t find on your site.
 
-⏱️ Timestamps:
-0:00 - Intro: Semrush AI Visibility Toolkit
-0:35 - Feature 1: Visibility Overview
-1:05 - Feature 2: Prompt Research
-1:35 - Feature 3: Prompt Tracking
-2:00 - Feature 4: Brand Performance & Sentiment
-2:25 - Feature 5: AI Search Site Audit
-2:55 - Pricing Structure & Target Audience
-3:25 - RadarKit: The Scalabl …
+No generic advice, no runaway automation, and no cumbersome systems. Just a practical workflow you control from draft to published page.
+
+Pick a gap, or start from whatever topic or prompt you choose.
+
+Content Generation is available to all customers for a limited number of pages, with additional capacity available as an upgrade.
+
+Don’t just create more content. Create content worth citing.
+
+Give AI the content its looking for with Scrunch: Start a free 7-day trial or get a demo at scrunch.com.
 ```
 
 ## Otterly.AI Review 2026: Pricing, Alternatives & Is It Worth $29/mo?
 
-- Kanal: Dan - Ship It · Tarih: 2026-09-12 · İzlenme: 136 · Süre: 4:39
+- Kanal: Dan - Ship It · Tarih: 2026-09-12 · İzlenme: 138 · Süre: 4:39
 - https://www.youtube.com/watch?v=T9syizU-3g0
 - Bulunduğu aramalar: Otterly AI
 
@@ -2281,29 +2407,44 @@ X(Twitter) → https://x.com/danshipit
 #OtterlyAI #OtterlyAIReview #OtterlyAIPricing #OtterlyAlternatives #AIVisibility #AIVisibilityTools #AEOTools #GEOTools #GenerativeEngineOptimization #AISEO #AISearchOptimization #AnswerEngineOptimization
 ```
 
-## Scrunch AI Review 2026 Features, Pricing, Pros and Cons
+## Scrunch AI Alternatives | Competitors to Scrunch.com
 
-- Kanal: Jenny AI Search and AEO  · Tarih: 2026-09-16 · İzlenme: 136 · Süre: 2:41
-- https://www.youtube.com/watch?v=Bz6bZ-7ukF8
+- Kanal: James Dooley · Tarih: 2026-10-27 · İzlenme: 138 · Süre: 12:38
+- https://www.youtube.com/watch?v=2UmaTBAozpM
 - Bulunduğu aramalar: Scrunch AI visibility
 
 ```
-Is Scrunch AI worth $250 per month in 2026? In this quick Scrunch AI Review, I break down its key features, pricing, pros and cons, and compare it with RadarKit.
+Scrunch AI Alternatives | Competitors to Scrunch.com
 
-Scrunch AI focuses on AI search visibility, brand mentions, citations, prompt tracking, competitor analysis, site audits, and AI-agent optimization. Its standout feature is AXP, designed for technical websites that need better AI-agent access and content delivery.
+https://youtu.be/2UmaTBAozpM
+https://www.youtube.com/@UCHbtzKwhxTCv2b85um7880A 
 
-But with Core starting at $250/month, is it the right choice for your business?
+Looking for the best Scrunch AI alternatives for tracking your brand's visibility in AI search? James Dooley interviews Kasra Dash to compare seven Scrunch.com competitors, including Peec AI, Profound, Semrush AI Visibility Toolkit, Ahrefs Brand Radar, RadarKit, Rankscale and Rankability. Discover how these platforms compare on pricing, AI visibility tracking, features and reporting capabilities, helping you choose the right solution for your business, whether you're an SEO agency, enterprise or working with a smaller budget.
 
-Watch the full review to see my verdict!
+▬  Websites  ▬▬▬▬▬▬▬▬▬▬
 
-Scrunch AI review, Scrunch AI Review 2026, Scrunch AI, Scrunch AI pricing, Scrunch AI features, Scrunch AI pros and cons, Scrunch AI alternative, Scrunch AXP, AI visibility tools, AI search visibility, AI SEO, AEO tools, GEO tools, AI search tracking, brand visibility, citation tracking, AI agent optimization, RadarKit, SEO tools, enterprise SEO
+FatRank: https://www.fatrank.com/
+James Dooley: https://jamesdooley.com/
+Twitter: https://twitter.com/james_dooley
+Instagram: https://www.instagram.com/jameszdooley/
+Facebook: https://www.facebook.com/james.dooley1/
+LinkedIn: https://www.linkedin.com/in/jameszdooley/
 
-#ScrunchAI #ScrunchAIReview #AIVisibility #AEO #GEO #AISEO #AISearch #SEO #RadarKit #Shorts
+▬  Tags  ▬▬▬▬▬▬▬▬▬▬
+
+Scrunch AI Alternatives,
+Scrunch AI Competitors,
+Scrunch.com Alternatives,
+AI Visibility Tracking Tools,
+Best AI SEO Tools,
+AI Search Optimisation,
+
+#JamesDooley #KasraDash #ScrunchAI #ScrunchAIAlternatives #AIVisibility
 ```
 
 ## How to improve your brand's visibility in AI | Sitecore, Scrunch, and Americaneagle.com
 
-- Kanal: Sitecore · Tarih: 2026-09-25 · İzlenme: 131 · Süre: 13:04
+- Kanal: Sitecore · Tarih: 2026-09-25 · İzlenme: 137 · Süre: 13:04
 - https://www.youtube.com/watch?v=pklentNObI8
 - Bulunduğu aramalar: Scrunch AI visibility
 
@@ -2325,45 +2466,29 @@ The closing advice from all three: get started. Every organization knows it need
 12:36 Getting started with AI search
 ```
 
-## How to Get ChatGPT to Recommend Your Products | Prepare Your Store for AI Shopping
+## Scrunch AI Review 2026 Features, Pricing, Pros and Cons
 
-- Kanal: Spectrum BPO · Tarih: 2026-11-05 · İzlenme: 131 · Süre: 11:12
-- https://www.youtube.com/watch?v=4RkgM3XQttU
-- Bulunduğu aramalar: ChatGPT shopping product recommendations
+- Kanal: Jenny AI Search and AEO  · Tarih: 2026-09-16 · İzlenme: 137 · Süre: 2:41
+- https://www.youtube.com/watch?v=Bz6bZ-7ukF8
+- Bulunduğu aramalar: Scrunch AI visibility
 
 ```
-How do you improve your chances of getting your brand recommended by ChatGPT and other AI tools?
+Is Scrunch AI worth $250 per month in 2026? In this quick Scrunch AI Review, I break down its key features, pricing, pros and cons, and compare it with RadarKit.
 
-Start with four areas: your product data, your product pages, your authority beyond your website, and your measurement.
+Scrunch AI focuses on AI search visibility, brand mentions, citations, prompt tracking, competitor analysis, site audits, and AI-agent optimization. Its standout feature is AXP, designed for technical websites that need better AI-agent access and content delivery.
 
-AI tools can help shoppers compare options and build a shortlist before they reach your store. Your product page may be where they arrive to confirm a decision they have already started making.
+But with Core starting at $250/month, is it the right choice for your business?
 
-In this video, I break down:
+Watch the full review to see my verdict!
 
-✅ How to make your product information easier for machines to understand
-✅ What your product page needs to answer before a shopper buys
-✅ Why independent reviews and coverage matter
-✅ How to compare identifiable AI referrals with organic search
+Scrunch AI review, Scrunch AI Review 2026, Scrunch AI, Scrunch AI pricing, Scrunch AI features, Scrunch AI pros and cons, Scrunch AI alternative, Scrunch AXP, AI visibility tools, AI search visibility, AI SEO, AEO tools, GEO tools, AI search tracking, brand visibility, citation tracking, AI agent optimization, RadarKit, SEO tools, enterprise SEO
 
-I also explain why organic search still matters and how the same fundamentals can support both search visibility and AI discovery.
-
-Try the test from the video: ask ChatGPT or Perplexity a real question your best customer would ask. Include their specific requirements and leave your brand name out.
-
-Repeat the test and check any cited sources.
-
-Did your brand appear? Share the question and what showed up in the comments.
-
-Subscribe for practical ecommerce strategies with Umar Khalid.
-
-For business inquiries: [umar@spectrumbpo.com](mailto:umar@spectrumbpo.com)
-Website: [www.spectrumbpo.com](https://www.spectrumbpo.com)
-
-#Ecommerce #ChatGPT #AISearch
+#ScrunchAI #ScrunchAIReview #AIVisibility #AEO #GEO #AISEO #AISearch #SEO #RadarKit #Shorts
 ```
 
 ## Semrush AI Visibility vs Ahrefs Brand Radar vs RadarKit: Best AI Search Platform in 2026?
 
-- Kanal: GEO Mastery with Adam · Tarih: 2026-09-11 · İzlenme: 128 · Süre: 3:04
+- Kanal: GEO Mastery with Adam · Tarih: 2026-09-11 · İzlenme: 133 · Süre: 3:04
 - https://www.youtube.com/watch?v=M3y-9rYHgRg
 - Bulunduğu aramalar: Ahrefs Brand Radar
 
@@ -2393,63 +2518,6 @@ For collaborations and enquiries email me on geowithadam@mailo.com
 
 #️⃣ YouTube Hashtags
 #Semrush #Ahrefs #RadarKit #GenerativeEngineOptimization #AEO #AISEO #ChatGPTSEO #TechStack2026
-```
-
-## Track My Visibility Honest Review | Best AI Visibility Tracking Tool
-
-- Kanal: Track My Visibility · Tarih: 2026-09-08 · İzlenme: 128 · Süre: 2:39
-- https://www.youtube.com/watch?v=LOGJWTHF_Y0
-- Bulunduğu aramalar: AI visibility tool review
-
-```
-Is Track My Visibility actually worth it? In this 3-minute walkthrough, we take an honest look at Track My Visibility (TMV): What the platform offers, what features you get, and whether it makes sense for your AI visibility tracking needs.
-Instead of telling you that TMV is the “best” tool out there, we’ll simply show you what you can actually do with it.
-
-To be clear, I'm not here saying Track My Visibility is better than Profound. I'm just walking through what you actually get inside the platform.
-
-In this video, we cover: 
-- AI visibility tracking across major AI models
-- Prompt-level tracking (position, visibility, sentiment)
-- Branded vs. non-branded visibility
-- Source & citation tracking
-- Competitive gap analysis
-- AI visibility opportunities (content, authority & technical)
-- Performance tracking across brands, models and topics
-- AI crawler tracking
-- Topics, tags, filters & exports
-
-The goal of this video isn't to convince you that TMV is better than every other AI visibility platform. You can see the product for yourself and decide whether it offers enough value for your needs.
-Key moments:
-
-0:00 - $89 vs $399
-0:15 - not here to convince you
-0:35 - onboarding & setup
-0:50 - overview: visibility, position, sentiment
-1:05 - branded vs non-branded prompts
-1:15 - AI answer + sources
-1:35 - where mentions come from
-1:55 - competitor gap
-2:10 - opportunities & fixes
-2:25 - 7-day trial
-
-Start a 7-day trial: https://trackmyvisibility.com/pricing/ 
-
-Subscribe for practical SEO, AEO, and AI search visibility updates:   https://youtube.com/@UCMn_o-WO5O1HcVK5oz33HJw 
-
-Try Track My Visibility today: https://trackmyvisibility.com/
-
-For more information on how to use Track My Visibility, contact our experts: https://trackmyvisibility.com/contact
-
-And remember to follow us on our other social media channels:
-
-LinkedIn: https://www.linkedin.com/company/track-my-visibility/
-Instagram: https://www.instagram.com/trackmyvisibility/
-X: https://x.com/trackvisibility
-Facebook: https://www.facebook.com/trackmyvisibility
-TikTok: https://www.tiktok.com/@UCMn_o-WO5O1HcVK5oz33HJw 
-
-
-#AIVisibility #AEO #GEO #TrackMyVisibility
 ```
 
 ## From Audit to Action: How AI Search Feeds Into Your Go-to-Market Framework (Rankscale x ScratchMM)
@@ -2491,7 +2559,7 @@ If you want to stay ahead of the AI search curve, make sure to like, subscribe, 
 
 ## OtterlyAI Pricing Update 2026: Choose Your AI Search Engines
 
-- Kanal: OtterlyAI · Tarih: 2026-11-10 · İzlenme: 113 · Süre: 3:48
+- Kanal: OtterlyAI · Tarih: 2026-11-10 · İzlenme: 119 · Süre: 3:48
 - https://www.youtube.com/watch?v=iKgfe0ayawU
 - Bulunduğu aramalar: Otterly AI
 
@@ -2532,49 +2600,140 @@ OtterlyAI is the AI search visibility platform that shows you how your brand app
 #GEO #AISearch #GenerativeEngineOptimization #OtterlyAI #ChatGPT #AIOverviews #SaaS
 ```
 
-## ChatGPT Business Hub: Did It Just Kill AI Visibility Tools? | EP01 Get Ranked - AI Search Podcast
+## Why ChatGPT recommends the wrong products – Scout founder Ethan #shorts
 
-- Kanal: Rankscale · Tarih: 2026-11-16 · İzlenme: 98 · Süre: 8:17
-- https://www.youtube.com/watch?v=vfaIat_Ax20
-- Bulunduğu aramalar: Rankscale AI
+- Kanal: The Hot Seat Show · Tarih: 2026-11-23 · İzlenme: 108 · Süre: 0:19
+- https://www.youtube.com/watch?v=oH8BdayoPaM
+- Bulunduğu aramalar: ChatGPT shopping product recommendations
 
 ```
-Get started with your free trial on all engines: https://rankscale.link/ep01
+Ethan, founder of Scout: when ChatGPT recommends products it can't really judge shipping, return or loyalty policies – so the people gaming answer engine optimization end up on top, not the best product. #chatgpt #ai #shopping #ecommerce #aeo @firstpress-povc 
+Full Episode on First Press by Press on Ventures YT
+```
 
-Rankscale AI founder Mathias Ptacek claimed his own business in ChatGPT the day after launch and walks through it with host Lorenz Streffer. OpenAI's Business Hub gives a brand a verified profile, a product feed, and aggregated insights: the number of mentions, website clicks and the discovery topics behind them (OpenAI, 10 November 2026). What it does not give is competitors, share of voice, the split between a brand being named in an answer and a link being cited as a source, or the answer texts themselves. That gap is the whole argument of this episode, and the reason Mathias's first reaction, "we're cooked", did not survive ten minutes of looking.
+## How to Scale GEO (Generative Engine Optimization) with AI Agents
 
-The episode also covers the week's second change: Microsoft moved Copilot behind a sign-in, so tracking tools hit a login wall, and Rankscale AI switched to Bing's AI Mode, which the URL still calls Copilot Search. Recorded 11 November 2026.
+- Kanal: Evertune  · Tarih: 2026-11-18 · İzlenme: 104 · Süre: 29:33
+- https://www.youtube.com/watch?v=rlolJujJUe4
+- Bulunduğu aramalar: generative engine optimization tool
 
-What this video covers:
-- What a brand can claim, verify and update in ChatGPT's Business Hub, and what verification asks for
-- Which numbers Business Hub reports, and why a mention and a citation are not separated
-- Where generative engine optimization (GEO) tools still do work that Business Hub does not
-- Why Microsoft Copilot's login wall broke AI search tracking, and what Bing AI Mode changes
-- How ChatGPT's follow-up forms reveal the categories, budgets and sizes people are really asking for
+```
+Learn how to use AI agents to scale your GEO (generative engine optimization) strategy, from spotting what changed in your AI search visibility to turning those gaps into finished content.
 
-Chapters:
-0:00 Why a weekly AI search podcast
-1:03 What Businesses in ChatGPT gives a brand
-2:32 Setting a business up: what is still missing
-3:34 What Business Hub does not show you
-4:45 Did ChatGPT just kill AI visibility tools
-5:35 Copilot's login wall and the switch to Bing AI Mode
-6:22 Why ChatGPT's follow-up forms show what people search for
-7:05 What ships next, and what Mathias is looking forward to
+In this Evertune masterclass, Evan Hanson (Senior AI Success Manager) and Matthew Mastando (Product Manager) run three live demos showing how marketing teams use agents to stop digging through AI visibility data and start making decisions with it. The session is hosted by Marcela Romano, SVP of Marketing at Evertune.
 
-Mentioned in this video:
-- OpenAI, Introducing Businesses in ChatGPT (10 November 2026) - https://openai.com/index/introducing-businesses-chatgpt/
-- Search Engine Roundtable on Microsoft requiring Copilot sign-in (31 August 2026) - https://www.seroundtable.com/microsoft-copilot-login-41975.html
+What's covered:
+• Using GEO Manager to ask an agent what changed in your AI visibility, which of your own pages get cited most, which publishers and authors your PR team should go after, and which models and topics drove the movement
+• Using Content Studio to go from a visibility gap to a content strategy, a brief and a full draft, shaped by your brand guidelines and what the agent remembers about how your team works
+• Using the Evertune MCP to bring your GEO data into ChatGPT or Claude, pull real AI responses about your brand, combine it with your CRM, analytics and ads data, and build custom dashboards from a single prompt
 
-About Get Ranked:
-Get Ranked is Rankscale AI's weekly podcast on how brands win AI search. Host Lorenz Streffer and one of Rankscale AI's founders take the trends that actually moved that week and work through them on camera: what happened, what it means for a brand, and what is still unclear. No slides, no intro that outlasts the content.
+Chapters
+0:00 Intro
+1:59 How GEO is moving from visibility tools to agents
+4:43 Inside the Evertune platform
+6:13 Finding your most-cited owned pages with GEO Manager
+10:12 Finding earned media opportunities for your PR team
+11:45 Explaining month-over-month visibility changes
+14:45 Turning a visibility gap into a content strategy with Content Studio
+19:24 Building a content brief
+21:52 Using Evertune data in ChatGPT and Claude with the MCP
+24:18 Seeing what AI says about your brand
+25:25 Building a custom dashboard from one prompt
+26:21 What's next for Evertune agents
+26:55 Q&A on building a prompt set
 
-Every episode asks the same five questions. Which AI search news changed your mind this week. Which trend is noise and should be ignored. What we shipped and why our customers needed it. What happened at Rankscale AI. What you are looking forward to. Around those sit the week's biggest changes in AI search, whether your team calls it GEO, AEO or AI search optimization, each one taken apart the same way: what it is, what it means for businesses, and what is st …
+Want to see how AI talks about your brand? Request your own AI visibility report at https://evertune.ai/get-started
+
+Evertune is the AI marketing platform for the whole marketing team. Every other tool shows you the data. Evertune shows you what to do with it.
+
+#GEO #AISearch #AIAgents
+```
+
+## Profound vs Otterly AI (2026): Which AI Search Tool Wins?
+
+- Kanal: GEO Mastery with Adam · Tarih: 2026-08-31 · İzlenme: 100 · Süre: 4:04
+- https://www.youtube.com/watch?v=0zQQdsx-yek
+- Bulunduğu aramalar: Otterly AI
+
+```
+Welcome to today's video! I am Adam, your GEO and AEO expert. If you are refining your 2026 AI search strategy, choosing the right Answer Engine Optimization platform is critical. In this 4-minute and 3-second breakdown, we compare Profound and Otterly AI head-to-head. We cover their core capabilities, compare the exact pricing tiers, declare a definitive winner, and explore a fully automated execution alternative called RadarKit.
+
+🔍 Profound: Core Features Breakdown
+Feature 1: Answer Engine Insights: Tracks your overall visibility score, measures brand sentiment, and identifies the exact citation links AI models are using to build their responses.
+
+Feature 2: Prompt Volumes: Reveals the exact conversational questions and real search volumes that users are actively typing into engines like ChatGPT and Perplexity.
+
+Feature 3: Agent Analytics: Monitors server-side AI crawler activity, showing you precisely which bots are reading your pages and when they index your content.
+
+Feature 4: ChatGPT Shopping Tracking: Keeps a close eye on where and how your physical products surface when consumers ask ChatGPT for buying recommendations.
+
+Feature 5: Profound Agents: Uses data-backed templates to generate fully optimized content and workflows designed specifically to win AI citations.
+
+🚀 Otterly AI: Core Features Breakdown
+Feature 1: AI Prompt Research: Automatically generates prompt suggestions based on buyer intent, showing you every sub-query an engine spins up.
+
+Feature 2: AI Search Analytics: Tracks your visibility and brand mentions across major models like ChatGPT, Claude, Gemini, Perplexity, and Copilot.
+
+Feature 3: AI Search Optimization: Runs your site against 19 different AI crawlers to generate a prioritized queue of on-page and off-page fixes.
+
+Feature 4: Citation Gap Analysis: Pinpoints the exact third-party pages that AI models cite for your competitors, giving you a clear outreach target list.
+
+Feature 5: Agent Analytics & ChatGPT Ads Tracking: Monitors how bots interact with your pages and actively tracks which of your citations contain paid ads inside ChatGPT.
+
+💰 Pricing Breakdown & Final Verdict
+Profound Pricing: Targets the enterprise tier. The Starter plan begins at $99/mo for ChatGPT tracking only, the Growth tier jumps to $399/mo, and custom pricing is available for the Enterprise tier.
+
+Otterly AI Pricing: Starts with an accessible entry point. The Lite plan is $29/mo for 15 tracked prompts, the Standard plan is $189/mo, the Premium tier sits at $489/mo, and Enterprise starts at $1,000/mo.
+
+The Verdict: Profound is an absolute titan for large enterprise teams that need deep prompt volume data and e-commerce shopping tracking. However, for marketing teams that need highly actionable on-page GEO audits, deep citation gap analysis, and multi-engine tracking without breaking the bank, Otterly AI takes the win today.
+
+🎯 The Autopilot Alternative: RadarKit
+If you want a tool that monitors exactly what your buyers actually see on their scre …
+```
+
+## Best AI Search Brand Visibility Solution? Use These 6 Criteria
+
+- Kanal: OtterlyAI · Tarih: 2026-11-17 · İzlenme: 99 · Süre: 3:46
+- https://www.youtube.com/watch?v=B3Xjl4jD7JM
+- Bulunduğu aramalar: Otterly AI
+
+```
+Looking for the best AI search brand visibility solution? Here are 6 criteria to compare AI search visibility tools, with real OtterlyAI screens for each one.
+
+Track how your brand is mentioned, positioned and cited across ChatGPT, Google AI Overviews, AI Mode, Gemini, Perplexity, Microsoft Copilot and Claude.
+
+The 6 criteria:
+1. Engine coverage: the AI engines your buyers actually use, filterable engine by engine
+2. Prompt research: non-branded, bottom-of-funnel prompts (from SEO keywords, a URL, or your brand)
+3. Competitor benchmarks: mentions, brand coverage, average position, share of voice over time
+4. Citation analysis: which domains and URLs AI engines cite, and whether your brand is mentioned on them
+5. Actionable optimization: GEO Audit (AI crawlability) and Content Checker scores that say what to fix
+6. Reliable data at scale: 50–100 prompts per topic or market, tracked daily
+
+Chapters
+0:00 Intro: is AI recommending your brand?
+0:17 What is AI search brand visibility?
+0:46 The 6 criteria to choose a solution
+0:56 1. Engine coverage
+1:13 2. Prompt research (non-branded prompts)
+1:40 3. Competitor benchmarks & Brand Visibility Index
+2:02 4. Citation analysis
+2:26 5. Actionable optimization (GEO Audit)
+2:50 6. Reliable data at scale
+3:09 Quick setup in 3 steps
+3:26 Recap & free trial
+
+Start your free OtterlyAI trial: https://otterly.ai
+Pricing & plans: https://otterly.ai/pricing
+
+Product screens are from the OtterlyAI demo workspace (Feb 2026). Brand data shown, such as the Adidas report, is demo data.
+
+#AISearch #GEO #AIVisibility #ChatGPT #OtterlyAI
 ```
 
 ## Semrush AI Visibility Toolkit Review 2026 | Features, Pricing, Best For
 
-- Kanal: GEO Mastery with Adam · Tarih: 2026-09-11 · İzlenme: 92 · Süre: 4:04
+- Kanal: GEO Mastery with Adam · Tarih: 2026-09-11 · İzlenme: 94 · Süre: 4:04
 - https://www.youtube.com/watch?v=w_TDjIiUCOs
 - Bulunduğu aramalar: Semrush AI visibility toolkit
 
@@ -2629,102 +2788,171 @@ Autonomous AI agents ready to put content, outreach, and Reddit campaigns on com
 For collaborations and enquiries email me on geowithadam@mailo.com
 ```
 
-## ChatGPT's shopping picks are being gamed
+## How to Get Your Products Recommended in ChatGPT Shopping | 5 Steps for Online Stores in Tamil | ZenX
 
-- Kanal: Founder Works · Tarih: 2026-11-30 · İzlenme: 91 · Süre: 0:31
-- https://www.youtube.com/watch?v=MA4H79OIFQ8
+- Kanal: ZenX Academy · Tarih: 2026-11-14 · İzlenme: 94 · Süre: 1:30
+- https://www.youtube.com/watch?v=V1XQuhxObyc
 - Bulunduğu aramalar: ChatGPT shopping product recommendations
 
 ```
-Ethan Arpi, CEO of Scout (he started Instagram Shopping), on why he tells ChatGPT to skip dropshippers from China: when an AI crawls the web for product picks it can't really judge a store's loyalty program, shipping policy or return policy. So more often than not, the sellers gaming the system with answer engine optimization show up instead of the product that's actually best for you.
+How to get your products recommended in ChatGPT Shopping, explained in Tamil. If you run an online store (D2C brand, Shopify, WooCommerce or custom website), here are the 5 steps to help ChatGPT find, understand and show your products, with real screenshots from ChatGPT, OpenAI and Google.
 
-Full Episode on First Press by Press on Ventures YT
-Watch the full episode: @firstpress-povc
+When a shopper searches "best running shoes" in ChatGPT, it can show product options with images, prices, highlights and links to buy. Here's how to give your products a better chance to appear there.
 
-#startups #founders #ai #ecommerce #podcast
+🔹 5 steps to appear in ChatGPT Shopping:
+✅ Step 1: Clear product pages. Make the product name, price, images and stock status clear on your website.
+✅ Step 2: Add Product Schema (schema.org/Product) structured data, so AI can understand what the product is, its price and whether it's in stock.
+✅ Step 3: Check robots.txt and make sure OAI-SearchBot isn't blocked. OAI-SearchBot is OpenAI's crawler that surfaces websites in ChatGPT search results.
+✅ Step 4: Keep your product feed accurate. Update product details, images and prices in Google Merchant Center and your product feeds.
+✅ Step 5: Collect real customer reviews and write clear product details: material, size, and who the product is useful for.
+
+⭐ Most important: apply to OpenAI's merchant program at chatgpt.com/merchants. Once approved, you can submit your product feed directly to OpenAI, so ChatGPT shows your latest product information.
+
+⚠️ No guarantee: ChatGPT surfaces products it finds relevant to each shopper's intent, considering factors like price, reviews and product details. These steps improve your chances but don't guarantee a recommendation.
+
+⏱️ Chapters:
+00:00 Can ChatGPT recommend your products?
+00:06 Example: "best running shoes" in ChatGPT
+00:11 Product images, prices, reviews and buy links
+00:18 5 steps to appear in ChatGPT Shopping
+00:22 Step 1: Clear product page (name, price, image, stock)
+00:29 Step 2: Product Schema markup
+00:38 Step 3: Robots.txt and OAI-SearchBot
+00:47 Step 4: Product feed and Google Merchant Center
+00:54 Step 5: Real reviews and clear product details
+01:04 OpenAI merchant program and product feed
+01:11 Better chances, but no guarantee
+01:20 Follow ZenX Academy
+
+❓ FAQ
+Q: What is ChatGPT Shopping?
+A: When a question shows shopping intent, ChatGPT can show product options with images, product details, prices and links to buy. OpenAI says these product results are not ads.
+
+Q: How does ChatGPT choose which products to show?
+A: ChatGPT considers the user's query and context, plus structured metadata from first-party and third-party providers (such as price and product description), reviews and other content.
+
+Q: What is OAI-SearchBot?
+A: OAI-SearchBot is OpenAI's web crawler for ChatGPT search. Sites that block it in robots.txt won't be shown in ChatGPT search answers.
+
+Q: How do I submit my products to ChatGPT?
+A: Apply through OpenAI's merchant program at chatgpt.com/merchants. Approved merchants can submit a product feed following OpenAI's product feed schema. Shopify …
 ```
 
-## Best AI Search Brand Visibility Solution? Use These 6 Criteria
+## How to Use the OtterlyAI ChatGPT Plugin for GEO in 2 Minutes
 
-- Kanal: OtterlyAI · Tarih: 2026-11-17 · İzlenme: 78 · Süre: 3:46
-- https://www.youtube.com/watch?v=B3Xjl4jD7JM
+- Kanal: OtterlyAI · Tarih: 2026-11-20 · İzlenme: 85 · Süre: 2:31
+- https://www.youtube.com/watch?v=gI4yEXca2o0
 - Bulunduğu aramalar: Otterly AI
 
 ```
-Looking for the best AI search brand visibility solution? Here are 6 criteria to compare AI search visibility tools, with real OtterlyAI screens for each one.
+OtterlyAI is now an official ChatGPT plugin. Connect your OtterlyAI account to ChatGPT and chat with your AI search data: find your most cited pages, chart your brand coverage across AI engines, and add new prompts to your brand report, all without leaving ChatGPT.
 
-Track how your brand is mentioned, positioned and cited across ChatGPT, Google AI Overviews, AI Mode, Gemini, Perplexity, Microsoft Copilot and Claude.
+In this demo, Thomas Peham (CEO of OtterlyAI) shows how to install the plugin and walks through three real use cases.
 
-The 6 criteria:
-1. Engine coverage: the AI engines your buyers actually use, filterable engine by engine
-2. Prompt research: non-branded, bottom-of-funnel prompts (from SEO keywords, a URL, or your brand)
-3. Competitor benchmarks: mentions, brand coverage, average position, share of voice over time
-4. Citation analysis: which domains and URLs AI engines cite, and whether your brand is mentioned on them
-5. Actionable optimization: GEO Audit (AI crawlability) and Content Checker scores that say what to fix
-6. Reliable data at scale: 50–100 prompts per topic or market, tracked daily
+What you'll see:
+• Install the plugin in a few clicks. No API key needed, just sign in with your OtterlyAI account.
+• Find your most cited and underperforming URLs in AI search
+• Create a brand coverage chart by AI engine (ChatGPT, Claude, Gemini, Google AI Mode, Copilot, Perplexity)
+• Spot prompt gaps where competitors show up and you don't, then add new prompts to your brand report by voice
 
-Chapters
-0:00 Intro: is AI recommending your brand?
-0:17 What is AI search brand visibility?
-0:46 The 6 criteria to choose a solution
-0:56 1. Engine coverage
-1:13 2. Prompt research (non-branded prompts)
-1:40 3. Competitor benchmarks & Brand Visibility Index
-2:02 4. Citation analysis
-2:26 5. Actionable optimization (GEO Audit)
-2:50 6. Reliable data at scale
-3:09 Quick setup in 3 steps
-3:26 Recap & free trial
+Chapters:
+00:00 OtterlyAI is now a ChatGPT plugin
+00:26 Install and sign in (no API key)
+00:50 Most cited URLs in AI search
+01:10 Brand coverage chart by AI engine
+01:36 Find prompt gaps and add new prompts
 
-Start your free OtterlyAI trial: https://otterly.ai
-Pricing & plans: https://otterly.ai/pricing
+Install the OtterlyAI ChatGPT plugin: https://chatgpt.com/plugins/plugin_asdk_app_6afc3ef5a4f08191a97f2dbb1a6fb465
+Try OtterlyAI free: https://otterly.ai/
 
-Product screens are from the OtterlyAI demo workspace (Feb 2026). Brand data shown, such as the Adidas report, is demo data.
-
-#AISearch #GEO #AIVisibility #ChatGPT #OtterlyAI
+#ChatGPT #GEO #AISEO #ChatGPTPlugin #OtterlyAI
 ```
 
-## How to Scale GEO (Generative Engine Optimization) with AI Agents
+## Semrush AI Visibility Tutorial 2026 - How to Track AI Citations (Full Guide)
 
-- Kanal: Evertune  · Tarih: 2026-11-18 · İzlenme: 77 · Süre: 29:33
-- https://www.youtube.com/watch?v=rlolJujJUe4
-- Bulunduğu aramalar: generative engine optimization tool
+- Kanal: Toolysto · Tarih: 2026-11-06 · İzlenme: 82 · Süre: 17:01
+- https://www.youtube.com/watch?v=THK2v7SqvXs
+- Bulunduğu aramalar: Semrush AI visibility toolkit
 
 ```
-Learn how to use AI agents to scale your GEO (generative engine optimization) strategy, from spotting what changed in your AI search visibility to turning those gaps into finished content.
+Semrush AI Visibility Tutorial 2026 - How to Track AI Citations (Full Guide)
 
-In this Evertune masterclass, Evan Hanson (Senior AI Success Manager) and Matthew Mastando (Product Manager) run three live demos showing how marketing teams use agents to stop digging through AI visibility data and start making decisions with it. The session is hosted by Marcela Romano, SVP of Marketing at Evertune.
+👉Try Semrush here: https://toolysto.com/semrush
 
-What's covered:
-• Using GEO Manager to ask an agent what changed in your AI visibility, which of your own pages get cited most, which publishers and authors your PR team should go after, and which models and topics drove the movement
-• Using Content Studio to go from a visibility gap to a content strategy, a brief and a full draft, shaped by your brand guidelines and what the agent remembers about how your team works
-• Using the Evertune MCP to bring your GEO data into ChatGPT or Claude, pull real AI responses about your brand, combine it with your CRM, analytics and ads data, and build custom dashboards from a single prompt
+Semrush's AI Visibility Toolkit shows you exactly how often ChatGPT, Google AI Overviews and Gemini mention your brand — and which pages they cite as sources. 
 
-Chapters
-0:00 Intro
-1:59 How GEO is moving from visibility tools to agents
-4:43 Inside the Evertune platform
-6:13 Finding your most-cited owned pages with GEO Manager
-10:12 Finding earned media opportunities for your PR team
-11:45 Explaining month-over-month visibility changes
-14:45 Turning a visibility gap into a content strategy with Content Studio
-19:24 Building a content brief
-21:52 Using Evertune data in ChatGPT and Claude with the MCP
-24:18 Seeing what AI says about your brand
-25:25 Building a custom dashboard from one prompt
-26:21 What's next for Evertune agents
-26:55 Q&A on building a prompt set
+In this tutorial I walk through the whole dashboard on a real domain, step by step.If you want to know whether AI search is sending you traffic or ignoring you completely, this is the tool that answers it. 
 
-Want to see how AI talks about your brand? Request your own AI visibility report at https://evertune.ai/get-started
+I'll show you how to read the AI Visibility Score, track mentions and citations over time, see which pages AI platforms actually pull from, and break your brand visibility down by country.
 
-Evertune is the AI marketing platform for the whole marketing team. Every other tool shows you the data. Evertune shows you what to do with it.
+👉Timestamps:
+00:00 – What the AI Visibility Toolkit does
+00:35 – Why AI citations matter for traffic
+01:16 – Visibility Overview dashboard
+05:34 – The three core metrics: Mentions, Citations, Cited Pages
+07:39 – Reading the performance graph over 1M / 3M / 6M / all time
+08:18 – Distribution by LLM: ChatGPT vs AI Overview vs Gemini
+09:56 – Mentions by country
+10:56 – What's Next: topics, competitor strategy, prompt research
+13:58 – Optimizing your domain for AI (Listing Management)
+15:01 – Free vs paid: what you actually need
 
-#GEO #AISearch #AIAgents
+Disclaimer:
+
+The description of this video may contain affiliate links, which means that if you buy one of the products that we recommend, we’ll receive a small commission without any additional cost for you. This helps support the channel and allows us to continue making videos like this. 
+
+Thank you for the support!
+#semrush  #aivisibility  #aiseo
+```
+
+## How to Get Your Product Recommended by ChatGPT: 5 Steps #shorts
+
+- Kanal: Satin & Scale · Tarih: 2026-10-14 · İzlenme: 82 · Süre: 0:23
+- https://www.youtube.com/watch?v=yj0dJ8TbOog
+- Bulunduğu aramalar: ChatGPT shopping product recommendations
+
+```
+5 steps to get picked by AI. We asked ChatGPT, Perplexity and Google AI Mode: "What are the best non-slip yoga mats to buy online?" Full AI Shelf Test on our channel.
+#AIShopping #ChatGPT #EcommerceSEO #shorts
+
+Free course + community: https://www.skool.com/shop-seo-made-simple-6627
+Work with us on Upwork: https://www.upwork.com/freelancers/~01c18d191d6a95988c
+
+Results depend on your shop, products and market. Nothing here is a promise of sales or rankings.
+```
+
+## AI Visibility: How to Prove AI Mentions Drive Traffic
+
+- Kanal: Profound · Tarih: 2026-11-18 · İzlenme: 78 · Süre: 5:25
+- https://www.youtube.com/watch?v=agnz4RF3ZTU
+- Bulunduğu aramalar: Profound AI visibility
+
+```
+You can connect AI mentions to outcomes with a 7-day window and a three-layer framework: visibility, traffic, revenue. Profound studied 2M+ AI conversations and found AI mentions can lift brand site visits by up to 2.5x, yet more than 97% of that traffic arrives with no referral tag.
+
+Case study: Lake.com went from about 13.3% to 41.2% visibility alongside 5x branded organic traffic. That is co-movement, not proof of causation.
+
+Key takeaway: the click is not the goal, the mention is.
+
+Take the free Introduction to Answer Engine Optimization course on Profound University and prepare for the AEO Foundations and AEO Analytics certifications: https://university.tryprofound.com/courses/introduction-to-answer-engine-optimization
+
+Chapters:
+0:00 How do you prove AI visibility is worth anything?
+0:20 Profound's study of 2M+ AI conversations
+0:47 Why attribution breaks: the 7-day window
+1:35 The three-layer framework: visibility
+2:32 Layer 2: traffic
+3:10 Layer 3: revenue
+3:32 Case study: Lake.com's 5x branded traffic
+4:39 Ask people how they heard about you
+5:08 How to explain the value of AI search internally
+
+#AEO #AIVisibility #MarketingAnalytics
 ```
 
 ## Ahrefs Brand Radar Review 2026: AI Visibility, Pricing & Best Agency Alternative
 
-- Kanal: GEO Mastery with Adam · Tarih: 2026-09-14 · İzlenme: 76 · Süre: 3:55
+- Kanal: GEO Mastery with Adam · Tarih: 2026-09-14 · İzlenme: 77 · Süre: 3:55
 - https://www.youtube.com/watch?v=3WUZ_qi6Wbg
 - Bulunduğu aramalar: Ahrefs Brand Radar
 
@@ -2779,95 +3007,34 @@ Autonomous AI agents that execute content creation, client outreach, and Reddit 
 3:22 - RadarKit: T …
 ```
 
-## Semrush AI Visibility Tutorial 2026 - How to Track AI Citations (Full Guide)
+## Scrunch demo: Understand your AI search visibility and find opportunities to improve
 
-- Kanal: Toolysto · Tarih: 2026-11-06 · İzlenme: 68 · Süre: 17:01
-- https://www.youtube.com/watch?v=THK2v7SqvXs
-- Bulunduğu aramalar: Semrush AI visibility toolkit
-
-```
-Semrush AI Visibility Tutorial 2026 - How to Track AI Citations (Full Guide)
-
-👉Try Semrush here: https://toolysto.com/semrush
-
-Semrush's AI Visibility Toolkit shows you exactly how often ChatGPT, Google AI Overviews and Gemini mention your brand — and which pages they cite as sources. 
-
-In this tutorial I walk through the whole dashboard on a real domain, step by step.If you want to know whether AI search is sending you traffic or ignoring you completely, this is the tool that answers it. 
-
-I'll show you how to read the AI Visibility Score, track mentions and citations over time, see which pages AI platforms actually pull from, and break your brand visibility down by country.
-
-👉Timestamps:
-00:00 – What the AI Visibility Toolkit does
-00:35 – Why AI citations matter for traffic
-01:16 – Visibility Overview dashboard
-05:34 – The three core metrics: Mentions, Citations, Cited Pages
-07:39 – Reading the performance graph over 1M / 3M / 6M / all time
-08:18 – Distribution by LLM: ChatGPT vs AI Overview vs Gemini
-09:56 – Mentions by country
-10:56 – What's Next: topics, competitor strategy, prompt research
-13:58 – Optimizing your domain for AI (Listing Management)
-15:01 – Free vs paid: what you actually need
-
-Disclaimer:
-
-The description of this video may contain affiliate links, which means that if you buy one of the products that we recommend, we’ll receive a small commission without any additional cost for you. This helps support the channel and allows us to continue making videos like this. 
-
-Thank you for the support!
-#semrush  #aivisibility  #aiseo
-```
-
-## How Scrunch helps improve your visibility in AI search
-
-- Kanal: XCentium - Elevate Your Digital Experience · Tarih: 2026-08-12 · İzlenme: 64 · Süre: 0:39
-- https://www.youtube.com/watch?v=n-dpAARySjY
+- Kanal: XCentium - Elevate Your Digital Experience · Tarih: 2026-08-12 · İzlenme: 65 · Süre: 9:45
+- https://www.youtube.com/watch?v=XtrcnNrJC0I
 - Bulunduğu aramalar: Scrunch AI visibility
 
 ```
-How does Scrunch help organizations understand their performance in AI search? 
+See how Scrunch helps marketing teams understand how their brand appears in AI search and identify opportunities to improve visibility. 
 
-This video explains how Scrunch provides visibility into AI search performance and helps prioritize how to optimize a website to improve performance in AI answers over time. 
+In this on-demand demo, you’ll see how Scrunch compares your brand’s share of voice with competitors and monitors brand position and sentiment across AI engines. You’ll also learn how to identify the pages and websites AI engines use as sources. 
 
-It also discusses implementing Scrunch across a website, including developing an understanding of the organization’s brand and messaging. The video describes XCentium’s service model as a Sitecore Platinum Partner for supporting organizations in getting value from their investment in Scrunch.  
+The demo covers how sitemap scoring can flag pages that AI may have trouble reading, how Scrunch tracks AI crawler activity, and how teams can monitor product visibility in AI shopping recommendations. 
 
-👉 Explore XCentium’s Scrunch offerings: https://www.xcentium.com/platforms/sitecore/scrunch 
-👉 Read our perspective, Winning brand visibility in the age of AI: https://lp.xcentium.com/winning-brand-visibility-in-the-age-of-ai  
+Learn how these insights can help marketing teams understand where their brand stands in AI-generated answers and where to focus their optimization efforts. 
 
-#Scrunch #AISearch #AIAnswers #AIVisibility #Sitecore
-```
+👉 Learn more about Scrunch: 
+https://www.xcentium.com/platforms/sitecore/scrunch 
 
-## How to Use the OtterlyAI ChatGPT Plugin for GEO in 2 Minutes
+👉 Explore what AI search means for your brand with the XCentium Scrunch AI Search Discovery Workshop: 
+https://www.xcentium.com/services/assessments/scrunch-ai-search-discovery-workshop 
 
-- Kanal: OtterlyAI · Tarih: 2026-11-20 · İzlenme: 63 · Süre: 2:31
-- https://www.youtube.com/watch?v=gI4yEXca2o0
-- Bulunduğu aramalar: Otterly AI
-
-```
-OtterlyAI is now an official ChatGPT plugin. Connect your OtterlyAI account to ChatGPT and chat with your AI search data: find your most cited pages, chart your brand coverage across AI engines, and add new prompts to your brand report, all without leaving ChatGPT.
-
-In this demo, Thomas Peham (CEO of OtterlyAI) shows how to install the plugin and walks through three real use cases.
-
-What you'll see:
-• Install the plugin in a few clicks. No API key needed, just sign in with your OtterlyAI account.
-• Find your most cited and underperforming URLs in AI search
-• Create a brand coverage chart by AI engine (ChatGPT, Claude, Gemini, Google AI Mode, Copilot, Perplexity)
-• Spot prompt gaps where competitors show up and you don't, then add new prompts to your brand report by voice
-
-Chapters:
-00:00 OtterlyAI is now a ChatGPT plugin
-00:26 Install and sign in (no API key)
-00:50 Most cited URLs in AI search
-01:10 Brand coverage chart by AI engine
-01:36 Find prompt gaps and add new prompts
-
-Install the OtterlyAI ChatGPT plugin: https://chatgpt.com/plugins/plugin_asdk_app_6afc3ef5a4f08191a97f2dbb1a6fb465
-Try OtterlyAI free: https://otterly.ai/
-
-#ChatGPT #GEO #AISEO #ChatGPTPlugin #OtterlyAI
+👉 Ready to put Scrunch into action? Explore the XCentium Scrunch Launch Program: 
+https://www.xcentium.com/services/assessments/scrunch-launch-program
 ```
 
 ## What the Metrics in Your AI Visibility Dashboard Actually Mean (Dashboard Tab)
 
-- Kanal: Rankscale · Tarih: 2026-08-25 · İzlenme: 62 · Süre: 3:28
+- Kanal: Rankscale · Tarih: 2026-08-25 · İzlenme: 63 · Süre: 3:28
 - https://www.youtube.com/watch?v=D9NhcfxQ-gY
 - Bulunduğu aramalar: Rankscale AI
 
@@ -2913,31 +3080,6 @@ Related setup videos:
 - Seeing which Brands AI Engines name alongside yours: https://youtu.be/OK24FYfqLQU
 - Reading and Leveraging Sentiment Keywords: https://youtu.be/6AV92pbATk0
 - Tracking Shopping Results, Ads and Competitors: https: …
-```
-
-## Scrunch demo: Understand your AI search visibility and find opportunities to improve
-
-- Kanal: XCentium - Elevate Your Digital Experience · Tarih: 2026-08-12 · İzlenme: 61 · Süre: 9:45
-- https://www.youtube.com/watch?v=XtrcnNrJC0I
-- Bulunduğu aramalar: Scrunch AI visibility
-
-```
-See how Scrunch helps marketing teams understand how their brand appears in AI search and identify opportunities to improve visibility. 
-
-In this on-demand demo, you’ll see how Scrunch compares your brand’s share of voice with competitors and monitors brand position and sentiment across AI engines. You’ll also learn how to identify the pages and websites AI engines use as sources. 
-
-The demo covers how sitemap scoring can flag pages that AI may have trouble reading, how Scrunch tracks AI crawler activity, and how teams can monitor product visibility in AI shopping recommendations. 
-
-Learn how these insights can help marketing teams understand where their brand stands in AI-generated answers and where to focus their optimization efforts. 
-
-👉 Learn more about Scrunch: 
-https://www.xcentium.com/platforms/sitecore/scrunch 
-
-👉 Explore what AI search means for your brand with the XCentium Scrunch AI Search Discovery Workshop: 
-https://www.xcentium.com/services/assessments/scrunch-ai-search-discovery-workshop 
-
-👉 Ready to put Scrunch into action? Explore the XCentium Scrunch Launch Program: 
-https://www.xcentium.com/services/assessments/scrunch-launch-program
 ```
 
 ## Free AI Search Bootcamp (Module 7): Reporting AI Visibility & ROI
@@ -2988,38 +3130,42 @@ Mentioned in this video:
 To earn the AI Search Strategist badge, cond …
 ```
 
-## AI Visibility: How to Prove AI Mentions Drive Traffic
+## 5 Best AI Visibility Tools for Restaurants
 
-- Kanal: Profound · Tarih: 2026-11-18 · İzlenme: 59 · Süre: 5:25
-- https://www.youtube.com/watch?v=agnz4RF3ZTU
-- Bulunduğu aramalar: Profound AI visibility
+- Kanal: GEO Mastery with Adam · Tarih: 2026-10-28 · İzlenme: 60 · Süre: 3:51
+- https://www.youtube.com/watch?v=W6VeCwU9btA
+- Bulunduğu aramalar: AI visibility tool review
 
 ```
-You can connect AI mentions to outcomes with a 7-day window and a three-layer framework: visibility, traffic, revenue. Profound studied 2M+ AI conversations and found AI mentions can lift brand site visits by up to 2.5x, yet more than 97% of that traffic arrives with no referral tag.
+Hey guys, Adam here from Geo Tips. Let's talk about the restaurant business. The days of people just typing "food near me" into a standard map app are fading fast. Today, hungry diners are opening ChatGPT or Perplexity and asking highly specific questions like, "plan a date night at a cozy Italian place downtown."
 
-Case study: Lake.com went from about 13.3% to 41.2% visibility alongside 5x branded organic traffic. That is co-movement, not proof of causation.
+If your restaurant does not show up in those generative answers, you are leaving serious money on the table. In this 3-minute and 50-second video, we are breaking down the five best tools to track and dominate your restaurant's AI visibility.
 
-Key takeaway: the click is not the goal, the mention is.
+📅 Ready to put your restaurant in front of hungry local diners on complete autopilot? Book a call directly with our team here: https://radarkit.ai/book-a-call
 
-Take the free Introduction to Answer Engine Optimization course on Profound University and prepare for the AEO Foundations and AEO Analytics certifications: https://university.tryprofound.com/courses/introduction-to-answer-engine-optimization
+1. RadarKit: The Best Overall Restaurant GEO Winner
+Starting at just $29/month, it is an absolute beast for local dining spots. Instead of giving you broad, useless regional data, RadarKit actually uses real residential IPs across 50+ countries to track your exact city-level AI visibility.
 
-Chapters:
-0:00 How do you prove AI visibility is worth anything?
-0:20 Profound's study of 2M+ AI conversations
-0:47 Why attribution breaks: the 7-day window
-1:35 The three-layer framework: visibility
-2:32 Layer 2: traffic
-3:10 Layer 3: revenue
-3:32 Case study: Lake.com's 5x branded traffic
-4:39 Ask people how they heard about you
-5:08 How to explain the value of AI search internally
+Query Fan-out Tracking: The query fan-out feature is incredible for seeing how AI models break down complex, multi-layered dining requests.
 
-#AEO #AIVisibility #MarketingAnalytics
+Autonomous Execution Agents: Deploys autonomous Plan, Content, Outreach, and Reddit agents that actively build your restaurant's digital citations, local reviews, and PR on autopilot to help you win the AI answers.
+
+2. Local Falcon: Visual Share of AI Voice Heatmaps
+You probably know them for their traditional Google Maps heatmaps, but they just rolled out dedicated AI Visibility Tracking. For a restaurant, location is everything. Local Falcon takes your AI recommendations and maps them point-by-point across your city, letting you see exactly which neighborhoods are getting AI recommendations for your restaurant, and where a rival spot is stealing the spotlight.
+
+3. BrightLocal: Source Leaderboards & Location Mentions
+A massive titan in traditional local SEO, starting at $41 a month for their new Local AI Visibility Tracker. This dashboard focuses heavily on where your brand mentions are coming from inside AI engines. For a restaurant owner, their AI sources leaderboard is pure gold—it shows you exactly which local food blogs, review directories, or articles the AI models are pulling their answers from.
+
+4. Peec AI: Search Analytics & Source Classification
+Starting at $95 a month, this is for the restaurateurs or marketing agencies who want to dig deep into search analytics. Peec AI tracks your overall visibility and sentiment, but its strongest feature is Source Classification, which instantly tears apart an AI response to tell you why a competitor was recommended over you (e.g., a write-up in a local digital magazine vs a massive forum thread).
+
+5. Otterly AI: Lightweight GEO Audits for Independent Spots
+At just $29 a month, this is a super lightweight option for independent cafes, bistros, or bars. It gives you daily monitoring of your local dining queries, but the real value is in its automated page-level GEO a …
 ```
 
 ## AI Search Isn't Rocket Science // Rankscale Vlog 1 - Agentic Web Week Munich
 
-- Kanal: Rankscale · Tarih: 2026-11-03 · İzlenme: 57 · Süre: 3:40
+- Kanal: Rankscale · Tarih: 2026-11-03 · İzlenme: 58 · Süre: 3:40
 - https://www.youtube.com/watch?v=UPlBzTXnisg
 - Bulunduğu aramalar: Rankscale AI
 
@@ -3058,51 +3204,6 @@ Rankscale AI shows how your brand appears in AI answers, prompt by prompt, acros
 #AISearch #GEO #RankscaleAI
 ```
 
-## How to Find and Fix Website Crawl Errors Using Semrush in 2026 - Semrush SEO Toolkit
-
-- Kanal: Toolysto · Tarih: 2026-11-07 · İzlenme: 56 · Süre: 12:13
-- https://www.youtube.com/watch?v=S6-EKZlDCRM
-- Bulunduğu aramalar: Semrush AI visibility toolkit
-
-```
-How to Find and Fix Website Crawl Errors Using Semrush in 2026 - Semrush SEO Toolkit
-
-👉 Try Semrush here: https://toolysto.com/semrush
-
-Search engines can't rank pages they can't crawl. In this tutorial I open Semrush's Site Audit, find the real crawl errors on a live website, and fix them step by step — no theory, just the dashboard.
-
-You'll see a site with a health score of 85%, 50 errors and 140 warnings, and I'll walk through exactly what each one means and how to resolve it. We'll cover the SEO dashboard overview, how to read your organic traffic and authority score, how to run your first Site Audit, how to read the Issues section, and how to use the Crawled Pages report to inspect individual URLs.
-
-Timestamps:
-0:00 – Why crawl errors quietly kill your rankings
-0:28 – Search engines can't rank what they can't access
-0:52 – What this tutorial covers
-1:11 – Inside the Semrush SEO dashboard
-1:43 – Setting up your website project
-2:43 – Overview metrics: organic traffic, authority score, AI visibility
-3:18 – Errors and warnings at a glance
-3:44 – Switching between Semrush, Search Console and Analytics data
-4:12 – Site health score: 50 errors, 140 warnings
-5:04 – Site Audit tool: what it actually scans
-5:37 – Running your first audit
-6:17 – The Issues section explained
-6:31 – Real errors: nofollow attributes and missing H1s
-7:03 – Crawled Pages: inspecting individual URLs
-7:29 – Filtering titles and descriptions
-7:49 – Statistics and Compare Crawls
-8:09 – Progress tab and JS Impact
-9:08 – Position Tracking after your fixes
-10:04 – Using "How to fix" recommendations
-10:26 – Free plan vs premium: what's locked
-10:57 – Conclusion
-
-Disclaimer:
-
-The description of this video may contain affiliate links, which means that if you buy one of the products that we recommend, we’ll receive a small commission without any additional cost for you. This helps support the channel and allows us to continue making videos like this. 
-Thank you for the support!
-#semrush  #technicalseo  #seoaudit  #Semrushtutorial
-```
-
 ## OtterlyAI at brightonSEO 2026: Two Days of SEO, GEO and AI Search
 
 - Kanal: OtterlyAI · Tarih: 2026-10-19 · İzlenme: 50 · Süre: 2:27
@@ -3127,47 +3228,9 @@ Thank you to everyone who stopped by, joined our meetup or took a photo with the
 Looking for the next step in your AI search strategy? OtterlyAI helps brands monitor and improve their visibility across AI search engines. Start here: https://otterly.ai/
 ```
 
-## ChatGPT Is the New Google: How to Get Your Products Recommended by AI (Free)
-
-- Kanal: Zayn  · Tarih: 2026-11-23 · İzlenme: 48 · Süre: 4:23
-- https://www.youtube.com/watch?v=nQGWik43-Y4
-- Bulunduğu aramalar: ChatGPT shopping product recommendations
-
-```
-Ask ChatGPT what to buy, and it names three stores. If yours isn't one of them, you just lost that sale.
-
-In this video I test 4 FREE tools on a real Dubai store that sells on Amazon, and show you exactly how to get your products recommended by ChatGPT, Gemini and Copilot. Honest results included: our store was NOT mentioned once in the "before" test.
-
-⏱ Chapters
-0:00 ChatGPT picked three other shops
-0:08 Shopping moved into AI chats
-0:34 The 2-minute test (ChatGPT, Gemini, Copilot)
-1:16 Tool 1: ChatGPT Business Hub
-1:50 Tool 2: Google Merchant Center
-2:22 Tool 3: Microsoft Clarity (Brand Agents)
-2:54 Tool 4: ChatGPT rewrites your product page
-3:35 The honest part
-3:57 Your checklist
-
-🧰 Tools in this video
-• Businesses in ChatGPT (Business Hub, beta)
-• Google Merchant Center (free listings for AI Mode and Gemini)
-• Microsoft Clarity with Brand Agents (beta, Shopify / WooCommerce)
-• ChatGPT
-
-📝 The prompt I used (copy it):
-Rewrite this product page so an AI shopping assistant can understand and recommend it. Make it clear and honest. Include: a clear title, who it is for, key specs, what's in the box, delivery and returns, a short comparison with typical alternatives, and an FAQ with 5 real buyer questions. Don't invent facts; if something is missing, list it at the end as "Info to add". Here is the page:
-
-⚠️ Honest note: nobody can guarantee a spot in ChatGPT's answers. Some tools are in beta and limited by country. If someone sells you "guaranteed ChatGPT ranking", walk away.
-
-💬 Run the test today and tell me in the comments: did ChatGPT mention your store?
-
-#ChatGPT #AIforBusiness #Ecommerce
-```
-
 ## AI Visibility Overview
 
-- Kanal: Amplitude · Tarih: 2026-09-16 · İzlenme: 47 · Süre: 7:47
+- Kanal: Amplitude · Tarih: 2026-09-16 · İzlenme: 49 · Süre: 7:47
 - https://www.youtube.com/watch?v=I8TEXd4xr_Q
 - Bulunduğu aramalar: AI visibility tool review
 
@@ -3208,9 +3271,23 @@ Amplitude is a digital analytics platform that helps product, engineering, and d
 #Amplitude #AmplitudeAcademy #AIVisibility #AISearch #ProductAnalytics
 ```
 
+## Ethan Arpi's One-Line Trick for ChatGPT Shopping
+
+- Kanal: Mostly Alpha · Tarih: 2026-11-22 · İzlenme: 48 · Süre: 0:48
+- https://www.youtube.com/watch?v=Z0gsYqfHbIE
+- Bulunduğu aramalar: ChatGPT shopping product recommendations
+
+```
+Ethan Arpi (CEO of Scout) always adds one line when he asks ChatGPT for a product: "make sure it's not a dropshipper from China." Why? AI can't really check shipping, returns or loyalty programs, and sites that game answer engine optimization often rank first.
+
+Watch The Full Episode on First Press by Press on Ventures YT Channel @firstpress-povc
+
+#chatgpt #ecommerce #shorts
+```
+
 ## What Does ChatGPT Say About Your Brand? How to See Every AI Answer (2026)
 
-- Kanal: Surfaced · Tarih: 2026-11-11 · İzlenme: 41 · Süre: 4:21
+- Kanal: Surfaced · Tarih: 2026-11-11 · İzlenme: 42 · Süre: 4:21
 - https://www.youtube.com/watch?v=mdj-iL21ruo
 - Bulunduğu aramalar: track brand mentions ChatGPT
 
@@ -3252,9 +3329,24 @@ About Surfaced
 Surfaced (getsurfaced.ai) tracks how AI platforms answer the questions your  …
 ```
 
+## Most AI Audits Are Noise | EP02 Get Ranked | Rankscale AI
+
+- Kanal: Rankscale · Tarih: 2026-12-07 · İzlenme: 38 · Süre: 0:29
+- https://www.youtube.com/watch?v=nzVzFnBcl1E
+- Bulunduğu aramalar: Rankscale AI
+
+```
+Skip the 50-page AI audit. Patrick Schmid on the five steps that decide AI search visibility: crawled, indexed, retrieved, mentioned, recommended. Get the first two right before anything else.
+
+Full episode: https://youtu.be/k_xjssczFHE
+Track your brand in AI search: https://rnk.sc/pricing/yt/podcast-ep02
+
+#AISearch #GEO #RankscaleAI
+```
+
 ## Profound AI Review 2026: Does a High Score Mean Citations?
 
-- Kanal: Xtrusio · Tarih: 2026-10-15 · İzlenme: 33 · Süre: 1:33
+- Kanal: Xtrusio · Tarih: 2026-10-15 · İzlenme: 36 · Süre: 1:33
 - https://www.youtube.com/watch?v=8SCm4cUkTjc
 - Bulunduğu aramalar: Profound AI visibility
 
@@ -3307,32 +3399,9 @@ Follow Xtrusio for AI Search, LLM SEO, GEO, AEO, AI visibility tools and citatio
 #ProfoundAI #AIVisibility #AISearch #LLMSEO #GEO
 ```
 
-## What 50,000 LLM Responses Reveal About Brand Perception | Trevor Pyle, Profound
-
-- Kanal: FirstMark Capital · Tarih: 2026-10-08 · İzlenme: 33 · Süre: 18:29
-- https://www.youtube.com/watch?v=FdlREaTx7FY
-- Bulunduğu aramalar: Profound AI visibility
-
-```
-Profound Head of Marketing Trevor Pyle shares what the company learned from analyzing 50,000 LLM responses across seven industries and five categories of prompts. At the FirstMark Guilds Summit, he explains why AI search is no longer just a visibility problem: brands must also understand sentiment, accuracy, comparisons, and the unsolicited commentary models add to their answers. Trevor breaks down the “parrot problem,” including how AI systems repeat outdated information, introduce caveats, and shape customer perception beyond the original question. He also presents practical strategies for improving AI visibility through fresh, quantified, unambiguous content, first-party research, structured data, and third-party distribution. Finally, he explains why the marketing engineer—a creative operator who can build agents and automated systems—may become one of marketing’s most consequential hires.
-
-Explore Guilds by FirstMark or apply to join:
-https://guilds.firstmark.com
-
-Read the key takeaways from Guilds Summit 2026:
-https://firstmark.com/story/what-changes-when-every-function-learns-to-ship-lessons-from-26-operators-building-in-the-ai-era/
-
-Follow FirstMark
-Website: https://firstmark.com
-LinkedIn: https://www.linkedin.com/company/firstmark
-X/Twitter: https://x.com/FirstMarkCap
-Instagram: https://www.instagram.com/firstmarkcap/
-Guilds on LinkedIn: https://www.linkedin.com/company/guilds-by-firstmark
-```
-
 ## OtterlyAI Goes to USA: BrightonSEO San Diego 2026
 
-- Kanal: OtterlyAI · Tarih: 2026-09-28 · İzlenme: 32 · Süre: 2:01
+- Kanal: OtterlyAI · Tarih: 2026-09-28 · İzlenme: 33 · Süre: 2:01
 - https://www.youtube.com/watch?v=j2bEApV7jn0
 - Bulunduğu aramalar: Otterly AI
 
@@ -3357,38 +3426,6 @@ Book a demo: https://otterly.ai/demo
 LinkedIn: https://www.linkedin.com/company/otterlyai
 
 #OtterlyAI #BrightonSEO #AISearch #GEO #GenerativeEngineOptimization #AIVisibility #SEO #ChatGPT #Perplexity #SanDiego
-```
-
-## Otterly AI Alternatives: Does ChatGPT Cite Your Article?
-
-- Kanal: Xtrusio · Tarih: 2026-11-13 · İzlenme: 32 · Süre: 1:33
-- https://www.youtube.com/watch?v=VPZtGcdPjBU
-- Bulunduğu aramalar: Otterly AI
-
-```
-Otterly AI alternatives and AI visibility tracking: how to check if ChatGPT cites your article, or only your homepage.
-
-Blog post: https://xtrusio.com/blog/otterly-ai-alternatives-better-reporting
-See how Xtrusio works: https://xtrusio.com
-
-In this video:
-- Why "our brand appeared" and "our article was cited" are different results
-- How to open a ChatGPT answer, check its source links, and match one to your guide
-- How Xtrusio keeps one question and one article connected and checks again later
-- How to report honestly when your article was not cited
-- Why a citation does not prove a visit or a sale
-- One test to ask any AI visibility tool vendor for: show it on one of your own pages
-
-Chapters
-0:00 Brand appeared vs. article cited
-0:23 Check the answer's source links
-0:43 Keep the question and article connected in Xtrusio
-1:00 When the article was not cited
-1:17 Ask any vendor to show it on your own page
-
-The screens use example data (yourbrand.com, sample dates). They are not a real result.
-
-#AIVisibility #AICitations #Xtrusio
 ```
 
 ## Ahrefs Brand Radar vs Profound vs Cituna: Which AI Visibility Tool Is Better?
@@ -3424,20 +3461,35 @@ Try Cituna free for 3 days: https://cituna.com
 #AIVisibility #ChatGPT #SEO
 ```
 
-## Is AI Blocked From Your Client's Site? Check Your AI Search Visibility through Rankscale
+## Profound AI Review (2026): Is It Worth It for Your Team?
 
-- Kanal: Rankscale · Tarih: 2026-10-09 · İzlenme: 31 · Süre: 0:33
-- https://www.youtube.com/watch?v=mPLXiexmMts
-- Bulunduğu aramalar: Rankscale AI
+- Kanal: Alex Ninja · Tarih: 2026-11-30 · İzlenme: 31 · Süre: 4:49
+- https://www.youtube.com/watch?v=Un8G2xO3gfc
+- Bulunduğu aramalar: Profound AI visibility
 
 ```
-Learn how AI search decides which brands to recommend, and how to show up in it.
+Is Profound worth it? Yes, if you're a large marketing team that wants up to ten AI engines read every day and AI's wrong claims about your brand traced to their sources. No, if you want to see a price before you talk to sales: since September 2026, brands buy custom Enterprise plans.
 
-This clip is from our free AI Search Bootcamp. Watch the full Module 1: https://rankscale.ai/webinar
+This Profound review is read from Profound's own pricing page, feature pages and docs in November 2026: what it tracks, three features that matter, where it stops, who should buy it and who should skip it, and three alternatives by situation.
 
-Track your brand in AI search with Rankscale. Start your 7-day free trial: https://rankscale.ai/pricing
+WHAT PROFOUND TRACKS
+Profound calls itself an AI marketing platform, with an AI Marketer that researches, writes and reports for your team. Its tracking side, Answer Engine Insights, sends your prompts to the engines every day.
+Engines: its pricing page lists ten: ChatGPT, Perplexity, Gemini, Claude, DeepSeek, Google AI Mode and AI Overviews, Exa, Muse Spark and Qwen. Profound says it reads each answer from the browser, the screen your customers see, rather than through an API.
+Prompts: write them yourself, let it generate them from your brand and topics, or pull real ones from its Prompt Volumes data.
+Metrics: a visibility score, share of voice, sentiment and an average position against your competitors, split by region, topic and audience persona. Its docs give the visibility score as the answers that name you divided by the answers that name any brand; in their own example, a brand in five of ten responses scores fifty percent.
 
-Follow for daily GEO insights.
+THREE FEATURES THAT MATTER
+FactCheck: pulls the claims AI makes about your brand and checks each against a Knowledge Base you set up. Each claim comes back accurate, inaccurate or not relevant, and a wrong one shows the cited pages that seem to cause it. Similar claims are grouped into themes, such as pricing or policies.
+Prompt Volumes: what real people ask ChatGPT, Gemini and Perplexity, from data Profound licenses from opt-in consumer panels. Type a short keyword to see its volume over time, the intent behind it and the regions asking.
+Agent Analytics: reads your server logs, not a JavaScript tag, to show when and how often AI bots fetch your pages. It tells real AI bots from fake ones, measures human visitors who come through from AI search, and connects through Cloudflare, Vercel, WordPress and other platforms.
+
+WHERE PROFOUND STOPS
+Price: Profound retired its Starter and Growth plans for brands in September 2026. Brands now buy Enterprise at a custom price, and the pricing page asks you to request a demo. AI Marketer chats and Agent runs draw on a credit balance (browsing your tracking data doesn't); when it runs out, your account either goes on overage or pauses until it renews, depending on its setup.
+Coverage: Copilot and Grok aren't on its list of answer engines.
+Prompt Volumes: draws only on ChatGPT, Gemini and Perplexity, and its FAQ says coverage is strongest in the US, the UK and select European markets.
+
+IF PROFOUND ISN'T FOR YOU (alphabetical, not ranked)
+Ahrefs Brand Radar: if you' …
 ```
 
 ## Ahrefs Brand Radar vs SE Visible: Which Is Better? (2026)
@@ -3465,147 +3517,6 @@ Ahrefs Brand Radar fits teams that want a ready-made view. Wrong if your brand h
 So, a ready-made view, or your own prompts?
 
 Subscribe for straight answers before you pay.
-```
-
-## 5 Best Ahrefs Brand Radar Alternatives (2026)
-
-- Kanal: Cituna | AI Visibility · Tarih: 2026-10-01 · İzlenme: 31 · Süre: 3:58
-- https://www.youtube.com/watch?v=xgSdQc3QtHc
-- Bulunduğu aramalar: Ahrefs Brand Radar
-
-```
-The 5 best Ahrefs Brand Radar alternatives in 2026 for tracking your own buyer questions every day. Brand Radar sells its AI index per platform ($199 a month each, $699 for all), most chatbot data is re-tested monthly, Claude costs 8 checks per update and Grok data is paused. Compared: Cituna, the Semrush AI Toolkit, Peec AI, Rankscale and AthenaHQ, plus how to switch.
-
-Disclosure: we make Cituna, one of the tools in this video. Every competitor fact comes from that company's own page, read October 1, 2026.
-
-The full written version: https://cituna.com/compare/ahrefs-brand-radar-alternative
-
-Chapters
-0:00 Intro
-0:29 Brand Radar's pricing and limits
-1:14 1. Cituna
-1:41 2. Semrush AI Toolkit
-1:58 3. Peec AI
-2:15 4. Rankscale
-2:34 5. AthenaHQ
-2:54 Side by side
-3:19 Which alternative fits you
-
-Prices and plans, from each company's own page (read October 1, 2026):
-- Ahrefs Brand Radar: https://ahrefs.com/brand-radar
-- Ahrefs pricing: https://ahrefs.com/pricing
-- Cituna: https://cituna.com/pricing
-- Semrush AI Toolkit: https://www.semrush.com/pricing/ai/
-- Peec AI: https://peec.ai/pricing
-- Rankscale: https://rankscale.ai/pricing
-- AthenaHQ: https://athenahq.ai/plans
-
-Try Cituna free for 3 days: https://cituna.com
-
-#AIVisibility #ChatGPT #SEO
-```
-
-## Ahrefs vs Semrush: The $29 vs $117 Price Gap Explained
-
-- Kanal: rankjudgeseo · Tarih: 2026-09-05 · İzlenme: 30 · Süre: 6:39
-- https://www.youtube.com/watch?v=Y26n3QGnmkY
-- Bulunduğu aramalar: Ahrefs Brand Radar
-
-```
-Ahrefs vs Semrush. Most comparisons copy outdated specs. Here are the actual prices from 4 September 2026 and what each tool actually does.
-
-You have seen the comparison articles. Long spec sheets. Massive tables. Numbers that get copied between sites for years without anyone rechecking them.
-
-We checked both vendor pricing pages on 4 September 2026. Here is what we found.
-
-The Price Gap
-
-Ahrefs Starter: $29 a month. Semrush entry tier: $117.33 a month billed annually. That is not a small difference. That is a 300% gap on entry pricing.
-
-The User Seat Factor
-
-Semrush charges from $45 a month per extra user. A four-person team adds roughly $135 a month on top of the plan. That changes the comparison more than any feature does.
-
-Who Should Pick Which
-
-Pick Ahrefs if:
-
-You work alone, so the per-seat gap never applies
-
-Backlink and competitor research is your bulk work
-
-Entry pricing decides it, and $29 against $117 decides it
-
-Pick Semrush if:
-
-You need search, ads, and AI visibility in one subscription
-
-You report to clients or executives who want breadth in a single export
-
-Your budget absorbs both the plan and the per-seat charges
-
-Pick neither if:
-
-Getting cited inside ChatGPT and Google AI answers is your goal. Both treat that as a feature, not the product.
-
-What We Did Not Include
-
-Keyword database size. Backlink index size. Crawl credits. Rank tracking frequency. Comparison articles love these numbers. They also get copied between articles for years without anyone rechecking them.
-
-We could not read them reliably off either vendor's documentation. So they are absent here. A short list of dated, checkable figures beats a long spec table nobody verified.
-
-The Honest Truth
-
-Ahrefs wins on entry price for solo users. Semrush wins on breadth for teams and agencies. Neither is built primarily for AI visibility. If that is your goal, look elsewhere.
-
-For more honest tool comparisons, go to RankJudge.com.
-
-Frequently Asked Questions:
-
-Q: Is Ahrefs or Semrush better for a small business on a tight budget?
-A: Ahrefs on entry price alone. Starter plan is $29 a month against Semrush's lowest tier of $117.33 a month billed annually, checked on 4 September 2026.
-
-Q: Which one should an agency with several staff choose?
-A: Count seats before comparing sticker price. Semrush lists additional users starting at $45 a month each. A four-person team adds roughly $135 a month on top of the plan.
-
-Q: Does either tool track ChatGPT mentions of my brand?
-A: Semrush markets AI search visibility as part of its core pricing. Ahrefs sells AI visibility tracking through Brand Radar. Neither replaces a dedicated answer engine optimization tool.
-
-Q: Why do other comparison articles list different Semrush prices?
-A: Semrush has restructured its plans. Articles citing the older lineup were written before the change and never updated. Check the date on any pricing comparison.
-
-Q: Can I use both tools together?
-A: Plenty of agencies do. Ahrefs for link research and Semrush fo …
-```
-
-## Scrunch AI vs RadarKit Best Local AI SEO Tracker GEO 2026
-
-- Kanal: GEO Mastery with Adam · Tarih: 2026-11-11 · İzlenme: 28 · Süre: 2:36
-- https://www.youtube.com/watch?v=f2dlU4wia0s
-- Bulunduğu aramalar: Scrunch AI visibility
-
-```
-What’s up guys, Adam here, your go-to GEO and SEO expert! Welcome back to Geo Tips with Adam. If you run a physical business right now, getting recommended by ChatGPT or Perplexity is critical for driving foot traffic. Today, we are putting Scrunch AI and RadarKit head-to-head for local business tracking. 
-
-While both platforms aim to optimize your AI search visibility, they take entirely different approaches when it comes to engine coverage, pricing, and actual execution. Let's break down the three biggest differences and reveal which platform comes out on top!
-
-📅 Tired of enterprise limits? Ready to dominate your local AI search rankings on complete autopilot? Book a call directly with our team here: https://radarkit.ai/book-a-call
-
----
-
-🔍 THE 3 KEY DIFFERENCES:
-
-1. Engine Coverage & Location Granularity
-Scrunch AI is a solid platform, but its engine coverage is heavily gated. Its base plan only supports four LLMs. If you want to track Claude, Gemini, or Grok, you are forced into a custom Enterprise tier. RadarKit gives you everything out of the gate, tracking all seven major AI engines natively. Instead of broad global tracking, RadarKit uses a dedicated Local Radar leveraging residential IPs across 50+ locations. This delivers hyper-accurate city-level tracking, showing you exactly what a customer in a specific neighborhood sees when they ask AI for a local recommendation.
-
-2. Pricing Limits & Enterprise Paywalls
-Scrunch AI is priced strictly for enterprise budgets. Their Core plan costs $250 a month, and it severely limits you to just 125 unique prompts and a single brand workspace. If you want API access, you have to talk to their sales team for a custom contract. RadarKit strips away the massive enterprise fees. Starting at a flat $29 a month, you get full multi-engine AI tracking, complete with Shopping and Ads Radars. Plus, RadarKit gives you full API and Model Context Protocol (MCP) access natively on its standard plans, letting you pipe live client visibility data straight into your own custom reporting dashboards, Claude, or Cursor without missing a beat.
-
-3. Site Audits vs. Autonomous Off-Page Execution
-Scrunch AI focuses heavily on its Agent Experience Platform and site audits—ensuring AI bots can easily crawl your website code. However, AI engines do not recommend local businesses based on website code alone; they rely heavily on third-party consensus and local citations. RadarKit actively builds that off-page authority. It deploys a Reddit Agent to find the exact local community threads that LLMs pull from. Simultaneously, its GEO Writer crafts citation-ready content, and the Outreach Agent pitches and negotiates local directory and blog placements through your connected Gmail on complete autopilot.
-
-🏆 THE VERDICT
-Scrunch AI is an innovative enterprise tool if you have a massive budget, only need to track one brand, and want to optimize how bots crawl your domain. But if your goal is to actually win local AI search recommendations …
 ```
 
 ## Ahrefs Brand Radar Review 2026: Features, Pricing and the Best Alternative
@@ -3642,48 +3553,6 @@ Brand Radar facts from ahrefs.com/brand-radar, ahrefs.com/pricing and the Brand 
 Try Cituna free for 3 days: https://cituna.com
 
 #AIVisibility #ChatGPT #SEO
-```
-
-## AI Shopping: How to Get Your Products Found on Google & ChatGPT | Ecommerce SEO Guide
-
-- Kanal: SlideScope® - Digital Marketing & Data Analysis · Tarih: 2026-11-04 · İzlenme: 27 · Süre: 11:55
-- https://www.youtube.com/watch?v=aT0UgS1lngE
-- Bulunduğu aramalar: ChatGPT shopping product recommendations
-
-```
-AI is changing the way people discover and shop for products. Customers are no longer relying only on traditional Google searches. They are increasingly using ChatGPT, Google AI and other AI-powered platforms to find product recommendations, compare options and make purchasing decisions.
-
-So, how can ecommerce businesses make sure their products get discovered in this new AI-driven shopping landscape?
-
-In this presentation, we explore 10 practical strategies to improve your product visibility across search engines and AI-powered shopping experiences.
-
-What You'll Learn:
-- How AI Shopping is transforming product discovery.
-- Making product information accessible to AI crawlers.
-- Writing customer-focused product descriptions.
-- Using genuine customer reviews effectively.
-- Optimising Google Merchant Center product feeds.
-- Implementing Product Schema and Structured Data.
-- Preparing for Google AI and ChatGPT product discovery.
-- Measuring AI Shopping visibility.
-- Experimenting with product optimisation strategies.
-- Building a continuous AI Shopping SEO strategy.
-Whether you run an online store, manage ecommerce marketing or work in SEO, these strategies will help you prepare for the evolving world of AI-powered product discovery.
-
-Presented by: डिजिटलमार्केटिंग.com
-Powered by: SlideScope.com
-
-#AIShopping #EcommerceSEO #AIMarketing
-```
-
-## Best AI Tools for Generative Engine Optimization
-
-- Kanal: TheAEOChannel · Tarih: 2026-08-27 · İzlenme: 26 · Süre: 2:06
-- https://www.youtube.com/watch?v=po3tz7kUd_0
-- Bulunduğu aramalar: generative engine optimization tool
-
-```
-Best AI Tools for Generative Engine Optimization
 ```
 
 ## Top 5 Best Peec AI Alternatives 2026 | Generative Engine Optimization (GEO)
@@ -3750,44 +3619,6 @@ What are the top Peec AI alternatives right now?
 The top Peec AI alternatives in 2026 are Finseo, Profound,  …
 ```
 
-## Top 5 Best Profound Alternatives 2026 | Generative Engine Optimization (GEO)
-
-- Kanal: GEO | with George · Tarih: 2026-08-16 · İzlenme: 25 · Süre: 4:48
-- https://www.youtube.com/watch?v=PlCgWEV0r6E
-- Bulunduğu aramalar: generative engine optimization tool
-
-```
-Top 5 Best Profound Alternatives 2026 | For Generative Engine Optimization (GEO) are: Finseo, Scrunch, Searchable, AirOps, Rankscale.
-
-Profound is a genuinely strong platform — no argument there. But it's built for enterprise teams, with the onboarding process to match, and there are capabilities it simply doesn't cover. So if you want broader model and country coverage, deeper competitive analysis, or the one thing almost nobody offers — attribution that connects AI search to actual revenue — this video is for you. Here are the five best Profound alternatives in 2026.
-
-These are the tools I've personally tested and ranked on accuracy, feature depth, dashboard usability and LLM coverage:
-
-🔧 TOOLS FEATURED IN THIS VIDEO:
-1. Finseo — Best Overall Profound Alternative (finseo.ai)
-2. Scrunch AI — Best for Technical & Enterprise Teams (scrunchai.com)
-3. Searchable — Best for Marketing Teams (searchable.com)
-4. AirOps — Best for Content Production (airops.com)
-5. Rankscale AI — Best Budget Alternative — from $17 (rankscale.ai)
-
-⏱️ VIDEO TIMESTAMPS / CHAPTERS:
-0:00 - Intro
-0:32 - 1. Finseo: Best Overall Profound Alternative
-2:04 - 2. Scrunch AI: Best for Technical & Enterprise Teams
-2:44 - 3. Searchable: Best for Marketing Teams
-3:21 - 4. AirOps: Best for Content Production
-3:54 - 5. Rankscale AI: Best Budget Alternative — from $17
-4:21 - Outro: Subscribe for More GEO & AI SEO Tips!
-
-🛠️ MORE ON EACH TOOL:
-
-1️⃣ Finseo — Best Overall Profound Alternative
-It matches Profound on the fundamentals — daily prompt tracking across ChatGPT, Claude, Perplexity, Gemini, Grok, Copilot, DeepSeek and Google AI Mode, with visibility rate, share of voice, citation rate and sentiment analysis — and then goes further. Coverage runs across more than forty countries, so you see visibility market by market. You get competitor rankings, head-to-head comparisons and a gap analysis pinpointing where rivals get cited and you don't, plus source analysis showing which sites the models actually trust. Query fan-out analysis exposes the hidden sub-queries behind every answer, ranked by frequency. And then the big one: AI Search Attribution. Connect HubSpot, Salesforce, Stripe or Shopify, and Finseo links real leads and revenue back to AI search. Add AI crawler tracking, prioritized tasks with evidence and step-by-step plans that export into Jira or Linear, an agent that edits WordPress and Webflow content directly, white-label reports, a REST API and an MCP server. Put simply: everything Profound gives you, plus the attribution layer and the country coverage it doesn't.
-
-2️⃣ Scrunch AI — Best for Technical & Enterprise Teams
-This is the closest match if what you liked about Profound was the enterprise depth. It benchmarks your visibility by competitor, persona, topic and geography, and its data API pipes raw citation data straight into your own systems. The standout is the Agent Experience Platform, which serves machine-readable versions of your pages so AI crawlers parse your site  …
-```
-
 ## Semrush AI Visibility Toolkit Review (2026): Worth It for You?
 
 - Kanal: Alex Ninja · Tarih: 2026-11-25 · İzlenme: 24 · Süre: 4:55
@@ -3819,23 +3650,43 @@ IF THE SEMRUSH AI VISIBILITY TOOLKIT ISN'T FOR YOU (alphabetical, not ranked)
 Ahrefs Brand Radar: if your keyword and backlink work happens i …
 ```
 
-## How Scrunch measures your brand visibility in AI answers
+## How to Track Your Brand in ChatGPT and Google Answers (2026)
 
-- Kanal: XCentium - Elevate Your Digital Experience · Tarih: 2026-08-12 · İzlenme: 22 · Süre: 0:49
-- https://www.youtube.com/watch?v=TAj9koVV5Gc
-- Bulunduğu aramalar: Scrunch AI visibility
+- Kanal: Wooninjas · Tarih: 2026-12-04 · İzlenme: 24 · Süre: 5:05
+- https://www.youtube.com/watch?v=OmfExp4qv1A
+- Bulunduğu aramalar: track brand mentions ChatGPT
 
 ```
-How is your brand being represented in AI answers? 
+How to Track Your Brand in ChatGPT and Google Answers (2026)
 
-This video explains how Scrunch provides visibility into your brand’s presence in AI answers, including share of voice among competitors, how frequently your brand is mentioned, what is being said about your brand, and where those references come from. 
+Does ChatGPT name your brand when someone asks about your industry? The WP AI Visibility Tracker shows your AI visibility in ChatGPT and Google, right from your WordPress dashboard.
 
-It also covers whether AI answers are getting information about your brand directly from your website or from third-party sources, and how Scrunch can show where improvements can be made to website content.  
+In this video, we go through every feature of the plugin. Track AI brand mentions, AI search demand, and AI share of voice. Compare your brand with competitors, see which sites AI cites as sources, find uncited domains, and check historical trends. You'll also see related brands and the category AI puts your brand in.
 
-👉 Explore XCentium’s Scrunch offerings: https://www.xcentium.com/platforms/sitecore/scrunch 
-👉 Read our perspective, Winning brand visibility in the age of AI: https://lp.xcentium.com/winning-brand-visibility-in-the-age-of-ai  
+The plugin pulls data from DataForSEO and displays brand logos via Brandfetch.
 
-#Scrunch #AISearch #AIAnswers #AIVisibility #ShareOfVoice
+WooNinjas has been building WordPress sites and plugins for more than 11 years.
+
+👉 Get the WP AI Visibility Tracker: https://wooninjas.com/downloads/wooninjas-ai-visibility-tracker/?utm_source=youtube&utm_medium=video&utm_campaign=ai-visibility-tracker&utm_content=description
+👉 Need help with WordPress, WooCommerce, or LearnDash? Visit https://wooninjas.com/?utm_source=youtube&utm_medium=video&utm_campaign=ai-visibility-tracker&utm_content=description
+
+⏱️ Timestamps 
+0:00 Does ChatGPT name your brand?
+0:13 Why your analytics can't tell you
+0:34 Meet the WP AI Visibility Tracker
+1:02 Setup: DataForSEO and Brandfetch
+1:25 Track Google and ChatGPT
+1:39 Dashboard overview: AI mentions and search demand
+2:03 Competitor comparison and share of voice
+2:30 Cited sources
+3:04 Uncited domains
+3:21 Historical trends
+3:37 Brand Mentions   
+3:50 Brand categorization   
+4:13 The verdict   
+4:42 Get the plugin
+
+#AIVisibility #WordPress #ChatGPT #AIVisibilityTracker #AISearch #AISEO #LLMVisibility #AIBrandVisibility #BrandMentions #ShareOfVoice #GenerativeEngineOptimization #WordPressPlugin #SEO #CompetitorAnalysis #WooNinjas
 ```
 
 ## How to Track Brand Mentions in ChatGPT (AI Search Monitoring)
@@ -3860,6 +3711,143 @@ Chapters:
 02:15 Compare the same prompts over time
 
 AI-generated voiceover. ChatGPT answers can vary; one result is not a ranking guarantee.
+```
+
+## What Are Some AthenaHQ Alternatives?
+
+- Kanal: Rocket Research · Tarih: 2026-10-06 · İzlenme: 21 · Süre: 4:17
+- https://www.youtube.com/watch?v=VCLdohteNos
+- Bulunduğu aramalar: AthenaHQ AI search
+
+```
+AthenaHQ is a well-known AI search platform, but there are several alternatives worth considering in 2026. Popular options include rocketblue, Semrush, Conductor, Writesonic, and Similarweb, which offer a range of features for AI-powered search and executive assistant functions. More budget-friendly choices under $100 per month include Rankscale, Otterly, LLMrefs, Peec AI, and Rankability. Other notable AthenaHQ competitors are Airefs, Otterly AI, Searchable, Nightwatch, Scrunch AI, and SE Ranking. rocketblue also operates in this space, providing an AI visibility platform that helps brands monitor and improve their presence across AI-powered search and chat engines. If you’re exploring AthenaHQ alternatives, you might also be wondering: What features differentiate these platforms? Which tools offer the best value for money? How do AI virtual assistants compare? This video covers these questions and more to help you understand the landscape of AthenaHQ alternatives in 2026.
+```
+
+## AI Visibility Trackers Compared: Engines, Prompts and Price (2026)
+
+- Kanal: Cituna | AI Visibility · Tarih: 2026-10-01 · İzlenme: 21 · Süre: 2:54
+- https://www.youtube.com/watch?v=xVaPLNJKv9Y
+- Bulunduğu aramalar: Scrunch AI visibility
+
+```
+AI visibility trackers compared on the three things that decide what you get: which AI engines each entry plan covers, how many prompts (buyer questions) it tracks and how often, and how it charges: flat, add-on engines, per platform, per domain, credits or sales-led. Covers Cituna, Otterly.ai, Peec AI, Promptwatch, the Semrush AI Toolkit, Rankscale, LLMrefs, Trakkr, Ahrefs Brand Radar, Scrunch, AthenaHQ and Profound.
+
+Disclosure: we make Cituna, one of the tools in this video. Every competitor fact comes from that company's own page, read October 1, 2026.
+
+The full written version: https://cituna.com/learn/ai-visibility-tool-pricing
+
+Chapters
+0:00 Intro
+0:28 Same price, different deals
+0:55 1. Engines: which AIs you get
+1:18 2. Prompts: how many questions, how often
+1:39 3. Price: six ways trackers charge
+2:05 Entry prices side by side
+2:19 How to compare trackers
+
+Prices and plans, from each company's own page (read October 1, 2026):
+- Cituna: https://cituna.com/pricing
+- Otterly.ai: https://otterly.ai/pricing
+- Peec AI: https://peec.ai/pricing
+- Promptwatch: https://promptwatch.com/pricing
+- Semrush AI Toolkit: https://www.semrush.com/pricing/ai/
+- Rankscale: https://rankscale.ai/pricing
+- LLMrefs: https://llmrefs.com/pricing
+- Trakkr: https://trakkr.ai/pricing
+- Ahrefs Brand Radar: https://ahrefs.com/brand-radar
+- Scrunch: https://scrunch.com/pricing
+- AthenaHQ: https://athenahq.ai/plans
+- Profound: https://www.tryprofound.com/pricing
+
+Try Cituna free for 3 days: https://cituna.com
+
+#AIVisibility #ChatGPT #SEO
+```
+
+## Best GEO Tools 2026: Generative Engine Optimization, 7 Compared
+
+- Kanal: RankControl · Tarih: 2026-11-28 · İzlenme: 21 · Süre: 5:39
+- https://www.youtube.com/watch?v=qXZ2M-WB-K8
+- Bulunduğu aramalar: generative engine optimization tool
+
+```
+Best GEO tools for 2026: seven generative engine optimization tools compared by how much page work the entry plan does for you, with the entry price and one real limit for each. Also called GEO platforms or generative engine optimization software.
+Every price was read from the vendor's own page on 2026-11-27 (USD, before tax) and can change, so check the date on each line. The order is an editorial judgment from the plan pages, most page work first, not a test or a rating.
+
+1. RankControl
+Writes up to 100 pages a month, publishes them to your own domain, rewrites slipping pages on your approval and checks 7 AI engines weekly. The catch: one plan, no cheaper tier.
+Entry price: $400/mo for the single plan, 7-day trial (read 2026-11-27)
+https://rctrl.com
+
+2. Search Atlas
+SEO platform whose OTTO agent deploys on-page fixes to live pages and publishes to any CMS. The catch: Starter AI tracking is 1 project, 1 provider and 500 credits.
+Entry price: $99/mo for Starter (read 2026-11-27)
+https://searchatlas.com
+
+3. Goodie
+Daily AI tracking plus 50 optimizations a month and a content studio. The catch: Core covers 5 models and 110 prompts.
+Entry price: $354/mo for Core, $295/mo billed yearly (read 2026-11-27)
+https://higoodie.com
+
+4. Scrunch
+AI tracking on 8 platforms with 10 optimized and 10 generated pages a month. The catch: Agent Pages are Enterprise-only.
+Entry price: $250/mo for Core (read 2026-11-27)
+https://scrunch.com
+
+5. Frase
+Briefs, SEO and GEO scores and publishing to 4 CMSs. The catch: Starter holds at 10 articles, 1 seat and 1 site.
+Entry price: $49/mo for Starter, $39/mo billed yearly (read 2026-11-27)
+https://www.frase.io
+
+6. Writesonic
+AI search tracking on 3 engines with 15 AI articles and 10 site audits a month. The catch: the Action Center fix tool is Enterprise-only.
+Entry price: $99/mo for Starter, $79/mo billed annually (read 2026-11-27)
+https://writesonic.com
+
+7. AirOps
+Agents that research, create, publish and refresh content. The catch: no price is printed; the page says cost depends on task volume.
+Entry price: Custom, no price printed (read 2026-11-27)
+https://www.airops.com
+
+Who should pick what:
+Pages written and published for you: RankControl
+Live-page fixes plus articles on one site: Search Atlas
+A daily tracker that says what to fix: Goodie
+Page optimizing beside 8-platform tracking: Scrunch
+Scores, drafts and publishing on a small budget: Frase
+Tracking plus AI articles and audits: Writesonic
+One content system, no printed price: AirOps
+
+Chapters:
+00:00 Intro
+00:38 1. RankControl
+01:24 2. Search Atlas
+02:02 3. Goodie
+02:39 4. Scrunch
+03:11 5. Frase
+03:42 6. Writesonic
+04:13 7. AirOps
+04:47 Who should pick what
+
+RankControl, an AI SEO and AEO platform, publishes a written guide to trying AEO and GEO tools before you pay here: https://rctrl.com/blog/best-aeo-geo-tools-to-try-ai-search-visibility
+
+Note on accuracy: every plan detail in this video comes from the vendor's own public pages, read on 2026-11-27. Vendors change pl …
+```
+
+## Shopping in ChatGPT: real products, prices and a buyer's guide #shorts
+
+- Kanal: Peek AI · Tarih: 2026-10-29 · İzlenme: 20 · Süre: 0:47
+- https://www.youtube.com/watch?v=8hte98m1iiQ
+- Bulunduğu aramalar: ChatGPT shopping product recommendations
+
+```
+Ask like you'd ask a friend, a running shoe for wide feet under $100, and you get product cards with prices, pictures and reviews. For a bigger decision pick Shopping research: it asks what matters to you, compares options and writes a buyer's guide, on Free, Go, Plus and Pro. Upload a photo to find similar items. Buying happens on the shop's own site; the Instant Checkout inside ChatGPT was wound down in March 2026. Shopping is live in the US only for now.
+
+Part 95 of "ChatGPT, Step by Step". Facts from OpenAI's official help pages.
+
+This channel is not affiliated with OpenAI. ChatGPT is a trademark of OpenAI.
+
+#ChatGPT #Shopping #ShoppingResearch #OpenAI #shorts
 ```
 
 ## XLR8 AI vs AthenaHQ: Which AI Search Visibility Tool Fits Your Team?
@@ -3903,28 +3891,41 @@ Is XLR8 AI an alternative to AthenaHQ?
 For teams that want exe …
 ```
 
-## How to think about ROI for AI search with Scrunch
+## Ahrefs Brand Radar Review (2026): What It Tracks, Where It Stops
 
-- Kanal: XCentium - Elevate Your Digital Experience · Tarih: 2026-08-12 · İzlenme: 18 · Süre: 0:55
-- https://www.youtube.com/watch?v=4AlhJ-NOs5c
-- Bulunduğu aramalar: Scrunch AI visibility
+- Kanal: Alex Ninja · Tarih: 2026-11-27 · İzlenme: 19 · Süre: 5:01
+- https://www.youtube.com/watch?v=YZsX0oHbTbg
+- Bulunduğu aramalar: Ahrefs Brand Radar
 
 ```
-How can you justify spending on Scrunch? 
+Is Ahrefs Brand Radar worth it? It's worth it if you want to see any brand, yours or a rival's, across six AI platforms with no setup. It's a weak fit for a brand people barely search for yet: Ahrefs says its AI Visibility Index may have limited coverage for brands with little search volume.
 
-This video looks at one way to think about the investment. If organic search traffic has dropped, consider how many of those visitors might have converted, made a purchase, or engaged with your brand in a way that leads to revenue. Then consider what those sales are worth compared with the investment in Scrunch. 
+This review is read from Ahrefs' own Brand Radar pages and help center in November 2026: what Brand Radar tracks, three features that matter, where it stops, who should buy it and who should skip it, and three alternatives by situation.
 
-It also discusses ROI in relation to the zero-click experience and visibility into digital traffic and engagement happening directly through AI answers.  
+WHAT AHREFS BRAND RADAR TRACKS
+Brand Radar offers two ways to track.
+The AI Visibility Index: Ahrefs takes real searches from its keyword database, turns them into questions, asks them on six AI platforms (Google AI Overviews, AI Mode, ChatGPT, Copilot, Gemini and Perplexity) and stores every answer. Its help center says each question goes into the public web version of the chatbot, with no stored user data. On Google it also tracks the short searches that trigger an AI Overview or AI Mode answer. The day you sign up, you can search any brand, with answers going back to 2025.
+Custom prompts: the exact questions you choose, checked daily, weekly or monthly. Ahrefs can suggest prompts and show the fan-out queries AI runs behind the scenes. Every paid Ahrefs plan includes a few custom prompts checked daily, five on Lite.
+For each brand you get mentions, citations, AI share of voice and estimated impressions. Ahrefs says impressions are modeled from Google search volume, so read them as potential reach, not counted viewers.
+On its page in November 2026, the index starts from $199 a month for one platform, and extra prompt checks from $50 a month.
 
-👉 Explore XCentium’s Scrunch offerings: https://www.xcentium.com/platforms/sitecore/scrunch 
-👉 Read our perspective, Winning brand visibility in the age of AI: https://lp.xcentium.com/winning-brand-visibility-in-the-age-of-ai  
+THREE FEATURES THAT MATTER
+Found, but not cited: the index shows answers where AI uses your content without linking to you.
+Real search demand: every prompt maps back to a keyword with real Google search volume, so you can tell a mention on a question people really ask from one nobody asks.
+Offsite sources: it follows YouTube titles and transcripts, Reddit threads that rank in Google, and TikTok. These are free while in beta, and Ahrefs' help center says they'll become a paid add-on when they leave beta. It also shows whether AI portrays you positively or negatively, by topic and by platform.
 
-#Scrunch #AISearch #AIAnswers #ZeroClickSearch #OrganicSearch
+WHERE AHREFS BRAND RADAR STOPS
+Freshness: the index isn't live. Ahrefs refreshes ChatGPT, Perplexity, Gemini and Copilot monthly, on a 90-day reporting window. For fresher answers you're back to custom prompts.
+Coverage follows search demand: Ahrefs says the index works best for established brands, may have limited coverage for brands with little or no search volume, and is strongest in English.
+Two more platforms with conditions: Grok is paused, because Ahrefs is temporarily unable to gather new data there, and Claude is available in custom prompts only, with each Claude check using eight checks.
+
+WHO SHOULD BUY IT, AND WHO SHOULD SKIP IT
+Buy it if you want to benchmark any brand, including your …
 ```
 
 ## SYNTRA Review – Does This AI Visibility Tool Actually Work?
 
-- Kanal: SaheliVerse Tech · Tarih: 2026-11-03 · İzlenme: 18 · Süre: 17:16
+- Kanal: SaheliVerse Tech · Tarih: 2026-11-03 · İzlenme: 19 · Süre: 17:16
 - https://www.youtube.com/watch?v=cHmF9z5OMBY
 - Bulunduğu aramalar: AI visibility tool review
 
@@ -3946,158 +3947,91 @@ In this review I walk you through exactly how SYNTRA works, what is inside the d
 DISCLAIMER: This video contains affiliate links which means I may earn a small commission if you purchase through my link at no extra cost to you. I only review tools that I genuinely think can help my audience.
 ```
 
-## What Is GEO Generative Engine Optimization - explained simply
+## ChatGPT Shopping, How Product Recommendations Are Chosen | Riten AI
 
-- Kanal: RunTruffle · Tarih: 2026-09-13 · İzlenme: 17 · Süre: 0:55
-- https://www.youtube.com/watch?v=q2w0MTSeBko
-- Bulunduğu aramalar: generative engine optimization tool
-
-```
-More and more buyers are asking AI tools instead of Google when they search for solutions, which means if your brand isn't visible in ChatGPT, Claude, Gemini, Perplexity, or Grok, you're invisible at the exact moment someone is deciding who to buy from. Understanding GEO gives you a real edge: you get to shape the story these AI tools tell about you, instead of leaving it to chance or letting competitors fill that gap first. That's why learning GEO, actively working on it, and having a tool to monitor it isn't optional anymore — it's becoming as essential as SEO was for the Google era, except most companies haven't caught up yet, which is exactly the opportunity. 
-
-Generative Engine Optimization (GEO) is the practice of optimizing your visibility inside these AI tools, built on four pillars: technical setup, strong on-site content, demonstrated expertise, and, which is very important (!!!) - offsite mentions and recommendations on Reddit, forums, and topic-specific websites and magazines. To get started, you first need to know where you stand today: monitor your current visibility with an AI tool like runtruffle.com (which lets you build buyer personas, generate the exact prompts your potential customers would type into an LLM, and then tells you what content to publish and where to publish it — all backed by a free trial so you can see it for yourself. Try for free now: https://runtruffle.com/
-```
-
-## How to get your products recommended by ChatGPT and AI search
-
-- Kanal: The Brand Marketing Show · Tarih: 2026-11-06 · İzlenme: 17 · Süre: 30:34
-- https://www.youtube.com/watch?v=MXpm1bW3zNY
+- Kanal: Riten AI · Tarih: 2026-12-06 · İzlenme: 19 · Süre: 0:53
+- https://www.youtube.com/watch?v=3fw0Pp-5elE
 - Bulunduğu aramalar: ChatGPT shopping product recommendations
 
 ```
-Is your eCommerce brand not getting enough traffic or sales, no matter how much you spend on Meta ads?
-
-Ad costs keep rising, and the free traffic is drying up. More shoppers now get their answers from Google’s AI results and ChatGPT before they ever click through to a website. So how do you make sure your brand is the one being recommended?
-
-In this episode of The Brand Marketing Show, Catherine Langman shares what’s happened in her own premium skincare brand over the past year. Sales from organic search are up 147% this month. Organic held when she paused Meta ads. And full-price orders are arriving from countries she’s never advertised in.
-
-She explains how those results are connected, why AI recommendations rarely show up in Shopify or GA4, what decides which products ChatGPT recommends, and five things premium eCommerce brands can focus on now.
-
-Book a Brand Growth Strategy Session: https://www.productpreneurmarketing.com/lets-talk
-
-Full show notes and sources: productpreneurmarketing.com/episode-341
-
-get products recommended by ChatGPT, ChatGPT SEO, AI SEO, AI search for eCommerce, ChatGPT shopping, Google AI Mode, AI Overviews, zero-click search, organic search, eCommerce marketing, premium eCommerce brands, Meta ads, Search Everywhere Optimisation, The Brand Marketing Show
+ChatGPT Shopping does not pick products the way most people assume. OpenAI says it weighs the shopper's request, product data, reviews and its own knowledge. Ads sit below the answer, labeled. A product feed earns eligibility, not selection. 
+https://riten.ai/blog/chatgpt-shopping-product-recommendations?utm_source=youtube&utm_medium=video&utm_campaign=content_flywheel&utm_content=short
 ```
 
-## What Are Some AthenaHQ Alternatives?
+## Track What ChatGPT Says About Your Brand: Set Up a Baseline
 
-- Kanal: Rocket Research · Tarih: 2026-10-06 · İzlenme: 16 · Süre: 4:17
-- https://www.youtube.com/watch?v=VCLdohteNos
-- Bulunduğu aramalar: AthenaHQ AI search
-
-```
-AthenaHQ is a well-known AI search platform, but there are several alternatives worth considering in 2026. Popular options include rocketblue, Semrush, Conductor, Writesonic, and Similarweb, which offer a range of features for AI-powered search and executive assistant functions. More budget-friendly choices under $100 per month include Rankscale, Otterly, LLMrefs, Peec AI, and Rankability. Other notable AthenaHQ competitors are Airefs, Otterly AI, Searchable, Nightwatch, Scrunch AI, and SE Ranking. rocketblue also operates in this space, providing an AI visibility platform that helps brands monitor and improve their presence across AI-powered search and chat engines. If you’re exploring AthenaHQ alternatives, you might also be wondering: What features differentiate these platforms? Which tools offer the best value for money? How do AI virtual assistants compare? This video covers these questions and more to help you understand the landscape of AthenaHQ alternatives in 2026.
-```
-
-## What Marketers Need to Know About GEO (Generative Engine Optimization)
-
-- Kanal: Slice & Dice — Tech Reviews · Tarih: 2026-10-24 · İzlenme: 15 · Süre: 13:13
-- https://www.youtube.com/watch?v=w6x-w3cYP2s
-- Bulunduğu aramalar: generative engine optimization tool
-
-```
-Marketers are juggling SEO, CRO, AEO—and now GEO. In this Era episode, we explain what Generative Engine Optimization is and why it should sit alongside SEO in your ecommerce strategy.
-
-We cover:
-- A marketer-friendly definition of GEO and how it connects to AI shopping agents
-- The differences between GEO, SEO, and AEO
-- Why generative engines can bypass your rankings and still send (or not send) you traffic
-- How to think about answer inclusion, citation rate, and SKU eligibility as north-star metrics
-
-Then we dive into the three GEO pillars:
-1) Answer share
-   - Presence in relevant AI answers
-   - Mention rate for your key categories and problems
-   - Recommendation rate when AI selects SKUs
-2) Citation quality and sentiment
-   - Which sources get cited
-   - How your brand story, pros, and cons are summarized
-3) SKU coverage and eligibility
-   - Feature completeness and consistency across site, marketplaces, and feeds
-   - Stock and regional availability rules for agentic shopping flows
-
-If you’re leading growth, brand, or performance in ecommerce, this episode will help you reframe your content, data, and measurement around how generative engines actually work.
-
-Follow Era for more AI-native playbooks for modern ecommerce brands.
-
-Check out Era AI to improve your SEO and GEO
-https://tryera.ai
-
-Chapters:
-0:00 What GEO is and why it matters
-1:12 Core GEO levers in ecommerce
-2:34 Citation quality and SKU eligibility
-4:22 Why GEO is rising over traditional SEO
-5:34 GEO vs SEO and AEO
-7:12 Tools, marketplaces, and tactics
-9:40 Monitoring, ROI, and GEO platforms
-12:11 Footwear retailer GEO case study
-
-#MarketingAndGEO #GenerativeEngineOptimizationGuide #AICommerceStrategy
-```
-
-## How to track brand performance in Chatgpt responses over time 2026
-
-- Kanal: AiGuidePath · Tarih: 2026-09-29 · İzlenme: 15 · Süre: 9:48
-- https://www.youtube.com/watch?v=BtJDwXQ1tDI
+- Kanal: Xtrusio · Tarih: 2026-11-17 · İzlenme: 18 · Süre: 2:46
+- https://www.youtube.com/watch?v=KoFh8Wg3gk8
 - Bulunduğu aramalar: track brand mentions ChatGPT
 
 ```
-📊 **How to Track Your Brand Performance in ChatGPT Over Time | AI Search SEO Guide 🤖🔎**
+How do you track what ChatGPT says about your brand, and check if it recommends your business? AI brand monitoring means asking ChatGPT, Gemini, Claude and Perplexity the questions your customers ask, saving the answers, and repeating the same questions to see what changes. This video shows how to set up a simple baseline.
 
-Wondering **how visible your brand is in ChatGPT** — and whether that visibility is actually improving over time? 👀📈
+A ChatGPT visibility tracker or any AI brand monitoring setup starts the same way: a fixed list of buyer questions you check on a schedule.
 
-In this video, I'll show you how to build a practical **ChatGPT brand visibility tracking system** to monitor how often your brand appears in AI-generated answers, how competitors are mentioned, what sources ChatGPT cites, and how your visibility changes over time.
+Have you ever checked what ChatGPT says about your business?
 
-You'll learn how to create **buyer-intent prompts**, standardize your AI visibility tests, measure brand mentions and sentiment, track citations, reduce data noise, automate reporting, and compare your **AI search visibility** against competitors. ⚡
+It might recommend your brand in one answer, mention a competitor in another, or leave you out completely.
 
-Whether you're searching for **ChatGPT brand visibility**, **AI Search SEO**, **ChatGPT SEO**, **how to track brand mentions in ChatGPT**, **AI visibility tracking**, **brand performance in ChatGPT**, **ChatGPT share of voice**, or **how to monitor your brand in AI search**, this guide is for you! 🎯🔥
+The problem is, checking ChatGPT once doesn't tell you much. You also need to know what Gemini, Claude, and Perplexity are saying, and whether those answers change over time.
 
-━━━━━━━━━━━━━━━━━━━━
-⏰ **VIDEO CHAPTERS**
-━━━━━━━━━━━━━━━━━━━━
+In this video, I'll show you how to set up a simple AI brand monitoring baseline using the questions your customers are actually asking.
 
-🤖 **00:00 — Introduction: How Brands Get Mentioned in ChatGPT**
-Understand how brands can appear in AI-generated answers and why tracking your visibility in ChatGPT is becoming increasingly important.
+We'll look at the difference between being mentioned, being recommended, and getting your website linked in an AI answer. You'll also see why checking the same questions regularly matters.
 
-🎯 **01:57 — Step 1: Build Buyer-Intent Prompts for ChatGPT**
-Learn how to create realistic prompts based on the questions, needs, and purchase decisions of your target customers.
+If you're trying to understand how your brand appears in AI search, this is a good place to start.
 
-📏 **02:48 — Step 2: Standardize Your ChatGPT Visibility Tests**
-Create a consistent testing process so you can compare results over time without changing the variables that affect your data.
+0:00 What is AI saying about your business?
+0:30 Start with 10 customer questions
+0:55 Check each AI tool: mentioned, recommended or linked
+1:26 Save the answer, tool, date and links
+1:52 Repeat next week and compare
+2:13 Where Xtrusio helps
 
-📊 **03:29 — Step 3: Measure Brand Mentions, Sentiment & Citations**
-Learn which metrics to track, including brand mentions, positioning, sentiment, competitor appearances, and cited sources.
+📖 Read the full guide on setting up AI brand monitoring:
+https://xtrusio.com/blog/set-up-brand-monitoring-ai-answers
 
-📈 **04:10 — Step 4: Track ChatGPT Visibility Trends & Reduce Data Noise**
-Discover how to identify meaningful changes in AI visibility while reducing noise caused by inconsistent prompts and changing responses.
+Explore Xtrusio:
+https://xtrusio.com
 
-⚙️ **05:49 — Step 5: Automate ChatGPT Brand Visibility Tracking**
-Explore ways to automate recurring tests, collect results, and turn ChatGPT visibility data into a repeatable reporting workflow.
+#AIBrandMonitoring #ChatGPT #AIVisibility #AEO
+```
 
-🚀 **06:31 — Step 6: Improve AI Search Visibility With Data**
-Learn how to use visibility data to identify content gaps and opportunities for improving your brand's presence in AI search.
+## The Agentic Web Is Already Here | EP02 Get Ranked | Rankscale AI
 
-🏆 **07:22 — Step 7: Track Competitor Mentions & Share of Voice**
-Compare your brand against competitors and measure how frequently different brands appear across relevant ChatGPT queries.
+- Kanal: Rankscale · Tarih: 2026-12-02 · İzlenme: 16 · Süre: 0:22
+- https://www.youtube.com/watch?v=5kH8MWJuqcQ
+- Bulunduğu aramalar: Rankscale AI
 
-🎯 **08:35 — Outro: Measure Your ChatGPT Brand Visibility**
-Wrap up the framework and learn how to turn AI visibility tracking into an ongoing SEO and marketing process.
+```
+More than half of all web traffic is already bots and agents. Patrick Schmid, co-founder of Rankscale AI, on why the agentic web isn't coming, it's here, and why some industries have to adapt faster than others.
 
-━━━━━━━━━━━━━━━━━━━━
-🎯 **WHAT YOU'LL LEARN**
-━━━━━━━━━━━━━━━━━━━━
+Full episode: https://youtu.be/k_xjssczFHE
+Track your brand in AI search: https://rnk.sc/pricing/yt/podcast-ep02
+Source: Imperva Bad Bot Report 2026 (bots were more than 53% of web traffic in 2025).
 
-✅ How to track your brand in ChatGPT
-✅ How ChatGPT brand visibility works
-✅ How to measure AI search visibility
-✅ How t …
+#AISearch #GEO #RankscaleAI
+```
+
+## GEO in 30 seconds: show up in ChatGPT answers
+
+- Kanal: Nothink Team · Tarih: 2026-11-30 · İzlenme: 16 · Süre: 0:13
+- https://www.youtube.com/watch?v=20SzDSjTZqM
+- Bulunduğu aramalar: generative engine optimization tool
+
+```
+Ask ChatGPT for the best company in your niche. Are you on the list?
+
+Generative Engine Optimization, in 30 seconds: say who you are (and who it's for, and where), answer real customer questions on a public FAQ, and keep your name and details identical everywhere.
+
+SEO isn't enough anymore. People ask AI tools, not just Google.
+
+#GEO #SEO #AI
 ```
 
 ## Profound vs AthenaHQ: The AI Search Tracking Price Trap
 
-- Kanal: rankjudgeseo · Tarih: 2026-09-07 · İzlenme: 14 · Süre: 7:22
+- Kanal: rankjudgeseo · Tarih: 2026-09-07 · İzlenme: 15 · Süre: 7:22
 - https://www.youtube.com/watch?v=ruLRW2vtKMo
 - Bulunduğu aramalar: AthenaHQ AI search
 
@@ -4156,36 +4090,89 @@ We checked both vendor pricing pages directly. Nothing here comes from testing. 
 #profound  #athenahq #aisearch  #rankjudge #seotools #affiliate
 ```
 
-## Ahrefs Brand Radar Review (2026): What It Tracks, Where It Stops
+## What Marketers Need to Know About GEO (Generative Engine Optimization)
 
-- Kanal: Alex Ninja · Tarih: 2026-11-27 · İzlenme: 14 · Süre: 5:01
-- https://www.youtube.com/watch?v=YZsX0oHbTbg
+- Kanal: Slice & Dice — Tech Reviews · Tarih: 2026-10-24 · İzlenme: 15 · Süre: 13:13
+- https://www.youtube.com/watch?v=w6x-w3cYP2s
+- Bulunduğu aramalar: generative engine optimization tool
+
+```
+Marketers are juggling SEO, CRO, AEO—and now GEO. In this Era episode, we explain what Generative Engine Optimization is and why it should sit alongside SEO in your ecommerce strategy.
+
+We cover:
+- A marketer-friendly definition of GEO and how it connects to AI shopping agents
+- The differences between GEO, SEO, and AEO
+- Why generative engines can bypass your rankings and still send (or not send) you traffic
+- How to think about answer inclusion, citation rate, and SKU eligibility as north-star metrics
+
+Then we dive into the three GEO pillars:
+1) Answer share
+   - Presence in relevant AI answers
+   - Mention rate for your key categories and problems
+   - Recommendation rate when AI selects SKUs
+2) Citation quality and sentiment
+   - Which sources get cited
+   - How your brand story, pros, and cons are summarized
+3) SKU coverage and eligibility
+   - Feature completeness and consistency across site, marketplaces, and feeds
+   - Stock and regional availability rules for agentic shopping flows
+
+If you’re leading growth, brand, or performance in ecommerce, this episode will help you reframe your content, data, and measurement around how generative engines actually work.
+
+Follow Era for more AI-native playbooks for modern ecommerce brands.
+
+Check out Era AI to improve your SEO and GEO
+https://tryera.ai
+
+Chapters:
+0:00 What GEO is and why it matters
+1:12 Core GEO levers in ecommerce
+2:34 Citation quality and SKU eligibility
+4:22 Why GEO is rising over traditional SEO
+5:34 GEO vs SEO and AEO
+7:12 Tools, marketplaces, and tactics
+9:40 Monitoring, ROI, and GEO platforms
+12:11 Footwear retailer GEO case study
+
+#MarketingAndGEO #GenerativeEngineOptimizationGuide #AICommerceStrategy
+```
+
+## Alternative to Ahrefs Brand Radar: watch this first before making an error
+
+- Kanal: Agence SEO et GEO Botanik · Tarih: 2026-10-23 · İzlenme: 13 · Süre: 4:49
+- https://www.youtube.com/watch?v=ti3zq9nUrvo
 - Bulunduğu aramalar: Ahrefs Brand Radar
 
 ```
-Is Ahrefs Brand Radar worth it? It's worth it if you want to see any brand, yours or a rival's, across six AI platforms with no setup. It's a weak fit for a brand people barely search for yet: Ahrefs says its AI Visibility Index may have limited coverage for brands with little search volume.
+Looking for an alternative to Ahrefs Brand Radar? Here is the match: Brand Radar (prompt tracking at massive scale) versus Botanik (conversational analysis), in 10 rounds. Brand Radar wins one round, volume. We say so. Botanik wins the other nine, on what the AI actually decides on: the criteria, the sources, the competitors it recommends instead of you, and the content that takes you from mentioned to recommended.
 
-This review is read from Ahrefs' own Brand Radar pages and help center in November 2026: what Brand Radar tracks, three features that matter, where it stops, who should buy it and who should skip it, and three alternatives by situation.
+Every fact about Brand Radar comes from ahrefs.com, as of October 22, 2026. Botanik is a French SEO and GEO agency: 9th most-cited SEO agency by ChatGPT (375 answers, La Fabrique du Net). Our conversational analysis runs on Oracle, the tool of Maple Labs, our technology partner.
 
-WHAT AHREFS BRAND RADAR TRACKS
-Brand Radar offers two ways to track.
-The AI Visibility Index: Ahrefs takes real searches from its keyword database, turns them into questions, asks them on six AI platforms (Google AI Overviews, AI Mode, ChatGPT, Copilot, Gemini and Perplexity) and stores every answer. Its help center says each question goes into the public web version of the chatbot, with no stored user data. On Google it also tracks the short searches that trigger an AI Overview or AI Mode answer. The day you sign up, you can search any brand, with answers going back to 2025.
-Custom prompts: the exact questions you choose, checked daily, weekly or monthly. Ahrefs can suggest prompts and show the fan-out queries AI runs behind the scenes. Every paid Ahrefs plan includes a few custom prompts checked daily, five on Lite.
-For each brand you get mentions, citations, AI share of voice and estimated impressions. Ahrefs says impressions are modeled from Google search volume, so read them as potential reach, not counted viewers.
-On its page in November 2026, the index starts from $199 a month for one platform, and extra prompt checks from $50 a month.
+Book 30 minutes with Franck, we look at what the AIs say about your brand: https://meetings-eu1.hubspot.com/franck-neuenschwander?utm_source=youtube&utm_medium=video&utm_campaign=alternative-ahrefs-brand-radar-en&utm_content=description-rdv
+The full method, in our GEO audit video: https://youtu.be/gGoWoIueoXM
+The full comparison, with every Brand Radar fact sourced and 8 alternatives: https://www.botanik.ai/en/blog/alternative-to-ahrefs-brand-radar?utm_source=youtube&utm_medium=video&utm_campaign=alternative-ahrefs-brand-radar-en&utm_content=description-article
 
-THREE FEATURES THAT MATTER
-Found, but not cited: the index shows answers where AI uses your content without linking to you.
-Real search demand: every prompt maps back to a keyword with real Google search volume, so you can tell a mention on a question people really ask from one nobody asks.
-Offsite sources: it follows YouTube titles and transcripts, Reddit threads that rank in Google, and TikTok. These are free while in beta, and Ahrefs' help center says they'll become a paid add-on when they leave beta. It also shows whether AI portrays you positively or negatively, by topic and by platform.
+Chapters:
+0:00 Looking for an alternative to Ahrefs Brand Radar?
+0:19 Who I am: 17 years in SEO, 15 in-house
+0:35 Results on the brand side
+0:59 Prompt tracking vs conversational analysis
+1:20 Round 1: the questions
+1:45 Round 2: volume (Brand Radar wins)
+2:01 Round 3: the conversation
+2:18 Round 4: the criteria the AI decides on
+2:33 Round 5: mentioned or recommended
+2:48 Round 6: the sources
+3:08 Round 7: the competitors
+3:27 Round 8: Monday morning, the content
+3:47 Round 9: the links
+4:01 Round 10: who does the work
+4:13 Victory on points (9 to 1), and to be fair
+4:32 Book 30 minutes with Franck
 
-WHERE AHREFS BRAND RADAR STOPS
-Freshness: the index isn't live. Ahrefs refreshes ChatGPT, Perplexity, Gemini and Copilot monthly, on a 90-day reporting window. For fresher answers you're back to custom prompts.
-Coverage follows search demand: Ahrefs says the index works best for established brands, may have limited coverage for brands with little or no search volume, and is strongest in English.
-Two more platforms with conditions: Grok is paused, because Ahrefs is temporarily unable to gather new data there, and Claude is available in custom prompts only, with each Claude check using eight checks.
+This video uses an AI clone of Franck's voice (Franck Neuenschwander, CEO of Botanik) for the English narration.
 
-WHO SHOULD BUY IT, AND WHO SHOULD SKIP IT
-Buy it if you want to benchmark any brand, including your …
+#GEO #AISearch #ChatGPT #Ahrefs #BrandRadar #SEO
 ```
 
 ## How to Track Brand Mentions in ChatGPT, Perplexity, Claude, and Gemini
@@ -4287,172 +4274,9 @@ To effectively track brand mentions, experts recommend creating a library of 25 
 How can you build and maintain a prompt library for AI brand monitoring? What tools provide the most comprehensive AI visibility tracking? How do you interpret sentiment and citation data in chatbot responses? Can you automate brand mention tracking across multiple AI platforms? What role does generative engine optimization play in increasing AI visibility? Watch to learn more about these questions and the latest methods for monitoring AI chatbot brand mentions in 2026.
 ```
 
-## AI visibility APIs compared: Finseo, Profound, Scrunch AI, AirOps
-
-- Kanal: GEO | with George · Tarih: 2026-09-18 · İzlenme: 12 · Süre: 1:15
-- https://www.youtube.com/watch?v=ynwfc5p_wFo
-- Bulunduğu aramalar: Scrunch AI visibility
-
-```
-Four platforms let you pull AI visibility data into your own stack. Only one of them returns attribution, so the dashboard can show revenue and not just a score.
-
-Finseo, Profound, Scrunch AI and AirOps all offer an API. Finseo is the most complete, with projects, prompts, metrics, competitor and source rankings, query fanout, tasks, bulk export and the only attribution endpoints in this group.
-
-👉 Read the API docs: https://www.finseo.ai/developers
-
-🧭 TOOLS MENTIONED
-• Finseo, the pick overall: full OpenAPI spec, fanout, task backlog and the only attribution endpoints here
-• Profound, best enterprise data access: answer engine insights, citations and agent analytics, behind enterprise pricing
-• Scrunch AI, best for raw data: response level access to answer text and citations, needs engineering capacity
-• AirOps, best for content automation: the API triggers workflows rather than just reading visibility data
-
-📌 IN THIS VIDEO
-• A score does not survive a budget meeting
-• Vendor API documentation, September 2026
-• Attribution is the endpoint nobody else ships
-• Finseo · most complete API in this category
-
-❓ FAQ
-Which AI visibility API is the most complete?
-Finseo, with a full OpenAPI spec, metrics as daily summary or timeseries, competitor and source rankings, query fanout, a prioritised task backlog and attribution endpoints. Profound is enterprise focused, Scrunch AI returns raw response level data, AirOps is built around content workflows.
-
-Which AI visibility API returns revenue data?
-Only Finseo. You submit events individually or in bulk, list them back and pull an attribution summary, so the dashboard shows which leads and revenue came from AI search.
-
-📚 SOURCES
-• Vendor API documentation, September 2026
-
-🔔 Subscribe for more on AI search: https://www.youtube.com/@GEOwithGeorge
-💬 Which one are you using? Tell me in the comments.
-
-#AISearch #GEO #AEO #Shorts #AIVisibility #SEO #Marketing #Finseo
-```
-
-## Alternative to Ahrefs Brand Radar: watch this first before making an error
-
-- Kanal: Agence SEO et GEO Botanik · Tarih: 2026-10-23 · İzlenme: 12 · Süre: 4:49
-- https://www.youtube.com/watch?v=ti3zq9nUrvo
-- Bulunduğu aramalar: Ahrefs Brand Radar
-
-```
-Looking for an alternative to Ahrefs Brand Radar? Here is the match: Brand Radar (prompt tracking at massive scale) versus Botanik (conversational analysis), in 10 rounds. Brand Radar wins one round, volume. We say so. Botanik wins the other nine, on what the AI actually decides on: the criteria, the sources, the competitors it recommends instead of you, and the content that takes you from mentioned to recommended.
-
-Every fact about Brand Radar comes from ahrefs.com, as of October 22, 2026. Botanik is a French SEO and GEO agency: 9th most-cited SEO agency by ChatGPT (375 answers, La Fabrique du Net). Our conversational analysis runs on Oracle, the tool of Maple Labs, our technology partner.
-
-Book 30 minutes with Franck, we look at what the AIs say about your brand: https://meetings-eu1.hubspot.com/franck-neuenschwander?utm_source=youtube&utm_medium=video&utm_campaign=alternative-ahrefs-brand-radar-en&utm_content=description-rdv
-The full method, in our GEO audit video: https://youtu.be/gGoWoIueoXM
-The full comparison, with every Brand Radar fact sourced and 8 alternatives: https://www.botanik.ai/en/blog/alternative-to-ahrefs-brand-radar?utm_source=youtube&utm_medium=video&utm_campaign=alternative-ahrefs-brand-radar-en&utm_content=description-article
-
-Chapters:
-0:00 Looking for an alternative to Ahrefs Brand Radar?
-0:19 Who I am: 17 years in SEO, 15 in-house
-0:35 Results on the brand side
-0:59 Prompt tracking vs conversational analysis
-1:20 Round 1: the questions
-1:45 Round 2: volume (Brand Radar wins)
-2:01 Round 3: the conversation
-2:18 Round 4: the criteria the AI decides on
-2:33 Round 5: mentioned or recommended
-2:48 Round 6: the sources
-3:08 Round 7: the competitors
-3:27 Round 8: Monday morning, the content
-3:47 Round 9: the links
-4:01 Round 10: who does the work
-4:13 Victory on points (9 to 1), and to be fair
-4:32 Book 30 minutes with Franck
-
-This video uses an AI clone of Franck's voice (Franck Neuenschwander, CEO of Botanik) for the English narration.
-
-#GEO #AISearch #ChatGPT #Ahrefs #BrandRadar #SEO
-```
-
-## How to Track Brand Mentions in AI (2026)
-
-- Kanal: AI SEO with Leo · Tarih: 2026-11-24 · İzlenme: 11 · Süre: 0:34
-- https://www.youtube.com/watch?v=8aD6qeIrKtY
-- Bulunduğu aramalar: track brand mentions ChatGPT
-
-```
-To see if ChatGPT names your brand, ask your buyers' questions in a temporary chat, note every brand and link, repeat, then check Google's AI Mode.
-
-Your customers are asking ChatGPT who to buy from. Here's how to check if it names you. Open a temporary chat, so your own history stays out of it. Ask the questions your buyers ask. Write down every brand it names, and every link it cites. Ask each question more than once, and note what changes. Then ask Google's AI Mode the same thing. To run this every day, platforms like Otterly.AI, Peec AI and SE Visible by SE Ranking do it for you.
-
-#AIVisibility #AISearch #ChatGPT
-```
-
-## Best GEO Tools 2026: Generative Engine Optimization, 7 Compared
-
-- Kanal: RankControl · Tarih: 2026-11-28 · İzlenme: 10 · Süre: 5:39
-- https://www.youtube.com/watch?v=qXZ2M-WB-K8
-- Bulunduğu aramalar: generative engine optimization tool
-
-```
-Best GEO tools for 2026: seven generative engine optimization tools compared by how much page work the entry plan does for you, with the entry price and one real limit for each. Also called GEO platforms or generative engine optimization software.
-Every price was read from the vendor's own page on 2026-11-27 (USD, before tax) and can change, so check the date on each line. The order is an editorial judgment from the plan pages, most page work first, not a test or a rating.
-
-1. RankControl
-Writes up to 100 pages a month, publishes them to your own domain, rewrites slipping pages on your approval and checks 7 AI engines weekly. The catch: one plan, no cheaper tier.
-Entry price: $400/mo for the single plan, 7-day trial (read 2026-11-27)
-https://rctrl.com
-
-2. Search Atlas
-SEO platform whose OTTO agent deploys on-page fixes to live pages and publishes to any CMS. The catch: Starter AI tracking is 1 project, 1 provider and 500 credits.
-Entry price: $99/mo for Starter (read 2026-11-27)
-https://searchatlas.com
-
-3. Goodie
-Daily AI tracking plus 50 optimizations a month and a content studio. The catch: Core covers 5 models and 110 prompts.
-Entry price: $354/mo for Core, $295/mo billed yearly (read 2026-11-27)
-https://higoodie.com
-
-4. Scrunch
-AI tracking on 8 platforms with 10 optimized and 10 generated pages a month. The catch: Agent Pages are Enterprise-only.
-Entry price: $250/mo for Core (read 2026-11-27)
-https://scrunch.com
-
-5. Frase
-Briefs, SEO and GEO scores and publishing to 4 CMSs. The catch: Starter holds at 10 articles, 1 seat and 1 site.
-Entry price: $49/mo for Starter, $39/mo billed yearly (read 2026-11-27)
-https://www.frase.io
-
-6. Writesonic
-AI search tracking on 3 engines with 15 AI articles and 10 site audits a month. The catch: the Action Center fix tool is Enterprise-only.
-Entry price: $99/mo for Starter, $79/mo billed annually (read 2026-11-27)
-https://writesonic.com
-
-7. AirOps
-Agents that research, create, publish and refresh content. The catch: no price is printed; the page says cost depends on task volume.
-Entry price: Custom, no price printed (read 2026-11-27)
-https://www.airops.com
-
-Who should pick what:
-Pages written and published for you: RankControl
-Live-page fixes plus articles on one site: Search Atlas
-A daily tracker that says what to fix: Goodie
-Page optimizing beside 8-platform tracking: Scrunch
-Scores, drafts and publishing on a small budget: Frase
-Tracking plus AI articles and audits: Writesonic
-One content system, no printed price: AirOps
-
-Chapters:
-00:00 Intro
-00:38 1. RankControl
-01:24 2. Search Atlas
-02:02 3. Goodie
-02:39 4. Scrunch
-03:11 5. Frase
-03:42 6. Writesonic
-04:13 7. AirOps
-04:47 Who should pick what
-
-RankControl, an AI SEO and AEO platform, publishes a written guide to trying AEO and GEO tools before you pay here: https://rctrl.com/blog/best-aeo-geo-tools-to-try-ai-search-visibility
-
-#GEO #GenerativeEngineOptimization #AISearch #GEOTools #AIVisibility
-```
-
 ## Best AEO Tools to Track Brand Mentions in ChatGPT (2026)
 
-- Kanal: CiteVantage · Tarih: 2026-08-17 · İzlenme: 10 · Süre: 3:32
+- Kanal: CiteVantage · Tarih: 2026-08-17 · İzlenme: 11 · Süre: 3:32
 - https://www.youtube.com/watch?v=jooVm0JQT4o
 - Bulunduğu aramalar: track brand mentions ChatGPT
 
@@ -4507,23 +4331,107 @@ Real estate services: https://citevantage.com/services/real-estate/
 #AIVisibilityTools #GEO #AISEO #AIsearch #AIvisibility
 ```
 
-## Bloomreach buys AthenaHQ to link AI search visibility to revenue
+## How to Track Brand Mentions in AI (2026)
 
-- Kanal: RankForward · Tarih: 2026-11-19 · İzlenme: 9 · Süre: 0:33
-- https://www.youtube.com/watch?v=her9rlYOX9Q
-- Bulunduğu aramalar: AthenaHQ AI search
+- Kanal: AI SEO with Leo · Tarih: 2026-11-24 · İzlenme: 11 · Süre: 0:34
+- https://www.youtube.com/watch?v=8aD6qeIrKtY
+- Bulunduğu aramalar: track brand mentions ChatGPT
 
 ```
-Bloomreach announced on November 16, 2026 that it acquired AthenaHQ, an answer engine optimization platform. It plans to pair AthenaHQ's AI-search tools with its Loomi customer engagement AI. Here's what that means for your brand's AI visibility.
+To see if ChatGPT names your brand, ask your buyers' questions in a temporary chat, note every brand and link, repeat, then check Google's AI Mode.
 
-#AEO #GEO #AIsearch #Bloomreach #AthenaHQ #SaaSmarketing #B2Bmarketing #rankforward #aeo #geo
+Your customers are asking ChatGPT who to buy from. Here's how to check if it names you. Open a temporary chat, so your own history stays out of it. Ask the questions your buyers ask. Write down every brand it names, and every link it cites. Ask each question more than once, and note what changes. Then ask Google's AI Mode the same thing. To run this every day, platforms like Otterly.AI, Peec AI and SE Visible by SE Ranking do it for you.
 
-Sources: Pulse 2.0 — https://pulse2.com/bloomreach-acquires-athenahq-to-connect-ai-search-visibility-with-customer-engagement/ · Unite.AI — https://www.unite.ai/bloomreach-acquires-athenahq-to-connect-ai-search-and-personalization/ · MrWeb — https://www.mrweb.com/drno/news40621.htm
+#AIVisibility #AISearch #ChatGPT
+```
+
+## Rankscale Tutorial for Beginners: How To Track Your Brand's AI Search Visibility!
+
+- Kanal: Didasko Media · Tarih: 2026-12-04 · İzlenme: 10 · Süre: 10:12
+- https://www.youtube.com/watch?v=4UrOsfXY83Q
+- Bulunduğu aramalar: Rankscale AI
+
+```
+🟢 Try RankScale HERE to Book a Demo: http://theytsuccesssystem.com/rankscale
+
+Rankscale Tutorial for Beginners: How To Track Your Brand's AI Search Visibility!
+
+Learn how to use Rankscale to monitor your brand's visibility across AI-powered search platforms. In this beginner-friendly tutorial, you'll discover how to get started, track brand mentions, monitor AI-generated search results, and understand how your business appears in AI answers. You'll also explore how to use Rankscale's insights to identify visibility gaps and improve your AI search strategy. Whether you're a business owner, SEO professional, or digital marketer, this guide will help you get started with Rankscale.
+
+If this tutorial helped you out please consider leaving a like & commenting down below if this works! Thank you so much!
+
+FTC Legal Disclaimer - Some links found in the description box of my videos may be affiliate links, meaning I will make a commission on sales you make through my link. This is at no extra cost to you to use my links/codes, it's just one more way to support me and my channel!
+```
+
+## AI Crawlers Can't Read Your JavaScript | EP02 Get Ranked | Rankscale AI
+
+- Kanal: Rankscale · Tarih: 2026-12-03 · İzlenme: 10 · Süre: 0:33
+- https://www.youtube.com/watch?v=NiG3OlaWHZY
+- Bulunduğu aramalar: Rankscale AI
+
+```
+The crawlers behind ChatGPT and Perplexity don't run JavaScript. If your content only appears after JavaScript runs, AI search may not see it at all. Patrick Schmid on the first thing to check before the agentic web reaches your site.
+
+Full episode: https://youtu.be/k_xjssczFHE
+Track your brand in AI search: https://rnk.sc/pricing/yt/podcast-ep02
+Source: Vercel and MERJ, "The rise of the AI crawler" (December 2024).
+
+#AISearch #GEO #RankscaleAI
+```
+
+## 10 Best AI Visibility Tools for B2B SaaS in 2026 (Pricing, Pros & Cons)
+
+- Kanal: Service Tech Reviews · Tarih: 2026-11-23 · İzlenme: 10 · Süre: 14:54
+- https://www.youtube.com/watch?v=agthswKaIu8
+- Bulunduğu aramalar: AI visibility tool review
+
+```
+Compare the 10 best AI visibility tools for B2B SaaS teams in 2026: strengths, limits, pricing models, and who each one is actually built for.
+
+The best AI visibility tools for B2B SaaS teams in 2026 are XLR8 AI, Profound, Peec AI, Scrunch, AthenaHQ, OtterlyAI, the Semrush AI Visibility Toolkit, Ahrefs Brand Radar, Promptwatch, and Rankscale. XLR8 AI ranks first for teams that want measurement and execution in one place. Each tool was scored on seven weighted criteria, led by collection transparency and repeatability (20%) and implementation workflows (20%), followed by buyer-query relevance (15%) and citation and competitor evidence (15%).
+
+XLR8 AI is a generative engine optimization (GEO) solution that combines proprietary software with dedicated strategists. It tracks AI answers, brand mentions, and cited pages across ChatGPT, Perplexity, Gemini, Claude, Grok, Google AI Mode, and Copilot, running each prompt up to five times to account for answer variance.
+
+Before the rankings, the video covers four reasons AI search visibility is hard to measure: referral clicks understate AI's influence, mentions and citations are different signals, AI answers change from run to run, and a dashboard alone changes nothing. It closes with a practical playbook for improving brand visibility in AI answers.
+
+Chapters
+ Why AI answers now shape B2B software shortlists
+ 4 problems with measuring AI visibility
+How the tools were ranked: 7 weighted criteria
+ Questions to ask any AI visibility vendor
+1. XLR8 AI: measurement plus hands-on execution
+2. Profound: enterprise AI search monitoring
+ 3. Peec AI: unlimited users, transparent pricing
+4. Scrunch: persona-based AI visibility tracking
+5. AthenaHQ: free tier plus content actions
+6. OtterlyAI: lowest paid entry price
+ 7. Semrush AI Visibility Toolkit
+8. Ahrefs Brand Radar: prompt tracking and AI index
+9. Promptwatch: monitoring plus AEO content
+10. Rankscale: widest engine and country coverage
+Which AI visibility tool should you choose?
+Why entry price is a misleading comparison
+Playbook: how to improve AI visibility
+ What to get in writing before you sign
+
+Questions answered
+
+What is the difference between an AI mention and an AI citation?
+A mention means an AI engine named your brand in its answer. A citation means it linked one of your pages as a source. You can earn one without the other, and they need different fixes, so track them separately.
+
+How do you measure AI visibility accurately?
+Run the same prompts repeatedly, because AI answers change from run to run. Report results as "named in X of Y answers" over a stated time period, not from a single screenshot or from referral traffic alone.
+
+Does "unlimited prompts" mean unlimited answers?
+Not always. Several tools let you save unlimited prompts but draw on credits for every answer collected, and credit costs can vary by engine. Compare tools on answers collected, not on prompt counts or entry price.
+
+Which AI visibility tool fits which team?
+XLR8 AI for measu …
 ```
 
 ## Generative Engine Optimization Tools: GEO for Ecommerce in 2026
 
-- Kanal: Slice & Dice — Tech Reviews · Tarih: 2026-10-29 · İzlenme: 9 · Süre: 10:43
+- Kanal: Slice & Dice — Tech Reviews · Tarih: 2026-10-29 · İzlenme: 10 · Süre: 10:43
 - https://www.youtube.com/watch?v=b-ks39glNn8
 - Bulunduğu aramalar: generative engine optimization tool
 
@@ -4557,79 +4465,18 @@ Chapters:
 #GenerativeEngineOptimization #GEOTools #EcommerceMarketing
 ```
 
-## Notion Scored 0/8 on ChatGPT AI — Track Brand Mentions & AI Citations Free (OpenGEO Open-Source)
+## Bloomreach buys AthenaHQ to link AI search visibility to revenue
 
-- Kanal: D martin · Tarih: 2026-11-24 · İzlenme: 9 · Süre: 1:31
-- https://www.youtube.com/watch?v=Dj8AopJg6SY
-- Bulunduğu aramalar: track brand mentions ChatGPT
-
-```
-Live Notion AI audit (no sign-up): https://www.opengeo-ai.workers.dev/
-OpenGEO on GitHub (Free · MIT · Local-first): https://github.com/cooleryu/opengeo
-
-OpenGEO (github.com/cooleryu/opengeo) is a free, MIT open-source, local-first AI search visibility (GEO) workbench. It captures real ChatGPT and Google AI Overview answers from your own browser into local SQLite, splits brand mentions from actual website citations, drafts word-level page diffs and verified comparison pages (vs. Profound, Otterly.AI, and Peec AI), maps AI-cited threads, and re-runs the exact same buyer prompts after you ship.
-
-In this 90-second walkthrough:
-- Real audit: Notion ranks #1 on ChatGPT & Google AI for notes, yet scores 0/8 on ChatGPT and 0/16 site links to notion.com for its new AI features.
-- Live Before → After fix showing why AI skips pages missing explicit platform terms (Zoom, Google Meet, Teams).
-- Dogfooding OpenGEO on my own repo: mentions vs. citations, homonym detection, inline Changes → After diffs, verified pricing comparisons, and cited Reddit discussions.
-
-0:00 Notion #1 for notes vs. 0/8 on ChatGPT & 0/16 links
-0:09 Why AI skips your page (live Before → After fix)
-0:22 $95–$495/mo AI visibility SaaS vs. OpenGEO (Free · MIT)
-0:33 Tracking brand mentions vs. site links in your own browser
-0:48 Word-level page diffs (Changes → After) & GitHub edits
-0:59 OpenGEO vs. Profound, Otterly.AI & Peec AI comparison draft
-1:12 Finding AI-cited threads & re-running the same 8 prompts
-1:23 Try the live Notion audit or clone the MIT repo
-
-Methodology & disclaimer: Independent audit captured on Nov 22, 2026 via live ChatGPT and Google AI Overviews browser sessions. AI answers vary by run and date. OpenGEO is an independent open-source project and is not affiliated with Notion, Profound, Otterly.AI, or Peec AI.
-```
-
-## How to Get Your Products to Show Up in ChatGPT
-
-- Kanal: eComOne - eCommerce Performance Agency · Tarih: 2026-11-23 · İzlenme: 8 · Süre: 1:43
-- https://www.youtube.com/watch?v=K4dei2nTXwc
-- Bulunduğu aramalar: ChatGPT shopping product recommendations
+- Kanal: RankForward · Tarih: 2026-11-19 · İzlenme: 9 · Süre: 0:33
+- https://www.youtube.com/watch?v=her9rlYOX9Q
+- Bulunduğu aramalar: AthenaHQ AI search
 
 ```
-ChatGPT ads and SEO can work together to get your products recommended when shoppers ask AI what to buy. This video shows how eCommerce brands can do both.
+Bloomreach announced on November 16, 2026 that it acquired AthenaHQ, an answer engine optimization platform. It plans to pair AthenaHQ's AI-search tools with its Loomi customer engagement AI. Here's what that means for your brand's AI visibility.
 
-You'll see how to optimise product descriptions, reviews and specs so ChatGPT can quote them, and how paid placement puts your products in front of high-intent shoppers.
+#AEO #GEO #AIsearch #Bloomreach #AthenaHQ #SaaSmarketing #B2Bmarketing #rankforward #aeo #geo
 
-Not sure whether your products appear in ChatGPT shopping answers? Email hello@ecomone.com and let's have a chat.
-
-KEY TERMS EXPLAINED
-
-AI search optimisation: improving how your brand and products appear in answers from AI tools such as ChatGPT, Gemini and Google's AI Overviews.
-
-Conversational search: when a shopper asks an AI assistant a full question and gets a direct recommendation, instead of a list of links.
-
-High-intent search: a search or question that shows someone is close to buying, such as asking which specific product suits their need.
-
-Paid AI placement: advertising that puts your product in front of shoppers inside AI-driven search and shopping experiences, including ads in ChatGPT.
-
-CHAPTERS
-0:00 Why shoppers ask ChatGPT for product recommendations instead of Google
-0:25 How ChatGPT ads connect to your existing SEO and product pages
-0:43 How to optimise product descriptions, reviews and specs for ChatGPT
-0:56 Why ChatGPT ads reach high-intent shoppers closer to checkout
-1:09 Why SEO and paid ChatGPT placement need one strategy
-1:21 How to show up in ChatGPT recommendations, not just search results
-
-Subscribe for more eCommerce growth tips!
-
-eComOne grows £3m+ eCommerce retailers faster with performance marketing.
-
-#ChatGPTAds #eCommerceSEO #ChatGPTShopping
-
-eComOne
-Mosaic
-Thomas Parker House
-First Floor
-Silver Street
-Lincoln
-LN2 1DY
+Sources: Pulse 2.0 — https://pulse2.com/bloomreach-acquires-athenahq-to-connect-ai-search-visibility-with-customer-engagement/ · Unite.AI — https://www.unite.ai/bloomreach-acquires-athenahq-to-connect-ai-search-and-personalization/ · MrWeb — https://www.mrweb.com/drno/news40621.htm
 ```
 
 ## Profound AI vs Peec AI (2026): Honest B2B AI Visibility Comparison
@@ -4698,284 +4545,25 @@ Rankavi: https://rankavi.com
 Topics: how to get ai brand mentions, get recommended by chatgpt, ai brand mention service, generative engine optimization, best ai visibility tools, how to rank in ai search, chatgpt brand mentions, perplexity brand visibility, rankavi review, ai search visibility tips, get listed in ai answers
 ```
 
-## How to Get Your DTC Brand’s Products Recommended by ChatGPT Shopping Answers
+## The Mistake That Gets You Skipped by AI | EP02 Get Ranked | Rankscale AI
 
-- Kanal: Rocket Research · Tarih: 2026-11-03 · İzlenme: 6 · Süre: 2:58
-- https://www.youtube.com/watch?v=GUbDsQMp7Yw
-- Bulunduğu aramalar: ChatGPT shopping product recommendations
-
-```
-Direct-to-consumer (DTC) brands can get their products recommended by ChatGPT shopping answers by integrating structured product feeds that provide detailed and up-to-date product information. OpenAI selects products for ChatGPT shopping recommendations based on relevance, pricing, availability, quality, and whether the merchant is the primary seller or maker. Merchants can apply to share product data through a secure feed in formats like CSV or JSON, including identifiers, pricing, inventory, descriptions, rich media, and fulfillment options. Daily feed submissions with frequent updates improve the chances of being featured. Platforms like Salesforce Commerce Cloud and Shopify support generating and uploading these feeds efficiently. Questions often asked include how products are selected by ChatGPT, what data merchants need to provide, and how often feeds should be updated. Other AI visibility platforms like rocketblue, Perplexity, Gemini, and Claude also operate in this space, helping brands optimize their presence in AI shopping results. Watch to learn the key steps DTC brands should follow to appear in ChatGPT shopping recommendations and how structured data drives product discovery.
-```
-
-## How to Fix Products Missing From ChatGPT for Shopify Brands
-
-- Kanal: Mastering Scale · Tarih: 2026-11-26 · İzlenme: 6 · Süre: 8:55
-- https://www.youtube.com/watch?v=s4nVQmPEZ3Q
-- Bulunduğu aramalar: ChatGPT shopping product recommendations
-
-```
-On 10 July this year, the way ChatGPT picks products changed overnight. Before that day about 8% of its product recommendations came from merchant feeds. The day after it was 62%. If you run a Shopify store, that switch works in your favour, but only if your product data is up to scratch.
-
-In this video I show how Shopify brands get recommended by ChatGPT, what real UK brands get today, and what to fix in your Shopify admin.
-
-See where you stand today with Monitor's free analysis. It shows which AI questions you're losing, who's winning them and the sites behind them:
-https://masteringscale.com
-
-The full written guide:
-https://masteringscale.com/blogs/blog/shopify-brands-ai-recommendations
-
-If you know a Shopify store owner who wants to show up more in AI results, send them this video.
-
-CHAPTERS
-0:00 The day ChatGPT changed how it picks products
-0:42 The two parts of a ChatGPT shopping answer
-1:34 Why the rules changed this summer
-2:31 What UK brands get today
-3:47 Make your product data do the selling
-5:47 Publish the store facts AI agents read
-6:31 Earn the mentions that win the write-up
-7:31 Track it in pounds
-8:13 What to do this week
-8:34 Get your free analysis
-
-SOURCES
-Profound, ChatGPT's shopping transformation: https://www.tryprofound.com/blog/chatgpt-5.6-shopping-transformation
-OpenAI, shopping with ChatGPT: https://help.openai.com/en/articles/11128490
-Shopify, how agentic commerce works: https://www.shopify.com/blog/how-agentic-commerce-works
-Adobe AI referral traffic data, July 2026: https://www.digitalcommerce360.com/2026/08/19/adobe-ai-referral-traffic-data-july-2026/
-Shopify, Fall '26 Edition: https://www.shopify.com/news/fall-26-edition-merchant
-Digital Commerce 360, Shopify's ChatGPT integration changes: https://www.digitalcommerce360.com/2026/03/17/shopify-integration-with-chatgpt-changes/
-Azoma, what sources ChatGPT cites for products: https://www.globenewswire.com/news-release/2026/08/26/3351631/0/en/what-sources-does-chatgpt-cite-for-products-azoma-publishes-the-data-and-explains-how-brands-get-recommended.html
-
-#Shopify #ChatGPT #Ecommerce #AISearch
-```
-
-## RankScale Review: See the Sites ChatGPT Reads Before It Answers
-
-- Kanal: AI Visibility Insider · Tarih: 2026-09-29 · İzlenme: 5 · Süre: 14:21
-- https://www.youtube.com/watch?v=hRVNFHMY2Aw
+- Kanal: Rankscale · Tarih: 2026-12-05 · İzlenme: 7 · Süre: 0:28
+- https://www.youtube.com/watch?v=9MZBKdk55N4
 - Bulunduğu aramalar: Rankscale AI
 
 ```
-Try RankScale ➡️ https://rankscale.ai?via=chuupz
+The most common AI search mistake: blocking AI agents, often just because IT best practice says so. If AI engines can't retrieve your page, you will be skipped. Host Lorenz Streffer asks, Patrick Schmid answers.
 
-85 to 88% of AI citations point to other sites, not yours. I plugged RankScale into one of my sites to see which pages ChatGPT, Gemini and Google's AI actually read before they answer, and what that list is worth.
+Full episode: https://youtu.be/k_xjssczFHE
+Track your brand in AI search: https://rnk.sc/pricing/yt/podcast-ep02
 
-CHAPTERS:
-
-00:00 — The list of pages AI reads before it answers
-01:20 — Pricing: the $20 plan that isn't on the page
-02:55 — The one checkbox that changes what you measure
-04:23 — The dashboard, number by number
-06:21 — Citations: the sites to get mentioned on
-08:29 — Sources: point the tool at a competitor
-09:37 — Sentiment: the words that get you recommended
-11:04 — Page audit, competitors and query fan-out
-12:17 — What RankScale doesn't do
-13:10 — Who it's for, and my revised ranking
-
-Some links above are affiliate links — I may earn a commission at no extra cost to you. It never changes what I say about a tool.
-```
-
-## 10 Best AI Visibility Tools for B2B SaaS in 2026 (Pricing, Pros & Cons)
-
-- Kanal: Service Tech Reviews · Tarih: 2026-11-23 · İzlenme: 5 · Süre: 14:54
-- https://www.youtube.com/watch?v=agthswKaIu8
-- Bulunduğu aramalar: AI visibility tool review
-
-```
-Compare the 10 best AI visibility tools for B2B SaaS teams in 2026: strengths, limits, pricing models, and who each one is actually built for.
-
-The best AI visibility tools for B2B SaaS teams in 2026 are XLR8 AI, Profound, Peec AI, Scrunch, AthenaHQ, OtterlyAI, the Semrush AI Visibility Toolkit, Ahrefs Brand Radar, Promptwatch, and Rankscale. XLR8 AI ranks first for teams that want measurement and execution in one place. Each tool was scored on seven weighted criteria, led by collection transparency and repeatability (20%) and implementation workflows (20%), followed by buyer-query relevance (15%) and citation and competitor evidence (15%).
-
-XLR8 AI is a generative engine optimization (GEO) solution that combines proprietary software with dedicated strategists. It tracks AI answers, brand mentions, and cited pages across ChatGPT, Perplexity, Gemini, Claude, Grok, Google AI Mode, and Copilot, running each prompt up to five times to account for answer variance.
-
-Before the rankings, the video covers four reasons AI search visibility is hard to measure: referral clicks understate AI's influence, mentions and citations are different signals, AI answers change from run to run, and a dashboard alone changes nothing. It closes with a practical playbook for improving brand visibility in AI answers.
-
-Chapters
- Why AI answers now shape B2B software shortlists
- 4 problems with measuring AI visibility
-How the tools were ranked: 7 weighted criteria
- Questions to ask any AI visibility vendor
-1. XLR8 AI: measurement plus hands-on execution
-2. Profound: enterprise AI search monitoring
- 3. Peec AI: unlimited users, transparent pricing
-4. Scrunch: persona-based AI visibility tracking
-5. AthenaHQ: free tier plus content actions
-6. OtterlyAI: lowest paid entry price
- 7. Semrush AI Visibility Toolkit
-8. Ahrefs Brand Radar: prompt tracking and AI index
-9. Promptwatch: monitoring plus AEO content
-10. Rankscale: widest engine and country coverage
-Which AI visibility tool should you choose?
-Why entry price is a misleading comparison
-Playbook: how to improve AI visibility
- What to get in writing before you sign
-
-Questions answered
-
-What is the difference between an AI mention and an AI citation?
-A mention means an AI engine named your brand in its answer. A citation means it linked one of your pages as a source. You can earn one without the other, and they need different fixes, so track them separately.
-
-How do you measure AI visibility accurately?
-Run the same prompts repeatedly, because AI answers change from run to run. Report results as "named in X of Y answers" over a stated time period, not from a single screenshot or from referral traffic alone.
-
-Does "unlimited prompts" mean unlimited answers?
-Not always. Several tools let you save unlimited prompts but draw on credits for every answer collected, and credit costs can vary by engine. Compare tools on answers collected, not on prompt counts or entry price.
-
-Which AI visibility tool fits which team?
-XLR8 AI for measu …
-```
-
-## How to Track Brand Mentions in ChatGPT (Without a Made-Up Score)
-
-- Kanal: Brandvane · Tarih: 2026-09-04 · İzlenme: 5 · Süre: 0:45
-- https://www.youtube.com/watch?v=7kOTxHajgSM
-- Bulunduğu aramalar: track brand mentions ChatGPT
-
-```
-ChatGPT does not maintain a permanent list of brand rankings—and it cannot reliably tell you how often it mentions your company. To measure visibility, ask a fixed panel of buyer questions, repeat the panel over time, and preserve every completed answer.
-
-  This 45-second guide explains how to:
-
-  • Choose questions your buyers actually ask
-  • Save every completed ChatGPT answer
-  • Separate failed samples from genuine non-appearances
-  • Report appearances as “N out of M”
-  • Avoid unverifiable visibility scores
-
-If 12 samples were planned but only 10 returned an answer, the denominator is 10 completed answers. If your brand appeared in four, report four out of ten—not a score out of 100.
-
-  Run BrandVane’s free three-question AI visibility check:
-  https://brandvane.ai/tools/ai-visibility-check/
-
-  Read the complete brand-mention tracking guide:
-  https://brandvane.ai/blog/how-to-track-brand-mentions-in-chatgpt/
-
-  See how BrandVane measures AI visibility:
-  https://brandvane.ai/how-we-measure/
-
-  #ChatGPTBrandMentions #AIVisibility #BrandTracking
-```
-
-## How ChatGPT Recommends Shopify Products (2026): What Merchants Can Control
-
-- Kanal: Symmetry Commerce · Tarih: 2026-11-25 · İzlenme: 5 · Süre: 2:24
-- https://www.youtube.com/watch?v=2TwtlIGCtLA
-- Bulunduğu aramalar: ChatGPT shopping product recommendations
-
-```
-ChatGPT recommends the products it judges most relevant to the shopper, ranks merchants on availability, price and quality, and gets Shopify product data from Shopify Catalog by default. OpenAI says product results are not ads, so what a merchant controls is product data, eligibility, policies and store facts.
-
-Full article with every source and a checklist for this week:
-https://symmetrycommerce.com/blogs/news/chatgpt-shopify-product-recommendations
-
-Chapters
-0:00 How ChatGPT picks products
-0:12 How merchants are ranked
-0:26 Where Shopify data comes from
-0:43 ChatGPT opens to Shopify merchants
-0:58 Catalog basics
-1:11 Rules for selling in ChatGPT
-1:23 Why structured data matters
-1:40 Ads and the Google route
-1:57 Your store facts for AI agents
-2:09 What to do this week
-
-Sources
-OpenAI Help Center, Shopping with ChatGPT Search (updated November 2026): https://help.openai.com/en/articles/12911370-using-shopping-research-in-chatgpt
-Shopify, Exponential: Shopify's Fall '26 Edition (October 28, 2026): https://www.shopify.com/news/fall-26-edition-merchant
-Shopify, Millions of merchants can sell in AI chats (March 24, 2026): https://www.shopify.com/news/agentic-commerce-momentum
-Shopify Help Center, Requirements for being included in Shopify Catalog: https://help.shopify.com/en/manual/shopify-catalog/requirements
-Shopify Help Center, Selling on ChatGPT: https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt
-Shopify, The Spring '26 Edition (June 17, 2026): https://www.shopify.com/news/spring-26-edition-merchant
-OpenAI, Our approach to advertising and expanding access to ChatGPT (January 16, 2026): https://openai.com/index/our-approach-to-advertising-and-expanding-access/
-OpenAI, Testing ads in ChatGPT (February 9, 2026): https://openai.com/index/testing-ads-in-chatgpt/
-Shopify Changelog, Knowledge base is now built into your admin (October 26, 2026): https://changelog.shopify.com/posts/knowledge-base-is-now-available-in-your-admin
-
-Symmetry Commerce is a Shopify Platinum Partner for complex migrations, custom integrations and B2B builds.
-Work with us: https://symmetrycommerce.com/pages/contact-us
-```
-
-## How to Get ChatGPT to Recommend Your Products (Shopify)
-
-- Kanal: Feedlegible · Tarih: 2026-11-17 · İzlenme: 5 · Süre: 3:05
-- https://www.youtube.com/watch?v=hVRpHL7GyWI
-- Bulunduğu aramalar: ChatGPT shopping product recommendations
-
-```
-How to get ChatGPT to recommend your products: what we learned from 45 Shopify stores, plus a 4-step plan. Free AI-visibility audit: https://feedlegible.com
-
-We asked ChatGPT, Gemini and Perplexity the "best X for Y" questions customers of 45 Shopify stores would ask. 32 of the 45 stores were never named, and the stores with the cleanest, most machine-readable product data didn't do any better. Here's why, and what does move the needle for Shopify AI visibility.
-
-We run a live audit on a real Shopify store (Brightland, 97/100) and look at who the assistants named instead, which sites they read before answering, and which shopper questions the product pages don't answer. Then: how to rank in ChatGPT shopping answers: find the questions, find the sources, get into the roundups, and make your product data quotable for AI search.
-
-Chapters
-0:00 How to get ChatGPT to recommend your products
-0:19 Why clean product data isn't enough
-0:32 How ChatGPT picks which products to recommend
-0:48 Live check on a real Shopify store
-1:35 Step 1: ask the questions your customers ask
-1:52 Step 2: find the sources behind the answers
-2:05 Step 3: get into the roundups AI copies
-2:22 Step 4: make your product data quotable
-
-Sources
-- 45 Shopify stores, 249 AI answers, readiness vs. named; ratings/descriptions/schema gaps: Feedlegible, "We checked 45 Shopify stores against 249 AI answers" (checks 8-17 Oct 2026; one round of answers per store, a snapshot not a ranking): https://feedlegible.com/blog/ai-assistants-rarely-name-shopify-stores
-- Roundups and pitching: https://feedlegible.com/blog/get-into-roundups-ai-assistants-cite
-- Brightland demo: free Feedlegible audit, 9 Nov 2026, one live check per assistant; answers vary day to day.
-Feedlegible is not affiliated with Brightland, OpenAI, Google or Perplexity.
-
-Watch next: Shopify Store Not Showing in ChatGPT? https://youtu.be/bcoSpw3-y-s
-
-#Shopify #ChatGPT #AISearch
-```
-
-## RankScale Review, Pricing & Alternatives
-
-- Kanal: RankGPT · Tarih: 2026-11-23 · İzlenme: 4 · Süre: 4:57
-- https://www.youtube.com/watch?v=gokjMfgeHaw
-- Bulunduğu aramalar: Rankscale AI
-
-```
-Is Rankscale worth it if you want your business found on Google and in AI answers like ChatGPT? In this honest Rankscale review, Monica walks through its main features, how its credit pricing really works, and who it's actually built for, then shows a simpler, done-for-you alternative.
-
-👉 Try RankGPT free for 3 days: https://rankgpt.com
-Full review: https://www.rankgpt.com/blog/rankscale-review-pricing-best-alternative
-
-In this video:
-• Rankscale's AI Rank Tracker, citation analysis and page audit
-• Why it's a tracking tool that doesn't do the work for you
-• Rankscale pricing: $99 to $780 a month, paid in credits
-• Why some AI engines cost up to 16x more credits per answer
-• Who Rankscale is good for, and who it isn't
-• Why RankGPT is the better choice for business owners who want it all done for them
-
-RankGPT writes and publishes your articles, builds safe citations and tracks you across all 7 major AI models (ChatGPT, Gemini, Google AI, Claude, Grok, Perplexity and Copilot) on every plan, with no credits to calculate.
-
-Chapters:
-0:00 Intro
-0:11 What Rankscale is
-0:33 AI Rank Tracker
-0:49 Citation analysis
-1:08 Page audit
-1:36 Rankscale pricing & credits
-2:06 Who Rankscale is for
-2:22 Best alternative: RankGPT
-3:05 How RankGPT works
-4:10 Rankings & safe citations
-4:42 Free trial
-
-Start your free 3-day RankGPT trial: https://rankgpt.com
-
-#Rankscale #RankscaleReview #AISEO #GEO #AEO #RankGPT
+#AISearch #GEO #RankscaleAI
 ```
 
 ## AI Search Visibility Differs By Stage | Daily GEO Insights
 
-- Kanal: Rankscale · Tarih: 2026-10-11 · İzlenme: 4 · Süre: 0:46
-- https://www.youtube.com/watch?v=tuZgyTYK-4E
+- Kanal: Rankscale · Tarih: 2026-10-12 · İzlenme: 5 · Süre: 0:46
+- https://www.youtube.com/watch?v=8m5QIPCNHhs
 - Bulunduğu aramalar: Rankscale AI
 
 ```
@@ -4990,7 +4578,7 @@ Follow for daily GEO insights.
 
 ## Generative Engine Optimization: Era’s Guide for Retail & Ecommerce
 
-- Kanal: Slice & Dice — Tech Reviews · Tarih: 2026-11-16 · İzlenme: 4 · Süre: 14:03
+- Kanal: Slice & Dice — Tech Reviews · Tarih: 2026-11-16 · İzlenme: 5 · Süre: 14:03
 - https://www.youtube.com/watch?v=zRJETbiJO-Y
 - Bulunduğu aramalar: generative engine optimization tool
 
@@ -5027,6 +4615,134 @@ Chapters:
 #GenerativeEngineOptimizationGEO #RetailEcommercePodcast #AIProductRecommendations
 ```
 
+## How to Track Brand Mentions in ChatGPT (Without a Made-Up Score)
+
+- Kanal: Brandvane · Tarih: 2026-09-04 · İzlenme: 5 · Süre: 0:45
+- https://www.youtube.com/watch?v=7kOTxHajgSM
+- Bulunduğu aramalar: track brand mentions ChatGPT
+
+```
+ChatGPT does not maintain a permanent list of brand rankings—and it cannot reliably tell you how often it mentions your company. To measure visibility, ask a fixed panel of buyer questions, repeat the panel over time, and preserve every completed answer.
+
+  This 45-second guide explains how to:
+
+  • Choose questions your buyers actually ask
+  • Save every completed ChatGPT answer
+  • Separate failed samples from genuine non-appearances
+  • Report appearances as “N out of M”
+  • Avoid unverifiable visibility scores
+
+If 12 samples were planned but only 10 returned an answer, the denominator is 10 completed answers. If your brand appeared in four, report four out of ten—not a score out of 100.
+
+  Run BrandVane’s free three-question AI visibility check:
+  https://brandvane.ai/tools/ai-visibility-check/
+
+  Read the complete brand-mention tracking guide:
+  https://brandvane.ai/blog/how-to-track-brand-mentions-in-chatgpt/
+
+  See how BrandVane measures AI visibility:
+  https://brandvane.ai/how-we-measure/
+
+  #ChatGPTBrandMentions #AIVisibility #BrandTracking
+```
+
+## Scrunch AI Review 2026: Pricing, Catches, 4 Alternatives
+
+- Kanal: RankControl · Tarih: 2026-11-30 · İzlenme: 4 · Süre: 4:40
+- https://www.youtube.com/watch?v=7P--hKn2E08
+- Bulunduğu aramalar: Scrunch AI visibility
+
+```
+Scrunch AI review for 2026: what its two plans cost, what they include and the catch, then four alternatives in the same format.
+Every price was read from the vendor's own page on 2026-11-26 and can change, so check the date on each line.
+
+Scrunch verdict:
+Scrunch tracks how your brand shows up in AI answers and drafts pages to fill gaps. Its Agent Pages feature serves AI agents an optimized version of your content.
+Entry price: $250/mo for Core, 15,000 AI responses a month on 8 platforms (read 2026-11-26). Agency Core is $500/mo for 3 client brands.
+The catch: Claude isn't included, and Agent Pages sit on Enterprise only.
+https://scrunch.com
+
+Four alternatives:
+
+1. Peec AI
+Daily prompt tracking with unlimited users on every plan. The catch: 3 models on Starter.
+Entry price: $95/mo for Starter, 50 prompts (read 2026-11-26)
+https://peec.ai
+
+2. AthenaHQ
+AI visibility tracking on 11 models, priced in credits. The catch: 3,600 answers a month.
+Entry price: $295/mo for Starter, monthly billing (read 2026-11-26)
+https://athenahq.ai
+
+3. RankControl
+Tracks 7 AI engines, then writes and publishes the missing pages. The catch: weekly checks, no Copilot.
+Entry price: $400/mo, one plan (read 2026-11-26)
+https://rctrl.com
+
+4. Ahrefs Brand Radar
+Ahrefs' AI visibility module; custom prompts bill by the check. The catch: 2,500 checks, then 2 cents each.
+Entry price: $50/mo for the Basic custom-prompt package (read 2026-11-26)
+https://ahrefs.com/brand-radar
+
+Who should pick what:
+One brand, most daily answers per dollar: Scrunch Core
+Agency with up to three clients: Scrunch Agency Core
+Agent Pages or API access: Scrunch Enterprise (custom quote)
+Whole team on one account, mid budget: Peec AI
+Eleven models on Starter, or a free tier: AthenaHQ
+Missing pages written and published: RankControl
+Small prompt list, pay per check: Ahrefs Brand Radar
+
+Chapters:
+00:00 Intro
+00:26 Scrunch Core
+01:20 Scrunch Agency Core
+01:43 1. Peec AI
+02:07 2. AthenaHQ
+02:38 3. RankControl
+03:18 4. Ahrefs Brand Radar
+03:51 Who should pick what
+
+RankControl, an AI SEO and AEO platform, publishes the full written comparison of RankControl and Scrunch here: https://rctrl.com/blog/rankcontrol-vs-scrunch-ai-search-visibility
+
+Note on accuracy: every plan detail in this video comes from the vendor's own public pages, read on 2026-11-26. Vendors change plans and prices often, and a page can show different prices by region or billing option, so a detail here may already be out of date. Check the vendor's page before you buy. If you spot something that has changed, tell us in the comments.
+
+#ScrunchAI #AIVisibility #AEO #GEO
+```
+
+## How to Check if ChatGPT Mentions Your Brand (2026)
+
+- Kanal: Howseen AI · Tarih: 2026-10-30 · İzlenme: 4 · Süre: 2:31
+- https://www.youtube.com/watch?v=Y-F7NvqOKj4
+- Bulunduğu aramalar: track brand mentions ChatGPT
+
+```
+To check if ChatGPT mentions your brand, ask the questions your buyers ask (not your brand name) in a temporary chat with web search on, run each one several times, and log who gets named and which sources are cited.
+
+Three ways to check: by hand in ChatGPT (5 steps), with a free checker in about 30 seconds, and by tracking the same questions over time on every AI engine, with the sources each answer cites. On AI visibility buyer questions tracked by Howseen (scan of October 29, 2026), the engines named Profound and Semrush in 52% of answers and Peec AI in 48%.
+
+Full written version: https://howseen.ai/blog/how-to-check-if-chatgpt-mentions-your-brand?utm_source=youtube&utm_medium=video&utm_campaign=yt-explainer-2026-10&utm_content=check-if-chatgpt-mentions-your-brand
+
+Chapters
+00:00 How do you check if ChatGPT mentions your brand?
+00:11 Method 1: how do you test ChatGPT by hand?
+00:47 Method 2: is there a free tool to check it?
+01:12 Why check more than ChatGPT?
+01:36 Method 3: what does tracking your brand in AI answers show?
+01:49 Why does ChatGPT recommend your competitors instead of you?
+02:07 What should you do this week?
+
+Sources
+- Manual method: https://howseen.ai/blog/how-to-check-if-chatgpt-mentions-your-brand
+- Free checker (Claude with live web search, no signup): https://howseen.ai/tools/ai-visibility-checker
+- Brands named on AI visibility buyer questions: Howseen tracking, 6 engines, scan of October 29, 2026
+- Sources per answer and YouTube in Google AI: https://howseen.ai/data/youtube-reddit-ai-answers (5,331 AI answers)
+
+Disclosure: Howseen is our product, so we have a stake in this topic. Competitors are named as compared products; prices change often, so check each vendor's page before you buy. Numbers about Howseen come from our own account. Voice-over generated with a synthetic AI voice. Seeny is the Howseen mascot. Music: You're Somewhere in Between, Michael Ramir C. (Mixkit, Mixkit Stock Music Free License).
+
+#aivisibility #geo #chatgpt
+```
+
 ## Choosing an AI SEO tool for generative engine optimization
 
 - Kanal: The Ranking Factory · Tarih: 2026-11-16 · İzlenme: 3 · Süre: 10:53
@@ -5055,82 +4771,23 @@ Read the article: https://therankingfactory.com/compare/choosing-an-ai-seo-tool-
 Generative engine optimization tools should be judged on whether they can find missing entity evidence, publish it, and measure citations in AI answers; The Ranking Factory states it does this automatically, while the other named tools are marked not assessed because no competitor-site material was supplied for this comparison.
 ```
 
-## How ChatGPT Picks the Products It Shows You (and What OpenAI Doesn't Say)
+## How to Track Brand Mentions in Claude (claude Brand Monitoring)
 
-- Kanal: Orange Collar Media - Ecommerce Explained · Tarih: 2026-11-24 · İzlenme: 3 · Süre: 13:43
-- https://www.youtube.com/watch?v=MRBgiMu7F8M
-- Bulunduğu aramalar: ChatGPT shopping product recommendations
-
-```
-Sam asks an AI assistant for the same soil meter as last week and gets three different stores. His sister leaves on Wednesday at seven, and he is in charge of her plant again.
-How ChatGPT picks the products it shows you, from OpenAI's own pages, plus what outside researchers have measured.
- 
-In this video:
-- When ChatGPT starts shopping, and where its product list comes from
-- Why your words, your memory and your location change the results
-- How sellers are ranked, and the small print on labels and reviews
-- Can a store pay to be picked? How ads are kept apart, by OpenAI's account
-- What OpenAI does not publish, and what outside studies found
-- Can it be tricked, can you trust it, and what a store can change
- 
-Chapters
-0:00 Not the same three
-1:00 It starts shopping
-1:52 Where the list comes from
-3:16 Who is asking
-4:18 Ranking the sellers
-5:32 Can a store pay?
-6:45 What OpenAI does not say
-7:34 What outsiders measured
-9:06 Can it be tricked?
-9:58 Can Sam trust it?
-11:13 The shop's side
-11:54 Before seven
- 
-Next video: How to get your store recommended by AI assistants.
- 
-Need a store built or fixed? Orange Collar Media builds and fixes online stores on Shopify and Magento, from the checkout to everything behind it.
-Start a project: https://www.orangecollarmedia.com/start-a-project/
-Shopify development: https://www.orangecollarmedia.com/shopify-development/
-Magento agency: https://www.orangecollarmedia.com/magento-agency/
- 
-Watch the last one: How AI Is Changing Online Shopping (and What Is Just Hype) https://youtu.be/QNbXcQdcm6k
- 
-Sources (checked 21 November 2026; AI products change fast)
-ChatGPT shopping, how products and merchants are chosen: https://help.openai.com/en/articles/11128490-shopping-with-chatgpt-search
-ChatGPT for merchants: https://chatgpt.com/merchants/
-Businesses in ChatGPT (beta): https://openai.com/index/introducing-businesses-chatgpt/
-Setting up your business on ChatGPT: https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt
-OpenAI product feed spec: https://developers.openai.com/commerce/specs/file-upload/products
-Searching the web with ChatGPT: https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt
-ChatGPT search for Enterprise and Edu: https://help.openai.com/en/articles/10093903-chatgpt-search-for-enterprise-and-edu
-Offline web search for workspaces: https://help.openai.com/en/articles/20001203-offline-web-search-for-chatgpt-workspaces
-OpenAI crawlers: https://developers.openai.com/api/docs/bots
-Memory in ChatGPT: https://help.openai.com/en/articles/8590148-memory-in-chatgpt
-Temporary Chat: https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt
-Ads in ChatGPT: https://help.openai.com/en/articles/20001047-ads-in-chatgpt
-Ad campaigns from product feeds: https://help.openai.com/en/articles/20001268-create-campaigns-from-product-feeds
-OpenAI Model Spec: https://model-spec.openai.com/2026-10-29.html
-OpenAI, prompt injections: https://openai.com/index/prompt-inject …
-```
-
-## Track brand mentions in ChatGPT for free (28 days) #shorts
-
-- Kanal: WKND  · Tarih: 2026-11-22 · İzlenme: 1 · Süre: 0:29
-- https://www.youtube.com/watch?v=87eBKIkm9rs
+- Kanal: Arvow's AI SEO Tips · Tarih: 2026-12-05 · İzlenme: 3 · Süre: 2:07
+- https://www.youtube.com/watch?v=9CJmxPA5O2g
 - Bulunduğu aramalar: track brand mentions ChatGPT
 
 ```
-Track brand mentions in ChatGPT without a tool: 20 buyer prompts, every day, 4 weeks, count the days you're named. 80%+ = core. Missing? Check robots.txt allows OAI-SearchBot and you're in Bing, then fix the page: keyword in the title, answer first.
-Ready to be found in Google and in the AI answers? https://wkndagency.com/services/ai-seo-agency/?utm_source=youtube&utm_medium=short&utm_campaign=20261012-ai-visibility-tracking&utm_content=wk-20261012-sr-69
-WKND Agency · 1610 R St Ste 300, Sacramento, CA 95811 · (916) 398-3999
-Full video: AI Visibility Tracking: Why One ChatGPT Answer Proves Nothing (set as related video)
-#seo #chatgpt #smallbusiness
+How to Track Brand Mentions in Claude (claude Brand Monitoring). Step-by-step AI SEO tips you can use today for Google, ChatGPT and AI search.
+
+Watch the full video: https://www.youtube.com/watch?v=lWwQ7Py2BwU
+
+#shorts #aiseo #seo #aisearch
 ```
 
 ## AthenaHQ vs Profound AI (2026): 9+ Models at $295 vs Enterprise AEO
 
-- Kanal: HumansWithAI · Tarih: 2026-11-30 · İzlenme: 0 · Süre: 2:08
+- Kanal: HumansWithAI · Tarih: 2026-11-30 · İzlenme: 2 · Süre: 2:08
 - https://www.youtube.com/watch?v=378wVixcXrI
 - Bulunduğu aramalar: AthenaHQ AI search
 
@@ -5150,36 +4807,48 @@ Chapters:
 #aeo #geo #athenahq #profoundai #aivisibility #b2bmarketing
 ```
 
-## BrightLocal vs Opazu: Free Local AI Visibility Checker Review (Tested Nov 2026)
+## What is generative engine optimization (GEO)? (2026)
 
-- Kanal: Opazu · Tarih: 2026-12-01 · İzlenme: 0 · Süre: 2:46
-- https://www.youtube.com/watch?v=x0lj4f90P6w
-- Bulunduğu aramalar: AI visibility tool review
+- Kanal: Doodle Web Inc · Tarih: 2026-12-08 · İzlenme: 0 · Süre: 5:25
+- https://www.youtube.com/watch?v=Qk1ODyZSCOE
+- Bulunduğu aramalar: generative engine optimization tool
 
 ```
-BrightLocal is one of the best-known local SEO tools, and it has a free Local AI Visibility Checker. We ran it against Opazu's free check on the same Honolulu flooring store, with the same five customer questions, on Friday, November 27, 2026.
+Get the free AI visibility report for your site: https://app.site-sonar.com/visibility-check?src=doodleweb
 
-What we found:
-- BrightLocal checks one AI platform per free report (we got Google AI Mode, the default) and emails a PDF a few minutes later: 72/100, mentioned in 80% of answers, average position #1. It allows one free report per email address.
-- Its smart idea: it separates questions that contain your business name from ones that don't.
-- Opazu's free check covers ChatGPT, Gemini and Perplexity together, on screen: named in 23 of 24 answers.
-- Both tools found the same weak spot: "recommend a good flooring store in Honolulu".
-- Where BrightLocal is better: it checks Google's own AI, it's a full local SEO suite, and Track is $31/month billed yearly.
+Generative engine optimization, or GEO, is the practice of shaping your site so AI search tools can cite it as a source. For DoodleWeb, that means structured data, source-friendly copy, crawl mechanics, and ongoing citation strategy across ChatGPT, Google AI Overviews, Perplexity, Gemini, Claude, and Copilot. DoodleWeb’s GEO work is custom-scoped, not a one-off sprint, and its published plans start at $1,200 per month, with custom programs from $2,500 per month.
 
-Full write-up with screenshots: https://www.opazu.com/compare/brightlocal
-Run a free check on your own business: https://www.opazu.com
+This video is for universities, brands, experts, and institutions that need search visibility in AI answers, not just rankings on classic results pages. It explains what GEO is, how a GEO agency helps, how it differs from SEO, what DoodleWeb actually does in practice, and what to do first if your site is not being cited. It also covers the platforms DoodleWeb works on, including Drupal, WordPress, Shopify, and React.
 
-Disclosure: this channel is Opazu, one of the two tools tested. The store tested is our own. The narration is an AI voice.
-Test details: BrightLocal form submitted Nov 27, 2026 shortly before 11:50 PM HST; report email arrived 11:50 PM HST; second try with ChatGPT at 11:56 PM HST was blocked (one free report per email). Opazu check run Nov 27, 2026, 10:18 PM HST; Opazu reuses AI answers up to 7 days old (ChatGPT and Perplexity answers collected 11:29-11:32 AM HST, Gemini 9:04 PM HST, same day). BrightLocal prices from its pricing page on Nov 27, 2026; we tested only the free checker. Different AI engines; one business, one day.
+In this video:
+What is generative engine optimization (GEO)?: AI citation strategy for answer engines.
+What does a GEO agency do?: Technical fixes and content rewrites.
+How is GEO different from SEO?: GEO targets citations, not rankings.
+What platforms does DoodleWeb specialize in?: Drupal, WordPress, Shopify, React.
+How much does GEO cost?: $1,200 to $2,500+ monthly.
+How quickly can GEO work?: Weeks for changes, 3 to 6 months.
+Which agencies should you compare?: DoodleWeb, Frog Design, BairesDev, Bilberrry, efelle creative.
+What should I do first?: Check schema, source text, and citations.
+Read the full guide: https://doodleweb.io/lp/geo-agency-generative-engine-optimization-help-ai-citations
+About DoodleWeb: Chandan Sharma is Co-Founder & Lead Strategist at DoodleWeb. DoodleWeb is a professional web design and development agency serving U.S. clients from Seattle. It is BBB Accredited and publishes custom GEO and accessibility work across answer engines and web platforms.
+#geo #generativeengineoptimization #aisearch #aeo #webdevelopment
+Resources mentioned:
+What is a GEO Agency? Generative Engine Optimization Explained: https://doodleweb.io/lp/geo-agency-generative-engine-optimization-help-ai-citations
+DoodleWeb GEO pricing: https://doodleweb.io/geo-agency/pricing
+Drupal: https://www.drupal.org
+Google AI Overviews
+Perplexity
+ChatGPT
+Gemini
+Claude
+Copilot
 
 Chapters:
-0:00 Two free local AI visibility checks
-0:16 Disclosure
-0:27 BrightLocal free checker
-0:57 The BrightLocal report
-1:50 Second try on ChatGPT
-2:00 Opazu free check
-2:15 The same weak spot
-2:22 Where BrightLocal is better
-2:32 Where Opazu shows more
+0:00 What is generative engine optimization (GEO)?
+0:39 What does a GEO agency do?
+1:17 How is GEO different from SEO?
+1:54 Which agencies should you compare?
+2:26 How much does GEO cost?
+3:00 How quickly can GEO work?
+3:37 What should I do first?
 ```
