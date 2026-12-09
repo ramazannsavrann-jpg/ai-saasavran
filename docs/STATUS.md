@@ -1,6 +1,8 @@
 # Gerçek durum raporu
 
-**Son güncelleme:** 2026-12-01 · Site + mobil tam denetim (2 bağımsız inceleyici + tartışma masası), kart taslağı, 0080–0083
+**Son güncelleme:** 2026-12-09 · haftalık blog (banka) · önce 2026-12-01 · Site + mobil tam denetim (2 bağımsız inceleyici + tartışma masası), kart taslağı, 0080–0083
+
+> **9 Aralık (haftalık blog):** Yeni yazı TR `/tr/blog/yapay-zeka-hangi-bankayi-oneriyor/` + EN `/blog/which-bank-does-ai-recommend-in-turkey/`: Growth Lab banka ölçümü, 4 soru, 36 cevap (6 Aralık canlı arama: Gemini 8, Perplexity 8, Claude 6, ChatGPT 6; Gemini aramasız 8, 4 Aralık), gerçek adlarla (Enpara.com 21, Garanti BBVA 20, İş Bankası 19 başa baş; Akbank 16, Yapı Kredi 9, Ziraat Bankası 4). Kendi ölçüm kutusu 7 Aralık canlı ölçümüne güncellendi (`self.json`: 7 soru, 36 cevap, ChatGPT/Claude/Perplexity, bizi öneren 0; rakipler 21–28). Not: 7 Aralık ölçümü pazartesi dışa aktarımından sonra bittiği için self.json kendiliğinden güncellenmemişti; değerler aynı algoritmayla SELECT ile hesaplandı.
 
 > **2 Aralık (haftalık blog):** Yeni yazı TR `/tr/blog/yapay-zeka-hangi-alisveris-sitesini-oneriyor/` + EN `/blog/which-online-shopping-site-does-ai-recommend-in-turkey/`: Growth Lab e-ticaret ölçümü, 4 soru, 24 cevap (ChatGPT 8 + Claude 8 canlı arama, 12 Kasım; Gemini 8 aramasız, 26 Kasım), gerçek adlarla (Amazon, Trendyol, Hepsiburada, n11). Kendi ölçüm kutusu değişmedi (self.json hâlâ 18 Kasım; yeni kendi ölçümü yok).
 

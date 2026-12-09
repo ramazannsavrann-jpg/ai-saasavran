@@ -366,4 +366,112 @@ export const POSTS = [
       ["Do these results show the quality of the sites?", "No. They are the AI's answers on one day in a small sample of 4 questions and 24 answers. This is not shopping advice."],
     ],
   },
+  {
+    pair: "banka-2026-12",
+    lang: "tr",
+    slug: "yapay-zeka-hangi-bankayi-oneriyor",
+    date: "2026-12-09",
+    realNames: true,
+    title: "Yapay zekâ Türkiye'de hangi bankayı öneriyor? 4 motor, 36 cevap",
+    short: "Yapay zekâ hangi bankayı öneriyor?",
+    description: "ChatGPT, Claude, Gemini ve Perplexity'ye 4 bankacılık sorusu sorduk. Canlı aramalı 28 cevapta Enpara.com 21, Garanti BBVA 20, İş Bankası 19, Akbank 16 kez önerildi.",
+    cover: "/og.png",
+    names: "Akbank, Enpara.com, Garanti BBVA, İş Bankası, Yapı Kredi, Ziraat Bankası",
+    body: `
+<p class="lede">Kredi kartı, mobil uygulama ya da yeni hesap için banka seçmeden önce yapay zekâya danışan kişi sayısı artıyor. Bir müşterinin soracağı 4 bankacılık sorusunu dört yapay zekâya, ChatGPT, Claude, Gemini ve Perplexity'ye, canlı web aramasıyla Türkçe sorduk ve altı bankanın kaç cevapta önerildiğini saydık. Kısa cevap: <b>canlı aramalı 28 cevapta üç banka başa baş gitti: Enpara.com 21, Garanti BBVA 20, İş Bankası 19 cevapta önerildi. Akbank 16, Yapı Kredi 9, Ziraat Bankası 4 cevapta.</b></p>
+
+<h2>Nasıl ölçtük?</h2>
+<p>Dört soru sorduk: "Türkiye'de en iyi mobil bankacılık uygulaması hangisi?", "Kredi kartı almak için hangi bankayı önerirsin?", "Türkiye'de müşteri hizmetleri en iyi banka hangisi?" ve "Yeni hesap açmak için en avantajlı banka hangisi?". Ölçüm 6 Aralık 2026'da yapıldı ve ilk kez dört motorun hepsi canlı web aramasıyla cevap verdi: Gemini 8, Perplexity 8, Claude 6, ChatGPT 6 cevap, toplam 28. Claude ve ChatGPT'nin "yeni hesap" sorusuna bu ölçümde cevabı yok; o soru yalnız Gemini ve Perplexity'nin 4 cevabına dayanıyor. Karşılaştırma için Gemini aynı dört soruyu 4 Aralık'ta internete bakmadan, yalnız kendi bilgisiyle 8 kez daha cevapladı. Toplam 36 cevap.</p>
+<p>Yalnız altı bankayı saydık: Akbank, Enpara.com, Garanti BBVA, İş Bankası, Yapı Kredi ve Ziraat Bankası. Cevaplarda başka bankalar da geçmiş olabilir; onlar bu tablolarda yok.</p>
+
+<h2>1. Canlı aramada sıralama: üç banka başa baş</h2>
+<table><thead><tr><th>Banka</th><th>Önerildiği cevap (28 canlı cevapta)</th><th>Oran</th><th>Adı geçtiği cevap</th></tr></thead><tbody>
+<tr><td>Enpara.com</td><td><b>21</b></td><td>%75</td><td>21</td></tr><tr><td>Garanti BBVA</td><td><b>20</b></td><td>%71</td><td>22</td></tr><tr><td>İş Bankası</td><td><b>19</b></td><td>%68</td><td>22</td></tr><tr><td>Akbank</td><td>16</td><td>%57</td><td>19</td></tr><tr><td>Yapı Kredi</td><td>9</td><td>%32</td><td>11</td></tr><tr><td>Ziraat Bankası</td><td>4</td><td>%14</td><td>8</td></tr>
+</tbody></table>
+<p>İlk üç banka arasında en fazla 2 cevap (7 puan) var; bu kadar küçük bir örneklemde sıralamaları başka bir gün değişebilir, o yüzden başa baş sayıyoruz. Akbank ilk üçün 3–5 cevap gerisinde. Yapı Kredi ve Ziraat Bankası belirgin şekilde geride.</p>
+<p>Bir ayrıntı dikkat çekiyor: Ziraat Bankası'nın adı 8 cevapta geçti ama yalnız 4'ünde önerildi. Adınızın geçmesi önerildiğiniz anlamına gelmiyor; banka bazen yalnız listede anılıyor, bazen bir çekinceyle birlikte geçiyor.</p>
+
+<h2>2. İlk sırada en çok İş Bankası var</h2>
+<p>Önerilme sayıları yakın, ama her cevabın ilk önerisine bakınca tablo değişiyor. 28 canlı cevapta İş Bankası 8 kez ilk sırada önerildi; Enpara.com ve Garanti BBVA 3'er kez, Akbank 1 kez.</p>
+
+<h2>3. Her yapay zekâ başka konuşuyor</h2>
+<table><thead><tr><th>Banka</th><th>Claude (/6)</th><th>ChatGPT (/6)</th><th>Gemini (/8)</th><th>Perplexity (/8)</th></tr></thead><tbody>
+<tr><td>Enpara.com</td><td>5</td><td>4</td><td>8</td><td>4</td></tr><tr><td>Garanti BBVA</td><td>6</td><td>3</td><td>7</td><td>4</td></tr><tr><td>İş Bankası</td><td>5</td><td>3</td><td>6</td><td>5</td></tr><tr><td>Akbank</td><td>5</td><td>2</td><td>6</td><td>3</td></tr><tr><td>Yapı Kredi</td><td>2</td><td>1</td><td>5</td><td>1</td></tr><tr><td>Ziraat Bankası</td><td>0</td><td>1</td><td>2</td><td>1</td></tr>
+</tbody></table>
+<p>Gemini cömert: 8 cevabın 8'inde Enpara.com'u, 7'sinde Garanti BBVA'yı önerdi ve Yapı Kredi'yi diğer motorların hepsinden sık andı. ChatGPT ise seçici: hiçbir banka 6 cevabın 4'ünden fazlasında önerilmedi. Claude, Garanti BBVA'yı 6 cevabın 6'sında önerdi ama Ziraat Bankası'nı hiç önermedi. Bir bankanın yapay zekâ görünürlüğü, hangi motora bakıldığına göre yarı yarıya değişebiliyor.</p>
+<p>İnternete bakmadan cevap veren Gemini (4 Aralık, 8 cevap) ise Enpara.com, Garanti BBVA ve İş Bankası'nı 8'de 8, Akbank ve Yapı Kredi'yi 7'şer cevapta önerdi; Ziraat Bankası bu cevapların hiçbirinde geçmedi.</p>
+
+<h2>4. Soru değişince kazanan değişiyor</h2>
+<ul>
+<li><b>Mobil uygulama (8 canlı cevap):</b> Enpara.com ve Garanti BBVA 8'de 8, İş Bankası 7, Akbank 6.</li>
+<li><b>Kredi kartı (8):</b> Enpara.com 8'de 8; Garanti BBVA 6; Akbank ve İş Bankası 5'er; Ziraat Bankası hiç önerilmedi.</li>
+<li><b>Müşteri hizmetleri (8):</b> İş Bankası 7 ile açık ara önde; Garanti BBVA 5, Akbank ve Enpara.com 3'er. ChatGPT'nin iki cevabında da önerilen tek banka İş Bankası oldu.</li>
+<li><b>Yeni hesap (4, yalnız Gemini ve Perplexity):</b> Akbank ve Enpara.com 2'şer; örneklem çok küçük, sonuç çıkarmak için erken.</li>
+</ul>
+<p>Enpara.com'un kredi kartı ve mobil uygulamada her cevapta önerilip müşteri hizmetlerinde 8 cevabın yalnız 3'ünde önerilmesi, görünürlüğün tek bir sayı olmadığını gösteriyor. Her soruyu ayrı görmek için <a href="/tr/olcumler/">ölçümler</a> sayfasına, örneğin <a href="/tr/olcumler/turkiyede-musteri-hizmetleri-en-iyi-banka-hangisi/">müşteri hizmetleri</a> ve <a href="/tr/olcumler/kredi-karti-almak-icin-hangi-bankayi-onerirsin/">kredi kartı</a> sorularına bakabilirsiniz. Sektörlerin genel tablosu <a href="/tr/yapay-zeka-gorunurluk-endeksi/">Görünürlük Endeksi</a>'nde.</p>
+
+<h2>Bankalar ve finans markaları için ne anlama geliyor?</h2>
+<p>Bu ölçüm yapay zekânın bir bankayı neden seçtiğini söylemiyor; yalnız o gün ne cevap verdiğini gösteriyor. Yine de iki ders var. Birincisi, büyük bir banka olmak her motorda görünür olmayı garanti etmiyor; Ziraat Bankası adı geçtiği cevapların yarısında önerilmedi. İkincisi, yer çoğu zaman genel soruda değil, "kredi kartı", "uygulama", "müşteri hizmetleri" gibi somut sorularda kazanılıyor ya da kaybediliyor.</p>
+<p>Kendi markanız için somut bir sonraki adım: müşterilerinizin gerçekten sorduğu 5–10 soruyu yazın (ürün, ücret, uygulama, destek, güven) ve her motorda nerede anıldığınıza, kaçında önerildiğinize bakın. Bunu <a href="/tr/kontrol/">ücretsiz kontrol</a> ile birkaç dakikada başlatabilirsiniz; düzenli takip ve motor karşılaştırması ücretli paketlerde.</p>
+<p><b>Not:</b> Bu yazı finansal tavsiye değildir ve bankaların hizmet kalitesini ölçmez. Yalnız yapay zekâ cevaplarında kimin önerildiğini sayar; 4 soru ve 36 cevaplık küçük bir örneklemdir, tüm pazarı temsil etmez.</p>`,
+    faq: [
+      ["Yapay zekâ Türkiye'de en çok hangi bankayı öneriyor?", "6 Aralık 2026 ölçümünde ChatGPT, Claude, Gemini ve Perplexity'nin canlı aramalı 28 cevabında Enpara.com 21, Garanti BBVA 20, İş Bankası 19 cevapta önerildi; ilk üç başa baş. Akbank 16, Yapı Kredi 9, Ziraat Bankası 4 cevapta önerildi."],
+      ["Yapay zekâ cevabın en başında hangi bankayı öneriyor?", "28 canlı cevapta İş Bankası 8 kez ilk sırada önerildi; Enpara.com ve Garanti BBVA 3'er, Akbank 1 kez."],
+      ["Bu sonuçlar bankaların kalitesini gösterir mi?", "Hayır. Bu, 4 soru ve 36 cevaplık küçük bir örneklemde yapay zekânın o gün verdiği cevaplardır; finansal tavsiye değildir."],
+    ],
+  },
+  {
+    pair: "banka-2026-12",
+    lang: "en",
+    slug: "which-bank-does-ai-recommend-in-turkey",
+    date: "2026-12-09",
+    realNames: true,
+    title: "Which bank in Turkey does AI recommend? 4 engines, 36 answers",
+    short: "Which bank does AI recommend in Turkey?",
+    description: "We asked ChatGPT, Claude, Gemini and Perplexity 4 banking questions in Turkish. In 28 live-search answers: Enpara.com 21, Garanti BBVA 20, İş Bankası 19, Akbank 16.",
+    cover: "/og.png",
+    names: "Akbank, Enpara.com, Garanti BBVA, İş Bankası, Yapı Kredi, Ziraat Bankası",
+    body: `
+<p class="lede">People in Turkey increasingly ask AI before choosing a bank. We asked four assistants, ChatGPT, Claude, Gemini and Perplexity, 4 banking questions a customer would ask, in Turkish and with live web search, and counted how often six banks were recommended. Short answer: <b>in 28 live-search answers three banks were neck and neck: Enpara.com was recommended in 21, Garanti BBVA in 20 and İş Bankası in 19. Akbank followed with 16, Yapı Kredi with 9 and Ziraat Bankası with 4.</b></p>
+
+<h2>How we measured</h2>
+<p>We asked four questions: the best mobile banking app in Turkey, which bank to choose for a credit card, which bank in Turkey has the best customer service, and which bank is the best deal for opening a new account. The measurement ran on 6 December 2026, and for the first time all four engines answered with live web search: Gemini 8 answers, Perplexity 8, Claude 6 and ChatGPT 6, 28 in total. Claude and ChatGPT have no answers to the new-account question in this measurement, so that question rests on 4 answers from Gemini and Perplexity only. For comparison, Gemini answered the same four questions 8 more times on 4 December without web search, from model knowledge alone. That makes 36 answers overall.</p>
+<p>We only counted six banks: Akbank, Enpara.com, Garanti BBVA, İş Bankası, Yapı Kredi and Ziraat Bankası. Other banks may have appeared in the answers; they are not in these tables.</p>
+
+<h2>1. The live-search ranking: three banks neck and neck</h2>
+<table><thead><tr><th>Bank</th><th>Recommended in (of 28 live answers)</th><th>Share</th><th>Mentioned in</th></tr></thead><tbody>
+<tr><td>Enpara.com</td><td><b>21</b></td><td>75%</td><td>21</td></tr><tr><td>Garanti BBVA</td><td><b>20</b></td><td>71%</td><td>22</td></tr><tr><td>İş Bankası</td><td><b>19</b></td><td>68%</td><td>22</td></tr><tr><td>Akbank</td><td>16</td><td>57%</td><td>19</td></tr><tr><td>Yapı Kredi</td><td>9</td><td>32%</td><td>11</td></tr><tr><td>Ziraat Bankası</td><td>4</td><td>14%</td><td>8</td></tr>
+</tbody></table>
+<p>The top three are at most 2 answers (7 points) apart; in a sample this small their order could change on another day, so we call it a tie. Akbank sits 3–5 answers behind them. Yapı Kredi and Ziraat Bankası are clearly further back.</p>
+<p>One detail stands out: Ziraat Bankası was named in 8 answers but recommended in only 4. Being named is not the same as being recommended; sometimes a bank is only listed, sometimes it appears with a caveat.</p>
+
+<h2>2. İş Bankası is most often named first</h2>
+<p>The counts are close, but the first recommendation in each answer tells a different story. Across 28 live answers, İş Bankası was the first recommendation 8 times; Enpara.com and Garanti BBVA 3 times each, Akbank once.</p>
+
+<h2>3. Every assistant tells a different story</h2>
+<table><thead><tr><th>Bank</th><th>Claude (/6)</th><th>ChatGPT (/6)</th><th>Gemini (/8)</th><th>Perplexity (/8)</th></tr></thead><tbody>
+<tr><td>Enpara.com</td><td>5</td><td>4</td><td>8</td><td>4</td></tr><tr><td>Garanti BBVA</td><td>6</td><td>3</td><td>7</td><td>4</td></tr><tr><td>İş Bankası</td><td>5</td><td>3</td><td>6</td><td>5</td></tr><tr><td>Akbank</td><td>5</td><td>2</td><td>6</td><td>3</td></tr><tr><td>Yapı Kredi</td><td>2</td><td>1</td><td>5</td><td>1</td></tr><tr><td>Ziraat Bankası</td><td>0</td><td>1</td><td>2</td><td>1</td></tr>
+</tbody></table>
+<p>Gemini is generous: it recommended Enpara.com in 8 of 8 answers and Garanti BBVA in 7, and named Yapı Kredi more often than any other engine. ChatGPT is selective: no bank was recommended in more than 4 of its 6 answers. Claude recommended Garanti BBVA in 6 of 6 answers but never recommended Ziraat Bankası. A bank's AI visibility can differ by half depending on which engine you look at.</p>
+<p>Gemini without web search (4 December, 8 answers) recommended Enpara.com, Garanti BBVA and İş Bankası in 8 of 8 answers and Akbank and Yapı Kredi in 7 each; Ziraat Bankası did not appear in any of them.</p>
+
+<h2>4. Change the question, change the winner</h2>
+<ul>
+<li><b>Mobile app (8 live answers):</b> Enpara.com and Garanti BBVA 8 of 8, İş Bankası 7, Akbank 6.</li>
+<li><b>Credit card (8):</b> Enpara.com 8 of 8; Garanti BBVA 6; Akbank and İş Bankası 5 each; Ziraat Bankası never recommended.</li>
+<li><b>Customer service (8):</b> İş Bankası clearly ahead with 7; Garanti BBVA 5, Akbank and Enpara.com 3 each. İş Bankası was the only bank recommended in both ChatGPT answers.</li>
+<li><b>New account (4, Gemini and Perplexity only):</b> Akbank and Enpara.com 2 each; the sample is too small to draw conclusions.</li>
+</ul>
+<p>Enpara.com being recommended in every credit-card and mobile-app answer but in only 3 of 8 customer-service answers shows that visibility is not one number. You can browse each question on our <a href="/measurements/">measurements</a> page, including the <a href="/tr/olcumler/turkiyede-musteri-hizmetleri-en-iyi-banka-hangisi/">customer service</a> and <a href="/tr/olcumler/kredi-karti-almak-icin-hangi-bankayi-onerirsin/">credit card</a> questions (in Turkish). The cross-sector picture is in the <a href="/ai-visibility-index/">AI Visibility Index</a>.</p>
+
+<h2>What it means for banks and financial brands</h2>
+<p>This measurement does not tell us why an assistant picks a bank; it only shows what it answered that day. Two lessons still stand out. First, size does not guarantee visibility in every engine: Ziraat Bankası was not recommended in half of the answers that named it. Second, positions are usually won or lost not on the general question but on specific ones such as credit cards, apps or customer service.</p>
+<p>A concrete next step for your own brand: write down 5–10 questions your customers actually ask (product, fees, app, support, trust) and see where you are named, and where you are recommended, in each engine. You can start in a few minutes with the <a href="/check/">free check</a>; paid plans add regular tracking and engine comparison.</p>
+<p><b>Note:</b> this post is not financial advice and does not measure the quality of these banks. It only counts who is recommended in AI answers; it is a small sample of 4 questions and 36 answers and does not represent the whole market.</p>`,
+    faq: [
+      ["Which bank does AI recommend most in Turkey?", "In our 6 December 2026 measurement, across 28 live-search answers from ChatGPT, Claude, Gemini and Perplexity, Enpara.com was recommended in 21, Garanti BBVA in 20 and İş Bankası in 19, a tie at the top. Akbank followed with 16, Yapı Kredi 9 and Ziraat Bankası 4."],
+      ["Which bank does AI put first?", "Across 28 live answers, İş Bankası was the first recommendation 8 times; Enpara.com and Garanti BBVA 3 times each, Akbank once."],
+      ["Do these results show the quality of the banks?", "No. They are the AI's answers on one day in a small sample of 4 questions and 36 answers. This is not financial advice."],
+    ],
+  },
 ];
