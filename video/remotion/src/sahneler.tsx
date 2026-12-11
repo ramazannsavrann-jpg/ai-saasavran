@@ -16,7 +16,7 @@ export const SKanca: React.FC<P> = ({i}) => {
   const g = v.gruplar[i];
   const kartAn = cumleBas(v, g[Math.min(1, g.length - 1)]);
   const sifirAn = cumleBas(v, g[g.length - 1]);
-  const motorlar = ['ChatGPT', 'Claude', 'Perplexity', 'Gemini'];
+  const motorlar: string[] = v.ayar.rm.motorlar ?? ['ChatGPT', 'Claude', 'Perplexity', 'Gemini'];
   // Başlıkta vurgulanacak kısım: ayar.t.hook içindeki rm.vurgu (yoksa son 2 kelime hariç)
   const hook: string = T.hook;
   const vurgu: string = v.ayar.rm.baslik_vurgu ?? '';
@@ -135,8 +135,8 @@ export const SMarkalar: React.FC<P> = ({i}) => {
       <div style={{display: 'flex', gap: 24, marginTop: 56}}>
         {(
           [
-            [v.ayar.rm.canli_motor, Ld.canliMotor, an(b1)],
-            [v.ayar.rm.soru_sayisi, Ld.aliciSorusu, an(b2)],
+            [v.ayar.rm.canli_motor, T.names_canli ?? Ld.canliMotor, an(b1)],
+            [v.ayar.rm.soru_sayisi, T.names_soru ?? Ld.aliciSorusu, an(b2)],
           ] as [number, string, number][]
         ).map(([n, t, b]) => (
           <div key={t} style={{flex: 1, background: '#fff', borderRadius: 28, padding: '24px 28px', opacity: ac(frame, b, 10)}}>
@@ -182,7 +182,7 @@ export const SSiralama: React.FC<P> = ({i}) => {
           const renk = ad === ilk2[0][0] ? C.gold : ad === kanca ? C.red : C.blue;
           return (
             <div key={ad} style={{display: 'flex', alignItems: 'center', height: 74, opacity: ac(frame, b, 8)}}>
-              <div style={{width: 190, fontSize: 34, fontWeight: 800, color: ad === kanca ? C.red : C.ink}}>{ad}</div>
+              <div style={{width: v.ayar.rm.ad_gen ?? 190, fontSize: 34, fontWeight: 800, color: ad === kanca ? C.red : C.ink}}>{ad}</div>
               <div style={{flex: 1, height: 38, background: C.barBg, borderRadius: 20, position: 'relative', overflow: 'hidden'}}>
                 <div
                   style={{
@@ -243,7 +243,7 @@ export const SMotorlar: React.FC<P> = ({i}) => {
       </Baslik>
       <Alt frame={frame}>{T.eng_sub}</Alt>
       <div style={{marginTop: 30, background: '#fff', borderRadius: 32, padding: '20px 22px'}}>
-        <div style={{display: 'flex', paddingLeft: 200}}>
+        <div style={{display: 'flex', paddingLeft: v.ayar.rm.ad_gen ?? 200}}>
           {motorlar.map((m, j) => (
             <div key={m} style={{flex: 1, textAlign: 'center', fontSize: 22, fontWeight: 800, color: MOTOR_RENK[m], opacity: ac(frame, 6 + j * 2, 8)}}>
               {m}
@@ -270,7 +270,7 @@ export const SMotorlar: React.FC<P> = ({i}) => {
                 opacity: ac(frame, 10 + ri * 5, 8),
               }}
             >
-              <div style={{width: 200, paddingLeft: 14, fontSize: 36, fontWeight: 800}}>{ad}</div>
+              <div style={{width: v.ayar.rm.ad_gen ?? 200, paddingLeft: 14, fontSize: 36, fontWeight: 800}}>{ad}</div>
               {degerler.map((d, ci) => {
                 const m = motorlar[ci];
                 let daire: {renk: string; t: number} | null = null;

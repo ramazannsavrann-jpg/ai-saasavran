@@ -1,0 +1,375 @@
+{
+ "tema": "sicak",
+ "order": [
+  "s1",
+  "names",
+  "s2",
+  "s3",
+  "s4",
+  "net",
+  "s8"
+ ],
+ "gruplar": "0,1,2|3|4,5,6,7|8|9,10,11|12,13|14,15",
+ "names_list": [
+  "Elexus",
+  "Kaya Palazzo",
+  "Kaya Artemis",
+  "Acapulco",
+  "Concorde Luxury",
+  "Limak",
+  "Merit Park"
+ ],
+ "brands": [
+  [
+   "Elexus",
+   36
+  ],
+  [
+   "Kaya Palazzo",
+   33
+  ],
+  [
+   "Kaya Artemis",
+   31
+  ],
+  [
+   "Acapulco",
+   24
+  ],
+  [
+   "Concorde Luxury",
+   20
+  ],
+  [
+   "Limak",
+   20
+  ],
+  [
+   "Merit Park",
+   17
+  ]
+ ],
+ "engines": [
+  [
+   "ChatGPT"
+  ],
+  [
+   "Perplexity"
+  ],
+  [
+   "Gemini"
+  ]
+ ],
+ "eng_rows": [
+  [
+   "Elexus",
+   9,
+   11,
+   16
+  ],
+  [
+   "Kaya Palazzo",
+   10,
+   12,
+   11
+  ],
+  [
+   "Kaya Artemis",
+   11,
+   5,
+   15
+  ],
+  [
+   "Concorde Luxury",
+   3,
+   3,
+   14
+  ]
+ ],
+ "net": {
+  "left": [
+   [
+    "tatilsepeti.com",
+    17
+   ],
+   [
+    "etstur.com",
+    14
+   ],
+   [
+    "royaltur.com",
+    13
+   ],
+   [
+    "setur.com.tr",
+    9
+   ],
+   [
+    "mngturizm.com",
+    8
+   ],
+   [
+    "kibrisyolcu.com",
+    7
+   ]
+  ],
+  "right": [
+   "Elexus",
+   "Kaya Palazzo",
+   "Kaya Artemis",
+   "Acapulco"
+  ],
+  "links": [
+   [
+    0,
+    0,
+    14
+   ],
+   [
+    0,
+    1,
+    11
+   ],
+   [
+    0,
+    2,
+    16
+   ],
+   [
+    0,
+    3,
+    8
+   ],
+   [
+    1,
+    0,
+    12
+   ],
+   [
+    1,
+    1,
+    10
+   ],
+   [
+    1,
+    2,
+    13
+   ],
+   [
+    1,
+    3,
+    8
+   ],
+   [
+    2,
+    0,
+    13
+   ],
+   [
+    2,
+    1,
+    11
+   ],
+   [
+    2,
+    2,
+    12
+   ],
+   [
+    2,
+    3,
+    11
+   ],
+   [
+    3,
+    0,
+    9
+   ],
+   [
+    3,
+    1,
+    7
+   ],
+   [
+    3,
+    2,
+    8
+   ],
+   [
+    3,
+    3,
+    6
+   ],
+   [
+    4,
+    0,
+    8
+   ],
+   [
+    4,
+    1,
+    5
+   ],
+   [
+    4,
+    2,
+    8
+   ],
+   [
+    4,
+    3,
+    6
+   ],
+   [
+    5,
+    0,
+    6
+   ],
+   [
+    5,
+    1,
+    6
+   ],
+   [
+    5,
+    2,
+    5
+   ],
+   [
+    5,
+    3,
+    1
+   ]
+  ]
+ },
+ "t": {
+  "hook": "Yılbaşında Kıbrıs'ta hangi otel? Yapay zekâya sorduk",
+  "hook2": "Türkiye'den 8 soru · 48 canlı aramalı cevap",
+  "names_title": "En çok önerilen 7 otel",
+  "names_canli": "canlı aramalı yapay zekâ",
+  "names_soru": "yılbaşı sorusu",
+  "tag_brands": "Anılan oteller",
+  "who": "Kimin adı geçti?",
+  "who_sub": "ChatGPT + Perplexity + Gemini, 48 canlı aramalı cevap · hepsi Kuzey Kıbrıs",
+  "tag_eng": "Yapay zekâ karşılaştırması",
+  "eng": "Yapay zekâlar Concorde'da anlaşamıyor",
+  "eng_sub": "Otelin geçtiği cevap · her yapay zekâ 16 cevap",
+  "eng_note": "Her soru her yapay zekâya ikişer kez soruldu.",
+  "tag_q": "Soru bazında",
+  "byq": "Soru değişince cevap değişiyor",
+  "byq_sub": "Otelin geçtiği cevap (soru başına 6) · turuncu = dikkat çeken",
+  "tag_net": "Kaynak ağı",
+  "net": "Yapay zekâ nereye bakıyor?",
+  "net_sub": "ChatGPT ve Gemini'nin gösterdiği kaynaklar · çizgi = siteyi gösterip oteli anan cevap",
+  "net_note": "En çok önerilen 7 otelin kendi sitesi hiç kaynak gösterilmedi.",
+  "cta": "Yapay zekâ işletmeniz için ne diyor?",
+  "cta2": "ChatGPT, Gemini, Claude ve Perplexity'de her hafta takip edin.",
+  "free": "Ücretsiz kontrol, kayıt gerekmez",
+  "disc": "11 Aralık 2026 yapay zekâ cevapları (Türkiye, Türkçe sorular). ChatGPT, Perplexity ve Gemini canlı web aramasıyla 8 soruyu ikişer kez cevapladı (48 cevap). Bunlar yapay zekânın cevaplarıdır; otel önerisi değildir. Küçük örneklem. Adlar sahiplerine aittir."
+ },
+ "gemini_label": "canlı arama",
+ "footer": "ChatGPT, Perplexity, Gemini: canlı web araması (Türkiye) · 11 Aralık 2026",
+ "questions": [
+  [
+   "Aileyle kalınacak otel?",
+   [
+    [
+     "Kaya Artemis",
+     "4/6",
+     true
+    ],
+    [
+     "Elexus",
+     "4/6",
+     false
+    ]
+   ]
+  ],
+  [
+   "Fiyat performans oteli?",
+   [
+    [
+     "Kaya Artemis",
+     "4/6",
+     true
+    ],
+    [
+     "Salamis Bay",
+     "3/6",
+     false
+    ]
+   ]
+  ],
+  [
+   "Çiftler için romantik otel?",
+   [
+    [
+     "Güney Kıbrıs oteli",
+     "2/6",
+     true
+    ],
+    [
+     "Elexus",
+     "3/6",
+     false
+    ]
+   ]
+  ]
+ ],
+ "rm": {
+  "kanca": {
+   "ust": "{n} kaynaklı cevapta",
+   "ana": "İlk 7 otelin sitesi",
+   "alt": "kaç kez kaynak oldu?",
+   "n": 32,
+   "deger": 0
+  },
+  "baslik_vurgu": "hangi otel",
+  "kanca_marka": "",
+  "motorlar": [
+   "ChatGPT",
+   "Perplexity",
+   "Gemini"
+  ],
+  "canli_motor": 3,
+  "soru_sayisi": 8,
+  "motor_vurgu": "Concorde Luxury",
+  "soru_kelime": {
+   "0": "Aile",
+   "1": "fiyat",
+   "2": "Çiftler"
+  },
+  "kapak_sahne": 0,
+  "ad_gen": 280,
+  "kart": [
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "net"
+  ],
+  "toplam": 48
+ },
+ "yt": {
+  "baslik": "Yılbaşında Kıbrıs'ta hangi otel? Yapay zekâya sorduk #shorts",
+  "aciklama": "Yılbaşı için Kıbrıs'ta otel sorduğumuzda 48 canlı aramalı yapay zekâ cevabının 36'sında Elexus'un adı geçti. En çok önerilen 7 otelin hepsi Kuzey Kıbrıs'ta (KKTC).\n\nÖne çıkanlar\n• Adı geçen cevap (48): Elexus 36, Kaya Palazzo 33, Kaya Artemis 31, Acapulco 24, Concorde Luxury 20, Limak Cyprus Deluxe 20, Merit Park 17.\n• Yapay zekâlar Concorde Luxury'de ayrışıyor: Gemini 14/16, ChatGPT 3/16, Perplexity 3/16.\n• Aile ve fiyat performans sorularında Kaya Artemis öne çıktı (soru başına 4/6).\n• Çiftler için romantik otel sorulunca ChatGPT iki cevabında da Güney Kıbrıs'taki (Baf) otelleri önerdi.\n• Kaynak gösterilen 32 cevapta (ChatGPT ve Gemini) en çok tur siteleri vardı: tatilsepeti.com 17, etstur.com 14, royaltur.com 13. En çok önerilen 7 otelin kendi sitesi hiç kaynak gösterilmedi.\n\nBu video hangi sorulara cevap veriyor\n• Yapay zekâ yılbaşı için Kıbrıs'ta hangi oteli öneriyor? En çok Elexus, Kaya Palazzo ve Kaya Artemis'i.\n• Önerilen oteller Kuzey mi, Güney Kıbrıs'ta mı? İlk 7'nin hepsi Kuzey Kıbrıs'ta; Güney Kıbrıs otelleri daha çok ChatGPT cevaplarında geçti.\n• Yapay zekâlar aynı şeyi mi söylüyor? Hayır; Concorde Luxury'yi Gemini 14 kez, ChatGPT ve Perplexity 3'er kez andı.\n• Yapay zekâ nereye bakıyor? Çoğunlukla tur ve tatil satış sitelerine.\n\nYöntem: 11 Aralık 2026, Türkiye'den 8 Türkçe yılbaşı sorusu (soruda otel adı ve bölge yok). ChatGPT, Perplexity ve Gemini canlı web aramasıyla her soruyu ikişer kez cevapladı (48 cevap). Claude bu ölçümde yer almadı. Oteller hizmet olduğu için Google Shopping karşılaştırması yapılmadı. Örneklem küçüktür, tüm pazarı temsil etmez; sanatçı, fiyat ve gala bilgilerini rezervasyondan önce otelden teyit edin.\n\nBunlar yapay zekânın cevaplarıdır, otel önerisi değildir. Bu video bağımsız bir ölçümdür. Hiçbir markayla reklam veya iş birliğimiz yoktur.\n\nYapay zekâ işletmeniz için ne diyor? Ücretsiz kontrol edin: aisaasavran.com\n\n#Kıbrıs #KKTC #yılbaşı #Elexus #KayaPalazzo #KayaArtemis #ChatGPT #Gemini #Perplexity #YapayZeka",
+  "etiketler": [
+   "Kıbrıs yılbaşı",
+   "Kıbrıs yılbaşı otelleri",
+   "KKTC",
+   "Girne",
+   "Bafra",
+   "Elexus",
+   "Kaya Palazzo",
+   "Kaya Artemis",
+   "Acapulco",
+   "Concorde Luxury",
+   "yılbaşı tatili",
+   "ChatGPT",
+   "Perplexity",
+   "Gemini",
+   "yapay zeka"
+  ],
+  "listeler": []
+ }
+}
