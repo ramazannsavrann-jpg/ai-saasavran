@@ -12,9 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
-      - name: Seslendirme (TR = Gemini ücretsiz, EN = OpenAI)
+      - name: Seslendirme (TR ve EN = Gemini ücretsiz)
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           mkdir -p out
@@ -24,8 +23,11 @@ jobs:
           for f in $files; do
             name=$(basename "$f" .txt | sed 's/narration-//'); lang="${name##*-}"
             trvoice=$(cat "video/ses-$name.txt" 2>/dev/null || cat video/ses-tr.txt 2>/dev/null || echo Charon)
-            # video/motor-<ad>.txt "openai" ise Gemini atlanır (19 Kasım: EN site adı için)
-            if [ "$(cat video/motor-$name.txt 2>/dev/null)" != "openai" ] && { [ "$lang" = "tr" ] || [ "$lang" = "en" ]; }; then
+            # 11 Aralık: OpenAI gpt-4o-mini-tts 6 Ocak 2027'de kapanıyor; OpenAI'nin önerdiği yerine geçen model
+            # (gpt-realtime-2.1-mini) v1/audio/speech'i desteklemiyor. Bu yüzden OpenAI yolu kaldırıldı;
+            # eski video/motor-<ad>.txt "openai" dosyaları yok sayılır, tüm seslendirme Gemini ile yapılır.
+            if [ "$(cat video/motor-$name.txt 2>/dev/null)" = "openai" ]; then echo "UYARI: video/motor-$name.txt 'openai' diyor; OpenAI TTS kapandığı için Gemini kullanılıyor"; fi
+            if [ "$lang" = "tr" ] || [ "$lang" = "en" ]; then
               ok=0
               # 19 Kasım düzeltmesi: metnin başına talimat EKLENMEZ (gemini-3.8 talimatı sesli okudu, yayına çıktı).
               # Tek model sabit (bölümler arası ses farkı olmasın); 429'da aynı modelle bekleyip yeniden denenir.
@@ -38,14 +40,10 @@ jobs:
                 head -c 300 resp.json; echo; sleep 30
               done
               [ "$ok" = 1 ] && continue
-              # Ses değişmesin diye Gemini olmazsa OpenAI'ye düşülmez (yalnız motor-<ad>.txt "openai" ise OpenAI kullanılır).
+              # Ses değişmesin diye Gemini olmazsa başka modele düşülmez.
               echo "Gemini olmadı ($name), atlandı: yeniden çalıştır"; continue
             fi
-            if [ "$lang" = "en" ]; then ins="Speak English. Energetic, upbeat, friendly YouTube Shorts host; brisk but clear."; else ins="Türkçe konuş. Enerjik, samimi bir YouTube Shorts sunucusu gibi; doğal Türkçe vurgu."; fi
-            [ -f "video/talimat-$name.txt" ] && ins="$ins $(cat video/talimat-$name.txt)"
-            jq -n --rawfile t "$f" --arg ins "$ins" '{model:"gpt-4o-mini-tts", voice:"ash", input:$t, response_format:"mp3", instructions:$ins}' > req.json
-            curl -sS --fail-with-body https://api.openai.com/v1/audio/speech -H "Authorization: Bearer $OPENAI_API_KEY" -H "Content-Type: application/json" -d @req.json -o "out/ses-$name.mp3"
-            ls -l "out/ses-$name.mp3"
+            echo "UYARI: $name dili '$lang' (yalnız tr/en desteklenir), atlandı"
           done
       # Kontrol (19 Kasım): ses yazıya dökülür, site adı doğru okunmadıysa iş kırmızı olur ve <ad>-kontrol.txt "HATA" yazar.
       - name: Seste site adı kontrolü
