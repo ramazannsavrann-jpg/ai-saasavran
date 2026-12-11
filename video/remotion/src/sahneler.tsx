@@ -517,7 +517,7 @@ export const SKaynak: React.FC<P> = ({i}) => {
           </text>
         ))}
         {right.map((ad, j) => (
-          <text key={ad} x={614} y={sagY(j) + 10} fontFamily={FONT} fontWeight={800} fontSize={32} fill={ad === lider ? C.gold : C.ink} opacity={ac(frame, 10 + j * 2, 8)}>
+          <text key={ad} x={614} y={sagY(j) + 10} fontFamily={FONT} fontWeight={800} fontSize={v.ayar.rm.net_sag_sigdir ? Math.min(32, Math.floor(180 / (0.56 * String(ad).length))) : 32} fill={ad === lider ? C.gold : C.ink} opacity={ac(frame, 10 + j * 2, 8)}>
             {ad}
           </text>
         ))}

@@ -340,7 +340,7 @@
    "2": "Çiftler"
   },
   "kapak_sahne": 0,
-  "ad_gen": 280,
+  "ad_gen": 310,
   "kart": [
    "s1",
    "s2",
@@ -348,7 +348,8 @@
    "s4",
    "net"
   ],
-  "toplam": 48
+  "toplam": 48,
+  "net_sag_sigdir": true
  },
  "yt": {
   "baslik": "Yılbaşında Kıbrıs'ta hangi otel? Yapay zekâya sorduk #shorts",
