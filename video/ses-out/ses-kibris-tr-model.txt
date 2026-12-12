@@ -1,1 +1,1 @@
-gemini-2.5-flash-preview-tts Charon
+gemini-2.5-flash-preview-tts Kore
