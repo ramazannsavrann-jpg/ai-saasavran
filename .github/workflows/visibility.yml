@@ -2,7 +2,7 @@ name: Görünürlük düzeni (haftalık)
 # 18 Kasım: sitenin kendisi yapay zekâda ve aramada görünsün diye kendiliğinden çalışan düzen.
 # 1) Growth Lab ölçümlerinden "Yapay zekâ ne öneriyor?" sayfalarının verisini günceller (web/site/data/measurements.json),
 #    değiştiyse depoya yazar ve yayını (CI) başlatır; yayın sonunda IndexNow ile Bing/Yandex'e bildirilir (ci.yml).
-# 2) Çift haftalarda kendi markamızın (AI SaaSavran, Growth Lab) canlı aramalı ölçümünü sıraya koyar (tavan 0,60 $).
+# 2) Kendi markamızın ücretli ölçümü KAPALI (12 Aralık 2026, sahip kararı: gerçek müşteri yok). Gerekirse elle: node scripts/self-measure.ts
 on:
   schedule:
     - cron: "41 4 * * 1"   # her pazartesi 07:41 (Türkiye)
@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   update:
-    name: Ölçüm sayfaları + kendi ölçümümüz
+    name: Ölçüm sayfaları
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -34,11 +34,6 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: node scripts/export-measurements.ts
-      - name: Kendi ölçümümüz (çift haftalarda)
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: node scripts/self-measure.ts
       - name: Değiştiyse depoya yaz ve yayını başlat
         env:
           GH_TOKEN: ${{ github.token }}
