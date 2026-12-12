@@ -1,0 +1,63 @@
+name: Remotion çizim (önizleme / video)
+# Bulut oturumunda Chrome yok ve remotion.media kapalı; çizim burada yapılır.
+# Kullanım: video/render-istek/<ad>.txt (ör. kibris-tr) push et. İçerik:
+#   "kareler"  -> kapak + her sahnenin son karesi (önizleme, artifact "onizleme-<ad>")
+#   "video"    -> bash video/remotion/uret.sh <konu> <dil> kart (artifact "cikti-<ad>")
+on:
+  push:
+    branches: [seslendirme]
+    paths: ["video/render-istek/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ciz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Hazırlık
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null
+          pip install -q faster-whisper==1.1.1 numpy pillow
+          f=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'video/render-istek/*.txt' | head -1)
+          [ -n "$f" ] || f=$(ls video/render-istek/*.txt | head -1)
+          ad=$(basename "$f" .txt); echo "AD=$ad" >> $GITHUB_ENV; echo "KONU=${ad%-*}" >> $GITHUB_ENV; echo "DIL=${ad##*-}" >> $GITHUB_ENV; echo "MOD=$(cat $f | tr -d '[:space:]')" >> $GITHUB_ENV
+      - name: Video
+        if: env.MOD == 'video'
+        run: |
+          bash video/remotion/uret.sh "$KONU" "$DIL" kart
+          mkdir -p out && cp cikti/shorts/$AD.mp4 cikti/kapak/$AD.jpg out/ && cp cikti/instagram/ig-$AD-*.jpg out/ 2>/dev/null || true
+      - name: Kareler
+        if: env.MOD == 'kareler'
+        run: |
+          # uret.sh'in 1-3. adımları (ses, kelime zamanı, karışım), çizimden önce durur
+          sed -n '1,/^# 4) Çizim/p' video/remotion/uret.sh | sed '$d' > /tmp/hazir.sh
+          bash /tmp/hazir.sh "$KONU" "$DIL"
+          P=video/remotion/public/$AD
+          cd video/remotion && npm ci --silent
+          B=$(command -v google-chrome || command -v chromium || true); BO=${B:+--browser-executable=$B}
+          props="{\"ad\":\"$AD\",\"dil\":\"$DIL\"}"
+          mkdir -p ../../out
+          npx remotion still Kapak ../../out/00-kapak.png --props="$props" $BO --log=error
+          # her sahnenin bitişinden 0,4 sn önceki kare
+          kareler=$(python3 - "$AD" <<'PY'
+          import json,sys
+          ad=sys.argv[1]; P=f"public/{ad}"
+          k=json.load(open(f"{P}/kelimeler.json")); c=json.load(open(f"{P}/ayar.json"))
+          g=[list(map(int,x.split(','))) for x in c['gruplar'].split('|')]
+          cs={}
+          for w in k: cs.setdefault(w['c'],w['s'])
+          bas=[cs[x[0]] for x in g]; son=bas[1:]+[k[-1]['e']+2.6]
+          print(" ".join(f"{i+1}-{o}:{int((e-0.4)*30)}" for i,(o,e) in enumerate(zip(c['order'],son))))
+          PY
+          )
+          for kv in $kareler; do n=${kv%%:*}; fr=${kv##*:}; npx remotion still Short "../../out/$n.png" --frame=$fr --props="$props" $BO --log=error; done
+          cd ../.. && cp $P/kelimeler.json out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.MOD == 'video' && 'cikti' || 'onizleme' }}-${{ env.AD }}
+          path: out/
+          retention-days: 7
