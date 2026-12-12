@@ -9,7 +9,7 @@ on:
     paths: ["video/render-istek/**"]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   ciz:
     runs-on: ubuntu-latest
@@ -56,8 +56,15 @@ jobs:
           )
           for kv in $kareler; do n=${kv%%:*}; fr=${kv##*:}; npx remotion still Short "../../out/$n.png" --frame=$fr --props="$props" $BO --log=error; done
           cd ../.. && cp $P/kelimeler.json out/
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ env.MOD == 'video' && 'cikti' || 'onizleme' }}-${{ env.AD }}
-          path: out/
-          retention-days: 7
+      # Bulut oturumu artifact deposuna (blob.core.windows.net) erişemiyor: çıktı git dalına konur.
+      # Kareler -> "onizleme" dalı <ad>/ ; video -> "videolar" dalı shorts/, kapak/, instagram/
+      - name: Dala kaydet
+        run: |
+          for f in out/*.png; do [ -f "$f" ] && python3 -c "from PIL import Image;import sys;Image.open(sys.argv[1]).convert('RGB').save(sys.argv[1][:-4]+'.jpg',quality=88)" "$f" && rm "$f"; done
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$MOD" = video ]; then hedef=videolar; else hedef=onizleme; fi
+          rm -rf /tmp/d && if git ls-remote --exit-code --heads origin $hedef >/dev/null; then git clone -q --depth 1 -b $hedef "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/d; else mkdir /tmp/d && cd /tmp/d && git init -q -b $hedef && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" && cd -; fi
+          if [ "$MOD" = video ]; then mkdir -p /tmp/d/shorts /tmp/d/kapak /tmp/d/instagram; cp out/$AD.mp4 /tmp/d/shorts/; cp out/$AD.jpg /tmp/d/kapak/; cp out/ig-$AD-*.jpg /tmp/d/instagram/ 2>/dev/null || true
+          else rm -rf /tmp/d/$AD && mkdir -p /tmp/d/$AD && cp out/* /tmp/d/$AD/; fi
+          cd /tmp/d && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "$MOD: $AD [skip ci]" && git push -q origin HEAD:$hedef
