@@ -1,0 +1,35 @@
+name: Kelime zamanları (Remotion)
+# Bulut oturumu huggingface'e erişemediğinde (Whisper modeli inmez) kelime zamanlarını burada çıkarır.
+# Kullanım: video/kelime-istek/<ad>.txt dosyasını (ör. kibris-tr) seslendirme dalına push et.
+# Çıktı: video/ses-out/kelimeler-<ad>.json (uret.sh 1. ve 2. adımlarıyla aynı).
+on:
+  push:
+    branches: [seslendirme]
+    paths: ["video/kelime-istek/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  kelime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Kelime zamanları
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          pip install -q faster-whisper==1.1.1 numpy
+          files=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'video/kelime-istek/*.txt')
+          [ -n "$files" ] || files=$(ls video/kelime-istek/*.txt)
+          for f in $files; do
+            ad=$(basename "$f" .txt); dil="${ad##*-}"
+            tempo=$(python3 -c "import json;print(json.load(open('video/stil.json'))['ses']['$dil']['tempo'])")
+            ffmpeg -y -v error -f s16le -ar 24000 -ac 1 -i "video/ses-out/ses-$ad.pcm" -af "silenceremove=start_periods=1:start_threshold=-45dB,atempo=$tempo,aresample=44100" voice.wav
+            y="video/yazi-$ad.txt"; [ -f "$y" ] || y=-
+            python3 video/remotion/kelime.py voice.wav "video/narration-$ad.txt" "$y" "$dil" "video/ses-out/kelimeler-$ad.json"
+          done
+      - name: Dala kaydet
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add video/ses-out/kelimeler-*.json && git commit -qm "kelime zamanları [skip ci]" || exit 0
+          for i in 1 2 3; do git push -q origin HEAD:seslendirme && break; git pull -q --rebase origin seslendirme; done
