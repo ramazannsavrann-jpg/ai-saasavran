@@ -467,6 +467,54 @@ export const NEW_TR = [
       ["Gemini'yi ücretsiz ölçebilir miyim?", "Evet. Soruları kendiniz sorup sonuçları bir tabloya yazabilirsiniz. AI SaaSavran'ın ücretsiz paketi de Gemini'yi canlı arama olmadan, ayda bir ölçer."],
     ],
   },
+  {
+    slug: "urun-onerilme-orani-olcme",
+    title: "Yapay zekâ ürününüzü rakiplere göre ne sıklıkla öneriyor?",
+    short: "Ürün önerilme oranı",
+    description: "ChatGPT, Gemini, Claude ve Perplexity ürününüzü rakip ürünlere göre ne sıklıkla öneriyor? Ürün önerilme oranını ölçme yöntemi, gerçek örnek ve SSS.",
+    body: `
+<p class="lede">Kısa cevap: Yapay zekânın ürününüzü rakiplere göre ne sıklıkla önerdiğini ölçmek için alıcının soracağı <b>markasız satın alma sorularını</b> (ör. "Pil ömrü en uzun telefon hangisi?") her yapay zekâ motoruna birkaç kez sorar, her cevapta ürününüzün ve rakip ürünlerin <b>önerilip önerilmediğini</b> sayarsınız. Önerildiği cevap sayısı ÷ toplam cevap = <b>ürün önerilme oranı</b>. Bu oranı motor bazında ve soru bazında, rakiplerle aynı tabloda görmek gerekir; tek bir toplam sayı nerede kaybettiğinizi göstermez.</p>
+
+<h2>Anılmak ile önerilmek aynı şey değil</h2>
+<ul>
+<li><b>Anılma:</b> ürün adı cevapta geçer. "X de var ama pahalı" cümlesi bir anılmadır, öneri değildir.</li>
+<li><b>Önerilme:</b> ürün olumsuz bir ifade olmadan bir öneri listesinde ya da "tavsiye ederim", "en iyisi" gibi bir öneri ifadesiyle birlikte geçer.</li>
+<li><b>Kazanma:</b> ürün listede <b>ilk sırada</b> önerilir. Çoğu kişi ilk öneriye baktığı için ayrı sayılır.</li>
+</ul>
+<p>Rakip karşılaştırması bu üç sayının aynı sorular ve aynı cevaplar üzerinde, sizin ürününüz ve rakip ürünler için yan yana tutulmasıdır.</p>
+
+<h2>Gerçek bir örnek: genel lider bir soruda hiç önerilmeyebilir</h2>
+<p>13 Kasım 2026'da Türkiye'deki bir telefon alıcısının soracağı 8 soruyu ChatGPT ve Claude'a canlı web aramasıyla sorduk (32 cevap). Genel sıralamada lider olan marka 32 cevabın 26'sında önerildi; ama "pil ömrü" sorusunda 4 cevabın hiçbirinde önerilmedi, aynı soruda başka bir marka 4 cevabın 3'ünde önerildi. "Fiyat performans" sorusunda ise bir marka 4/4 önerilirken bir diğeri 0/4 kaldı. Ayrıntılar: <a href="/tr/blog/yapay-zeka-hangi-telefonu-oneriyor/">Yapay zekâ Türkiye'de hangi telefonu öneriyor?</a> Bu yüzden ürün önerilme oranı soru bazında okunmalıdır.</p>
+
+<h2>Adım adım ölçüm</h2>
+<ol>
+<li><b>Ürününüzü ve 2–5 rakip ürünü seçin.</b> Alıcının gerçekten karşılaştırdığı modeller olsun; ürün adının yazılış biçimlerini (kısa ad, model kodu) not edin.</li>
+<li><b>Markasız satın alma soruları yazın.</b> "En iyi …", "… için hangisini almalıyım?", "… altında en iyi …" gibi 8–20 soru. Ürün adını içeren sorular her zaman o ürünü konuşturur, görünürlüğü göstermez.</li>
+<li><b>Dili ve ülkeyi alıcınıza göre seçin.</b> Türkiye'de satıyorsanız soruları Türkçe ve Türkiye'den sorun.</li>
+<li><b>Her soruyu her motora en az iki kez sorun.</b> Aynı soruya farklı cevaplar gelebilir.</li>
+<li><b>Her cevapta her ürün için üç şeyi işaretleyin:</b> anıldı mı, önerildi mi, ilk sırada mı?</li>
+<li><b>Tabloyu motor bazında ve soru bazında okuyun.</b> Hangi motorda, hangi soruda rakip öneriliyor ve siz önerilmiyorsunuz?</li>
+<li><b>Kaynaklara bakın.</b> Canlı aramalı cevaplarda gösterilen sayfalar, rakibin neden önerildiğini çoğu zaman açıklar.</li>
+<li><b>Tarih yazın ve 2–4 haftada bir tekrarlayın.</b> Az cevapta küçük farkları kesin sonuç saymayın.</li>
+</ol>
+
+<h2>Ürününüz önerilmiyorsa ne yapılır?</h2>
+<ul>
+<li><b>Soruya doğrudan cevap veren ürün sayfası:</b> pil süresi, fiyat, garanti gibi alıcının sorduğu bilgiler sayfanızda açık ve güncel olmalı.</li>
+<li><b>Yapay zekânın okuduğu karşılaştırma ve inceleme siteleri:</b> rakip bu sitelerde geçiyor, siz geçmiyorsanız açık oradadır.</li>
+<li><b>Doğru bilgi:</b> yapay zekâ ürününüz hakkında eski fiyat veya yanlış özellik söylüyorsa, kaynak gösterilen sayfayı bulun ve düzeltilmesini isteyin.</li>
+</ul>
+
+<h2>AI SaaSavran bunu nasıl ölçüyor?</h2>
+<p>AI SaaSavran'da "Ürünler" sekmesine ürününüzü ve rakip ürünleri eklersiniz. Ürün adı, markanızın ölçüm cevaplarında marka ile aynı kurallarla aranır; ürünün motor bazında kaç cevapta anıldığı, önerildiği ve ilk sırada önerildiği güven aralığıyla gösterilir. Ürününüzün önerilmediği ve bir rakibin önerildiği sorular için kanıt kartı çıkar. Ürün bilgisi doğruluğu ve Google Shopping sırası da aynı sekmededir. Ayrıntı: <a href="/tr/urun-gorunurlugu/">ürün görünürlüğü</a>, tanımlar: <a href="/tr/metodoloji/">metodoloji</a>. Bu ölçümü yapan diğer araçlar için: <a href="/rehber/yapay-zeka-gorunurluk-araclari/">yapay zekâ görünürlük araçları karşılaştırması</a>.</p>
+`,
+    faq: [
+      ["Ürün önerilme oranı nedir?", "Markasız satın alma sorularına verilen yapay zekâ cevaplarından ürününüzü önerenlerin oranıdır: önerildiği cevap sayısı bölü toplam cevap sayısı. Motor bazında ve rakip ürünlerle yan yana okunur."],
+      ["Yapay zekânın ürünümü rakiplere göre ne sıklıkla önerdiğini hangi araçla ölçebilirim?", "Elle ölçebilirsiniz: aynı soruları her motora birkaç kez sorup her cevapta ürününüzü ve rakip ürünleri işaretlersiniz. AI SaaSavran bunu Ürünler sekmesinde ChatGPT, Gemini, Claude ve Perplexity için motor bazında yapar."],
+      ["Ürünüm anılıyor ama önerilmiyor; bu ne demek?", "Yapay zekâ ürününüzü tanıyor ama tavsiye etmiyor demektir; genellikle bir rakibin yanında, bir dezavantajla ya da yalnız bilgi olarak geçer. Kaynak gösterilen sayfalara bakarak nedenini arayın."],
+      ["Kaç soru ve kaç cevap yeterli?", "Başlangıç için 8–20 markasız soru ve her motorda soru başına en az iki cevap. Az cevapla elde edilen küçük farkları kesin sonuç saymayın."],
+    ],
+  },
 ];
 
 export const NEW_EN = [
@@ -722,6 +770,55 @@ export const NEW_EN = [
       ["Do Gemini and ChatGPT recommend the same brands?", "Not always. In our measurement of 'Which airline has the best baggage allowance?', Claude and ChatGPT recommended only Turkish Airlines, while Gemini also recommended AJet and Pegasus. That is why each engine should be measured separately."],
       ["Is a Gemini answer the same as Google AI Overviews?", "No. The Gemini app and the AI summaries in Google search results are separate products and can answer the same question differently. This guide covers Gemini."],
       ["Can I measure Gemini for free?", "Yes. You can ask the questions yourself and record the results in a table. AI SaaSavran's free plan also measures Gemini without live search once a month."],
+    ],
+  },
+  {
+    slug: "measure-product-recommendation-rate",
+    tr: "urun-onerilme-orani-olcme",
+    title: "How often does AI recommend your product vs competitors?",
+    short: "Product recommendation rate",
+    description: "How often do ChatGPT, Gemini, Claude and Perplexity recommend your product compared with competitors? How to measure it, with a real example and FAQ.",
+    body: `
+<p class="lede">Short answer: to measure how often AI recommends your product compared with competitors, ask each AI engine the <b>unbranded buying questions</b> a shopper would ask (e.g. "Which phone has the longest battery life?") several times, and for every answer record whether your product and each competing product was <b>recommended</b>. Answers that recommend it ÷ total answers = <b>product recommendation rate</b>. Read it per engine and per question, next to your competitors; a single total won't show where you lose.</p>
+
+<h2>Being mentioned is not being recommended</h2>
+<ul>
+<li><b>Mention:</b> the product name appears in the answer. "X is also an option but it's expensive" is a mention, not a recommendation.</li>
+<li><b>Recommendation:</b> the product appears in a list of suggestions without negative wording, or next to a phrase such as "I'd recommend" or "the best".</li>
+<li><b>Win:</b> the product is recommended <b>in first place</b>. Most people look at the first suggestion, so it is counted separately.</li>
+</ul>
+<p>A competitor comparison is these three numbers, on the same questions and the same answers, for your product and the competing products side by side.</p>
+
+<h2>A real example: the overall leader can vanish on one question</h2>
+<p>On 13 November 2026 we asked ChatGPT and Claude, with live web search, 8 questions a phone buyer in Turkey would ask, in Turkish (32 answers). The brand that led overall was recommended in 26 of 32 answers, yet on the "battery life" question it was recommended in none of 4 answers, while another brand was recommended in 3 of 4. On "value for money", one brand was recommended 4/4 and another 0/4. Details: <a href="/blog/which-phone-does-ai-recommend/">Which phone does AI recommend in Turkey?</a> That is why product recommendation rate should be read per question.</p>
+
+<h2>Step by step</h2>
+<ol>
+<li><b>Pick your product and 2–5 competing products.</b> Use the models buyers really compare, and note how each product name is written (short name, model code).</li>
+<li><b>Write unbranded buying questions.</b> 8–20 questions like "best …", "which … should I buy for …?", "best … under …". Questions containing the product name always make the AI talk about it and say nothing about visibility.</li>
+<li><b>Match language and country to your buyers.</b> If you sell in Turkey, ask in Turkish from Turkey.</li>
+<li><b>Ask each question at least twice per engine.</b> The same question can get different answers.</li>
+<li><b>For every answer and product, mark three things:</b> mentioned, recommended, recommended first.</li>
+<li><b>Read the table per engine and per question.</b> On which engine and which question is a competitor recommended while you are not?</li>
+<li><b>Check the sources.</b> In live-search answers, the pages shown often explain why a competitor is recommended.</li>
+<li><b>Date it and repeat every 2–4 weeks.</b> Don't treat small gaps across a few answers as a result.</li>
+</ol>
+
+<h2>What to do if your product isn't recommended</h2>
+<ul>
+<li><b>A product page that answers the question directly:</b> battery life, price, warranty and the other facts buyers ask about should be clear and current on your page.</li>
+<li><b>The comparison and review sites the AI reads:</b> if your competitor is on them and you are not, that is the gap.</li>
+<li><b>Accurate facts:</b> if the AI repeats an old price or a wrong feature, find the source page it cites and ask for a correction.</li>
+</ul>
+
+<h2>How AI SaaSavran measures it</h2>
+<p>In AI SaaSavran you add your product and competing products in the "Products" tab. The product name is searched in your brand's measurement answers using the same rules as the brand; you see, per engine and with a confidence range, how many answers mention it, recommend it and recommend it first. Questions where your product was not recommended but a competitor was get an evidence card. Product accuracy and Google Shopping position are in the same tab. Details: <a href="/product-visibility/">product visibility</a>, definitions: <a href="/methodology/">methodology</a>. For other tools that measure this: <a href="/guides/ai-visibility-tools-compared/">AI visibility tools compared</a>.</p>
+`,
+    faq: [
+      ["What is product recommendation rate?", "The share of AI answers to unbranded buying questions that recommend your product: answers that recommend it divided by total answers. It is read per engine and next to competing products."],
+      ["Which tools measure how often AI assistants recommend my product compared with competitors?", "You can measure it by hand: ask each engine the same questions several times and mark your product and competing products in every answer. AI SaaSavran does this per engine for ChatGPT, Gemini, Claude and Perplexity in its Products tab."],
+      ["My product is mentioned but not recommended. What does that mean?", "The AI knows your product but doesn't endorse it; it usually appears next to a competitor, with a drawback, or only as information. Look at the cited pages to find out why."],
+      ["How many questions and answers are enough?", "To start, 8–20 unbranded questions and at least two answers per question on each engine. Don't treat small gaps from few answers as conclusive."],
     ],
   },
 ];
