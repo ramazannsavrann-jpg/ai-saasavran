@@ -28,22 +28,47 @@ const noOverflow = async (page: import("@playwright/test").Page) =>
 
 test("Mobil: kayıt → işletme kurulumu → ölçüm → rakip → bildirimler → hesap silme", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Markanız yapay zekâlarda öneriliyor mu?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Yapay zekâ işletmenizi öneriyor mu?" })).toBeVisible();
   await noOverflow(page); await shot(page, "01-karsilama");
-  await page.getByRole("link", { name: "Ücretsiz başla" }).click();
+  // Üye olmadan dene: 3 adım, üyelik en sonda (13 Aralık)
+  await page.getByRole("link", { name: "Ücretsiz dene" }).click();
+  await expect(page.getByText("Adım 1 / 3")).toBeVisible();
+  await page.getByRole("button", { name: "Devam et" }).click();
+  await expect(page.getByText("İşletmenizin adını yazın.")).toBeVisible();
+  await page.getByLabel("İşletmenizin adı").fill("Mobil Döner");
+  await page.getByLabel("Ne satıyorsunuz?").fill("döner");
+  await noOverflow(page); await shot(page, "02a-adim-1");
+  await page.getByRole("button", { name: "Devam et" }).click();
+  await expect(page.getByText("Adım 2 / 3")).toBeVisible();
+  await page.getByLabel("Şehir").fill("Antalya");
+  await noOverflow(page); await shot(page, "02b-adim-2");
+  await page.getByRole("button", { name: "Devam et" }).click();
+  await expect(page.getByRole("heading", { name: "Müşterileriniz bunları soruyor olabilir" })).toBeVisible();
+  await expect(page.locator(".qlist li")).toHaveCount(5);
+  // Soruya dokunup değiştirme
+  await page.locator(".qbtn").last().click();
+  await page.getByLabel("Müşterinizin yapay zekâya soracağı soru").fill("Antalya'da paket servis döner nereden söylenir?");
+  await page.getByRole("button", { name: "Kaydet" }).click();
+  await expect(page.getByText("Antalya'da paket servis döner nereden söylenir?")).toBeVisible();
+  await noOverflow(page); await shot(page, "02c-adim-3-sorular");
+  await page.getByRole("button", { name: "Ölçümü başlat" }).click();
+  await expect(page.getByRole("heading", { name: "Sonucu size nasıl ulaştıralım?" })).toBeVisible();
+  await noOverflow(page); await shot(page, "02d-hesap");
+  await page.getByRole("link", { name: "E-posta ile devam et" }).click();
+  await expect(page.getByText("Hesabınız açılınca Mobil Döner için ölçüm başlar.", { exact: false })).toBeVisible();
   await page.getByLabel("E-posta").fill("mobil@ornek.test");
   await page.getByLabel("Şifre (en az 8 karakter)").fill("Guclu-Sifre-2026");
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "Hesap aç" }).click();
 
-  await expect(page.getByRole("heading", { name: "İşletmenizi ekleyin" })).toBeVisible();
-  await page.getByLabel("İşletme veya marka adı").fill("Mobil Döner");
-  await page.getByLabel("Şehir").fill("Antalya");
-  await page.getByLabel("Ne satıyorsunuz?").fill("döner");
-  await noOverflow(page); await shot(page, "02-kurulum");
-  await page.getByRole("button", { name: "Devam et" }).click();
+  // Hesap açılınca marka taslaktan açılır, ölçüm kendiliğinden başlar, bekleme ekranı soru soru ilerlemeyi gösterir
+  await expect(page.getByRole("heading", { name: /^(Ölçüm sırada|Yapay zekâya soruyoruz)$/ })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("5 sorudan 0 tanesi tamam")).toBeVisible();
+  await expect(page.getByText("Antalya'da paket servis döner nereden söylenir?")).toBeVisible();
+  await noOverflow(page); await shot(page, "03a-bekleme");
+  await page.getByRole("button", { name: "Ana sayfaya dön" }).click();
+  await expect(page.getByText(/Ölçüm (sırada|sürüyor)/)).toBeVisible();
 
-  await expect(page.getByRole("button", { name: "İlk ölçümü başlat" })).toBeVisible();
   // Bağlantı/sunucu hatası "marka yok" sayılmaz: kurulum ekranına atmaz, "Tekrar dene" gösterir
   await page.route("**/rest/v1/brands*", (r) => r.fulfill({ status: 500, body: "{}" }));
   await page.reload();
@@ -51,11 +76,9 @@ test("Mobil: kayıt → işletme kurulumu → ölçüm → rakip → bildirimler
   expect(page.url()).not.toContain("kurulum");
   await page.unroute("**/rest/v1/brands*");
   await page.getByRole("button", { name: "Tekrar dene" }).click();
-  await expect(page.getByRole("button", { name: "İlk ölçümü başlat" })).toBeVisible();
-  await expect(page.getByRole("navigation", { name: "Alt menü" })).toBeVisible();
-  await noOverflow(page); await shot(page, "03-ana-sayfa-bos");
-  await page.getByRole("button", { name: "İlk ölçümü başlat" }).click();
   await expect(page.getByText(/Ölçüm (sırada|sürüyor)/)).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Alt menü" })).toBeVisible();
+  await noOverflow(page); await shot(page, "03-ana-sayfa-bekliyor");
 
   // Ölçümü test cevaplarıyla işle (gerçek API yok)
   const fake = async () => new Response(JSON.stringify({
@@ -217,6 +240,6 @@ test("Mobil: kayıt → işletme kurulumu → ölçüm → rakip → bildirimler
   await shot(page, "07-hesap");
   await page.getByRole("button", { name: "Hesap ve veriler" }).click();
   await page.getByRole("button", { name: "Hesabımı kalıcı olarak sil" }).click();
-  await expect(page.getByRole("link", { name: "Ücretsiz başla" })).toBeVisible(); // silinen hesap hatırlanmaz
+  await expect(page.getByRole("link", { name: "Ücretsiz dene" })).toBeVisible(); // silinen hesap hatırlanmaz
   expect(stack.sql(`select count(*) from auth.users where email = 'mobil@ornek.test'`).trim()).toBe("0");
 });

@@ -6,7 +6,8 @@ import { L, getLang } from "../../lib/i18n";
 import { SITE_ORIGIN } from "../../lib/env";
 import { Err, Icon, greeting } from "../ui";
 import { Browser } from "@capacitor/browser";
-import { GOOGLE_AVAILABLE, googleSignIn } from "../oauth";
+import { GOOGLE_AVAILABLE, OAUTH_BRIDGE, googleSignIn } from "../oauth";
+import { draftReady, getDraft } from "../draft";
 
 const REMEMBER = "mobil-son-eposta";
 export const rememberEmail = (e: string) => { try { localStorage.setItem(REMEMBER, e); } catch { /* yok say */ } };
@@ -15,7 +16,7 @@ const isEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
 const initials = (email: string) => (email.split("@")[0].replace(/[^a-zA-ZçğıöşüÇĞİÖŞÜ]/g, " ").trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 2) || "?").toLocaleUpperCase("tr");
 
 /** "Google ile devam et": yalnız telefonda (uygulamada) görünür. Hata dönüşü olay ile gelir. */
-function GoogleButton() {
+export function GoogleButton() {
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   useEffect(() => {
@@ -58,13 +59,18 @@ export function Welcome() {
         </>
       ) : (
         <>
-          <h1 style={{ fontSize: 28, lineHeight: "34px", marginTop: 24 }}>{L("Markanız yapay zekâlarda öneriliyor mu?", "Is your brand recommended by AIs?")}</h1>
-          <p className="muted" style={{ margin: 0, lineHeight: 1.45 }}>{L("ChatGPT, Gemini, Claude ve Perplexity'nin cevaplarında işletmenizin önerilip önerilmediğini ölçün. Ücretsiz pakette Gemini ile ayda 1 ölçüm.", "See whether ChatGPT, Gemini, Claude and Perplexity recommend your business. Free plan: 1 measurement a month with Gemini.")}</p>
+          {/* 13 Aralık: önce dene, üyelik en sonda (Start.tsx) */}
+          <h1 style={{ fontSize: 30, lineHeight: "36px", marginTop: 20 }}>{L("Yapay zekâ işletmenizi öneriyor mu?", "Do AIs recommend your business?")}</h1>
+          <p className="muted" style={{ margin: 0, lineHeight: 1.5, fontSize: 17 }}>{L("Müşterilerinizin soracağı soruları yapay zekâya soruyoruz, sonucu sade dille gösteriyoruz.", "We ask the AI the questions your customers would ask and show you the result in plain words.")}</p>
+          <ol className="howto">
+            <li><span>1</span>{L("İşletmenizi yazın", "Enter your business")}</li>
+            <li><span>2</span>{L("Hazır soruları görün", "See the ready questions")}</li>
+            <li><span>3</span>{L("Tek dokunuşla ölçün", "Measure with one tap")}</li>
+          </ol>
           <div style={{ marginTop: "auto", width: "100%", display: "flex", flexDirection: "column", gap: 12 }}>
-            <Link className="btn btn-primary" to="/kayit">{L("Ücretsiz başla", "Start free")}</Link>
-            <GoogleButton />
-            <Link className="btn btn-ghost" to="/giris">{L("Giriş yap", "Sign in")}</Link>
-            {GOOGLE_AVAILABLE && <p className="muted small" style={{ margin: 0 }}>{L("Google ile devam ederek ", "By continuing with Google you accept the ")}<a href={`${SITE_ORIGIN}/kosullar`} target="_blank" rel="noreferrer">{L("Kullanım Koşulları", "Terms")}</a>{L("'nı ve ", " and the ")}<a href={`${SITE_ORIGIN}/gizlilik`} target="_blank" rel="noreferrer">{L("Gizlilik Bildirimi", "Privacy Notice")}</a>{L("'ni kabul etmiş olursunuz.", ".")}</p>}
+            <Link className="btn btn-primary btn-lg" to="/basla">{L("Ücretsiz dene", "Try it free")}</Link>
+            <Link className="btn btn-ghost" to="/giris">{L("Hesabım var, giriş yap", "I have an account, sign in")}</Link>
+            <p className="muted small" style={{ margin: 0 }}>{L("Üye olmadan başlayın. Ücretsiz pakette Gemini ile ayda 1 ölçüm.", "Start without an account. Free plan: 1 measurement a month with Gemini.")}</p>
           </div>
         </>
       )}
@@ -107,6 +113,7 @@ export function Login() {
 
 export function Signup() {
   const nav = useNavigate();
+  const draft = ((d) => (draftReady(d) ? d : null))(getDraft());
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
@@ -119,7 +126,8 @@ export function Signup() {
     if (password.length < 8) { setErr(L("Şifre en az 8 karakter olmalı.", "Password must be at least 8 characters.")); return; }
     if (!f.get("kvkk")) { setErr(L("Devam etmek için aydınlatma metnini onaylayın.", "Accept the privacy notice to continue.")); return; }
     setBusy(true); setErr(null);
-    const { data, error } = await sb().auth.signUp({ email, password, options: { emailRedirectTo: `${SITE_ORIGIN}/panel`, data: { lang: getLang(), source: "mobile_app" } } });
+    // 13 Aralık: uygulamada onay bağlantısı uygulamaya döner (Google girişiyle aynı köprü sayfası, ?code= → oturum)
+    const { data, error } = await sb().auth.signUp({ email, password, options: { emailRedirectTo: GOOGLE_AVAILABLE ? OAUTH_BRIDGE : `${SITE_ORIGIN}/panel`, data: { lang: getLang(), source: "mobile_app" } } });
     setBusy(false);
     if (error) { setErr(friendlyError(error)); return; }
     rememberEmail(email);
@@ -128,15 +136,17 @@ export function Signup() {
   if (sent) return (
     <div className="screen">
       <h1 style={{ fontSize: 28 }}>{L("E-postanızı kontrol edin", "Check your email")}</h1>
-      <p className="ok">{L("Hesabınızı onaylamak için e-postanıza bir bağlantı gönderdik. Onayladıktan sonra buradan giriş yapın.", "We sent a confirmation link to your email. After confirming, sign in here.")}</p>
+      <p className="ok">{GOOGLE_AVAILABLE
+        ? L("Hesabınızı onaylamak için e-postanıza bir bağlantı gönderdik. Bağlantıya bu telefonda dokunun; uygulama açılır ve kaldığınız yerden devam edersiniz.", "We sent a confirmation link to your email. Tap it on this phone; the app opens and you continue where you left off.")
+        : L("Hesabınızı onaylamak için e-postanıza bir bağlantı gönderdik. Onayladıktan sonra buradan giriş yapın.", "We sent a confirmation link to your email. After confirming, sign in here.")}</p>
       <Link className="btn btn-primary" to="/giris">{L("Giriş yap", "Sign in")}</Link>
     </div>
   );
   return (
     <form className="screen" onSubmit={submit} noValidate>
-      <button type="button" className="iconbtn" aria-label={L("Geri", "Back")} onClick={() => nav("/")}>{Icon.back}</button>
+      <button type="button" className="iconbtn" aria-label={L("Geri", "Back")} onClick={() => nav(draft ? "/basla/hesap" : "/")}>{Icon.back}</button>
       <h1 style={{ fontSize: 28 }}>{L("Ücretsiz hesap açın", "Create a free account")}</h1>
-      <p className="muted" style={{ margin: 0 }}>{L("Kart bilgisi istenmez.", "No card required.")}</p>
+      <p className="muted" style={{ margin: 0 }}>{draft ? L(`Hesabınız açılınca ${draft.name} için ölçüm başlar. Kart bilgisi istenmez.`, `Once your account is created, measuring starts for ${draft.name}. No card required.`) : L("Kart bilgisi istenmez.", "No card required.")}</p>
       <label className="field">{L("E-posta", "Email")}<input name="email" type="email" autoComplete="email" inputMode="email" /></label>
       <label className="field">{L("Şifre (en az 8 karakter)", "Password (8+ characters)")}<input name="password" type="password" autoComplete="new-password" /></label>
       <label style={{ display: "flex", gap: 12, alignItems: "flex-start", fontSize: 14, lineHeight: 1.45 }}>

@@ -19,6 +19,7 @@ import { BrandEdit } from "./screens/BrandEdit";
 import { Products, ProductDetail } from "./screens/Products";
 import { Accuracy, Sources, Traffic } from "./screens/Insights";
 import { Forgot, Login, Signup, Welcome } from "./screens/Auth";
+import { StartAccount, StartBusiness, StartPlace, StartQuestions } from "./screens/Start";
 import { BrandForm, Setup } from "./screens/Setup";
 import { Home } from "./screens/Home";
 import { Measure } from "./screens/Measure";
@@ -74,6 +75,10 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<PublicOnly><div className="app"><Welcome /></div></PublicOnly>} />
+      <Route path="/basla" element={<PublicOnly><div className="app"><StartBusiness /></div></PublicOnly>} />
+      <Route path="/basla/2" element={<PublicOnly><div className="app"><StartPlace /></div></PublicOnly>} />
+      <Route path="/basla/sorular" element={<PublicOnly><div className="app"><StartQuestions /></div></PublicOnly>} />
+      <Route path="/basla/hesap" element={<PublicOnly><div className="app"><StartAccount /></div></PublicOnly>} />
       <Route path="/giris" element={<PublicOnly><div className="app"><Login /></div></PublicOnly>} />
       <Route path="/kayit" element={<PublicOnly><div className="app"><Signup /></div></PublicOnly>} />
       <Route path="/sifre" element={<div className="app"><Forgot /></div>} />

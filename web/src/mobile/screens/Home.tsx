@@ -13,6 +13,7 @@ import { isTie } from "../../../../engine/src/metrics.ts";
 import { SITE_ORIGIN } from "../../lib/env";
 import { Err, Icon, LoadError, Sheet, Spinner, greeting, haptic, shownType } from "../ui";
 import { useMeasure } from "../measure";
+import { clearDraft } from "../draft";
 
 const KEY = "mobil-marka";
 const PRELIM = 20; // bundan az cevap: ön sonuç
@@ -140,6 +141,8 @@ export function Home() {
   const pending = m.pending;
   const lastFailed = m.lastFailed;
   // Yeni ölçüm bitince sonuç, hak ve bütçe yeniden okunur; ekrandaki veri yenisi gelene kadar kalır (iskelet yanıp sönmez)
+  // Markası olan hesapta eski "üye olmadan dene" taslağı kalmasın (başka bir hesaba açılmasın)
+  useEffect(() => { if (b) clearDraft(); }, [b]);
   const prevDone = useRef<string | undefined>(undefined);
   useEffect(() => {
     if (!runsReady) { prevDone.current = undefined; return; }
