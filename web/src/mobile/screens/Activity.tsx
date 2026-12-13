@@ -5,8 +5,8 @@ import { api } from "../../lib/data";
 import { sb } from "../../lib/supabase";
 import { formatDateTime, providerLabel } from "../../lib/report";
 import { L } from "../../lib/i18n";
-import { Link } from "react-router-dom";
-import { Head, Icon, LoadError, Spinner, trAbl, trDat } from "../ui";
+import { Link, useNavigate } from "react-router-dom";
+import { Head, Icon, LoadError, Spinner, goBack, trAbl, trDat } from "../ui";
 import { useSelectedBrand } from "./Home";
 
 interface Drop { provider: string; prev: { k: number; n: number }; now: { k: number; n: number }; lost: number; lost_items?: { prompt: string; instead: string | null }[] }
@@ -14,6 +14,7 @@ interface Alert { run_id: string; checked_at: string; measurement_type: string; 
 const pctOf = (x: { k: number; n: number }) => (x.n ? Math.round((x.k / x.n) * 100) : 0);
 
 export function Activity() {
+  const nav = useNavigate();
   const sel = useSelectedBrand();
   const b = sel.brand;
   const alerts = useLoad(async () => {
@@ -31,7 +32,7 @@ export function Activity() {
 
   return (
     <div className="screen">
-      <Head title={L("Bildirimler", "Alerts")} right={sel.brand ? <span className="muted small" style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "55vw", display: "inline-block" }}>{sel.brand.name}</span> : undefined} />
+      <Head title={L("Bildirimler", "Alerts")} back={() => goBack(nav)} right={sel.brand ? <span className="muted small" style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "55vw", display: "inline-block" }}>{sel.brand.name}</span> : undefined} />
       <h2 className="label">{L("Düşüş uyarıları", "Drop alerts")}</h2>
       {list.length === 0 ? <p className="muted" style={{ margin: 0 }}>{L("Şu an uyarı yok. Önerilme oranınız belirgin düşerse burada görünür ve bildirim gelir.", "No alerts. If your recommendation rate drops clearly, it shows here and you get notified.")}</p> : list.map((a) => (
         (a.detail?.drops ?? []).map((d, i) => (

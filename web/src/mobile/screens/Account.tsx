@@ -6,7 +6,7 @@ import { useApp, useLoad } from "../../lib/app";
 import { api } from "../../lib/data";
 import { sb, friendlyError } from "../../lib/supabase";
 import { L, getLang, switchLang } from "../../lib/i18n";
-import { Err, Head, Icon, LoadError, Sheet } from "../ui";
+import { Err, Head, Icon, LoadError, Sheet, goBack } from "../ui";
 import { disablePush, enablePush, pushState, type PushState } from "../push";
 import { manage } from "../store";
 
@@ -91,7 +91,7 @@ export function Account() {
   const u = usage.data;
   return (
     <div className="screen">
-      <Head title={L("Hesap", "Account")} />
+      <Head title={L("Hesabım", "My account")} back={() => goBack(nav)} />
       <div className="card" style={{ display: "flex", flexDirection: "column", gap: 4 }}>
         <span style={{ fontWeight: 700, fontSize: 18 }}>{session?.user.email}</span>
         {current && <span className="muted">{current.name}{u ? ` · ${L("Paket", "Plan")}: ${planTr(u.plan_id, u.plan_name)}` : ""}</span>}
