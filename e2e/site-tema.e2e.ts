@@ -93,3 +93,39 @@ test("web paneli: açık tema, uygulamayla aynı alt menü, Diğer sayfası", as
   await expect(page.getByText("gerçek müşteri kullanımına hazır değildir")).toBeVisible();
   await expect(nav.getByRole("link", { name: "Diğer" })).toHaveAttribute("aria-current", "page");
 });
+
+// Önce/sonra karşılaştırması (13 Aralık, sahibe göstermek için): canlı site (önce) ve bu dal (sonra),
+// telefon ve masaüstü. Canlı siteye yalnız bakılır; erişilemezse "önce" ekranı atlanır.
+test.describe("önce / sonra ekranları", () => {
+  test.use({ colorScheme: "light" });
+
+  test("masaüstü: bu dal (sonra)", async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1366, height: 900 }, baseURL: "http://127.0.0.1:54321", locale: "tr-TR", colorScheme: "light" });
+    const page = await ctx.newPage();
+    await page.goto("/tr/");
+    await page.waitForTimeout(1500);
+    await shot(page, "karsilastir-sonra-masaustu");
+    await shot(page, "karsilastir-sonra-masaustu-tam", true);
+    await ctx.close();
+  });
+
+  test("canlı site (önce): telefon ve masaüstü", async ({ browser }) => {
+    for (const [ad, opts] of [
+      ["telefon", { viewport: { width: 412, height: 839 }, deviceScaleFactor: 2.625, isMobile: true, hasTouch: true }],
+      ["masaustu", { viewport: { width: 1366, height: 900 } }],
+    ] as const) {
+      const ctx = await browser.newContext({ ...opts, locale: "tr-TR", colorScheme: "light" });
+      const page = await ctx.newPage();
+      try {
+        await page.goto("https://aisaasavran.com/tr/", { timeout: 30_000 });
+      } catch {
+        test.info().annotations.push({ type: "atlandı", description: "canlı siteye erişilemedi" });
+        await ctx.close();
+        continue;
+      }
+      await page.waitForTimeout(1500);
+      await shot(page, `karsilastir-once-${ad}`);
+      await ctx.close();
+    }
+  });
+});
