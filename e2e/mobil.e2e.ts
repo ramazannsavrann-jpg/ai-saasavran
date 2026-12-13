@@ -120,6 +120,8 @@ test("Mobil: kayıt → işletme kurulumu → ölçüm → rakip → bildirimler
   await expect(page.getByRole("heading", { name: "Kim önde?" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Rakip ekle" })).toBeVisible(); // henüz rakip yok: yol gösteren düğme
   await expect(page.getByRole("heading", { name: "Soru haritası" })).toBeVisible();
+  await page.waitForTimeout(1600); // sayı, noktalar ve çubuklar bir kez dolsun
+  await shot(page, "05a0-rapor-ust");
   await page.locator(".qcell").first().click();
   await expect(page.locator(".qdetail")).toBeVisible();
   await page.getByText("Ölçüm ayrıntıları").click();
