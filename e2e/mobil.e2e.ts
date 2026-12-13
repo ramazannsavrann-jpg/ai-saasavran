@@ -114,9 +114,24 @@ test("Mobil: kayıt → işletme kurulumu → ölçüm → rakip → bildirimler
   await noOverflow(page); await shot(page, "04b-olc");
 
   await page.getByRole("navigation", { name: "Alt menü" }).getByRole("link", { name: "Rapor" }).click();
-  await expect(page.getByText(/Son ölçümde yapay zekâ cevaplarının %\d+'\p{L}+ önerildiniz/u)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Öneriliyor muyum?" })).toBeVisible();
+  await expect(page.getByText(/Son ölçümde \d+ cevabın \d+'\p{L}+ önerildiniz/u)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Kim önde?" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Rakip ekle" })).toBeVisible(); // henüz rakip yok: yol gösteren düğme
+  await expect(page.getByRole("heading", { name: "Soru haritası" })).toBeVisible();
+  await page.locator(".qcell").first().click();
+  await expect(page.locator(".qdetail")).toBeVisible();
+  await page.getByText("Ölçüm ayrıntıları").click();
   await expect(page.getByText(/Güven puanı \d+\/100/)).toBeVisible();
+  await page.waitForTimeout(1600); // bir kez çalışan hareketler bitsin
   await noOverflow(page); await shot(page, "05a-rapor-ozet");
+  await page.mouse.wheel(0, 700); await page.waitForTimeout(300); await shot(page, "05a2-rapor-ozet-alt");
+  await page.mouse.wheel(0, -3000);
+  // Soru haritasından soru ayrıntısına
+  await page.locator(".qdetail").getByRole("button", { name: "Yapay zekâ ne dedi?" }).click();
+  await expect(page.getByRole("tab", { name: "Sorular", selected: true })).toBeVisible();
+  await expect(page.getByText("Yapay zekâlar ne dedi?")).toBeVisible();
+  await page.keyboard.press("Escape");
   await page.getByRole("tab", { name: "Sorular" }).click();
   await expect(page.getByText(/\d+ \/ \d+ soru ölçülüyor/)).toBeVisible();
   await page.getByRole("button", { name: "Soru ekle" }).click();
