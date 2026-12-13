@@ -43,7 +43,7 @@ web/src/mobile       Mobil uygulama ekranları (Capacitor, Android: web/android)
                      Elmas yalnız sitede; ek sorgu paketi yalnız hakkını bitiren abonelere. Ana sayfada ve bildirimlerde
                      rakip dili yok; uygulama müşterinin kendi sonuçlarına odaklanır (23 Kasım kararları)
                      Tasarım (12–13 Aralık, sahibin kararı): her zaman açık zemin + yeşil (#0F6E5C, mavi değil); alt menü Ana sayfa,
-                     Rapor, ortada Ölç, Yapılacak, Diğer (site ve uygulamada aynı adlar); günlük Türkçe; ≥44 px dokunma;
+                     Rapor, ortada Ölç, Yapılacak, Diğer (site, web paneli ve uygulamada aynı adlar; site ve panel de koyu modda açık); günlük Türkçe; ≥44 px dokunma;
                      renk yanında ✓/✗; hareket bir kez ve hareketi azaltma ayarına uyar; rakip uyarısı bildirimi yok.
                      Mobil ekran tasarımından önce taste-skill okunur (.claude/skills/taste-skill:
                      SKILL.md + references/copy-tells.md): "yapay zekâ yapmış gibi" görünmesin (23 Kasım)

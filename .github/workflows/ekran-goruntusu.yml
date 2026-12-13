@@ -23,10 +23,12 @@ jobs:
       - run: npm ci
       - run: npm ci --prefix web
       - run: timeout 240 npx playwright install --with-deps chromium || npx playwright install chromium
-      - name: Mobil uçtan uca test (ekranları çeker)
+      - name: Siteyi derle (site ve web paneli ekranları için)
+        run: npm run build --prefix web
+      - name: Mobil, site ve panel uçtan uca test (ekranları çeker)
         id: test
         continue-on-error: true
-        run: npx playwright test e2e/mobil.e2e.ts
+        run: npx playwright test e2e/mobil.e2e.ts e2e/site-tema.e2e.ts
       - name: Ekranları ekran/<dal> dalına yaz
         if: always()
         run: |

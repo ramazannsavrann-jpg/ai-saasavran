@@ -21,6 +21,7 @@ const AcceptInvite = lazy(() => import("./pages/Misc").then((m) => ({ default: m
 const Account = lazy(() => import("./pages/Misc").then((m) => ({ default: m.Account })));
 const AdminCustomers = lazy(() => import("./pages/Misc").then((m) => ({ default: m.AdminCustomers })));
 const DemoLab = lazy(() => import("./pages/Misc").then((m) => ({ default: m.DemoLab })));
+const More = lazy(() => import("./pages/More").then((m) => ({ default: m.More })));
 const ProductStatus = lazy(() => import("./pages/Misc").then((m) => ({ default: m.ProductStatus })));
 const Privacy = lazy(() => import("./pages/Legal").then((m) => ({ default: m.Privacy })));
 const Terms = lazy(() => import("./pages/Legal").then((m) => ({ default: m.Terms })));
@@ -72,6 +73,7 @@ function App() {
       <Route element={<Private><Shell /></Private>}>
         <Route path="/panel" element={<Dashboard />} />
         <Route path="/durum-ic" element={<ProductStatus />} />
+        <Route path="/diger" element={<More />} />
         <Route path="/calisma-alani/yeni" element={<NewWorkspace />} />
         <Route path="/marka/yeni" element={<NewBrand />} />
         <Route path="/marka/:id" element={<BrandPage />} />
