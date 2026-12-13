@@ -184,3 +184,22 @@ button.row:disabled { opacity: 1; }
 .note-row { display: flex; gap: 12px; align-items: flex-start; text-align: left; background: var(--surface2); border-radius: 14px; padding: 12px 14px; font-size: 15px; }
 .note-row > svg { color: var(--accent); flex-shrink: 0; }
 .note-warn { margin: 0; background: var(--warn-bg); border: 1px solid var(--warn-line); color: #5C3D00; border-radius: 14px; padding: 12px 14px; font-size: 15px; }
+
+/* İlk ölçüm akışı */
+.stepbar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.stepbar i { height: 6px; border-radius: 3px; background: var(--tint); }
+.stepbar i.on { background: var(--brand); }
+.qbtn { display: flex; gap: 12px; align-items: flex-start; width: 100%; background: none; border: 0; padding: 0; text-align: left; color: var(--text); font-size: 15px; line-height: 21px; min-height: 44px; }
+.qbtn > svg:first-child { color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+.qbtn > span { flex: 1; }
+.qbtn > svg:last-child { color: var(--muted); flex-shrink: 0; margin-top: 2px; }
+.howto { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; width: 100%; text-align: left; }
+.howto li { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; font-weight: 600; }
+.howto li span { width: 32px; height: 32px; border-radius: 10px; background: var(--tint); color: var(--accent); display: grid; place-items: center; font-family: var(--num); font-weight: 700; flex-shrink: 0; }
+.meter-lg { height: 10px; border-radius: 5px; background: var(--tint); overflow: hidden; }
+.meter-lg i { display: block; height: 10px; border-radius: 5px; background: var(--brand); transition: width .6s ease-out; }
+.qlist.ticks li { text-align: left; align-items: center; }
+.qlist.ticks li.done { border-color: #CFE6DD; }
+.tick { width: 26px; height: 26px; border-radius: 50%; border: 2px dashed var(--line2); display: grid; place-items: center; flex-shrink: 0; }
+.tick svg { width: 16px; height: 16px; }
+li.done .tick { background: var(--brand); border: 2px solid var(--brand); color: #fff; }

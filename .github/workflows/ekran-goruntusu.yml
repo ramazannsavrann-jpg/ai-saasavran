@@ -1,0 +1,42 @@
+# Tasarım dallarının telefon ekran görüntüleri (13 Aralık): mobil uçtan uca test çalışır, çektiği ekranlar
+# `ekran/<dal>` dalına yazılır. Böylece birleştirmeden önce ekranlar sahibine gösterilebilir (CI dosya eklerine
+# Claude'un ortamından erişilemiyor). Kod değil yalnız PNG yazılır; `main`'e dokunmaz.
+name: Ekran görüntüleri (tasarım dalları)
+on:
+  push:
+    branches: ["tasarim-**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ekran-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ekran:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm ci --prefix web
+      - run: timeout 240 npx playwright install --with-deps chromium || npx playwright install chromium
+      - name: Mobil uçtan uca test (ekranları çeker)
+        id: test
+        continue-on-error: true
+        run: npx playwright test e2e/mobil.e2e.ts
+      - name: Ekranları ekran/<dal> dalına yaz
+        if: always()
+        run: |
+          set -e
+          ls e2e/screenshots/mobil >/dev/null 2>&1 || { echo "Ekran görüntüsü yok"; exit 0; }
+          echo "test: ${{ steps.test.outcome }}" > e2e/screenshots/mobil/SONUC.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan ekran-tmp
+          git rm -rq --cached .
+          git add -f e2e/screenshots/mobil
+          git commit -qm "Ekran görüntüleri: ${GITHUB_REF_NAME} ${GITHUB_SHA::7}"
+          git push -qf origin "HEAD:refs/heads/ekran/${GITHUB_REF_NAME}"

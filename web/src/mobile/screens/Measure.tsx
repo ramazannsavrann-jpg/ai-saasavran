@@ -1,6 +1,9 @@
 // "Ölç" (alt menünün ortası, 13 Aralık tasarım yenilemesi): sorulacak sorular görünür, altında tek büyük "Ölçümü başlat".
 // Kurallar (hak, ücretsiz pakette ayda 1 ölçüm, canlı ölçüm bütçesi) measure.ts'te; ana sayfadakiyle aynıdır.
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useLoad } from "../../lib/app";
+import { api } from "../../lib/data";
 import { formatDateTime } from "../../lib/report";
 import { L } from "../../lib/i18n";
 import { Err, Head, Icon, LoadError, Spinner } from "../ui";
@@ -12,6 +15,15 @@ export function Measure() {
   const sel = useSelectedBrand();
   const b = sel.brand;
   const m = useMeasure(b);
+  // Soru soru ilerleme (13 Aralık): süren ölçümde cevabı gelmiş sorular; 8 sn'de bir okunur, cevap metni okunmaz
+  const pid = m.pending?.id;
+  const asked = useLoad(() => (pid ? api.askedPrompts(pid) : Promise.resolve([] as string[])), [pid], { keepOnError: true });
+  useEffect(() => {
+    if (!pid) return;
+    const t = setInterval(() => asked.reload(), 8_000);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pid]);
   if (sel.loading) return <Spinner />;
   if (!b) return <NoBrand sel={sel} />;
   if (m.runs.error && !m.runs.data) return <LoadError full retry={() => m.runs.reload()} />;
@@ -22,16 +34,29 @@ export function Measure() {
   return (
     <div className="screen">
       <Head title={L("Ölç", "Measure")} right={<span className="muted small brandname">{b.name}</span>} />
-      {pending ? (
-        <section className="card waiting" role="status">
-          <span className="wait-ic" aria-hidden="true">{Icon.measure}</span>
-          <h2 className="h2">{pending.status === "queued" ? L("Ölçüm sırada", "Measurement queued") : L("Yapay zekâya soruyoruz", "Asking the AIs")}</h2>
-          <div className="bar-indet" aria-hidden="true"><i /></div>
-          <p className="m0 muted">{L(`Başlangıç: ${formatDateTime(pending.created_at)}`, `Started ${formatDateTime(pending.created_at)}`)}</p>
-          <div className="note-row">{Icon.bell}<span>{L("Beklemeniz gerekmiyor. Uygulamayı kapatabilirsiniz; bitince sonuç ana sayfada olur.", "No need to wait. You can close the app; the result will be on the home screen when it's done.")}</span></div>
-          <button className="btn btn-ghost" onClick={() => nav("/ana")}>{L("Ana sayfaya dön", "Back to home")}</button>
-        </section>
-      ) : (
+      {pending ? (() => {
+        const done = new Set(asked.data ?? []);
+        const n = qs.filter((p) => done.has(p.id)).length;
+        const all = qs.length > 0 && n >= qs.length;
+        return (
+          <section className="card waiting" role="status" aria-live="polite">
+            <h2 className="h2">{pending.status === "queued" ? L("Ölçüm sırada", "Measurement queued") : L("Yapay zekâya soruyoruz", "Asking the AI")}</h2>
+            <div className="meter-lg" aria-hidden="true"><i style={{ width: `${qs.length ? Math.max(6, Math.round((n / qs.length) * 100)) : 6}%` }} /></div>
+            <p className="m0" style={{ fontWeight: 600 }}>{all
+              ? L("Bütün sorular soruldu, sonuç hazırlanıyor", "All questions asked, preparing the result")
+              : L(`${qs.length} sorudan ${n} tanesi tamam`, `${n} of ${qs.length} questions done`)}</p>
+            <ul className="qlist ticks">
+              {qs.map((p) => {
+                const ok = done.has(p.id);
+                return <li key={p.id} className={ok ? "done" : ""}><span className="tick" aria-label={ok ? L("Soruldu", "Asked") : L("Sırada", "Waiting")}>{ok ? Icon.check : null}</span><span>{p.text}</span></li>;
+              })}
+            </ul>
+            <div className="note-row">{Icon.bell}<span>{L("Beklemeniz gerekmiyor. Uygulamayı kapatabilirsiniz; bitince sonuç ana sayfada olur.", "No need to wait. You can close the app; the result will be on the home screen when it's done.")}</span></div>
+            <p className="muted small m0">{L(`Başlangıç: ${formatDateTime(pending.created_at)}`, `Started ${formatDateTime(pending.created_at)}`)}</p>
+            <button className="btn btn-ghost" onClick={() => nav("/ana")}>{L("Ana sayfaya dön", "Back to home")}</button>
+          </section>
+        );
+      })() : (
         <>
           <div>
             <h2 className="h2">{qs.length ? L("Yapay zekâya bunları soracağız", "We'll ask the AIs these") : L("Henüz soru yok", "No questions yet")}</h2>

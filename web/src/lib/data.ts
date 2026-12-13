@@ -183,6 +183,11 @@ export const api = {
   async answers(runId: string): Promise<{ id: string; prompt_id: string; repetition: number; answer_text: string; model: string; provider: string; cited_urls: string[]; search_queries: string[] | null }[]> {
     return must(await sb().from("responses").select("id,prompt_id,repetition,answer_text,model,provider,cited_urls,search_queries").eq("run_id", runId).order("repetition"));
   },
+  /** Süren bir ölçümde cevabı gelmiş soruların kimlikleri (bekleme ekranında soru soru ilerleme; cevap metni okunmaz). */
+  async askedPrompts(runId: string): Promise<string[]> {
+    const rows = must(await sb().from("responses").select("prompt_id").eq("run_id", runId).limit(1000)) as { prompt_id: string }[];
+    return [...new Set(rows.map((r) => r.prompt_id))];
+  },
   /** Bir ölçümdeki cevap başına marka sonuçları (kaynak fırsatları için). */
   async mentionsFor(responseIds: string[]): Promise<{ response_id: string; brand_id: string; recommended: boolean; mentioned: boolean; rank: number | null; perception?: unknown }[]> {
     if (!responseIds.length) return [];
