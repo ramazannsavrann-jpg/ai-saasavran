@@ -30,7 +30,7 @@ export function outOfTen(k: number, n: number): number {
 export function Dots({ on, label }: { on: number; label: string }) {
   return (
     <div className="dots" role="img" aria-label={label}>
-      {Array.from({ length: 10 }, (_, i) => <i key={i} className={i < on ? "on" : ""} style={i < on ? { animationDelay: `${150 + i * 110}ms` } : undefined} />)}
+      {Array.from({ length: 10 }, (_, i) => <i key={i} className={i < on ? "on" : ""} style={i < on ? { animationDelay: `${100 + i * 70}ms` } : undefined} />)}
     </div>
   );
 }

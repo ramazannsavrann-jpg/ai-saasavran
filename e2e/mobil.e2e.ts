@@ -104,6 +104,7 @@ test("Mobil: kayıt → işletme kurulumu → ölçüm → rakip → bildirimler
   await touch("touchend", 400);
   await expect(page.getByText("Bırakın, yenilensin")).toBeHidden();
   await expect(page.getByText("Sıradaki işiniz")).toBeVisible();
+  await page.waitForTimeout(1400); // noktalar bir kez dolsun
   await noOverflow(page); await shot(page, "04-ana-sayfa-sonuc");
 
   // Ölç (alt menünün ortası): sorular görünür, tek büyük düğme

@@ -771,7 +771,9 @@ export function poolQuestions(sector: string | null | undefined): { text: string
 export function allQuestionIdeas(sector: string | null, city: string | null, brand: string, offering?: string | null): { text: string; intent: Intent }[] {
   const en = sectorIsEn(sector), seen = new Set<string>(), out: { text: string; intent: Intent }[] = [];
   for (const q of [...offeringTemplates(offering, city, sector), ...questionTemplates(sector, city, brand), ...poolQuestions(sector), ...genericTemplates(brand, en), ...postPurchaseTemplates(brand, en)]) {
-    if (!seen.has(q.text)) { seen.add(q.text); out.push(q); }
+    // "döner için hangi firmayı…" gibi küçük harfle başlayan soru büyük harfle başlasın (13 Aralık)
+    const text = q.text.charAt(0).toLocaleUpperCase(sectorIsEn(sector) ? "en" : "tr") + q.text.slice(1);
+    if (!seen.has(text)) { seen.add(text); out.push({ ...q, text }); }
   }
   return out;
 }

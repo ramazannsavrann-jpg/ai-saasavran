@@ -189,7 +189,8 @@ button.row:disabled { opacity: 1; }
 .stepbar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .stepbar i { height: 6px; border-radius: 3px; background: var(--tint); }
 .stepbar i.on { background: var(--brand); }
-.qbtn { display: flex; gap: 12px; align-items: flex-start; width: 100%; background: none; border: 0; padding: 0; text-align: left; color: var(--text); font-size: 15px; line-height: 21px; min-height: 44px; }
+.qlist li:has(> .qbtn) { padding: 0; }
+.qbtn { display: flex; gap: 12px; align-items: flex-start; width: 100%; background: none; border: 0; padding: 12px 14px; text-align: left; color: var(--text); font-size: 15px; line-height: 21px; min-height: 44px; }
 .qbtn > svg:first-child { color: var(--accent); flex-shrink: 0; margin-top: 1px; }
 .qbtn > span { flex: 1; }
 .qbtn > svg:last-child { color: var(--muted); flex-shrink: 0; margin-top: 2px; }
