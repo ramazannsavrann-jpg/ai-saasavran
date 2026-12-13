@@ -64,7 +64,7 @@ ${alternates}
 <meta property="og:url" content="${url}">${image ? `\n<meta property="og:image" content="${SITE.url}${image}">\n<meta name="twitter:card" content="summary_large_image">` : ""}
 <meta property="og:locale" content="${en ? "en_US" : "tr_TR"}">
 <meta name="theme-color" content="#0F6E5C">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="alternate" type="application/rss+xml" title="AI SaaSavran Blog${en ? "" : " (Türkçe)"}" href="${SITE.url}${en ? "/blog/" : "/tr/blog/"}rss.xml">
@@ -158,15 +158,28 @@ const plansHtml = (en) => `
 
 // Ana sayfa üst bölüm kartı: GERÇEK ölçüm (17 Kasım 2026, ABD, canlı web araması, 8 soru, 48 cevap). Uydurma veri yok.
 const WATCH = [["Apple Watch", 42], ["Garmin", 37], ["Galaxy Watch", 27], ["Pixel Watch", 26], ["Amazfit", 7]];
-const heroCard = (en) => `
+const TOTAL = 48;
+// 13 Aralık: uygulamadaki sonuç kartının dili ("10'da X", 10 nokta). 0 yalnız hiç önerilmediyse, 10 yalnız her cevapta.
+const ofTen = (k, n) => (k <= 0 ? 0 : k >= n ? 10 : Math.min(9, Math.max(1, Math.round((k / n) * 10))));
+const heroCard = (en) => {
+  const [top, ...rest] = WATCH;
+  const t = ofTen(top[1], TOTAL);
+  return `
   <figure class="answer-card" aria-label="${en ? "Example of a real measurement" : "Gerçek ölçüm örneği"}">
-    <figcaption class="ac-head"><span>${en ? "Example question · US, live web search" : "Örnek soru · ABD, canlı web araması"}</span><span class="chip">${en ? "17 Nov 2026" : "17 Kas 2026"}</span></figcaption>
+    <figcaption class="ac-head"><span>${en ? "Real measurement · US, live web search" : "Gerçek ölçüm · ABD, canlı web araması"}</span><span class="chip">${en ? "17 Nov 2026" : "17 Kas 2026"}</span></figcaption>
     <p class="q"${en ? "" : ' lang="en"'}>“What is the best smartwatch to buy this Black Friday?”</p>
     ${en ? "" : `<p class="small tr-note">Türkçesi: “Black Friday'de hangi akıllı saati almalıyım?”</p>`}
-    <p class="ac-label">${en ? "Recommended in how many of 48 answers (8 questions)" : "8 soruda, 48 cevabın kaçında önerildi"}</p>
-    <ul class="ac-bars">${WATCH.map(([n, k], i) => `<li${i === WATCH.length - 1 ? ' class="low"' : ""}><span class="nm">${n}</span><span class="track"><span class="fill" style="width:${Math.round(k / 48 * 100)}%"></span></span><span class="k">${k}</span></li>`).join("")}</ul>
+    <div class="ac-result">
+      <p class="who">${en ? `Does AI recommend ${top[0]}?` : `Yapay zekâ ${top[0]}'u öneriyor mu?`}</p>
+      <p class="big">${en ? `<span>${t}</span> in 10` : `10'da <span>${t}</span>`}</p>
+      <ol class="dots" aria-label="${en ? `${t} of 10` : `10'da ${t}`}">${Array.from({ length: 10 }, (_, i) => `<li${i < t ? ` class="on" style="--i:${i}"` : ""}></li>`).join("")}</ol>
+      <p class="sub">${en ? `Recommended in ${top[1]} of ${TOTAL} answers (8 questions)` : `8 soruda, ${TOTAL} cevabın ${top[1]}'sinde önerildi`}</p>
+    </div>
+    <p class="ac-label">${en ? "Who else gets recommended?" : "Başka kim öneriliyor?"}</p>
+    <ul class="ac-bars">${rest.map(([n, k], i) => `<li${i === rest.length - 1 ? ' class="low"' : ""}><span class="nm">${n}</span><span class="track"><span class="fill" style="width:${Math.round(k / TOTAL * 100)}%"></span></span><span class="k">${en ? `${ofTen(k, TOTAL)} in 10` : `10'da ${ofTen(k, TOTAL)}`}</span></li>`).join("")}</ul>
     <p class="cite">${en ? "Sources" : "Kaynaklar"}: techradar.com · tomsguide.com · wired.com · ChatGPT, Claude ${en ? "and" : "ve"} Perplexity</p>
   </figure>`;
+};
 const ICONS = {
   gap: '<path d="M3 12h4l3-8 4 16 3-8h4"/>', why: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
   src: '<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',

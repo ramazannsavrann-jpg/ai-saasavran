@@ -188,7 +188,9 @@ test("Müşteri akışı: kayıt → marka → rakip → soru → ölçüm → r
   await shot(page, `09-panel-${tag}`);
 
   // Durum sayfası
-  await page.getByRole("navigation", { name: "Alt menü" }).getByRole("link", { name: "Durum" }).click();
+  // 13 Aralık: alt menü uygulamayla aynı; ürün durumu "Diğer" sayfasında
+  await page.getByRole("navigation", { name: "Alt menü" }).getByRole("link", { name: "Diğer" }).click();
+  await page.getByRole("link", { name: /Ürün durumu/ }).click();
   await expect(page.getByText("gerçek müşteri kullanımına hazır değildir")).toBeVisible();
   await shot(page, "10-urun-durumu");
 });

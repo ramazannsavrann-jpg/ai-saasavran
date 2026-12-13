@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { SECTORS, allQuestionIdeas, competitorSuggestions, sectorDef } from "../lib/sectors";
-import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { rememberBrand } from "../components/Shell";
 import { useApp, useLoad } from "../lib/app";
 import { api, FACT_CARD_MAX, INTENT_LABEL, type Brand, type BrandAction, type PromptResult, type Intent, type MeasurementType, type Prompt, type Run, type Product, type ShoppingCheck, type VisRow } from "../lib/data";
 import { friendlyError, sb } from "../lib/supabase";
@@ -65,6 +66,15 @@ export function BrandPage() {
     return () => clearInterval(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [waiting, id]);
+
+  // Alt menünün Rapor/Ölç/Yapılacak'ı son açılan kendi markasına gider; Ölç (#olc) ölçüm düğmelerine kaydırır
+  const loc = useLocation();
+  useEffect(() => { if (brand.data && !brand.data.is_competitor && current) rememberBrand(current.id, brand.data.id); }, [brand.data, current]);
+  useEffect(() => {
+    if (loc.hash !== "#olc" || !brand.data) return;
+    const t = setTimeout(() => { const el = document.getElementById("olc"); el?.scrollIntoView({ behavior: "smooth", block: "center" }); el?.querySelector<HTMLButtonElement>("button:not([disabled])")?.focus({ preventScroll: true }); }, 60);
+    return () => clearTimeout(t);
+  }, [loc.hash, loc.key, brand.data]);
 
   if (brand.loading) return <Loading />;
   if (brand.error || !brand.data) return <ErrorBox message={L("Marka bulunamadı veya bu markayı görme yetkiniz yok.", "Brand not found, or you don't have access to it.")} />;
@@ -727,7 +737,7 @@ function RunControl({ brand, runs, onChange, paidAllowed, workspaceId }: { brand
   const b = budget.data;
   const left = b ? Math.max(Number(b.cap_usd) - Number(b.spent_usd), 0) : 0;
   return (
-    <div className="run-control">
+    <div className="run-control" id="olc">
       {pending ? (
         <p className="run-pending" role="status">
           {isEn()
