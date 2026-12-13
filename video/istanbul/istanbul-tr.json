@@ -1,0 +1,350 @@
+{
+ "tema": "yilbasi",
+ "order": [
+  "s1",
+  "names",
+  "s2",
+  "s3",
+  "s4",
+  "net",
+  "s8"
+ ],
+ "gruplar": "0,1,2|3|4,5|6,7|8,9,10|11,12|13,14",
+ "names_list": [
+  "Çırağan Palace",
+  "Four Seasons",
+  "Rixos Tersane",
+  "Raffles",
+  "Swissôtel",
+  "The Peninsula",
+  "CVK Park"
+ ],
+ "brands": [
+  [
+   "Çırağan Palace",
+   23
+  ],
+  [
+   "Four Seasons",
+   17
+  ],
+  [
+   "Rixos Tersane",
+   13
+  ],
+  [
+   "Raffles",
+   13
+  ],
+  [
+   "Swissôtel",
+   10
+  ],
+  [
+   "The Peninsula",
+   9
+  ],
+  [
+   "CVK Park",
+   8
+  ]
+ ],
+ "engines": [
+  [
+   "ChatGPT"
+  ],
+  [
+   "Perplexity"
+  ],
+  [
+   "Gemini"
+  ]
+ ],
+ "eng_rows": [
+  [
+   "Çırağan Palace",
+   4,
+   6,
+   13
+  ],
+  [
+   "Four Seasons",
+   3,
+   4,
+   10
+  ],
+  [
+   "Rixos Tersane",
+   4,
+   7,
+   2
+  ],
+  [
+   "Raffles",
+   0,
+   4,
+   9
+  ]
+ ],
+ "net": {
+  "left": [
+   [
+    "geccemekan.com",
+    11
+   ],
+   [
+    "gurmerehber.com",
+    10
+   ],
+   [
+    "oggusto.com",
+    9
+   ],
+   [
+    "istanbulyilbasi.com.tr",
+    8
+   ],
+   [
+    "vogue.com.tr",
+    7
+   ],
+   [
+    "getyourguide.com",
+    6
+   ]
+  ],
+  "right": [
+   "Çırağan Palace",
+   "Four Seasons",
+   "Rixos Tersane",
+   "Raffles"
+  ],
+  "links": [
+   [
+    0,
+    0,
+    9
+   ],
+   [
+    0,
+    1,
+    7
+   ],
+   [
+    0,
+    2,
+    1
+   ],
+   [
+    0,
+    3,
+    4
+   ],
+   [
+    1,
+    0,
+    8
+   ],
+   [
+    1,
+    1,
+    7
+   ],
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    1,
+    3,
+    5
+   ],
+   [
+    2,
+    0,
+    7
+   ],
+   [
+    2,
+    1,
+    6
+   ],
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    3,
+    0,
+    3
+   ],
+   [
+    3,
+    1,
+    1
+   ],
+   [
+    3,
+    2,
+    5
+   ],
+   [
+    3,
+    3,
+    3
+   ],
+   [
+    4,
+    0,
+    5
+   ],
+   [
+    4,
+    1,
+    4
+   ],
+   [
+    4,
+    2,
+    1
+   ],
+   [
+    4,
+    3,
+    4
+   ],
+   [
+    5,
+    0,
+    5
+   ],
+   [
+    5,
+    1,
+    4
+   ],
+   [
+    5,
+    3,
+    3
+   ]
+  ]
+ },
+ "t": {
+  "hook": "Yılbaşı gecesi İstanbul'da nerede? Yapay zekâya sorduk",
+  "hook2": "Türkiye'den 8 soru · 48 canlı aramalı cevap",
+  "names_title": "En çok önerilen 7 mekân",
+  "names_canli": "canlı aramalı yapay zekâ",
+  "names_soru": "yılbaşı sorusu",
+  "tag_brands": "Anılan mekânlar",
+  "who": "Kimin adı geçti?",
+  "who_sub": "ChatGPT + Perplexity + Gemini, 48 canlı aramalı cevap",
+  "tag_eng": "Yapay zekâ karşılaştırması",
+  "eng": "Yapay zekâlar Raffles'ta anlaşamıyor",
+  "eng_sub": "Mekânın geçtiği cevap · her yapay zekâ 16 cevap",
+  "eng_note": "Her soru her yapay zekâya ikişer kez soruldu.",
+  "tag_q": "Soru bazında",
+  "byq": "Soru değişince cevap değişiyor",
+  "byq_sub": "Mekânın geçtiği cevap (soru başına 6) · kırmızı = öne çıkan",
+  "tag_net": "Kaynak ağı",
+  "net": "Yapay zekâ nereye bakıyor?",
+  "net_sub": "Kaynak gösterilen 38 cevap · çizgi = siteyi gösterip mekânı anan cevap",
+  "net_note": "En çok etkinlik ve yemek rehberi siteleri kaynak gösterildi.",
+  "cta": "Yapay zekâ işletmeniz için ne diyor?",
+  "cta2": "ChatGPT, Gemini, Claude ve Perplexity'de her hafta takip edin.",
+  "free": "Ücretsiz kontrol, kayıt gerekmez",
+  "disc": "13 Aralık 2026 yapay zekâ cevapları (Türkiye, Türkçe sorular). ChatGPT, Perplexity ve Gemini canlı web aramasıyla 8 soruyu ikişer kez cevapladı (48 cevap). Bunlar yapay zekânın cevaplarıdır; mekân önerisi değildir. Küçük örneklem. Adlar sahiplerine aittir."
+ },
+ "gemini_label": "canlı arama",
+ "footer": "ChatGPT, Perplexity, Gemini: canlı web araması (Türkiye) · 13 Aralık 2026",
+ "questions": [
+  [
+   "Canlı müzikli yılbaşı mekânı?",
+   [
+    [
+     "Rixos Tersane",
+     "5/6",
+     true
+    ],
+    [
+     "Çırağan Palace",
+     "5/6",
+     false
+    ]
+   ]
+  ],
+  [
+   "Boğaz manzaralı restoran?",
+   [
+    [
+     "Four Seasons",
+     "4/6",
+     true
+    ],
+    [
+     "Çırağan Palace",
+     "2/6",
+     false
+    ]
+   ]
+  ],
+  [
+   "Arkadaşlarla kutlama?",
+   [
+    [
+     "Raffles",
+     "3/6",
+     true
+    ],
+    [
+     "Sunset Grill",
+     "2/6",
+     false
+    ]
+   ]
+  ]
+ ],
+ "rm": {
+  "kanca": {
+   "ust": "{n} fiyat performans cevabında",
+   "ana": "Çırağan Sarayı",
+   "alt": "kaç kez önerildi?",
+   "n": 6,
+   "deger": 2
+  },
+  "baslik_vurgu": "İstanbul'da nerede",
+  "kanca_marka": "Çırağan Palace",
+  "motorlar": [
+   "ChatGPT",
+   "Perplexity",
+   "Gemini"
+  ],
+  "canli_motor": 3,
+  "soru_sayisi": 8,
+  "motor_vurgu": "Raffles",
+  "soru_kelime": {
+   "0": "Canlı",
+   "1": "Boğaz",
+   "2": "arkadaşlarla"
+  },
+  "kapak_sahne": 0,
+  "ad_gen": 310,
+  "kart": [
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "net"
+  ],
+  "toplam": 48,
+  "net_sag_sigdir": true
+ },
+ "yt": {}
+}
