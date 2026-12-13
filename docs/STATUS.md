@@ -1,6 +1,8 @@
 # Gerçek durum raporu
 
-**Son güncelleme:** 2026-12-09 · haftalık blog (banka) · önce 2026-12-01 · Site + mobil tam denetim (2 bağımsız inceleyici + tartışma masası), kart taslağı, 0080–0083
+**Son güncelleme:** 2026-12-13 · site sekmeleri (tasarım yenilemesi) · önce 2026-12-09 · haftalık blog (banka) · önce 2026-12-01 · Site + mobil tam denetim (2 bağımsız inceleyici + tartışma masası), kart taslağı, 0080–0083
+
+> **13 Aralık (tasarım yenilemesi, site sekmeleri, `tasarim-site-sekme`):** Sitede marka sayfası 6 sekme yerine 3, uygulamayla aynı adlar: **Rapor** (içinde Özet / Sorular / Rakipler / Ölçümler), **Yapılacak** (eski Öneriler), **Diğer** (Ürünler). Eski bağlantılar (`?sekme=sorular`, `?sekme=oneriler`, e-postalardaki `?sekme=rapor`) çalışmaya devam eder (`readTab`). "Aramasız (Gemini) / Canlı arama" düğmeleri "Kendi bilgisiyle (Gemini) / İnternette arayarak". Eğitim sayfası adımları ve rehber metinleri yeni adlarla. Seçim düğmeleri 44 px.
 
 > **9 Aralık (haftalık blog):** Yeni yazı TR `/tr/blog/yapay-zeka-hangi-bankayi-oneriyor/` + EN `/blog/which-bank-does-ai-recommend-in-turkey/`: Growth Lab banka ölçümü, 4 soru, 36 cevap (6 Aralık canlı arama: Gemini 8, Perplexity 8, Claude 6, ChatGPT 6; Gemini aramasız 8, 4 Aralık), gerçek adlarla (Enpara.com 21, Garanti BBVA 20, İş Bankası 19 başa baş; Akbank 16, Yapı Kredi 9, Ziraat Bankası 4). Kendi ölçüm kutusu 7 Aralık canlı ölçümüne güncellendi (`self.json`: 7 soru, 36 cevap, ChatGPT/Claude/Perplexity, bizi öneren 0; rakipler 21–28). Not: 7 Aralık ölçümü pazartesi dışa aktarımından sonra bittiği için self.json kendiliğinden güncellenmemişti; değerler aynı algoritmayla SELECT ile hesaplandı.
 

@@ -123,7 +123,7 @@ export const GUIDES_EN = [
   <li><b>Allow AI crawlers:</b> your robots.txt should not block GPTBot, OAI-SearchBot or PerplexityBot.</li>
   <li><b>Structured data:</b> add schema.org LocalBusiness markup (address, phone, hours).</li>
 </ol>
-<p>AI SaaSavran's website check covers several of these automatically and lists what's missing in the Recommendations tab.</p>
+<p>AI SaaSavran's website check covers several of these automatically and lists what's missing in the To do tab.</p>
 
 <h2>Measure before you change things</h2>
 <p>See where you stand first: which questions mention you, and which ones recommend a competitor instead. Re-measure the same questions a few weeks after making changes.</p>

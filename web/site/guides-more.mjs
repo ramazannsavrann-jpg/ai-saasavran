@@ -510,7 +510,7 @@ export const NEW_TR = [
 `,
     faq: [
       ["Ürün önerilme oranı nedir?", "Markasız satın alma sorularına verilen yapay zekâ cevaplarından ürününüzü önerenlerin oranıdır: önerildiği cevap sayısı bölü toplam cevap sayısı. Motor bazında ve rakip ürünlerle yan yana okunur."],
-      ["Yapay zekânın ürünümü rakiplere göre ne sıklıkla önerdiğini hangi araçla ölçebilirim?", "Elle ölçebilirsiniz: aynı soruları her motora birkaç kez sorup her cevapta ürününüzü ve rakip ürünleri işaretlersiniz. AI SaaSavran bunu Ürünler sekmesinde ChatGPT, Gemini, Claude ve Perplexity için motor bazında yapar."],
+      ["Yapay zekânın ürünümü rakiplere göre ne sıklıkla önerdiğini hangi araçla ölçebilirim?", "Elle ölçebilirsiniz: aynı soruları her motora birkaç kez sorup her cevapta ürününüzü ve rakip ürünleri işaretlersiniz. AI SaaSavran bunu Ürünler bölümünde ChatGPT, Gemini, Claude ve Perplexity için motor bazında yapar."],
       ["Ürünüm anılıyor ama önerilmiyor; bu ne demek?", "Yapay zekâ ürününüzü tanıyor ama tavsiye etmiyor demektir; genellikle bir rakibin yanında, bir dezavantajla ya da yalnız bilgi olarak geçer. Kaynak gösterilen sayfalara bakarak nedenini arayın."],
       ["Kaç soru ve kaç cevap yeterli?", "Başlangıç için 8–20 markasız soru ve her motorda soru başına en az iki cevap. Az cevapla elde edilen küçük farkları kesin sonuç saymayın."],
     ],
