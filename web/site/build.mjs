@@ -1,7 +1,8 @@
 // Herkese açık statik sayfaları üretir (vite build'den sonra çalışır, web/ klasöründen).
 //  - Tek sayfa uygulama dist/index.html → dist/app/index.html taşınır; uygulama adresleri _redirects ile oraya yönlenir.
 //  - "/" tanıtım sayfası, "/rehber/..." rehberler: JavaScript'siz düz HTML (arama motorları ve yapay zekâ botları okuyabilir).
-import { mkdirSync, writeFileSync, renameSync, existsSync, copyFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, renameSync, existsSync, copyFileSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { SITE, GUIDES, HOME_FAQ } from "./content.mjs";
 import { LEGAL } from "./legal.mjs";
@@ -32,6 +33,10 @@ mkdirSync(join(DIST, "site", "fonts"), { recursive: true });
 for (const [pkg, f] of FONTS) copyFileSync(join("node_modules", "@fontsource", pkg, "files", f), join(DIST, "site", "fonts", f));
 copyFileSync("site/site.css", join(DIST, "site", "site.css"));
 copyFileSync("site/site.js", join(DIST, "site", "site.js"));
+// Önbellek kırıcı: dosya içeriği değişince adres de değişir, telefonlar eski stili göstermez.
+const ver = (f) => createHash("sha256").update(readFileSync(f)).digest("hex").slice(0, 10);
+const CSS_V = ver("site/site.css");
+const JS_V = ver("site/site.js");
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
@@ -69,7 +74,7 @@ ${alternates}
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="alternate" type="application/rss+xml" title="AI SaaSavran Blog${en ? "" : " (Türkçe)"}" href="${SITE.url}${en ? "/blog/" : "/tr/blog/"}rss.xml">
 <link rel="preload" href="/site/fonts/instrument-sans-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css">
+<link rel="stylesheet" href="/site/site.css?v=${CSS_V}">
 ${schema.map(ld).join("\n")}
 <script async src="/t.js" data-site="${OWN_TRACK_KEY}"></script>
 </head>
@@ -89,7 +94,7 @@ ${body}
   <p><a href="/tr/#fiyatlar">Fiyatlar</a> · <a href="/rehber/">Rehberler</a> · <a href="/tr/blog/">Blog</a> · <a href="/tr/yapay-zeka-gorunurluk-endeksi/">Görünürlük Endeksi</a> · <a href="/tr/egitim/">Eğitim</a> · <a href="/tr/hakkimizda/">Hakkımızda</a> · <a href="/tr/kurucu/">Kurucu</a> · <a href="/tr/metodoloji/">Metodoloji</a> · <a href="/durum">Ürün durumu</a> · <a href="/kosullar">Kullanım koşulları</a> · <a href="/gizlilik">Gizlilik</a> · <a href="/iade/">İade</a> · <a href="/tr/hesap-silme/">Hesap silme</a> · <a href="/">English</a></p>
   <p>İletişim: <a href="mailto:${SITE.email}">${SITE.email}</a></p>`}
 </footer>
-<script src="/site/site.js" defer></script>
+<script src="/site/site.js?v=${JS_V}" defer></script>
 <!--/email_off-->
 </body>
 </html>
