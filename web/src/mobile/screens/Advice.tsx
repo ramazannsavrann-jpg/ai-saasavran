@@ -45,7 +45,7 @@ export function Advice() {
   const type = shownType(b, runs.data) as MeasurementType;
   return (
     <div className="screen">
-      <Head title={L("Öneriler", "Suggestions")} right={<span className="muted small">{b.name}</span>} />
+      <Head title={L("Yapılacak", "To do")} right={<span className="muted small">{b.name}</span>} />
       <div className="tabs" role="tablist" aria-label={L("Öneri bölümleri", "Suggestion sections")}>
         {TABS.map((t) => <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setParams({ b: t.id }, { replace: true })}>{L(t.tr, t.en)}</button>)}
       </div>

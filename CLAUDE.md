@@ -42,6 +42,9 @@ web/src/mobile       Mobil uygulama ekranları (Capacitor, Android: web/android)
                      Uygulamada Paddle yok (Google Play / App Store ödemesi); uygulama fiyatı sitedekiyle aynı (TL: kurdan, sonu 9),
                      Elmas yalnız sitede; ek sorgu paketi yalnız hakkını bitiren abonelere. Ana sayfada ve bildirimlerde
                      rakip dili yok; uygulama müşterinin kendi sonuçlarına odaklanır (23 Kasım kararları)
+                     Tasarım (12–13 Aralık, sahibin kararı): her zaman açık zemin + yeşil (#0F6E5C, mavi değil); alt menü Ana sayfa,
+                     Rapor, ortada Ölç, Yapılacak, Diğer (site ve uygulamada aynı adlar); günlük Türkçe; ≥44 px dokunma;
+                     renk yanında ✓/✗; hareket bir kez ve hareketi azaltma ayarına uyar; rakip uyarısı bildirimi yok.
                      Mobil ekran tasarımından önce taste-skill okunur (.claude/skills/taste-skill:
                      SKILL.md + references/copy-tells.md): "yapay zekâ yapmış gibi" görünmesin (23 Kasım)
 functions/api/       Cloudflare Pages Functions (check, report, paddle, mcp, v1 API…)
