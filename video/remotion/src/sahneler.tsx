@@ -46,7 +46,7 @@ export const SKanca: React.FC<P> = ({i}) => {
       <Baslik boy={80} frame={frame} gecikme={6}>
         {once}
         {vurgu ? (
-          <Highlight color="rgba(232,84,28,0.25)" progress={ac(frame, an(0.78), 14)}>
+          <Highlight color={`rgba(${C.rgbVurgu},0.25)`} progress={ac(frame, an(0.78), 14)}>
             {vurgu}
           </Highlight>
         ) : null}
@@ -266,7 +266,7 @@ export const SMotorlar: React.FC<P> = ({i}) => {
                 height: 96,
                 borderRadius: 22,
                 marginTop: 6,
-                background: vurgulu ? `rgba(255,210,172,${ac(frame, an(rowAn), 10)})` : 'transparent',
+                background: vurgulu ? `rgba(${C.rgbHl},${ac(frame, an(rowAn), 10)})` : 'transparent',
                 opacity: ac(frame, 10 + ri * 5, 8),
               }}
             >
@@ -323,7 +323,7 @@ export const SSorular: React.FC<P> = ({i}) => {
                 borderRadius: 26,
                 padding: '18px 26px',
                 marginTop: 14,
-                border: `3px solid rgba(232,84,28,${a})`,
+                border: `3px solid rgba(${C.rgbVurgu},${a})`,
                 scale: 1 + 0.03 * a,
                 opacity: ac(frame, 8 + j * 4, 10),
                 translate: `${(1 - ac(frame, 8 + j * 4, 10)) * 120}px 0px`,
@@ -370,7 +370,7 @@ export const SGuven: React.FC<P> = ({i}) => {
         {(kutu.lines as [string, string][]).map(([t, tur], j) => (
           <div key={t} style={{fontSize: 42, fontWeight: 800, marginTop: 12, color: tur === 'good' ? C.blue : C.red, opacity: ac(frame, an(satirAn) - 6 + j * 4, 10)}}>
             {j === 0 ? (
-              <Highlight color="rgba(31,95,191,0.18)" progress={ac(frame, an(satirAn) + 15, 14)}>
+              <Highlight color={`rgba(${C.rgbMavi},0.18)`} progress={ac(frame, an(satirAn) + 15, 14)}>
                 {t}
               </Highlight>
             ) : (
@@ -436,7 +436,7 @@ export const SShopping: React.FC<P> = ({i}) => {
                 alignItems: 'center',
                 height: 82,
                 borderRadius: 20,
-                background: vurgu ? `rgba(255,210,172,${fa})` : 'transparent',
+                background: vurgu ? `rgba(${C.rgbHl},${fa})` : 'transparent',
                 opacity: ac(frame, 8 + j * 4, 8),
                 translate: `${(1 - ac(frame, 8 + j * 4, 8)) * -80}px 0px`,
               }}
@@ -553,7 +553,7 @@ export const SKapanis: React.FC<P> = ({i}) => {
           textAlign: 'center',
           fontSize: 58,
           fontWeight: 900,
-          boxShadow: '0 18px 50px rgba(232,84,28,0.35)',
+          boxShadow: `0 18px 50px rgba(${C.rgbVurgu},0.35)`,
           opacity: ac(frame, an(dugme), 10),
           scale: nabiz * zipla(frame, an(dugme), 12, 0.7),
         }}

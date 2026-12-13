@@ -27,6 +27,9 @@ export const C = {
   hl: '#FFD2AC',
   barBg: '#F4DECA',
   altyaziVurgu: '#FFB27A',
+  rgbVurgu: '232,84,28',
+  rgbHl: '255,210,172',
+  rgbMavi: '31,95,191',
 };
 
 // Temalar (ayar.json "tema"). "sicak" = varsayılan Sıcak Hava. "yilbasi" = yılbaşı kırmızısı (13 Aralık, sahip isteği).
@@ -34,8 +37,8 @@ const SICAK = {...C};
 const TEMALAR: Record<string, Partial<typeof C>> = {
   sicak: {},
   yilbasi: {
-    bg1: '#FFF4F1',
-    bg2: '#FFD9D6',
+    bg1: '#FFEDEA',
+    bg2: '#F7C3BF',
     ink: '#2A0A0E',
     muted: '#7E4A4F',
     orange: '#C8102E',
@@ -44,6 +47,10 @@ const TEMALAR: Record<string, Partial<typeof C>> = {
     hl: '#FFC2C2',
     barBg: '#F5D3D3',
     altyaziVurgu: '#FF6B7A',
+    blue: '#1E7B4F',
+    rgbVurgu: '200,16,46',
+    rgbHl: '255,194,194',
+    rgbMavi: '30,123,79',
   },
 };
 let aktifTema = 'sicak';
@@ -177,7 +184,7 @@ export const Zemin: React.FC = () => {
     return (
       <AbsoluteFill
         style={{
-          background: `radial-gradient(circle at 96% 2%, rgba(200,16,46,${nefes * 0.75}) 0%, rgba(200,16,46,0) 44%), radial-gradient(circle at 0% 100%, rgba(158,11,31,0.45) 0%, rgba(158,11,31,0) 40%), linear-gradient(180deg, ${C.bg1} 0%, ${C.bg2} 100%)`,
+          background: `radial-gradient(circle at 96% 2%, rgba(200,16,46,${nefes * 0.95}) 0%, rgba(200,16,46,0) 44%), radial-gradient(circle at 0% 100%, rgba(158,11,31,0.45) 0%, rgba(158,11,31,0) 40%), linear-gradient(180deg, ${C.bg1} 0%, ${C.bg2} 100%)`,
         }}
       >
         <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
