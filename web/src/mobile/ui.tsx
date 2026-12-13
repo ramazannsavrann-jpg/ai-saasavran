@@ -18,6 +18,21 @@ export const Icon = {
   plus: <svg width="20" height="20" viewBox="0 0 24 24" {...P} aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>,
   bulb: <svg width="24" height="24" viewBox="0 0 24 24" {...P} aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" /></svg>,
   more: <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" /></svg>,
+  grid: <svg width="24" height="24" viewBox="0 0 24 24" {...P} aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5" /><rect x="14" y="4" width="6" height="6" rx="1.5" /><rect x="4" y="14" width="6" height="6" rx="1.5" /><rect x="14" y="14" width="6" height="6" rx="1.5" /></svg>,
+  todo: <svg width="24" height="24" viewBox="0 0 24 24" {...P} aria-hidden="true"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6h9M11 12h9M11 18h9" /></svg>,
+  measure: <svg width="28" height="28" viewBox="0 0 24 24" {...P} aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2M8.5 11h5M11 8.5v5" /></svg>,
+  globe: <svg width="24" height="24" viewBox="0 0 24 24" {...P} aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>,
+  check: <svg width="24" height="24" viewBox="0 0 24 24" {...P} aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>,
+  cross: <svg width="24" height="24" viewBox="0 0 24 24" {...P} aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg>,
+  trendUp: <svg width="18" height="18" viewBox="0 0 24 24" {...P} aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" /></svg>,
+  trendDown: <svg width="18" height="18" viewBox="0 0 24 24" {...P} aria-hidden="true"><path d="M3 7l6 6 4-4 8 8M15 17h6v-6" /></svg>,
+  box: <svg width="24" height="24" viewBox="0 0 24 24" {...P} aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" /><path d="M4 7.5l8 4.5 8-4.5M12 12v9" /></svg>,
+  shield: <svg width="24" height="24" viewBox="0 0 24 24" {...P} aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.1-8 9-4.6-.9-8-4.5-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>,
+  link: <svg width="24" height="24" viewBox="0 0 24 24" {...P} aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1" /><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" /></svg>,
+  users: <svg width="24" height="24" viewBox="0 0 24 24" {...P} aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6" /></svg>,
+  store: <svg width="24" height="24" viewBox="0 0 24 24" {...P} aria-hidden="true"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9M10 20v-5h4v5" /></svg>,
+  chat: <svg width="20" height="20" viewBox="0 0 24 24" {...P} aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /></svg>,
+  card: <svg width="24" height="24" viewBox="0 0 24 24" {...P} aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 10h18M7 15h4" /></svg>,
 };
 
 /** Gösterilecek ölçüm türü: en son biten ölçümün türü (sitedeki gibi tek kural). Demo markada simülasyon. */
@@ -60,18 +75,19 @@ export function usePullToRefresh(onRefresh: () => void) {
   };
 }
 
+/** Alt menü (13 Aralık tasarım yenilemesi): Ana sayfa, Rapor, ortada büyük Ölç, Yapılacak, Diğer. Site ile aynı adlar. */
+const MORE_PATHS = /^\/(diger|urunler|dogruluk|kaynaklar|trafik|bildirimler|hesap|paket)(\/|$)/;
 export function TabBar() {
   const { pathname } = useLocation();
-  // Ana sayfadaki kısayollardan açılan ayrıntı ekranlarında "Ana sayfa" seçili kalır
-  const fromHome = /^\/(urunler|dogruluk|kaynaklar|trafik)(\/|$)/.test(pathname);
+  const inMore = MORE_PATHS.test(pathname);
   const cls = ({ isActive }: { isActive: boolean }) => (isActive ? "active" : "");
   return (
     <nav className="tabbar" aria-label={L("Alt menü", "Bottom menu")}>
-      <NavLink to="/ana" className={({ isActive }) => (isActive || fromHome ? "active" : "")}>{Icon.home}{L("Ana sayfa", "Home")}</NavLink>
+      <NavLink to="/ana" className={cls}>{Icon.home}{L("Ana sayfa", "Home")}</NavLink>
       <NavLink to="/rapor" className={cls}>{Icon.bars}{L("Rapor", "Report")}</NavLink>
-      <NavLink to="/oneriler" className={cls}>{Icon.bulb}{L("Öneriler", "Tips")}</NavLink>
-      <NavLink to="/bildirimler" className={cls}>{Icon.bell}{L("Bildirimler", "Alerts")}</NavLink>
-      <NavLink to="/hesap" className={cls}>{Icon.user}{L("Hesap", "Account")}</NavLink>
+      <NavLink to="/olc" className={({ isActive }) => `measure${isActive ? " active" : ""}`}><span className="measure-ic">{Icon.measure}</span>{L("Ölç", "Measure")}</NavLink>
+      <NavLink to="/oneriler" className={cls}>{Icon.todo}{L("Yapılacak", "To do")}</NavLink>
+      <NavLink to="/diger" className={({ isActive }) => (isActive || inMore ? "active" : "")}>{Icon.grid}{L("Diğer", "More")}</NavLink>
     </nav>
   );
 }
