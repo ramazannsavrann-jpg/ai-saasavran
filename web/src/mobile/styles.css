@@ -189,7 +189,8 @@ button.row:disabled { opacity: 1; }
 .stepbar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .stepbar i { height: 6px; border-radius: 3px; background: var(--tint); }
 .stepbar i.on { background: var(--brand); }
-.qbtn { display: flex; gap: 12px; align-items: flex-start; width: 100%; background: none; border: 0; padding: 0; text-align: left; color: var(--text); font-size: 15px; line-height: 21px; min-height: 44px; }
+.qlist li:has(> .qbtn) { padding: 0; }
+.qbtn { display: flex; gap: 12px; align-items: flex-start; width: 100%; background: none; border: 0; padding: 12px 14px; text-align: left; color: var(--text); font-size: 15px; line-height: 21px; min-height: 44px; }
 .qbtn > svg:first-child { color: var(--accent); flex-shrink: 0; margin-top: 1px; }
 .qbtn > span { flex: 1; }
 .qbtn > svg:last-child { color: var(--muted); flex-shrink: 0; margin-top: 2px; }
@@ -203,3 +204,39 @@ button.row:disabled { opacity: 1; }
 .tick { width: 26px; height: 26px; border-radius: 50%; border: 2px dashed var(--line2); display: grid; place-items: center; flex-shrink: 0; }
 .tick svg { width: 16px; height: 16px; }
 li.done .tick { background: var(--brand); border: 2px solid var(--brand); color: #fff; }
+
+/* Rapor kartları (hareket bir kez; hareketi azaltma ayarında yukarıdaki genel kural hepsini kapatır) */
+.rcard { display: flex; flex-direction: column; gap: 12px; }
+.rcard .score { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rcard .big { font-family: var(--num); font-weight: 700; font-size: 48px; line-height: 52px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.grow { display: block; height: 100%; border-radius: inherit; background: var(--brand); transform-origin: left center; animation: grow 1s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: none; } }
+.eng { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
+.eng-row, .race-row { display: grid; grid-template-columns: minmax(0, 96px) minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 15px; }
+.eng-row > span:first-child, .race-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eng-bar, .race-bar { height: 12px; border-radius: 6px; background: var(--tint); overflow: hidden; }
+.eng-row b { font-size: 14px; white-space: nowrap; }
+.race { display: flex; flex-direction: column; gap: 12px; }
+.race-row { min-height: 28px; }
+.race-row .grow { background: #8AA59B; }
+.race-row.me .grow { background: var(--brand); }
+.race-row.me .race-name, .race-row.me b { color: var(--accent); font-weight: 700; }
+.race-row b { font-family: var(--num); font-size: 18px; min-width: 20px; text-align: right; }
+.qmap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.qcell { display: flex; gap: 8px; align-items: flex-start; text-align: left; min-height: 64px; padding: 10px; border-radius: 14px; border: 1.5px solid var(--line2); background: var(--surface); color: var(--text); font-size: 14px; line-height: 19px; cursor: pointer; }
+.qcell .qtext { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.qmark { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; font-weight: 700; }
+.qmark svg { width: 15px; height: 15px; stroke-width: 3; }
+.qcell.yes { border-color: var(--brand); background: #F0F8F4; }
+.qcell.yes .qmark { background: var(--brand); color: #fff; }
+.qcell.mid .qmark { background: var(--warn-bg); color: var(--warn); border: 1.5px solid var(--warn-line); }
+.qcell.no .qmark { background: var(--surface2); color: var(--muted); }
+.qcell.sel { outline: 3px solid var(--tint); outline-offset: 0; border-color: var(--accent); }
+.qdetail { display: flex; flex-direction: column; gap: 6px; background: var(--surface2); border-radius: 14px; padding: 12px 14px; font-size: 15px; }
+svg .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s ease-in-out .2s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { svg .draw { stroke-dashoffset: 0; } }
+.rdetails summary { font-weight: 600; min-height: 44px; display: flex; align-items: center; cursor: pointer; list-style: none; }
+.rdetails summary::-webkit-details-marker { display: none; }
+.rdetails summary::after { content: "+"; margin-left: auto; font-size: 22px; color: var(--muted); }
+.rdetails[open] summary::after { content: "−"; }

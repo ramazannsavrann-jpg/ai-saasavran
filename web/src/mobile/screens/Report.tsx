@@ -1,17 +1,17 @@
 // Rapor: seçili markanın ayrıntıları. Başlıklar: Özet, Sorular, Rakipler, Ölçümler.
 // Rakamlar sitedeki raporla aynı kaynaktan ve aynı hesapla gelir (web/src/lib/report.ts, engine/src/metrics.ts).
 import { useNavigate } from "react-router-dom";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useApp, useLoad } from "../../lib/app";
 import { api, type MeasurementType, type PromptResult } from "../../lib/data";
 import { friendlyError } from "../../lib/supabase";
-import { formatDateTime, lowSample, numLoc, providerLabel, series } from "../../lib/report";
+import { competitorsInRun, formatDate, formatDateTime, lowSample, numLoc, providerLabel, series } from "../../lib/report";
 import { confidenceScore } from "../../../../engine/src/metrics.ts";
 import { lossCards } from "../../../../engine/src/insights.ts";
-import { L } from "../../lib/i18n";
+import { L, isEn } from "../../lib/i18n";
 import { Confirm, Err, Head, Icon, LoadError, Sheet, Spinner, shownType } from "../ui";
-import { useSelectedBrand, NoBrand } from "./Home";
+import { Dots, NoBrand, outOfTen, useSelectedBrand } from "./Home";
 import { RivalsBody } from "./Rivals";
 
 const TABS = [
@@ -49,7 +49,7 @@ export function Report() {
         ))}
       </div>
       {failed && tab !== "sorular" && tab !== "rakipler" ? <LoadError retry={() => { runs.reload(); vis.reload(); }} /> : waiting && tab !== "rakipler" ? <Spinner /> : <>
-      {tab === "ozet" && <Summary brandId={b.id} pts={pts} rows={vis.data ?? []} type={type} />}
+      {tab === "ozet" && <Summary brandId={b.id} pts={pts} rows={vis.data ?? []} type={type} onTab={(t, extra) => setParams({ b: t, ...(extra ?? {}) }, { replace: true })} />}
       {tab === "sorular" && <Questions brandId={b.id} workspaceId={b.workspace_id} lastRunId={last?.runId ?? null} />}
       {tab === "rakipler" && <RivalsBody />}
       {tab === "olcumler" && <Runs list={runs.data ?? []} />}
@@ -58,62 +58,188 @@ export function Report() {
   );
 }
 
-function Summary({ pts, rows, type }: { brandId: string; pts: ReturnType<typeof series>; rows: Parameters<typeof series>[0]; type: MeasurementType }) {
+/** Sayı 0'dan hedefe bir kez sayar (hareketi azaltma ayarında hemen hedefte). */
+function CountUp({ to, ms = 900 }: { to: number; ms?: number }) {
+  const reduce = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const [v, setV] = useState(reduce ? to : 0);
+  useEffect(() => {
+    if (reduce) { setV(to); return; }
+    let raf = 0; const t0 = performance.now();
+    const step = (t: number) => { const k = Math.min(1, (t - t0) / ms); setV(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [to, ms, reduce]);
+  return <>{v}</>;
+}
+const tenText = (n: number) => (isEn() ? `${n} in 10` : `10'da ${n}`);
+const engineName = (p: string) => providerLabel(p).replace(/ \(.*\)$/, "");
+
+/**
+ * Özet (13 Aralık tasarım yenilemesi): önce kartlar, ayrıntı dokununca. Öneriliyor muyum (sayı sayar, 10 nokta) → Kim önde
+ * (çubuklar yarış gibi uzar, "Siz" vurgulu) → Soru haritası (✓/✗, dokununca açıklama) → Zamanla (çizgi çizilir) →
+ * Ne yapmalıyım. Hareket bir kez; yalnız gerçekten ölçülen yapay zekâlar gösterilir; pasta grafik yok.
+ */
+function Summary({ brandId, pts, rows, type, onTab }: { brandId: string; pts: ReturnType<typeof series>; rows: Parameters<typeof series>[0]; type: MeasurementType; onTab: (tab: Tab, extra?: Record<string, string>) => void }) {
   const last = pts[pts.length - 1];
   const nav = useNavigate();
+  const sel = useSelectedBrand();
+  const brand = sel.brands.find((x) => x.id === brandId) ?? null;
   const conf = useLoad(() => (last ? api.runConfidence(last.runId) : Promise.resolve([])), [last?.runId]);
+  const results = useLoad(() => (last ? api.promptResults(last.runId) : Promise.resolve([] as PromptResult[])), [last?.runId]);
+  const [pick, setPick] = useState<string | null>(null);
   if (!last) return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-      <p className="muted" style={{ margin: 0 }}>{L("Henüz ölçüm yok. İlk ölçümü ana sayfadan başlatabilirsiniz.", "No measurement yet. You can start the first one from Home.")}</p>
-      <button className="btn btn-primary" onClick={() => nav("/ana")}>{L("Ana sayfaya git ve ölçümü başlat", "Go to Home and start")}</button>
+    <div className="card" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+      <b>{L("Henüz ölçüm yok", "No measurement yet")}</b>
+      <p className="muted m0">{L("İlk ölçümden sonra burada yapay zekânın sizi önerip önermediğini, kimin önde olduğunu ve ne yapmanız gerektiğini görürsünüz.", "After the first measurement you'll see here whether the AI recommends you, who's ahead and what to do.")}</p>
+      <button className="btn btn-primary" onClick={() => nav("/olc")}>{Icon.play}{L("Ölçümü başlat", "Start measuring")}</button>
     </div>
   );
-  const recent = pts.slice(-8);
+  const ten = outOfTen(last.recommend.k, last.recommend.n);
   const c = confidenceScore(conf.data ?? []);
-  const byEngine = Object.entries(rows.filter((r) => r.run_id === last.runId && r.is_target).reduce<Record<string, { k: number; m: number; n: number }>>((acc, r) => {
-    const a = acc[r.provider] ?? { k: 0, m: 0, n: 0 }; a.k += r.recommended; a.m += r.mentioned; a.n += r.n; acc[r.provider] = a; return acc;
+  const byEngine = Object.entries(rows.filter((r) => r.run_id === last.runId && r.is_target).reduce<Record<string, { k: number; n: number }>>((acc, r) => {
+    const a = acc[r.provider] ?? { k: 0, n: 0 }; a.k += r.recommended; a.n += r.n; acc[r.provider] = a; return acc;
   }, {})).filter(([, v]) => v.n > 0);
+  // Kim önde: son ölçümde en çok önerilen 3 rakip + siz (siz ilk 3'te değilseniz sona eklenir)
+  const ranking = competitorsInRun(rows, last.runId);
+  const rivals = ranking.filter((x) => !x.isTarget);
+  const me = ranking.find((x) => x.isTarget);
+  const race = [...rivals.slice(0, 3), ...(me ? [me] : [])].sort((x, y) => y.recommend.value - x.recommend.value || (x.isTarget ? -1 : 1));
+  // Zamanla: yalnız son ölçümle aynı yapay zekâ setindeki ölçümler (kısa haftalık ölçüm tam ölçümle karışmasın)
+  const key = (ps: string[]) => [...ps].sort().join(",");
+  const line = pts.filter((p) => key(p.providers) === key(last.providers)).slice(-6);
+  const qmap = (results.data ?? []).filter((r) => r.answers > 0);
+  const picked = qmap.find((r) => r.prompt_id === pick) ?? null;
+  const action = (brand?.top_actions ?? []).find((x) => x.id && x.lang === (isEn() ? "en" : "tr"));
   return (
     <>
-      <div className="card" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-        <p style={{ margin: 0, lineHeight: 1.45 }}>
-          {L(`Son ölçümde yapay zekâ cevaplarının %${numLoc(pct(last.recommend.value))} önerildiniz, %${numLoc(pct(last.mention.value))} adınız geçti.`,
-            `In the last measurement you were recommended in ${pct(last.recommend.value)}% of AI answers and mentioned in ${pct(last.mention.value)}%.`)}
-        </p>
-        {recent.length > 1 && (
+      <section className="card rcard" aria-label={L("Öneriliyor muyum?", "Am I recommended?")}>
+        <h2 className="h2">{L("Öneriliyor muyum?", "Am I recommended?")}</h2>
+        <div className="score"><span className="big">{isEn() ? <><CountUp to={ten} /> in 10</> : <>10'da <CountUp to={ten} /></>}</span>{lowSample(last.recommend) && <span className="badge b-men">{L("Ön sonuç", "Early result")}</span>}</div>
+        <Dots on={ten} label={L(`10 noktanın ${ten} tanesi yeşil`, `${ten} of 10 dots green`)} />
+        <p className="m0">{L(`Son ölçümde ${last.recommend.n} cevabın ${numLoc(last.recommend.k)} önerildiniz.`, `Recommended in ${last.recommend.k} of ${last.recommend.n} answers last time.`)}</p>
+        {byEngine.length > 1 && (
+          <div className="eng">
+            {byEngine.map(([p, v]) => {
+              const t = outOfTen(v.k, v.n);
+              return (
+                <div key={p} className="eng-row">
+                  <span>{engineName(p)}</span>
+                  <span className="eng-bar"><i className="grow" style={{ width: `${Math.max(2, t * 10)}%` }} /></span>
+                  <b>{tenText(t)}</b>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      <section className="card rcard" aria-label={L("Kim önde?", "Who's ahead?")}>
+        <h2 className="h2">{L("Kim önde?", "Who's ahead?")}</h2>
+        {rivals.length ? (
           <>
-            <div className="spark" role="img" aria-label={L(`Son ${recent.length} ölçümde önerilme oranı`, `Recommendation rate over the last ${recent.length} measurements`)}>
-              {recent.map((p) => <i key={p.runId} style={{ height: `${Math.max(3, pct(p.recommend.value))}%` }} />)}
+            <div className="race">
+              {race.map((x, i) => {
+                const t = outOfTen(x.recommend.k, x.recommend.n);
+                return (
+                  <div key={x.brandId} className={`race-row${x.isTarget ? " me" : ""}`}>
+                    <span className="race-name">{x.isTarget ? L("Siz", "You") : x.name}</span>
+                    <span className="race-bar"><i className="grow" style={{ width: `${Math.max(2, t * 10)}%`, animationDelay: `${200 + i * 120}ms` }} /></span>
+                    <b>{t}</b>
+                  </div>
+                );
+              })}
             </div>
-            <span className="muted small">{formatDateTime(recent[0].at)} – {formatDateTime(last.at)}</span>
+            <span className="muted small">{L("Her 10 cevaptan kaçında önerildi.", "Recommended in how many of every 10 answers.")}</span>
+          </>
+        ) : (
+          <>
+            <p className="muted m0">{L("Rakiplerinizi ekleyin; yapay zekânın onları mı sizi mi önerdiğini yan yana görün.", "Add your competitors to see side by side whether the AI recommends them or you.")}</p>
+            <button className="btn btn-ghost" onClick={() => onTab("rakipler")}>{Icon.plus}{L("Rakip ekle", "Add a competitor")}</button>
           </>
         )}
-        {lowSample(last.recommend) && <span className="muted small">{L(`Henüz ${last.recommend.n} cevap var. Soru ekledikçe sonuç netleşir.`, `Only ${last.recommend.n} answers so far. Adding questions makes it clearer.`)}</span>}
-        <span className="muted small">{type === "simulated" ? <b>{L("SİMÜLASYON — gerçek ölçüm değil", "SIMULATION — not a real measurement")}</b> : type === "live_search" ? L("Canlı aramalı ölçüm", "Live search measurement") : L("Yapay zekâ internette arama yapmadan, kendi bildikleriyle cevap verdi", "The AI answered from what it already knows, without searching the web")}</span>
-      </div>
-      {byEngine.length > 0 && (
-        <>
-          <h2 className="label">{L("Yapay zekâlara göre", "By AI")}</h2>
-          <div className="list">
-            {byEngine.map(([p, v]) => (
-              <div key={p} className="row" style={{ flexDirection: "column", alignItems: "stretch", gap: 6 }}>
-                <div style={{ display: "flex", justifyContent: "space-between" }}><span style={{ fontWeight: 600 }}>{providerLabel(p)}</span><span>{L(`%${pct(v.k / v.n)} önerildi`, `${pct(v.k / v.n)}% recommended`)}</span></div>
-                <div className="meter"><i style={{ width: `${pct(v.k / v.n)}%`, background: "var(--accent)" }} /></div>
-              </div>
-            ))}
+      </section>
+
+      {qmap.length > 0 && (
+        <section className="card rcard" aria-label={L("Soru haritası", "Question map")}>
+          <h2 className="h2">{L("Soru haritası", "Question map")}</h2>
+          <span className="muted small">{L(`${qmap.length} sorunun ${numLoc(qmap.filter((r) => r.target_recommended > 0).length)} önerildiniz. Bir soruya dokunun.`, `Recommended for ${qmap.filter((r) => r.target_recommended > 0).length} of ${qmap.length} questions. Tap one.`)}</span>
+          <div className="qmap">
+            {qmap.map((r) => {
+              const st = r.target_recommended > 0 ? "yes" : r.target_mentioned > 0 ? "mid" : "no";
+              return (
+                <button key={r.prompt_id} className={`qcell ${st}${pick === r.prompt_id ? " sel" : ""}`} aria-pressed={pick === r.prompt_id} onClick={() => setPick(pick === r.prompt_id ? null : r.prompt_id)}>
+                  <span className="qmark" aria-label={st === "yes" ? L("Önerildiniz", "Recommended") : st === "mid" ? L("Adınız geçti", "Mentioned") : L("Önerilmediniz", "Not recommended")}>{st === "yes" ? Icon.check : st === "mid" ? "~" : Icon.cross}</span>
+                  <span className="qtext">{r.prompt_text}</span>
+                </button>
+              );
+            })}
           </div>
-        </>
+          {picked && (
+            <div className="qdetail" aria-live="polite">
+              <b>{picked.prompt_text}</b>
+              <span>{picked.target_recommended > 0
+                ? L(`${picked.answers} cevabın ${numLoc(picked.target_recommended)} önerildiniz.`, `Recommended in ${picked.target_recommended} of ${picked.answers} answers.`)
+                : picked.target_mentioned > 0
+                  ? L(`${picked.answers} cevabın ${numLoc(picked.target_mentioned)} adınız geçti ama önerilmediniz.`, `Named in ${picked.target_mentioned} of ${picked.answers} answers but not recommended.`)
+                  : L("Bu soruda adınız geçmedi.", "You weren't named for this question.")}
+                {picked.target_recommended === 0 && picked.top_competitor ? L(` Yapay zekâ en çok ${picked.top_competitor} önerdi.`, ` The AI recommended ${picked.top_competitor} most.`) : ""}</span>
+              <button className="btn btn-text" style={{ alignSelf: "flex-start", padding: 0 }} onClick={() => onTab("sorular", { s: picked.prompt_id })}>{L("Yapay zekâ ne dedi?", "What did the AI say?")}{Icon.chevron}</button>
+            </div>
+          )}
+        </section>
       )}
-      {c && (
-        <>
-          <h2 className="label">{L("Güvenilirlik", "Reliability")}</h2>
-          <div className="card" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-            <span style={{ fontWeight: 700, fontSize: 18 }}>{L("Güven puanı", "Confidence")} {c.score}/100</span>
-            <span className="muted small" style={{ lineHeight: 1.45 }}>{L(`Sorular yapay zekâlara ${c.clusters} kez soruldu, toplam ${c.answers} cevap.`, `Questions were put to the AIs ${c.clusters} times, ${c.answers} answers in total.`)}{c.consistency != null ? L(` Tekrar sorulan sorularda aynı sonuç oranı %${pct(c.consistency)}.`, ` Same result when asked again: ${pct(c.consistency)}%.`) : ""}</span>
-            <span className="muted small">{L("Puan, ölçümün ne kadar güvenilir olduğunu gösterir. Soru ve ölçüm sayısı arttıkça yükselir.", "The score shows how reliable the measurement is. It rises with more questions and measurements.")}</span>
+
+      <section className="card rcard" aria-label={L("Zamanla", "Over time")}>
+        <h2 className="h2">{L("Zamanla", "Over time")}</h2>
+        {line.length > 1 ? <TimeLine pts={line} /> : <p className="muted m0">{L("Bir sonraki ölçümden sonra burada ölçümden ölçüme nasıl değiştiğiniz çizilir.", "After your next measurement, a line here shows how you change over time.")}</p>}
+      </section>
+
+      <section className="card rcard" aria-label={L("Ne yapmalıyım?", "What should I do?")}>
+        <h2 className="h2">{L("Ne yapmalıyım?", "What should I do?")}</h2>
+        {action ? (
+          <div className="job" style={{ cursor: "default" }}>
+            <span className="job-ic" aria-hidden="true">{Icon.bulb}</span>
+            <span className="job-txt"><b>{action.title}</b><span className="muted small">{action.action}</span></span>
           </div>
-        </>
-      )}
+        ) : <p className="muted m0">{L("Önerileriniz bir sonraki ölçümden sonra hazırlanır.", "Your suggestions are prepared after the next measurement.")}</p>}
+        <button className="btn btn-primary" onClick={() => nav("/oneriler")}>{L("Yapılacak işleri gör", "See what to do")}</button>
+      </section>
+
+      <details className="card rdetails">
+        <summary>{L("Ölçüm ayrıntıları", "Measurement details")}</summary>
+        <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 10 }}>
+          <span className="small">{type === "simulated" ? <b>{L("SİMÜLASYON: gerçek ölçüm değil", "SIMULATION: not a real measurement")}</b> : type === "live_search" ? L("Yapay zekâ internette arayarak cevap verdi.", "The AI searched the web to answer.") : L("Yapay zekâ internette arama yapmadan, kendi bildikleriyle cevap verdi.", "The AI answered from what it already knows, without searching the web.")}</span>
+          <span className="small">{L(`Son ölçüm: ${formatDateTime(last.at)}. Adınızın geçtiği cevaplar: ${last.mention.n} cevabın ${numLoc(last.mention.k)}.`, `Last measurement: ${formatDateTime(last.at)}. Answers naming you: ${last.mention.k} of ${last.mention.n}.`)}</span>
+          {lowSample(last.recommend) && <span className="small">{L(`Henüz ${last.recommend.n} cevap var. Soru ekledikçe sonuç netleşir.`, `Only ${last.recommend.n} answers so far. Adding questions makes it clearer.`)}</span>}
+          {c && <span className="small"><b>{L("Güven puanı", "Confidence")} {c.score}/100.</b> {L(`Sorular yapay zekâya ${c.clusters} kez soruldu, toplam ${c.answers} cevap.`, `Questions were put to the AI ${c.clusters} times, ${c.answers} answers in total.`)}{c.consistency != null ? L(` Tekrar sorulan sorularda aynı sonuç oranı %${pct(c.consistency)}.`, ` Same result when asked again: ${pct(c.consistency)}%.`) : ""}</span>}
+        </div>
+      </details>
+    </>
+  );
+}
+
+/** Ölçümden ölçüme çizgi: "10'da X" ölçeğinde, bir kez çizilir. */
+function TimeLine({ pts }: { pts: ReturnType<typeof series> }) {
+  const W = 320, H = 150, padX = 26, top = 18, bottom = 34;
+  const ys = pts.map((p) => outOfTen(p.recommend.k, p.recommend.n));
+  const x = (i: number) => padX + (i * (W - 2 * padX)) / Math.max(1, pts.length - 1);
+  const y = (v: number) => top + ((10 - v) * (H - top - bottom)) / 10;
+  const d = ys.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(" ");
+  const first = ys[0], lastV = ys[ys.length - 1];
+  return (
+    <>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={pts.map((p, i) => `${formatDate(p.at)}: ${tenText(ys[i])}`).join(", ")}>
+        {[0, 5, 10].map((g) => <line key={g} x1={padX} x2={W - padX} y1={y(g)} y2={y(g)} stroke="var(--line)" strokeDasharray={g ? "3 4" : undefined} />)}
+        <path className="draw" d={d} fill="none" stroke="var(--brand)" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" pathLength={1} />
+        {ys.map((v, i) => (
+          <g key={i}>
+            <circle cx={x(i)} cy={y(v)} r={i === ys.length - 1 ? 7 : 5} fill={i === ys.length - 1 ? "var(--brand)" : "#fff"} stroke="var(--brand)" strokeWidth={3} />
+            <text x={x(i)} y={y(v) - 12} textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--text)">{v}</text>
+            <text x={x(i)} y={H - 10} textAnchor="middle" fontSize="12" fill="var(--muted)">{formatDate(pts[i].at)}</text>
+          </g>
+        ))}
+      </svg>
+      <span className={`trend ${lastV > first ? "up" : lastV < first ? "down" : ""}`}>{lastV > first ? Icon.trendUp : lastV < first ? Icon.trendDown : null}{lastV === first ? L("İlk ölçümle aynı yerdesiniz.", "Same as your first measurement.") : L(`İlk ölçümde 10'da ${first}, şimdi 10'da ${lastV}.`, `${first} in 10 at first, now ${lastV} in 10.`)}</span>
     </>
   );
 }
@@ -135,6 +261,15 @@ function Questions({ brandId, workspaceId, lastRunId }: { brandId: string; works
   const [adding, setAdding] = useState(false);
   const [menu, setMenu] = useState<{ id: string; text: string; active: boolean } | null>(null);
   const [del, setDel] = useState<string | null>(null);
+  // Soru haritasından gelindiyse (?s=…) o sorunun ayrıntısı bir kez açılır
+  const [params] = useSearchParams();
+  const want = params.get("s");
+  const [opened, setOpened] = useState<string | null>(null);
+  useEffect(() => {
+    if (!want || opened === want || !prompts.data) return;
+    const p = prompts.data.find((x) => x.id === want);
+    if (p) { setMenu({ id: p.id, text: p.text, active: p.active }); setOpened(want); }
+  }, [want, opened, prompts.data]);
   if (prompts.error || results.error || usage.error) return <LoadError retry={() => { prompts.reload(); results.reload(); usage.reload(); }} />;
   if (!prompts.data) return <Spinner />;
   const list = prompts.data;
