@@ -23,15 +23,36 @@ import { sourceNetwork } from "../../../engine/src/network.ts";
 import { botSummary, snippet, SOURCE_PROVIDER, trafficSummary, visibilityVsVisits, workerCode, type AiSource, type BotKind } from "../../../engine/src/traffic.ts";
 import { appendToFactCard, sourceMix, statSummary, truthSummary, type SourceMix, type SourceType, type TruthClaim } from "../../../engine/src/truth.ts";
 
-const TABS = [
-  ["rapor", L("Rapor", "Report")], ["oneriler", L("Öneriler", "Recommendations")], ["rakipler", L("Rakipler", "Competitors")], ["sorular", L("Sorular", "Questions")], ["urunler", L("Ürünler", "Products")], ["olcumler", L("Ölçümler", "Runs")],
-] as const;
-type Tab = (typeof TABS)[number][0];
+// 13 Aralık tasarım yenilemesi: 6 sekme yerine 3 (uygulamayla aynı adlar: Rapor, Yapılacak, Diğer).
+// Rapor'un içinde uygulamadaki gibi Özet, Sorular, Rakipler, Ölçümler. Eski bağlantılar (?sekme=sorular gibi) çalışmaya devam eder.
+const TOP = [["rapor", L("Rapor", "Report")], ["yapilacak", L("Yapılacak", "To do")], ["diger", L("Diğer", "More")]] as const;
+const SUB = [["ozet", L("Özet", "Summary")], ["sorular", L("Sorular", "Questions")], ["rakipler", L("Rakipler", "Competitors")], ["olcumler", L("Ölçümler", "Measurements")]] as const;
+type Tab = "rapor" | "oneriler" | "rakipler" | "sorular" | "urunler" | "olcumler";
+/** ?sekme / ?bolum → [üst sekme, alt bölüm]; eski sekme adları da karşılanır. */
+function readTab(sekme: string | null, bolum: string | null): ["rapor" | "yapilacak" | "diger", "ozet" | "sorular" | "rakipler" | "olcumler"] {
+  const sub = (SUB.find(([k]) => k === bolum)?.[0] ?? "ozet");
+  switch (sekme) {
+    case "oneriler": case "yapilacak": return ["yapilacak", sub];
+    case "urunler": case "diger": return ["diger", sub];
+    case "rakipler": case "sorular": case "olcumler": return ["rapor", sekme];
+    default: return ["rapor", sub];
+  }
+}
+/** Eski iç sekme adından adres parametreleri. */
+function tabParams(k: Tab, params: URLSearchParams) {
+  const n = new URLSearchParams(params);
+  n.delete("bolum");
+  if (k === "oneriler") n.set("sekme", "yapilacak");
+  else if (k === "urunler") n.set("sekme", "diger");
+  else { n.set("sekme", "rapor"); if (k !== "rapor") n.set("bolum", k); }
+  return n;
+}
 
 export function BrandPage() {
   const { id = "" } = useParams();
   const [params, setParams] = useSearchParams();
-  const tab = (params.get("sekme") as Tab) || "rapor";
+  const [top, sub] = readTab(params.get("sekme"), params.get("bolum"));
+  const tab: Tab = top === "yapilacak" ? "oneriler" : top === "diger" ? "urunler" : sub === "ozet" ? "rapor" : sub;
   const { current } = useApp();
   const brand = useLoad(() => api.brand(id), [id]);
   const runs = useLoad(() => api.runs(id), [id]);
@@ -73,24 +94,31 @@ export function BrandPage() {
         )}
       </header>
       {!editing && !b.is_competitor && current && current.kind !== "demo_lab" && current.kind !== "growth_lab" && (
-        <StartGuide brand={b} runs={runList} onRunsChange={runs.reload} goTab={(k) => { const n = new URLSearchParams(params); n.set("sekme", k); setParams(n, { replace: true });
+        <StartGuide brand={b} runs={runList} onRunsChange={runs.reload} goTab={(k) => { setParams(tabParams(k as Tab, params), { replace: true });
           // 19 Kasım pilot: sekme aşağıda değişiyordu, kullanıcı fark etmiyordu. Sekmeye kaydır ve ilk alanı odakla.
           setTimeout(() => { const el = document.getElementById("marka-sekme"); el?.scrollIntoView({ behavior: "smooth", block: "start" });
             if (k === "rakipler" || k === "sorular") { const input = [...document.querySelectorAll<HTMLInputElement>("input:not([type=hidden]), textarea")].find((x) => el && (el.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING)); input?.focus({ preventScroll: true }); } }, 120); }} />
       )}
       <nav className="tabs" id="marka-sekme" role="tablist" aria-label={L("Marka bölümleri", "Brand sections")}>
-        {TABS.map(([k, label]) => (
-          <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => { const n = new URLSearchParams(params); n.set("sekme", k); setParams(n, { replace: true }); }}>{label}</button>
+        {TOP.map(([k, label]) => (
+          <button key={k} role="tab" aria-selected={top === k} className={top === k ? "on" : ""} onClick={() => { const n = new URLSearchParams(params); n.set("sekme", k); n.delete("bolum"); setParams(n, { replace: true }); }}>{label}</button>
         ))}
       </nav>
+      {top === "rapor" && (
+        <nav className="seg subtabs" role="tablist" aria-label={L("Rapor bölümleri", "Report sections")}>
+          {SUB.map(([k, label]) => (
+            <button key={k} role="tab" aria-selected={sub === k} className={sub === k ? "on" : ""} onClick={() => { const n = new URLSearchParams(params); n.set("sekme", "rapor"); if (k === "ozet") n.delete("bolum"); else n.set("bolum", k); setParams(n, { replace: true }); }}>{label}</button>
+          ))}
+        </nav>
+      )}
       {hasLive && current?.kind !== "demo_lab" && (tab === "rapor" || tab === "oneriler") && (
         <div className="seg type-switch" role="group" aria-label={L("Ölçüm türü", "Measurement type")}>
-          <button aria-pressed={type === "model_knowledge"} onClick={() => setView("aramasiz")}>{L("Aramasız (Gemini)", "No search (Gemini)")}</button>
-          <button aria-pressed={type === "live_search"} onClick={() => setView("canli")}>{L("Canlı arama", "Live search")}</button>
+          <button aria-pressed={type === "model_knowledge"} onClick={() => setView("aramasiz")}>{L("Kendi bilgisiyle (Gemini)", "From its own knowledge (Gemini)")}</button>
+          <button aria-pressed={type === "live_search"} onClick={() => setView("canli")}>{L("İnternette arayarak", "Searching the web")}</button>
         </div>
       )}
       {tab === "rapor" && type === "model_knowledge" && current?.kind !== "demo_lab" && (
-        <p className="caution">{L("Aramasız ölçüm: Gemini internete bakmadan, kendi bildiğinden cevap verir. Küçük ve yerel işletmeleri her zaman tanımayabilir; bu yüzden cevaplardaki bilgiler eksik ya da hatalı olabilir. Doğru bilgi kartını doldurursanız hatalı bilgileri ayrıca işaretleriz. Gerçek müşterinin gördüğüne en yakın sonuç canlı aramalı ölçümdür.", "No-search measurement: Gemini answers from its own knowledge without the web. It may not know small and local businesses, so details in the answers may be incomplete or inaccurate. Fill in your fact card and we'll flag inaccurate details. Live search is closest to what real customers see.")}</p>
+        <p className="caution">{L("Bu ölçümde Gemini internete bakmadan, kendi bildiğinden cevap verir. Küçük ve yerel işletmeleri her zaman tanımayabilir; bu yüzden cevaplardaki bilgiler eksik ya da hatalı olabilir. Doğru bilgi kartını doldurursanız hatalı bilgileri ayrıca işaretleriz. Gerçek müşterinin gördüğüne en yakın sonuç canlı aramalı ölçümdür.", "No-search measurement: Gemini answers from its own knowledge without the web. It may not know small and local businesses, so details in the answers may be incomplete or inaccurate. Fill in your fact card and we'll flag inaccurate details. Live search is closest to what real customers see.")}</p>
       )}
       {tab === "rapor" && <Report key={runList.filter((r) => r.status === "done").length} brand={b} type={type} runs={runList} onBrandChange={brand.reload} paid={current?.kind === "growth_lab" || (!!current?.plan && current.plan !== "free")} />}
       {tab === "rapor" && current?.kind !== "demo_lab" && b.data_origin !== "simulated" && runList.some((r) => r.status === "done") && <ReportSharePanel brand={b} />}
@@ -308,7 +336,7 @@ function ProductVisibilityView({ vis, loading, hasRuns }: { vis: ReturnType<type
           {isEn() ? `mentioned in ${e.mentioned} of ${e.answers} answers, recommended in ${e.recommended} (${pct(e.answers ? e.recommended / e.answers : 0)}, range ${pct(e.low)}–${pct(e.high)})` : `${e.answers} cevabın ${e.mentioned} tanesinde geçti, ${e.recommended} tanesinde önerildi (${pct(e.answers ? e.recommended / e.answers : 0)}, aralık ${pct(e.low)}–${pct(e.high)})`}{e.recommended > 0 && (isEn() ? `; #1 in ${e.wins}` : `; ${e.wins} tanesinde 1 numara`)}{e.answers < MIN_SAMPLE && L("; örneklem küçük", "; small sample")}.
         </p>
       ))}
-      {total === 0 && <p className="src-sup muted">{L("Ürün adı hiçbir cevapta geçmedi. Sorularınız marka düzeyindeyse bu beklenir: Sorular sekmesinden bu ürünün kategorisine dair markasız sorular ekleyin (örn. \"1.000 dolar altı en iyi yol bisikleti hangisi?\").", "The product name did not appear in any answer. That is expected if your questions are brand-level: add unbranded questions about this product's category in the Questions tab (e.g. \"What is the best road bike under $1,000?\").")}</p>}
+      {total === 0 && <p className="src-sup muted">{L("Ürün adı hiçbir cevapta geçmedi. Sorularınız marka düzeyindeyse bu beklenir: Rapor > Sorular bölümünden bu ürünün kategorisine dair markasız sorular ekleyin (örn. \"1.000 dolar altı en iyi yol bisikleti hangisi?\").", "The product name did not appear in any answer. That is expected if your questions are brand-level: add unbranded questions about this product's category in the Questions tab (e.g. \"What is the best road bike under $1,000?\").")}</p>}
       {vis.losses.length > 0 && winners.size > 0 && (
         <p className="src-sup">{isEn() ? `Not recommended in ${vis.losses.length} question${vis.losses.length > 1 ? "s" : ""} where a competitor brand was. Recommended instead: ${top(winners, 4)}.` : `${vis.losses.length} soruda ürününüz önerilmedi, rakip marka önerildi. Yerine önerilenler: ${top(winners, 4)}.`}{sources.size > 0 && <> {L("Bu cevapların dayandığı kaynaklar: ", "Sources behind those answers: ")}{top(sources, 5)}.</>}</p>
       )}

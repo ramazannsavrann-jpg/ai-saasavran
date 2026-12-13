@@ -174,7 +174,7 @@ test("Müşteri akışı: kayıt → marka → rakip → soru → ölçüm → r
   await shot(page, `08-olcumler-${tag}`);
 
   // Öneriler: kural tabanlı yapılacaklar + site kontrolü (web sitesi girilmedi)
-  await page.getByRole("tab", { name: "Öneriler" }).click();
+  await page.getByRole("tab", { name: "Yapılacak" }).click();
   await expect(page.getByRole("heading", { name: "İyileştirme rehberi" })).toBeVisible();
   await expect(page.getByText("yapay zekâ ile üretilmedi")).toBeVisible();
   await expect(page.locator(".rec").first()).toBeVisible();

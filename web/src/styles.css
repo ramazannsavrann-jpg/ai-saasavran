@@ -222,7 +222,7 @@ form > .btn, .stack > .btn { width: 100%; }
 .metrics .range { font-size: .8rem; color: var(--muted); }
 
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: var(--radius-s); overflow: hidden; }
-.seg button { background: var(--surface); border: 0; padding: 8px 12px; min-height: 40px; font: 600 .88rem var(--body); color: var(--muted); cursor: pointer; }
+.seg button { background: var(--surface); border: 0; padding: 8px 14px; min-height: 44px; font: 600 .88rem var(--body); color: var(--muted); cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--tint); color: var(--primary-ink); }
 
 /* Grafik */
@@ -580,3 +580,7 @@ pre.code { white-space: pre-wrap; word-break: break-all; padding: 8px 10px; back
 .client-group + .client-group { margin-top: 16px; }
 .client-head { font-size: 1rem; margin: 12px 0 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
 .client-head .muted { font-weight: 400; font-size: .85rem; }
+
+/* 13 Aralık: Rapor içindeki bölümler (uygulamadaki Özet / Sorular / Rakipler / Ölçümler ile aynı) */
+.seg.subtabs { display: flex; flex-wrap: wrap; width: fit-content; max-width: 100%; }
+.seg.subtabs button[aria-selected="true"] { background: var(--tint); color: var(--primary-ink); }

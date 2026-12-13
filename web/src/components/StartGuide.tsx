@@ -110,7 +110,7 @@ export function StartGuide({ brand, runs, onRunsChange, goTab }: { brand: Brand;
         </>)}
         {row(4, "olcum", L("İlk ölçümü başlatın", "Start your first measurement"), <>
           <p>{failedOnly
-            ? L("Önceki ölçüm tamamlanamadı. Yeniden başlatabilirsiniz; nedeni Ölçümler sekmesinde yazar.", "The previous measurement didn't finish. You can start again; the reason is on the Runs tab.")
+            ? L("Önceki ölçüm tamamlanamadı. Yeniden başlatabilirsiniz; nedeni Rapor > Ölçümler bölümünde yazar.", "The previous measurement didn't finish. You can start again; the reason is in Report > Measurements.")
             : live
               ? L(`Sorularınızı ChatGPT, Gemini, Claude ve Perplexity'ye canlı web aramasıyla sorarız. Bu ölçüm yaklaşık ${active * 6} soru hakkı kullanır.`, `We ask your questions to ChatGPT, Gemini, Claude and Perplexity with live web search. This uses about ${active * 6} question credits.`)
               : L("Sorularınızı Gemini'ye sorar, cevapları sayarız. Ücretsiz pakette ayda 1 ölçüm hakkınız var; başlatmadan önce sorularınızı tamamlayın.", "We ask your questions to Gemini and count the answers. The free plan includes 1 measurement a month; finish your questions before you start.")}</p>
@@ -121,7 +121,7 @@ export function StartGuide({ brand, runs, onRunsChange, goTab }: { brand: Brand;
             ? L("Ölçüm başlatıldı. Genellikle birkaç dakikada biter; bu sayfa kendiliğinden güncellenir.", "Measurement started. It usually finishes in a few minutes; this page updates by itself.")
             : L("Ölçüm sırada. Ölçümler her saat 17 geçe işlenir (Türkiye saatiyle 08:17–23:17); bu sayfa kendiliğinden güncellenir. Sayfayı kapatabilirsiniz, sonuç kaybolmaz.", "Measurement queued. Measurements are processed at 17 past every hour (08:17–23:17 Turkey time); this page updates by itself. You can close the page, nothing is lost.")}</p>
           <p className="muted">{L("Beklerken: rakip ve soru eklemeye devam edebilirsiniz; sonraki ölçümde sayılırlar.", "While you wait: keep adding competitors and questions; they count in the next measurement.")}</p>
-          <div className="guide-actions"><button className="btn btn-primary" onClick={() => goTab("rapor")}>{L("Rapor sekmesine git", "Go to the report tab")}</button></div>
+          <div className="guide-actions"><button className="btn btn-primary" onClick={() => goTab("rapor")}>{L("Raporu aç", "Open the report")}</button></div>
         </>)}
         {row(6, "bilgi", L("Doğru bilgi kartını doldurun", "Fill in your fact card"), <>
           <p>{L("Yapay zekâ markanız hakkında yanlış bilgi veriyor mu? Kuruluş yılı, adres, çalışma saatleri, hizmetler gibi doğru bilgileri yazın; cevaplar bunlarla karşılaştırılır (TruthGuard, ücretli paketlerde).", "Is the AI saying wrong things about your brand? Write the correct facts (founding year, address, hours, services); answers are checked against them (TruthGuard, paid plans).")}</p>
@@ -138,7 +138,7 @@ export function StartGuide({ brand, runs, onRunsChange, goTab }: { brand: Brand;
           </ul>
           <div className="guide-actions">
             <button className="btn btn-primary" onClick={() => goTab("rapor")}>{L("Raporu aç", "Open the report")}</button>
-            <button className="btn btn-quiet" onClick={() => goTab("oneriler")}>{L("Önerileri gör", "See recommendations")}</button>
+            <button className="btn btn-quiet" onClick={() => goTab("oneriler")}>{L("Yapılacak işleri gör", "See what to do")}</button>
           </div>
         </div>
       )}
