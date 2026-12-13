@@ -118,7 +118,7 @@ export const SMarkalar: React.FC<P> = ({i}) => {
               key={a}
               style={{
                 background: ozel ? C.hl : '#fff',
-                border: `3px solid ${ozel ? C.orange : '#E9D3BF'}`,
+                border: `3px solid ${ozel ? C.orange : C.barBg}`,
                 borderRadius: 24,
                 padding: '18px 30px',
                 fontSize: 46,

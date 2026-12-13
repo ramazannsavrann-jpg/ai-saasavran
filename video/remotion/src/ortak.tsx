@@ -26,6 +26,33 @@ export const C = {
   card: '#FFFFFF',
   hl: '#FFD2AC',
   barBg: '#F4DECA',
+  altyaziVurgu: '#FFB27A',
+};
+
+// Temalar (ayar.json "tema"). "sicak" = varsayılan Sıcak Hava. "yilbasi" = yılbaşı kırmızısı (13 Aralık, sahip isteği).
+const SICAK = {...C};
+const TEMALAR: Record<string, Partial<typeof C>> = {
+  sicak: {},
+  yilbasi: {
+    bg1: '#FFF4F1',
+    bg2: '#FFD9D6',
+    ink: '#2A0A0E',
+    muted: '#7E4A4F',
+    orange: '#C8102E',
+    gold: '#B8860B',
+    red: '#9E0B1F',
+    hl: '#FFC2C2',
+    barBg: '#F5D3D3',
+    altyaziVurgu: '#FF6B7A',
+  },
+};
+let aktifTema = 'sicak';
+/** Sahne çizilmeden önce çağrılır: ayar.tema'ya göre renkleri değiştirir. */
+export const temaUygula = (ayar: {tema?: string} | undefined) => {
+  const t = ayar?.tema && TEMALAR[ayar.tema] ? ayar.tema : 'sicak';
+  if (t === aktifTema) return;
+  Object.assign(C, SICAK, TEMALAR[t]);
+  aktifTema = t;
 };
 export const MOTOR_RENK: Record<string, string> = {
   ChatGPT: '#10785A',
@@ -137,6 +164,39 @@ export const Logo: React.FC<{s?: number}> = ({s = 64}) => (
 export const Zemin: React.FC = () => {
   const frame = useCurrentFrame();
   const nefes = 0.55 + 0.1 * Math.sin(frame / 40);
+  if (aktifTema === 'yilbasi') {
+    // Kırmızı köşe ışıkları + yavaş düşen kar taneleri + altın parıltılar (yalnız zemin; yazı/rakam yok)
+    const kar = Array.from({length: 34}).map((_, i) => {
+      const x = (i * 197) % 1080;
+      const hiz = 0.6 + ((i * 37) % 10) / 10;
+      const y = ((i * 263 + frame * hiz * 2) % 2040) - 60;
+      const r = 3 + ((i * 13) % 6);
+      const alt = i % 5 === 0;
+      return {x, y, r, alt};
+    });
+    return (
+      <AbsoluteFill
+        style={{
+          background: `radial-gradient(circle at 96% 2%, rgba(200,16,46,${nefes * 0.75}) 0%, rgba(200,16,46,0) 44%), radial-gradient(circle at 0% 100%, rgba(158,11,31,0.45) 0%, rgba(158,11,31,0) 40%), linear-gradient(180deg, ${C.bg1} 0%, ${C.bg2} 100%)`,
+        }}
+      >
+        <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
+          {kar.map((k, i) =>
+            k.alt ? (
+              <path
+                key={i}
+                d={`M ${k.x} ${k.y - k.r * 2} L ${k.x + k.r * 0.6} ${k.y - k.r * 0.6} L ${k.x + k.r * 2} ${k.y} L ${k.x + k.r * 0.6} ${k.y + k.r * 0.6} L ${k.x} ${k.y + k.r * 2} L ${k.x - k.r * 0.6} ${k.y + k.r * 0.6} L ${k.x - k.r * 2} ${k.y} L ${k.x - k.r * 0.6} ${k.y - k.r * 0.6} Z`}
+                fill="#D4A72C"
+                opacity={0.35 + 0.25 * Math.sin(frame / 8 + i)}
+              />
+            ) : (
+              <circle key={i} cx={k.x} cy={k.y} r={k.r} fill="#C8102E" opacity={0.13} />
+            ),
+          )}
+        </svg>
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill
       style={{

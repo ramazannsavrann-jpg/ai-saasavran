@@ -34,9 +34,17 @@ jobs:
         if: env.MOD == 'kareler'
         run: |
           # uret.sh'in 1-3. adımları (ses, kelime zamanı, karışım), çizimden önce durur
-          sed -n '1,/^# 4) Çizim/p' video/remotion/uret.sh | sed '$d' > /tmp/hazir.sh
-          bash /tmp/hazir.sh "$KONU" "$DIL"
           P=video/remotion/public/$AD
+          if [ -f "video/ses-out/ses-$AD.pcm" ]; then
+            sed -n '1,/^# 4) Çizim/p' video/remotion/uret.sh | sed '$d' > /tmp/hazir.sh
+            bash /tmp/hazir.sh "$KONU" "$DIL"
+          else
+            # Ses yok (kural: görseller seslendirmeden önce onaylanır): sahte kelime zamanlarıyla önizleme
+            mkdir -p "$P" && cp "video/$KONU/$AD.json" "$P/ayar.json"
+            for w in Medium SemiBold Bold ExtraBold Black; do cp "/usr/share/fonts/opentype/inter/Inter-$w.otf" video/remotion/public/; done
+            y=video/yazi-$AD.txt; [ -f "$y" ] || y=video/narration-$AD.txt
+            python3 video/remotion/sahte_kelime.py "$y" "$P/kelimeler.json"
+          fi
           cd video/remotion && npm ci --silent
           B=$(command -v google-chrome || command -v chromium || true); BO=${B:+--browser-executable=$B}
           props="{\"ad\":\"$AD\",\"dil\":\"$DIL\"}"

@@ -3,7 +3,7 @@ import React from 'react';
 import {AbsoluteFill, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Audio} from '@remotion/media';
 import {SAHNE_TURU} from './sahneler';
-import {Ayar, FONT, Kelime, Ust, VeriCtx, Zemin, ac, cumleBas, hazirla, useVeri, yumusak} from './ortak';
+import {Ayar, C, FONT, Kelime, Ust, VeriCtx, Zemin, ac, cumleBas, hazirla, temaUygula, useVeri, yumusak} from './ortak';
 
 export type ShortProps = {ad: string; dil: 'tr' | 'en'; ayar?: Ayar; kel?: Kelime[]};
 
@@ -68,7 +68,7 @@ const Altyazi: React.FC = () => {
         {g.k.map((k, i) => {
           const aktif = t >= k.s - 0.03;
           return (
-            <span key={i} style={{color: aktif ? '#FFB27A' : '#FFFFFF', opacity: aktif ? 1 : 0.75}}>
+            <span key={i} style={{color: aktif ? C.altyaziVurgu : '#FFFFFF', opacity: aktif ? 1 : 0.75}}>
               {k.w}
               {i < g.k.length - 1 ? ' ' : ''}
             </span>
@@ -80,6 +80,7 @@ const Altyazi: React.FC = () => {
 };
 
 export const Short: React.FC<ShortProps> = ({ayar, kel, dil, ad}) => {
+  temaUygula(ayar);
   const {fps} = useVideoConfig();
   const v = React.useMemo(() => hazirla(ayar, kel!, dil), [ayar, kel, dil]);
   const order: string[] = ayar.order;
@@ -114,6 +115,7 @@ export const Short: React.FC<ShortProps> = ({ayar, kel, dil, ad}) => {
 
 // Kapak: ilk sahnenin son hâli (altyazısız, geçişsiz)
 export const Kapak: React.FC<ShortProps> = ({ayar, kel, dil}) => {
+  temaUygula(ayar);
   const {fps} = useVideoConfig();
   const i = ayar.rm?.kapak_sahne ?? 0;
   const v = React.useMemo(() => {

@@ -2,12 +2,13 @@
 import React from 'react';
 import {AbsoluteFill, useVideoConfig} from 'remotion';
 import {SAHNE_TURU} from './sahneler';
-import {C, FONT, L, Ust, VeriCtx, Zemin, hazirla} from './ortak';
+import {C, FONT, L, Ust, VeriCtx, Zemin, hazirla, temaUygula} from './ortak';
 import {ShortProps} from './Short';
 
 export const KART_VARSAYILAN = ['s1', 's2', 's3', 'shop', 'net'];
 
 export const Kart: React.FC<ShortProps & {sayfa: number}> = ({ayar, kel, dil, sayfa}) => {
+  temaUygula(ayar);
   const {fps} = useVideoConfig();
   const sayfalar: string[] = ayar.rm?.kart ?? KART_VARSAYILAN;
   const tur = sayfalar[sayfa - 1];
