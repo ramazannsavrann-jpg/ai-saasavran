@@ -38,6 +38,29 @@ test("site ana sayfası koyu modda da açık zemin; sonuç kartı uygulamadaki g
   expect(light(await bg(page))).toBe(true);
 });
 
+test("örnek rapor: gerçek ölçümle uygulamadaki rapor kartları, etiketli", async ({ page }) => {
+  await page.goto("/tr/");
+  await page.getByRole("link", { name: "Örnek raporun tamamını gör →" }).click();
+  await expect(page).toHaveURL(/\/tr\/ornek-rapor\/$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Rapor nasıl görünür?" })).toBeVisible();
+  await expect(page.getByText("Gerçek veri", { exact: true })).toBeVisible();
+  await expect(page.getByText(/müşterimiz değil/)).toBeVisible();
+  for (const h of ["Kim önde?", "Soru haritası"]) await expect(page.getByRole("heading", { name: h })).toBeVisible();
+  expect(light(await bg(page))).toBe(true);
+  await noOverflow(page);
+  await page.waitForTimeout(1200);
+  await shot(page, "site-08-ornek-rapor");
+  await page.getByRole("heading", { name: "Soru haritası" }).scrollIntoViewIfNeeded();
+  await shot(page, "site-09-ornek-rapor-harita");
+  await shot(page, "site-10-ornek-rapor-tam", true);
+  // Soru haritası satırı o sorunun gerçek ölçüm sayfasına gider
+  await page.locator(".qmap-list a").first().click();
+  await expect(page).toHaveURL(/\/tr\/olcumler\//);
+  await page.goto("/sample-report/");
+  await expect(page.getByRole("heading", { level: 1, name: "What does a report look like?" })).toBeVisible();
+  await noOverflow(page);
+});
+
 test("web paneli: açık tema, uygulamayla aynı alt menü, Diğer sayfası", async ({ page }) => {
   await page.goto("/kayit");
   expect(light(await bg(page)), "giriş sayfası açık olmalı").toBe(true);

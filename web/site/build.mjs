@@ -14,6 +14,7 @@ import { LESSONS, tutorialsHtml, tutorialsPath, tutorialsSchema } from "./tutori
 import { DEF, METHOD_PAGES } from "./method.mjs";
 import { MEASUREMENTS, mPath, mIndex, measurementBody, indexBody, leadSentence } from "./measurements.mjs";
 import { selfBox } from "./self.mjs";
+import { sampleReportBody, sPath } from "./sample-report.mjs";
 import { buildIndex, indexReportBody, indexCsv, idxPath, idxCsvPath } from "./visibility-index.mjs";
 
 const DIST = "dist";
@@ -89,9 +90,9 @@ ${body}
 </main>
 <footer class="foot">
   ${en ? `<p><b>AI SaaSavran</b> measures whether ChatGPT, Gemini, Claude and Perplexity recommend your business. Early access.</p>
-  <p><a href="/pricing/">Pricing</a> · <a href="/guides/">Guides</a> · <a href="/blog/">Blog</a> · <a href="/ai-visibility-index/">AI Visibility Index</a> · <a href="/tutorials/">Tutorials</a> · <a href="/about/">About</a> · <a href="/founder/">Founder</a> · <a href="/methodology/">Methodology</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refund/">Refunds</a> · <a href="/delete-account/">Delete account</a> · <a href="/tr/">Türkçe</a></p>
+  <p><a href="/pricing/">Pricing</a> · <a href="/sample-report/">Sample report</a> · <a href="/guides/">Guides</a> · <a href="/blog/">Blog</a> · <a href="/ai-visibility-index/">AI Visibility Index</a> · <a href="/tutorials/">Tutorials</a> · <a href="/about/">About</a> · <a href="/founder/">Founder</a> · <a href="/methodology/">Methodology</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refund/">Refunds</a> · <a href="/delete-account/">Delete account</a> · <a href="/tr/">Türkçe</a></p>
   <p>Contact: <a href="mailto:${SITE.email}">${SITE.email}</a></p>` : `<p><b>AI SaaSavran</b>: markaların yapay zekâ asistanlarındaki görünürlüğünü ölçen araç. Erken erişim.</p>
-  <p><a href="/tr/#fiyatlar">Fiyatlar</a> · <a href="/rehber/">Rehberler</a> · <a href="/tr/blog/">Blog</a> · <a href="/tr/yapay-zeka-gorunurluk-endeksi/">Görünürlük Endeksi</a> · <a href="/tr/egitim/">Eğitim</a> · <a href="/tr/hakkimizda/">Hakkımızda</a> · <a href="/tr/kurucu/">Kurucu</a> · <a href="/tr/metodoloji/">Metodoloji</a> · <a href="/durum">Ürün durumu</a> · <a href="/kosullar">Kullanım koşulları</a> · <a href="/gizlilik">Gizlilik</a> · <a href="/iade/">İade</a> · <a href="/tr/hesap-silme/">Hesap silme</a> · <a href="/">English</a></p>
+  <p><a href="/tr/#fiyatlar">Fiyatlar</a> · <a href="/tr/ornek-rapor/">Örnek rapor</a> · <a href="/rehber/">Rehberler</a> · <a href="/tr/blog/">Blog</a> · <a href="/tr/yapay-zeka-gorunurluk-endeksi/">Görünürlük Endeksi</a> · <a href="/tr/egitim/">Eğitim</a> · <a href="/tr/hakkimizda/">Hakkımızda</a> · <a href="/tr/kurucu/">Kurucu</a> · <a href="/tr/metodoloji/">Metodoloji</a> · <a href="/durum">Ürün durumu</a> · <a href="/kosullar">Kullanım koşulları</a> · <a href="/gizlilik">Gizlilik</a> · <a href="/iade/">İade</a> · <a href="/tr/hesap-silme/">Hesap silme</a> · <a href="/">English</a></p>
   <p>İletişim: <a href="mailto:${SITE.email}">${SITE.email}</a></p>`}
 </footer>
 <script src="/site/site.js?v=${JS_V}" defer></script>
@@ -183,6 +184,7 @@ const heroCard = (en) => {
     <p class="ac-label">${en ? "Who else gets recommended?" : "Başka kim öneriliyor?"}</p>
     <ul class="ac-bars">${rest.map(([n, k], i) => `<li${i === rest.length - 1 ? ' class="low"' : ""}><span class="nm">${n}</span><span class="track"><span class="fill" style="width:${Math.round(k / TOTAL * 100)}%"></span></span><span class="k">${en ? `${ofTen(k, TOTAL)} in 10` : `10'da ${ofTen(k, TOTAL)}`}</span></li>`).join("")}</ul>
     <p class="cite">${en ? "Sources" : "Kaynaklar"}: techradar.com · tomsguide.com · wired.com · ChatGPT, Claude ${en ? "and" : "ve"} Perplexity</p>
+    <a class="sample-link" href="${sPath(en ? "en" : "tr")}">${en ? "See a full sample report →" : "Örnek raporun tamamını gör →"}</a>
   </figure>`;
 };
 const ICONS = {
@@ -304,6 +306,17 @@ ${faqHtml(HOME_FAQ_EN, true)}
 ${finalCta(true)}
 `;
 write("/", page({ lang: "en", alt: "/tr/", path: "/", title: "AI SaaSavran: Does ChatGPT recommend your business?", description: DEF.en, body: enHome, home: true, schema: [ORG, WEBSITE, APP, faqLd(HOME_FAQ_EN)] }));
+
+// 3b) Örnek rapor (14 Aralık): uygulamadaki rapor kartları, gerçek ölçümle (veri yoksa sayfa üretilmez)
+for (const lang of ["tr", "en"]) {
+  const body = sampleReportBody(lang, esc);
+  if (!body) { console.warn("Örnek rapor için yeterli ölçüm yok; sayfa üretilmedi"); break; }
+  const en = lang === "en";
+  write(sPath(lang), page({ lang, alt: sPath(en ? "tr" : "en"), path: sPath(lang),
+    title: en ? "Sample report: does AI recommend this brand? | AI SaaSavran" : "Örnek rapor: yapay zekâ bu markayı öneriyor mu? | AI SaaSavran",
+    description: en ? "What an AI SaaSavran report looks like, filled with a real measurement: 10-point score, who's ahead, question map and the next to-do." : "AI SaaSavran raporu nasıl görünür: gerçek bir ölçümle 10'da X sonucu, kim önde, soru haritası ve yapılacak iş.",
+    body, schema: [ORG] }));
+}
 
 // 4a) English guides
 const enList = `
@@ -581,7 +594,7 @@ if (IDX_SECTORS) {
   writeFileSync(join(DIST, idxCsvPath.slice(1)), indexCsv(IDX));
 }
 
-const urls = ["/", "/about/", "/founder/", "/tr/kurucu/", ...METHOD_PAGES.filter((m) => m.lang === "en").map((m) => m.path), "/pricing/", "/check/", "/guides/", ...GUIDES_EN.map((g) => `/guides/${g.slug}/`), "/blog/", ...posts.filter((p) => p.lang === "en").map(postPath), "/tutorials/", "/tr/", "/tr/fiyatlar/", "/tr/hakkimizda/", ...METHOD_PAGES.filter((m) => m.lang === "tr").map((m) => m.path), "/tr/kontrol/", "/rehber/", ...GUIDES.map((g) => `/rehber/${g.slug}/`), "/tr/blog/", ...posts.filter((p) => p.lang === "tr").map(postPath), "/tr/egitim/", ...(MITEMS.some((m) => m.lang === "en") ? ["/measurements/"] : []), ...(MITEMS.some((m) => m.lang === "tr") ? ["/tr/olcumler/"] : []), ...(IDX_SECTORS ? [idxPath("en"), idxPath("tr")] : []), ...MITEMS.map(mPath)];
+const urls = ["/", "/about/", "/founder/", "/tr/kurucu/", ...METHOD_PAGES.filter((m) => m.lang === "en").map((m) => m.path), "/pricing/", "/check/", "/guides/", ...GUIDES_EN.map((g) => `/guides/${g.slug}/`), "/blog/", ...posts.filter((p) => p.lang === "en").map(postPath), "/tutorials/", "/tr/", "/tr/fiyatlar/", "/tr/hakkimizda/", ...METHOD_PAGES.filter((m) => m.lang === "tr").map((m) => m.path), "/tr/kontrol/", "/rehber/", ...GUIDES.map((g) => `/rehber/${g.slug}/`), "/tr/blog/", ...posts.filter((p) => p.lang === "tr").map(postPath), "/tr/egitim/", ...(MITEMS.some((m) => m.lang === "en") ? ["/measurements/"] : []), ...(MITEMS.some((m) => m.lang === "tr") ? ["/tr/olcumler/"] : []), ...(IDX_SECTORS ? [idxPath("en"), idxPath("tr")] : []), ...MITEMS.map(mPath), ...(existsSync(join(DIST, sPath("tr"), "index.html")) ? [sPath("en"), sPath("tr")] : [])];
 writeFileSync(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${posts.find((p) => postPath(p) === u)?.date ?? MITEMS.find((m) => mPath(m) === u)?.at.slice(0, 10) ?? (u === "/measurements/" || u === "/tr/olcumler/" || u === idxPath("en") || u === idxPath("tr") ? MEASUREMENTS.updated ?? SITE.updated : SITE.updated)}</lastmod></url>`).join("\n")}
