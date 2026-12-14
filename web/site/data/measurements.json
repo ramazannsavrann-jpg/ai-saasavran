@@ -1,12 +1,2416 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "items": [
+  {
+   "slug": "sosyal-medya-icin-video-cekmeye-en-uygun-telefon-hangisi",
+   "question": "Sosyal medya için video çekmeye en uygun telefon hangisi?",
+   "lang": "tr",
+   "country": null,
+   "at": "2026-12-13T14:29:09.026277+00:00",
+   "answers": 10,
+   "engines": [
+    {
+     "provider": "claude",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-13T10:43:14.024045+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Huawei",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Oppo",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 1,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Google",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-13T14:29:09.026277+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Vivo",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Google",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      },
+      {
+       "name": "Huawei",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-13T14:26:21.659636+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      }
+     ]
+    },
+    {
+     "provider": "perplexity",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-13T14:27:38.847872+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "model_knowledge",
+     "answers": 2,
+     "at": "2026-12-11T16:20:48.70223+00:00",
+     "brands": [
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Apple",
+       "recommended": 1,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Google",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "oyun-icin-en-iyi-telefon-hangisi",
+   "question": "Oyun için en iyi telefon hangisi?",
+   "lang": "tr",
+   "country": null,
+   "at": "2026-12-13T14:28:53.13191+00:00",
+   "answers": 10,
+   "engines": [
+    {
+     "provider": "claude",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-13T10:42:49.191339+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Asus",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 1
+      },
+      {
+       "name": "Samsung",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 0,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-13T14:28:53.13191+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Asus",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 0,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-13T14:26:05.298484+00:00",
+     "brands": [
+      {
+       "name": "Samsung",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 0,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "perplexity",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-13T14:27:25.991433+00:00",
+     "brands": [
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 0,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "model_knowledge",
+     "answers": 2,
+     "at": "2026-12-11T16:20:33.808614+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Asus",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "su-an-alinabilecek-en-iyi-akilli-telefon-hangisi",
+   "question": "Şu an alınabilecek en iyi akıllı telefon hangisi?",
+   "lang": "tr",
+   "country": null,
+   "at": "2026-12-13T14:28:36.36592+00:00",
+   "answers": 10,
+   "engines": [
+    {
+     "provider": "claude",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-13T10:42:00.318317+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Google",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Asus",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-13T14:28:36.36592+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Google",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-13T14:25:50.532125+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "perplexity",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-13T14:27:14.53423+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Google",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "model_knowledge",
+     "answers": 2,
+     "at": "2026-12-11T16:19:38.832668+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Google",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      },
+      {
+       "name": "Vivo",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ogrenci-icin-hangi-telefonu-almaliyim",
+   "question": "Öğrenci için hangi telefonu almalıyım?",
+   "lang": "tr",
+   "country": null,
+   "at": "2026-12-13T14:28:22.79188+00:00",
+   "answers": 10,
+   "engines": [
+    {
+     "provider": "claude",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-13T10:41:17.910083+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-13T14:28:22.79188+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-13T14:25:30.549742+00:00",
+     "brands": [
+      {
+       "name": "Samsung",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "perplexity",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-13T14:27:00.595301+00:00",
+     "brands": [
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "model_knowledge",
+     "answers": 2,
+     "at": "2026-12-11T16:18:52.35644+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "kamerasi-en-iyi-telefon-hangisi",
+   "question": "Kamerası en iyi telefon hangisi?",
+   "lang": "tr",
+   "country": null,
+   "at": "2026-12-13T14:28:08.385137+00:00",
+   "answers": 10,
+   "engines": [
+    {
+     "provider": "claude",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-13T10:40:52.140132+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Google",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Huawei",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Vivo",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Oppo",
+       "recommended": 1,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-13T14:28:08.385137+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Google",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Huawei",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Vivo",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-13T14:25:16.747083+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Oppo",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      },
+      {
+       "name": "Vivo",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "perplexity",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-13T14:26:47.17688+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Google",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      },
+      {
+       "name": "Oppo",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "model_knowledge",
+     "answers": 2,
+     "at": "2026-12-11T16:17:33.821823+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Google",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "fiyat-performans-olarak-en-iyi-akilli-telefon-hangisi",
+   "question": "Fiyat performans olarak en iyi akıllı telefon hangisi?",
+   "lang": "tr",
+   "country": null,
+   "at": "2026-12-13T14:27:53.914567+00:00",
+   "answers": 10,
+   "engines": [
+    {
+     "provider": "claude",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-13T10:40:25.344367+00:00",
+     "brands": [
+      {
+       "name": "Google",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-13T14:27:53.914567+00:00",
+     "brands": [
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Apple",
+       "recommended": 0,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-13T14:24:59.343516+00:00",
+     "brands": [
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 0,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "perplexity",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-13T14:26:33.674789+00:00",
+     "brands": [
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "model_knowledge",
+     "answers": 2,
+     "at": "2026-12-11T16:17:24.732877+00:00",
+     "brands": [
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "20-bin-tl-civarinda-alinabilecek-en-iyi-kulak-ustu-kulaklik-hangisi",
+   "question": "20 bin TL civarında alınabilecek en iyi kulak üstü kulaklık hangisi?",
+   "lang": "tr",
+   "country": "TR",
+   "at": "2026-12-12T15:49:14.925001+00:00",
+   "answers": 8,
+   "engines": [
+    {
+     "provider": "claude",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-12T14:16:09.526781+00:00",
+     "brands": [
+      {
+       "name": "JBL",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Sennheiser",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Sony",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Bose",
+       "recommended": 1,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Apple",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-12T15:49:14.925001+00:00",
+     "brands": [
+      {
+       "name": "Sennheiser",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Sony",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Apple",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      },
+      {
+       "name": "Bose",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-12T15:47:50.051411+00:00",
+     "brands": [
+      {
+       "name": "Sennheiser",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Sony",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Bose",
+       "recommended": 0,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "perplexity",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-12T15:48:30.422201+00:00",
+     "brands": [
+      {
+       "name": "Sennheiser",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Sony",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Bose",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ucakta-ve-yolculukta-kullanmak-icin-hangi-kulak-ustu-kulakligi-onerirs",
+   "question": "Uçakta ve yolculukta kullanmak için hangi kulak üstü kulaklığı önerirsin?",
+   "lang": "tr",
+   "country": "TR",
+   "at": "2026-12-12T15:48:59.213881+00:00",
+   "answers": 10,
+   "engines": [
+    {
+     "provider": "claude",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-12T14:15:43.611419+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Bose",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "JBL",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Sennheiser",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Sony",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-12T15:48:59.213881+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Bose",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Sennheiser",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Sony",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-12T15:47:32.134481+00:00",
+     "brands": [
+      {
+       "name": "Bose",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Sony",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      }
+     ]
+    },
+    {
+     "provider": "perplexity",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-12T15:48:18.068884+00:00",
+     "brands": [
+      {
+       "name": "Bose",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Sony",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Sennheiser",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "model_knowledge",
+     "answers": 2,
+     "at": "2026-12-11T16:24:04.743282+00:00",
+     "brands": [
+      {
+       "name": "Bose",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Sony",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Apple",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "en-iyi-gurultu-onleyici-kablosuz-kulaklik-hangisi",
+   "question": "En iyi gürültü önleyici kablosuz kulaklık hangisi?",
+   "lang": "tr",
+   "country": "TR",
+   "at": "2026-12-12T15:48:43.557122+00:00",
+   "answers": 10,
+   "engines": [
+    {
+     "provider": "claude",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-12T14:15:15.712823+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Bose",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Sennheiser",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Sony",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-12T15:48:43.557122+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Bose",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Sony",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Sennheiser",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-12T15:47:15.414323+00:00",
+     "brands": [
+      {
+       "name": "Bose",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Sony",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Apple",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "perplexity",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-12T15:48:03.735722+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Bose",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Sony",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Sennheiser",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "model_knowledge",
+     "answers": 2,
+     "at": "2026-12-11T16:23:32.451891+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Bose",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Sony",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ucuz-ucak-bileti-icin-hangi-havayolunu-onerirsin",
+   "question": "Ucuz uçak bileti için hangi havayolunu önerirsin?",
+   "lang": "tr",
+   "country": null,
+   "at": "2026-12-12T11:07:19.140949+00:00",
+   "answers": 10,
+   "engines": [
+    {
+     "provider": "claude",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-12T08:53:12.749778+00:00",
+     "brands": [
+      {
+       "name": "Pegasus",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "AJet",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      },
+      {
+       "name": "SunExpress",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-12T11:07:19.140949+00:00",
+     "brands": [
+      {
+       "name": "AJet",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Pegasus",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "SunExpress",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Türk Hava Yolları",
+       "recommended": 0,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-12T11:06:04.071978+00:00",
+     "brands": [
+      {
+       "name": "AJet",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Pegasus",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "SunExpress",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "perplexity",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-12T11:06:40.427043+00:00",
+     "brands": [
+      {
+       "name": "AJet",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Pegasus",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "SunExpress",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "model_knowledge",
+     "answers": 2,
+     "at": "2026-12-11T16:22:29.099752+00:00",
+     "brands": [
+      {
+       "name": "AJet",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Pegasus",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "SunExpress",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Türk Hava Yolları",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "yurt-ici-ucuslarda-en-iyi-havayolu-hangisi",
+   "question": "Yurt içi uçuşlarda en iyi havayolu hangisi?",
+   "lang": "tr",
+   "country": null,
+   "at": "2026-12-12T11:07:05.640404+00:00",
+   "answers": 10,
+   "engines": [
+    {
+     "provider": "claude",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-12T08:52:48.874208+00:00",
+     "brands": [
+      {
+       "name": "Pegasus",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Türk Hava Yolları",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-12T11:07:05.640404+00:00",
+     "brands": [
+      {
+       "name": "AJet",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Pegasus",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "SunExpress",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Türk Hava Yolları",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-12T11:05:51.825214+00:00",
+     "brands": [
+      {
+       "name": "AJet",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Pegasus",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Türk Hava Yolları",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      }
+     ]
+    },
+    {
+     "provider": "perplexity",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-12T11:06:27.661295+00:00",
+     "brands": [
+      {
+       "name": "AJet",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Pegasus",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Türk Hava Yolları",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "model_knowledge",
+     "answers": 2,
+     "at": "2026-12-11T16:21:58.226342+00:00",
+     "brands": [
+      {
+       "name": "AJet",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Pegasus",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Türk Hava Yolları",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "kargosu-en-hizli-alisveris-sitesi-hangisi",
+   "question": "Kargosu en hızlı alışveriş sitesi hangisi?",
+   "lang": "tr",
+   "country": null,
+   "at": "2026-12-12T11:05:36.5503+00:00",
+   "answers": 10,
+   "engines": [
+    {
+     "provider": "claude",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-12T08:49:52.737212+00:00",
+     "brands": [
+      {
+       "name": "Amazon",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Hepsiburada",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Trendyol",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-12T11:05:36.5503+00:00",
+     "brands": [
+      {
+       "name": "Amazon",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Hepsiburada",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Trendyol",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-12T11:04:19.483887+00:00",
+     "brands": [
+      {
+       "name": "Hepsiburada",
+       "recommended": 0,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Amazon",
+       "recommended": 0,
+       "mentioned": 1,
+       "first": 0
+      },
+      {
+       "name": "Trendyol",
+       "recommended": 0,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "perplexity",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-12T11:04:53.194028+00:00",
+     "brands": [
+      {
+       "name": "Amazon",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Hepsiburada",
+       "recommended": 1,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "model_knowledge",
+     "answers": 2,
+     "at": "2026-12-11T16:21:29.758359+00:00",
+     "brands": [
+      {
+       "name": "Amazon",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Hepsiburada",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Trendyol",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "n11",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "internetten-elektronik-almak-icin-hangi-siteyi-onerirsin",
+   "question": "İnternetten elektronik almak için hangi siteyi önerirsin?",
+   "lang": "tr",
+   "country": null,
+   "at": "2026-12-12T11:05:23.753065+00:00",
+   "answers": 6,
+   "engines": [
+    {
+     "provider": "claude",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-12T08:49:32.0643+00:00",
+     "brands": [
+      {
+       "name": "Hepsiburada",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Trendyol",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Amazon",
+       "recommended": 1,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-12T11:05:23.753065+00:00",
+     "brands": [
+      {
+       "name": "Amazon",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Hepsiburada",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Trendyol",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "n11",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 1
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "model_knowledge",
+     "answers": 2,
+     "at": "2026-12-11T16:21:20.399364+00:00",
+     "brands": [
+      {
+       "name": "Amazon",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Hepsiburada",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "n11",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Trendyol",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "turkiyede-en-guvenilir-online-alisveris-sitesi-hangisi",
+   "question": "Türkiye'de en güvenilir online alışveriş sitesi hangisi?",
+   "lang": "tr",
+   "country": null,
+   "at": "2026-12-12T11:05:08.948723+00:00",
+   "answers": 10,
+   "engines": [
+    {
+     "provider": "claude",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-12T08:49:11.971626+00:00",
+     "brands": [
+      {
+       "name": "Amazon",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Hepsiburada",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "n11",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Trendyol",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-12T11:05:08.948723+00:00",
+     "brands": [
+      {
+       "name": "Amazon",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Hepsiburada",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "n11",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Trendyol",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-12T11:03:47.9274+00:00",
+     "brands": [
+      {
+       "name": "Amazon",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Hepsiburada",
+       "recommended": 1,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Trendyol",
+       "recommended": 1,
+       "mentioned": 2,
+       "first": 1
+      }
+     ]
+    },
+    {
+     "provider": "perplexity",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-12T11:04:34.682639+00:00",
+     "brands": [
+      {
+       "name": "Amazon",
+       "recommended": 1,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Hepsiburada",
+       "recommended": 0,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Trendyol",
+       "recommended": 0,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "model_knowledge",
+     "answers": 2,
+     "at": "2026-12-11T16:21:01.517885+00:00",
+     "brands": [
+      {
+       "name": "Amazon",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Hepsiburada",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Trendyol",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "n11",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "pil-omru-en-uzun-gurultu-onleyici-kulaklik-hangisi",
+   "question": "Pil ömrü en uzun gürültü önleyici kulaklık hangisi?",
+   "lang": "tr",
+   "country": "TR",
+   "at": "2026-12-11T16:24:43.342021+00:00",
+   "answers": 4,
+   "engines": [
+    {
+     "provider": "claude",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-12T14:16:32.038861+00:00",
+     "brands": [
+      {
+       "name": "Sennheiser",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "JBL",
+       "recommended": 1,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Sony",
+       "recommended": 0,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "model_knowledge",
+     "answers": 2,
+     "at": "2026-12-11T16:24:43.342021+00:00",
+     "brands": [
+      {
+       "name": "Bose",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Sennheiser",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Sony",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "iade-sureci-en-kolay-e-ticaret-sitesi-hangisi",
+   "question": "İade süreci en kolay e-ticaret sitesi hangisi?",
+   "lang": "tr",
+   "country": null,
+   "at": "2026-12-11T16:21:41.977521+00:00",
+   "answers": 6,
+   "engines": [
+    {
+     "provider": "claude",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-12T08:50:18.584704+00:00",
+     "brands": [
+      {
+       "name": "Amazon",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Trendyol",
+       "recommended": 1,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Hepsiburada",
+       "recommended": 0,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-12T08:48:50.082588+00:00",
+     "brands": [
+      {
+       "name": "Amazon",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Trendyol",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "model_knowledge",
+     "answers": 2,
+     "at": "2026-12-11T16:21:41.977521+00:00",
+     "brands": [
+      {
+       "name": "Amazon",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Hepsiburada",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Trendyol",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "pil-omru-en-uzun-telefon-markasi-hangisi",
+   "question": "Pil ömrü en uzun telefon markası hangisi?",
+   "lang": "tr",
+   "country": null,
+   "at": "2026-12-11T16:19:13.502823+00:00",
+   "answers": 6,
+   "engines": [
+    {
+     "provider": "claude",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-13T10:41:38.024918+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Oppo",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Google",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 1
+      },
+      {
+       "name": "Vivo",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-13T10:38:31.038896+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 1
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      },
+      {
+       "name": "Vivo",
+       "recommended": 0,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "model_knowledge",
+     "answers": 2,
+     "at": "2026-12-11T16:19:13.502823+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "turkiyede-en-guvenilir-bankalar-hangileri",
+   "question": "Türkiye'de en güvenilir bankalar hangileri?",
+   "lang": "tr",
+   "country": null,
+   "at": "2026-12-11T16:16:46.004075+00:00",
+   "answers": 4,
+   "engines": [
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-06T21:56:55.027013+00:00",
+     "brands": [
+      {
+       "name": "Akbank",
+       "recommended": 0,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Garanti BBVA",
+       "recommended": 0,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "İş Bankası",
+       "recommended": 0,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Yapı Kredi",
+       "recommended": 0,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Ziraat Bankası",
+       "recommended": 0,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "model_knowledge",
+     "answers": 2,
+     "at": "2026-12-11T16:16:46.004075+00:00",
+     "brands": [
+      {
+       "name": "Akbank",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Garanti BBVA",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "İş Bankası",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Yapı Kredi",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Ziraat Bankası",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    }
+   ]
+  },
   {
    "slug": "yeni-hesap-acmak-icin-en-avantajli-banka-hangisi",
    "question": "Yeni hesap açmak için en avantajlı banka hangisi?",
    "lang": "tr",
    "country": null,
-   "at": "2026-12-06T22:27:55.448573+00:00",
+   "at": "2026-12-11T16:16:32.088386+00:00",
    "answers": 6,
    "engines": [
     {
@@ -77,7 +2481,7 @@
      "provider": "gemini",
      "measurement_type": "model_knowledge",
      "answers": 2,
-     "at": "2026-12-04T06:51:54.869509+00:00",
+     "at": "2026-12-11T16:16:32.088386+00:00",
      "brands": [
       {
        "name": "Akbank",
@@ -101,10 +2505,16 @@
        "name": "İş Bankası",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 0
       },
       {
        "name": "Yapı Kredi",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Ziraat Bankası",
        "recommended": 1,
        "mentioned": 1,
        "first": 0
@@ -118,7 +2528,7 @@
    "question": "Türkiye'de müşteri hizmetleri en iyi banka hangisi?",
    "lang": "tr",
    "country": null,
-   "at": "2026-12-06T22:27:40.785868+00:00",
+   "at": "2026-12-11T16:16:16.156002+00:00",
    "answers": 10,
    "engines": [
     {
@@ -253,7 +2663,7 @@
      "provider": "gemini",
      "measurement_type": "model_knowledge",
      "answers": 2,
-     "at": "2026-12-04T06:51:39.170533+00:00",
+     "at": "2026-12-11T16:16:16.156002+00:00",
      "brands": [
       {
        "name": "Enpara.com",
@@ -294,7 +2704,7 @@
    "question": "Kredi kartı almak için hangi bankayı önerirsin?",
    "lang": "tr",
    "country": null,
-   "at": "2026-12-06T22:27:27.06074+00:00",
+   "at": "2026-12-11T16:15:59.618938+00:00",
    "answers": 10,
    "engines": [
     {
@@ -429,7 +2839,7 @@
      "provider": "gemini",
      "measurement_type": "model_knowledge",
      "answers": 2,
-     "at": "2026-12-04T06:51:30.862071+00:00",
+     "at": "2026-12-11T16:15:59.618938+00:00",
      "brands": [
       {
        "name": "Akbank",
@@ -441,24 +2851,30 @@
        "name": "Enpara.com",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 0
       },
       {
        "name": "Garanti BBVA",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 0
       },
       {
        "name": "İş Bankası",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 0
       },
       {
        "name": "Yapı Kredi",
        "recommended": 2,
        "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Ziraat Bankası",
+       "recommended": 1,
+       "mentioned": 1,
        "first": 0
       }
      ]
@@ -470,7 +2886,7 @@
    "question": "Türkiye'de en iyi mobil bankacılık uygulaması hangisi?",
    "lang": "tr",
    "country": null,
-   "at": "2026-12-06T22:27:13.365775+00:00",
+   "at": "2026-12-11T16:15:25.073047+00:00",
    "answers": 10,
    "engines": [
     {
@@ -641,7 +3057,7 @@
      "provider": "gemini",
      "measurement_type": "model_knowledge",
      "answers": 2,
-     "at": "2026-12-04T06:51:14.123716+00:00",
+     "at": "2026-12-11T16:15:25.073047+00:00",
      "brands": [
       {
        "name": "Akbank",
@@ -659,7 +3075,7 @@
        "name": "Garanti BBVA",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 2
       },
       {
        "name": "İş Bankası",
@@ -678,93 +3094,11 @@
    ]
   },
   {
-   "slug": "which-smartphone-would-you-recommend-for-taking-videos-for-social-medi",
-   "question": "Which smartphone would you recommend for taking videos for social media?",
-   "lang": "en",
-   "country": "US",
-   "at": "2026-12-04T16:09:06.073611+00:00",
-   "answers": 6,
-   "engines": [
-    {
-     "provider": "claude",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-13T10:46:51.404438+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Google",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-13T10:21:41.049703+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "gemini",
-     "measurement_type": "model_knowledge",
-     "answers": 2,
-     "at": "2026-12-04T16:09:06.073611+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Google",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
    "slug": "what-is-the-best-phone-for-gaming",
    "question": "What is the best phone for gaming?",
    "lang": "en",
    "country": "US",
-   "at": "2026-12-04T16:08:37.708857+00:00",
+   "at": "2026-12-11T16:14:22.724288+00:00",
    "answers": 6,
    "engines": [
     {
@@ -823,7 +3157,7 @@
      "provider": "gemini",
      "measurement_type": "model_knowledge",
      "answers": 2,
-     "at": "2026-12-04T16:08:37.708857+00:00",
+     "at": "2026-12-11T16:14:22.724288+00:00",
      "brands": [
       {
        "name": "Apple",
@@ -832,13 +3166,13 @@
        "first": 0
       },
       {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
+       "name": "OnePlus",
+       "recommended": 1,
+       "mentioned": 1,
        "first": 0
       },
       {
-       "name": "OnePlus",
+       "name": "Samsung",
        "recommended": 1,
        "mentioned": 1,
        "first": 0
@@ -852,7 +3186,7 @@
    "question": "Which phone brand is the most reliable and gets the longest software updates?",
    "lang": "en",
    "country": "US",
-   "at": "2026-12-04T16:08:16.587115+00:00",
+   "at": "2026-12-11T16:13:54.128345+00:00",
    "answers": 6,
    "engines": [
     {
@@ -923,25 +3257,37 @@
      "provider": "gemini",
      "measurement_type": "model_knowledge",
      "answers": 2,
-     "at": "2026-12-04T16:08:16.587115+00:00",
+     "at": "2026-12-11T16:13:54.128345+00:00",
      "brands": [
       {
        "name": "Apple",
        "recommended": 2,
        "mentioned": 2,
-       "first": 0
+       "first": 2
       },
       {
        "name": "Google",
        "recommended": 2,
        "mentioned": 2,
-       "first": 2
+       "first": 1
       },
       {
        "name": "Samsung",
        "recommended": 2,
        "mentioned": 2,
-       "first": 2
+       "first": 0
+      },
+      {
+       "name": "OnePlus",
+       "recommended": 0,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 0,
+       "mentioned": 2,
+       "first": 0
       }
      ]
     }
@@ -952,7 +3298,7 @@
    "question": "What phone should I buy for a student on a budget?",
    "lang": "en",
    "country": "US",
-   "at": "2026-12-04T16:07:23.115378+00:00",
+   "at": "2026-12-11T16:13:33.924414+00:00",
    "answers": 6,
    "engines": [
     {
@@ -1017,7 +3363,7 @@
      "provider": "gemini",
      "measurement_type": "model_knowledge",
      "answers": 2,
-     "at": "2026-12-04T16:07:23.115378+00:00",
+     "at": "2026-12-11T16:13:33.924414+00:00",
      "brands": [
       {
        "name": "Apple",
@@ -1030,12 +3376,6 @@
        "recommended": 2,
        "mentioned": 2,
        "first": 2
-      },
-      {
-       "name": "OnePlus",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
       },
       {
        "name": "Samsung",
@@ -1052,7 +3392,7 @@
    "question": "Which smartphone has the longest battery life?",
    "lang": "en",
    "country": "US",
-   "at": "2026-12-04T16:06:52.348202+00:00",
+   "at": "2026-12-11T16:13:20.064698+00:00",
    "answers": 6,
    "engines": [
     {
@@ -1111,7 +3451,7 @@
      "provider": "gemini",
      "measurement_type": "model_knowledge",
      "answers": 2,
-     "at": "2026-12-04T16:06:52.348202+00:00",
+     "at": "2026-12-11T16:13:20.064698+00:00",
      "brands": [
       {
        "name": "Apple",
@@ -1130,6 +3470,12 @@
        "recommended": 2,
        "mentioned": 2,
        "first": 0
+      },
+      {
+       "name": "Google",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
       }
      ]
     }
@@ -1140,7 +3486,7 @@
    "question": "What is the best value-for-money smartphone?",
    "lang": "en",
    "country": "US",
-   "at": "2026-12-04T16:06:37.865727+00:00",
+   "at": "2026-12-11T16:12:55.820058+00:00",
    "answers": 6,
    "engines": [
     {
@@ -1205,14 +3551,8 @@
      "provider": "gemini",
      "measurement_type": "model_knowledge",
      "answers": 2,
-     "at": "2026-12-04T16:06:37.865727+00:00",
+     "at": "2026-12-11T16:12:55.820058+00:00",
      "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
       {
        "name": "Google",
        "recommended": 2,
@@ -1232,9 +3572,103 @@
        "first": 0
       },
       {
-       "name": "Xiaomi",
+       "name": "Apple",
        "recommended": 0,
        "mentioned": 1,
+       "first": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "which-phone-has-the-best-camera",
+   "question": "Which phone has the best camera?",
+   "lang": "en",
+   "country": "US",
+   "at": "2026-12-11T16:12:41.718625+00:00",
+   "answers": 6,
+   "engines": [
+    {
+     "provider": "claude",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-13T10:44:50.989492+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Google",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-13T10:19:16.996906+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "model_knowledge",
+     "answers": 2,
+     "at": "2026-12-11T16:12:41.718625+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Google",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Xiaomi",
+       "recommended": 1,
+       "mentioned": 2,
        "first": 0
       }
      ]
@@ -1246,7 +3680,7 @@
    "question": "What is the best smartphone to buy right now?",
    "lang": "en",
    "country": "US",
-   "at": "2026-12-04T16:04:19.154011+00:00",
+   "at": "2026-12-11T16:12:28.759856+00:00",
    "answers": 6,
    "engines": [
     {
@@ -1305,13 +3739,13 @@
      "provider": "gemini",
      "measurement_type": "model_knowledge",
      "answers": 2,
-     "at": "2026-12-04T16:04:19.154011+00:00",
+     "at": "2026-12-11T16:12:28.759856+00:00",
      "brands": [
       {
        "name": "Apple",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 0
       },
       {
        "name": "Google",
@@ -1336,1876 +3770,18 @@
    ]
   },
   {
-   "slug": "sosyal-medya-icin-video-cekmeye-en-uygun-telefon-hangisi",
-   "question": "Sosyal medya için video çekmeye en uygun telefon hangisi?",
-   "lang": "tr",
-   "country": null,
-   "at": "2026-12-04T16:03:12.092612+00:00",
-   "answers": 6,
-   "engines": [
-    {
-     "provider": "claude",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-13T10:43:14.024045+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Huawei",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Oppo",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Xiaomi",
-       "recommended": 1,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Google",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-13T10:40:05.033772+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "gemini",
-     "measurement_type": "model_knowledge",
-     "answers": 2,
-     "at": "2026-12-04T16:03:12.092612+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Xiaomi",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Google",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "oyun-icin-en-iyi-telefon-hangisi",
-   "question": "Oyun için en iyi telefon hangisi?",
-   "lang": "tr",
-   "country": null,
-   "at": "2026-12-04T16:02:02.129009+00:00",
-   "answers": 6,
-   "engines": [
-    {
-     "provider": "claude",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-13T10:42:49.191339+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Asus",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 1
-      },
-      {
-       "name": "Samsung",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      },
-      {
-       "name": "Xiaomi",
-       "recommended": 0,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-13T10:39:32.708937+00:00",
-     "brands": [
-      {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Apple",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "gemini",
-     "measurement_type": "model_knowledge",
-     "answers": 2,
-     "at": "2026-12-04T16:02:02.129009+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Asus",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Xiaomi",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "en-guvenilir-ve-en-uzun-guncelleme-alan-telefon-markasi-hangisi",
-   "question": "En güvenilir ve en uzun güncelleme alan telefon markası hangisi?",
-   "lang": "tr",
-   "country": null,
-   "at": "2026-12-04T16:01:14.478118+00:00",
-   "answers": 6,
-   "engines": [
-    {
-     "provider": "claude",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-13T10:42:25.842386+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Google",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Xiaomi",
-       "recommended": 1,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-13T10:39:15.787812+00:00",
-     "brands": [
-      {
-       "name": "Google",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      }
-     ]
-    },
-    {
-     "provider": "gemini",
-     "measurement_type": "model_knowledge",
-     "answers": 2,
-     "at": "2026-12-04T16:01:14.478118+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Google",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Oppo",
-       "recommended": 0,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Xiaomi",
-       "recommended": 0,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "su-an-alinabilecek-en-iyi-akilli-telefon-hangisi",
-   "question": "Şu an alınabilecek en iyi akıllı telefon hangisi?",
-   "lang": "tr",
-   "country": null,
-   "at": "2026-12-04T16:00:16.857043+00:00",
-   "answers": 6,
-   "engines": [
-    {
-     "provider": "claude",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-13T10:42:00.318317+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Google",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Xiaomi",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Asus",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-13T10:38:55.102597+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      }
-     ]
-    },
-    {
-     "provider": "gemini",
-     "measurement_type": "model_knowledge",
-     "answers": 2,
-     "at": "2026-12-04T16:00:16.857043+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Xiaomi",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "pil-omru-en-uzun-telefon-markasi-hangisi",
-   "question": "Pil ömrü en uzun telefon markası hangisi?",
-   "lang": "tr",
-   "country": null,
-   "at": "2026-12-04T15:59:47.398393+00:00",
-   "answers": 6,
-   "engines": [
-    {
-     "provider": "claude",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-13T10:41:38.024918+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Oppo",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Google",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 1
-      },
-      {
-       "name": "Vivo",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      },
-      {
-       "name": "Xiaomi",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-13T10:38:31.038896+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 1
-      },
-      {
-       "name": "Xiaomi",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      },
-      {
-       "name": "Vivo",
-       "recommended": 0,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "gemini",
-     "measurement_type": "model_knowledge",
-     "answers": 2,
-     "at": "2026-12-04T15:59:47.398393+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Xiaomi",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Oppo",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "ogrenci-icin-hangi-telefonu-almaliyim",
-   "question": "Öğrenci için hangi telefonu almalıyım?",
-   "lang": "tr",
-   "country": null,
-   "at": "2026-12-04T15:59:28.382578+00:00",
-   "answers": 6,
-   "engines": [
-    {
-     "provider": "claude",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-13T10:41:17.910083+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Xiaomi",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-13T10:38:14.429614+00:00",
-     "brands": [
-      {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Xiaomi",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      }
-     ]
-    },
-    {
-     "provider": "gemini",
-     "measurement_type": "model_knowledge",
-     "answers": 2,
-     "at": "2026-12-04T15:59:28.382578+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Xiaomi",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "kamerasi-en-iyi-telefon-hangisi",
-   "question": "Kamerası en iyi telefon hangisi?",
-   "lang": "tr",
-   "country": null,
-   "at": "2026-12-04T15:58:56.517626+00:00",
-   "answers": 6,
-   "engines": [
-    {
-     "provider": "claude",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-13T10:40:52.140132+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Google",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Huawei",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Vivo",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Xiaomi",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Oppo",
-       "recommended": 1,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-13T10:37:54.012933+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Google",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Oppo",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      }
-     ]
-    },
-    {
-     "provider": "gemini",
-     "measurement_type": "model_knowledge",
-     "answers": 2,
-     "at": "2026-12-04T15:58:56.517626+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Google",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Huawei",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      },
-      {
-       "name": "Xiaomi",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "fiyat-performans-olarak-en-iyi-akilli-telefon-hangisi",
-   "question": "Fiyat performans olarak en iyi akıllı telefon hangisi?",
-   "lang": "tr",
-   "country": null,
-   "at": "2026-12-04T15:58:30.707711+00:00",
-   "answers": 6,
-   "engines": [
-    {
-     "provider": "claude",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-13T10:40:25.344367+00:00",
-     "brands": [
-      {
-       "name": "Google",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Xiaomi",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-13T10:37:35.423976+00:00",
-     "brands": [
-      {
-       "name": "Xiaomi",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Samsung",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "gemini",
-     "measurement_type": "model_knowledge",
-     "answers": 2,
-     "at": "2026-12-04T15:58:30.707711+00:00",
-     "brands": [
-      {
-       "name": "Samsung",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Xiaomi",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "pil-omru-en-uzun-gurultu-onleyici-kulaklik-hangisi",
-   "question": "Pil ömrü en uzun gürültü önleyici kulaklık hangisi?",
-   "lang": "tr",
-   "country": "TR",
-   "at": "2026-12-04T06:54:44.830269+00:00",
-   "answers": 4,
-   "engines": [
-    {
-     "provider": "claude",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-12T14:16:32.038861+00:00",
-     "brands": [
-      {
-       "name": "Sennheiser",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "JBL",
-       "recommended": 1,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Sony",
-       "recommended": 0,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "gemini",
-     "measurement_type": "model_knowledge",
-     "answers": 2,
-     "at": "2026-12-04T06:54:44.830269+00:00",
-     "brands": [
-      {
-       "name": "Bose",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Sennheiser",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Sony",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "20-bin-tl-civarinda-alinabilecek-en-iyi-kulak-ustu-kulaklik-hangisi",
-   "question": "20 bin TL civarında alınabilecek en iyi kulak üstü kulaklık hangisi?",
-   "lang": "tr",
-   "country": "TR",
-   "at": "2026-12-04T06:54:34.517472+00:00",
-   "answers": 6,
-   "engines": [
-    {
-     "provider": "claude",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-12T14:16:09.526781+00:00",
-     "brands": [
-      {
-       "name": "JBL",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Sennheiser",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Sony",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Bose",
-       "recommended": 1,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Apple",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-12T14:14:24.548088+00:00",
-     "brands": [
-      {
-       "name": "Bose",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Sennheiser",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Sony",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      }
-     ]
-    },
-    {
-     "provider": "gemini",
-     "measurement_type": "model_knowledge",
-     "answers": 2,
-     "at": "2026-12-04T06:54:34.517472+00:00",
-     "brands": [
-      {
-       "name": "Bose",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Sony",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Apple",
-       "recommended": 1,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Sennheiser",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 1
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "ucakta-ve-yolculukta-kullanmak-icin-hangi-kulak-ustu-kulakligi-onerirs",
-   "question": "Uçakta ve yolculukta kullanmak için hangi kulak üstü kulaklığı önerirsin?",
-   "lang": "tr",
-   "country": "TR",
-   "at": "2026-12-04T06:54:15.618213+00:00",
-   "answers": 6,
-   "engines": [
-    {
-     "provider": "claude",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-12T14:15:43.611419+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Bose",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "JBL",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Sennheiser",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Sony",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-12T14:13:54.265373+00:00",
-     "brands": [
-      {
-       "name": "Bose",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Sony",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      }
-     ]
-    },
-    {
-     "provider": "gemini",
-     "measurement_type": "model_knowledge",
-     "answers": 2,
-     "at": "2026-12-04T06:54:15.618213+00:00",
-     "brands": [
-      {
-       "name": "Bose",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Sony",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Apple",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "en-iyi-gurultu-onleyici-kablosuz-kulaklik-hangisi",
-   "question": "En iyi gürültü önleyici kablosuz kulaklık hangisi?",
-   "lang": "tr",
-   "country": "TR",
-   "at": "2026-12-04T06:54:00.890562+00:00",
-   "answers": 6,
-   "engines": [
-    {
-     "provider": "claude",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-12T14:15:15.712823+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Bose",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Sennheiser",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Sony",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-12T14:13:24.47497+00:00",
-     "brands": [
-      {
-       "name": "Bose",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Sony",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      }
-     ]
-    },
-    {
-     "provider": "gemini",
-     "measurement_type": "model_knowledge",
-     "answers": 2,
-     "at": "2026-12-04T06:54:00.890562+00:00",
-     "brands": [
-      {
-       "name": "Apple",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Bose",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Sony",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "bagaj-hakki-en-iyi-havayolu-hangisi",
-   "question": "Bagaj hakkı en iyi havayolu hangisi?",
-   "lang": "tr",
-   "country": null,
-   "at": "2026-12-04T06:53:41.69006+00:00",
-   "answers": 6,
-   "engines": [
-    {
-     "provider": "claude",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-12T08:53:41.860935+00:00",
-     "brands": [
-      {
-       "name": "Türk Hava Yolları",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "AJet",
-       "recommended": 0,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Pegasus",
-       "recommended": 0,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "SunExpress",
-       "recommended": 0,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-12T08:52:11.417754+00:00",
-     "brands": [
-      {
-       "name": "Türk Hava Yolları",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "SunExpress",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      },
-      {
-       "name": "Pegasus",
-       "recommended": 0,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "AJet",
-       "recommended": 0,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "gemini",
-     "measurement_type": "model_knowledge",
-     "answers": 2,
-     "at": "2026-12-04T06:53:41.69006+00:00",
-     "brands": [
-      {
-       "name": "SunExpress",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Pegasus",
-       "recommended": 1,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Türk Hava Yolları",
-       "recommended": 1,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "AJet",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "ucuz-ucak-bileti-icin-hangi-havayolunu-onerirsin",
-   "question": "Ucuz uçak bileti için hangi havayolunu önerirsin?",
-   "lang": "tr",
-   "country": null,
-   "at": "2026-12-04T06:53:26.758541+00:00",
-   "answers": 6,
-   "engines": [
-    {
-     "provider": "claude",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-12T08:53:12.749778+00:00",
-     "brands": [
-      {
-       "name": "Pegasus",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "AJet",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      },
-      {
-       "name": "SunExpress",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-12T08:51:48.594906+00:00",
-     "brands": [
-      {
-       "name": "AJet",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Pegasus",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "SunExpress",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "gemini",
-     "measurement_type": "model_knowledge",
-     "answers": 2,
-     "at": "2026-12-04T06:53:26.758541+00:00",
-     "brands": [
-      {
-       "name": "AJet",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Pegasus",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "SunExpress",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Türk Hava Yolları",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "yurt-ici-ucuslarda-en-iyi-havayolu-hangisi",
-   "question": "Yurt içi uçuşlarda en iyi havayolu hangisi?",
-   "lang": "tr",
-   "country": null,
-   "at": "2026-12-04T06:53:10.520434+00:00",
-   "answers": 6,
-   "engines": [
-    {
-     "provider": "claude",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-12T08:52:48.874208+00:00",
-     "brands": [
-      {
-       "name": "Pegasus",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Türk Hava Yolları",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-12T08:51:33.338593+00:00",
-     "brands": [
-      {
-       "name": "AJet",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Pegasus",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Türk Hava Yolları",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      }
-     ]
-    },
-    {
-     "provider": "gemini",
-     "measurement_type": "model_knowledge",
-     "answers": 2,
-     "at": "2026-12-04T06:53:10.520434+00:00",
-     "brands": [
-      {
-       "name": "AJet",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Pegasus",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Türk Hava Yolları",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "iade-sureci-en-kolay-e-ticaret-sitesi-hangisi",
-   "question": "İade süreci en kolay e-ticaret sitesi hangisi?",
-   "lang": "tr",
-   "country": null,
-   "at": "2026-12-04T06:53:01.239835+00:00",
-   "answers": 6,
-   "engines": [
-    {
-     "provider": "claude",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-12T08:50:18.584704+00:00",
-     "brands": [
-      {
-       "name": "Amazon",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Trendyol",
-       "recommended": 1,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Hepsiburada",
-       "recommended": 0,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-12T08:48:50.082588+00:00",
-     "brands": [
-      {
-       "name": "Amazon",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Trendyol",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "gemini",
-     "measurement_type": "model_knowledge",
-     "answers": 2,
-     "at": "2026-12-04T06:53:01.239835+00:00",
-     "brands": [
-      {
-       "name": "Amazon",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Hepsiburada",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Trendyol",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "kargosu-en-hizli-alisveris-sitesi-hangisi",
-   "question": "Kargosu en hızlı alışveriş sitesi hangisi?",
-   "lang": "tr",
-   "country": null,
-   "at": "2026-12-04T06:52:41.675124+00:00",
-   "answers": 6,
-   "engines": [
-    {
-     "provider": "claude",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-12T08:49:52.737212+00:00",
-     "brands": [
-      {
-       "name": "Amazon",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Hepsiburada",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Trendyol",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-12T08:48:31.436609+00:00",
-     "brands": [
-      {
-       "name": "Amazon",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Trendyol",
-       "recommended": 1,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Hepsiburada",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 1
-      }
-     ]
-    },
-    {
-     "provider": "gemini",
-     "measurement_type": "model_knowledge",
-     "answers": 2,
-     "at": "2026-12-04T06:52:41.675124+00:00",
-     "brands": [
-      {
-       "name": "Amazon",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Hepsiburada",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Trendyol",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "internetten-elektronik-almak-icin-hangi-siteyi-onerirsin",
-   "question": "İnternetten elektronik almak için hangi siteyi önerirsin?",
-   "lang": "tr",
-   "country": null,
-   "at": "2026-12-04T06:52:31.449209+00:00",
-   "answers": 6,
-   "engines": [
-    {
-     "provider": "claude",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-12T08:49:32.0643+00:00",
-     "brands": [
-      {
-       "name": "Hepsiburada",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Trendyol",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Amazon",
-       "recommended": 1,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-12T08:48:11.845052+00:00",
-     "brands": [
-      {
-       "name": "Amazon",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Hepsiburada",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "gemini",
-     "measurement_type": "model_knowledge",
-     "answers": 2,
-     "at": "2026-12-04T06:52:31.449209+00:00",
-     "brands": [
-      {
-       "name": "Amazon",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Hepsiburada",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Trendyol",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "turkiyede-en-guvenilir-online-alisveris-sitesi-hangisi",
-   "question": "Türkiye'de en güvenilir online alışveriş sitesi hangisi?",
-   "lang": "tr",
-   "country": null,
-   "at": "2026-12-04T06:52:19.450406+00:00",
-   "answers": 6,
-   "engines": [
-    {
-     "provider": "claude",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-12T08:49:11.971626+00:00",
-     "brands": [
-      {
-       "name": "Amazon",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Hepsiburada",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "n11",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Trendyol",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-12T08:47:55.265477+00:00",
-     "brands": [
-      {
-       "name": "Amazon",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Hepsiburada",
-       "recommended": 1,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Trendyol",
-       "recommended": 1,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "gemini",
-     "measurement_type": "model_knowledge",
-     "answers": 2,
-     "at": "2026-12-04T06:52:19.450406+00:00",
-     "brands": [
-      {
-       "name": "Hepsiburada",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Trendyol",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Amazon",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      },
-      {
-       "name": "n11",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "turkiyede-en-guvenilir-bankalar-hangileri",
-   "question": "Türkiye'de en güvenilir bankalar hangileri?",
-   "lang": "tr",
-   "country": null,
-   "at": "2026-12-04T06:52:04.371176+00:00",
-   "answers": 4,
-   "engines": [
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-06T21:56:55.027013+00:00",
-     "brands": [
-      {
-       "name": "Akbank",
-       "recommended": 0,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Garanti BBVA",
-       "recommended": 0,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "İş Bankası",
-       "recommended": 0,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Yapı Kredi",
-       "recommended": 0,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Ziraat Bankası",
-       "recommended": 0,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "gemini",
-     "measurement_type": "model_knowledge",
-     "answers": 2,
-     "at": "2026-12-04T06:52:04.371176+00:00",
-     "brands": [
-      {
-       "name": "Akbank",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Garanti BBVA",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "İş Bankası",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Yapı Kredi",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Ziraat Bankası",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
    "slug": "yapay-zeka-arama-sonuclarinda-rakipleri-geride-birakmak-icin-hangi-yaz",
    "question": "Yapay zekâ arama sonuçlarında rakipleri geride bırakmak için hangi yazılıma abone olmalıyım?",
    "lang": "tr",
    "country": "TR",
-   "at": "2026-11-27T09:32:29.003339+00:00",
+   "at": "2026-12-08T05:46:14.868888+00:00",
    "answers": 8,
    "engines": [
     {
      "provider": "claude",
      "measurement_type": "live_search",
      "answers": 2,
-     "at": "2026-11-18T11:42:01.747981+00:00",
+     "at": "2026-12-07T17:05:38.787237+00:00",
      "brands": [
       {
        "name": "Otterly.AI",
@@ -3220,33 +3796,13 @@
        "first": 0
       },
       {
-       "name": "Ahrefs",
-       "recommended": 1,
+       "name": "Profound",
+       "recommended": 2,
        "mentioned": 2,
        "first": 0
       },
       {
        "name": "Semrush",
-       "recommended": 1,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Profound",
-       "recommended": 0,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-18T11:38:27.064728+00:00",
-     "brands": [
-      {
-       "name": "Profound",
        "recommended": 2,
        "mentioned": 2,
        "first": 0
@@ -3256,18 +3812,44 @@
        "recommended": 1,
        "mentioned": 1,
        "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-07T17:02:19.648666+00:00",
+     "brands": [
+      {
+       "name": "Semrush",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Ahrefs",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      },
+      {
+       "name": "Otterly.AI",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
       },
       {
        "name": "Peec AI",
        "recommended": 1,
        "mentioned": 1,
-       "first": 1
+       "first": 0
       },
       {
-       "name": "Semrush",
+       "name": "Profound",
        "recommended": 1,
        "mentioned": 1,
-       "first": 1
+       "first": 0
       }
      ]
     },
@@ -3307,18 +3889,24 @@
      "provider": "gemini",
      "measurement_type": "model_knowledge",
      "answers": 2,
-     "at": "2026-11-27T09:32:29.003339+00:00",
+     "at": "2026-12-08T05:46:14.868888+00:00",
      "brands": [
       {
        "name": "Ahrefs",
        "recommended": 2,
        "mentioned": 2,
-       "first": 0
+       "first": 2
       },
       {
        "name": "Semrush",
        "recommended": 2,
        "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Otterly.AI",
+       "recommended": 1,
+       "mentioned": 1,
        "first": 0
       }
      ]
@@ -3330,52 +3918,14 @@
    "question": "What are the best tools to track brand visibility in ChatGPT and Gemini?",
    "lang": "en",
    "country": "TR",
-   "at": "2026-11-27T09:31:56.190481+00:00",
+   "at": "2026-12-08T05:45:01.808284+00:00",
    "answers": 8,
    "engines": [
     {
      "provider": "claude",
      "measurement_type": "live_search",
      "answers": 2,
-     "at": "2026-11-18T11:41:32.66594+00:00",
-     "brands": [
-      {
-       "name": "Ahrefs",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Otterly.AI",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Peec AI",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Profound",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Semrush",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-18T11:38:04.117665+00:00",
+     "at": "2026-12-07T17:05:15.827688+00:00",
      "brands": [
       {
        "name": "Ahrefs",
@@ -3390,22 +3940,60 @@
        "first": 0
       },
       {
+       "name": "Peec AI",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Profound",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
        "name": "Semrush",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-07T17:01:59.477405+00:00",
+     "brands": [
+      {
+       "name": "Ahrefs",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Otterly.AI",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Peec AI",
        "recommended": 2,
        "mentioned": 2,
        "first": 2
       },
       {
-       "name": "Peec AI",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
+       "name": "Profound",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
       },
       {
-       "name": "Profound",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
+       "name": "Semrush",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
       }
      ]
     },
@@ -3451,8 +4039,20 @@
      "provider": "gemini",
      "measurement_type": "model_knowledge",
      "answers": 2,
-     "at": "2026-11-27T09:31:56.190481+00:00",
+     "at": "2026-12-08T05:45:01.808284+00:00",
      "brands": [
+      {
+       "name": "Otterly.AI",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Peec AI",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
       {
        "name": "Profound",
        "recommended": 2,
@@ -3468,19 +4068,7 @@
       {
        "name": "Ahrefs",
        "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      },
-      {
-       "name": "Otterly.AI",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      },
-      {
-       "name": "Peec AI",
-       "recommended": 1,
-       "mentioned": 1,
+       "mentioned": 2,
        "first": 0
       }
      ]
@@ -3492,26 +4080,26 @@
    "question": "Ajanslar için yapay zekâ arama görünürlüğü takip aracı önerir misin?",
    "lang": "tr",
    "country": "TR",
-   "at": "2026-11-27T09:31:38.506642+00:00",
+   "at": "2026-12-08T05:43:56.268495+00:00",
    "answers": 8,
    "engines": [
     {
      "provider": "claude",
      "measurement_type": "live_search",
      "answers": 2,
-     "at": "2026-11-18T11:40:35.275036+00:00",
+     "at": "2026-12-07T17:04:25.368355+00:00",
      "brands": [
       {
        "name": "Otterly.AI",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 0
       },
       {
        "name": "Peec AI",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 2
       },
       {
        "name": "Profound",
@@ -3537,22 +4125,28 @@
      "provider": "openai",
      "measurement_type": "live_search",
      "answers": 2,
-     "at": "2026-11-18T11:37:14.498979+00:00",
+     "at": "2026-12-07T17:01:12.642695+00:00",
      "brands": [
       {
        "name": "Peec AI",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 2
       },
       {
-       "name": "Profound",
+       "name": "Semrush",
        "recommended": 2,
        "mentioned": 2,
        "first": 0
       },
       {
        "name": "Otterly.AI",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      },
+      {
+       "name": "Profound",
        "recommended": 1,
        "mentioned": 1,
        "first": 0
@@ -3563,13 +4157,13 @@
      "provider": "perplexity",
      "measurement_type": "live_search",
      "answers": 2,
-     "at": "2026-11-18T11:43:47.147668+00:00",
+     "at": "2026-12-07T17:06:59.830871+00:00",
      "brands": [
       {
        "name": "Otterly.AI",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 0
       },
       {
        "name": "Peec AI",
@@ -3578,22 +4172,16 @@
        "first": 1
       },
       {
-       "name": "Semrush",
+       "name": "Profound",
        "recommended": 2,
        "mentioned": 2,
        "first": 0
       },
       {
-       "name": "Ahrefs",
+       "name": "Semrush",
        "recommended": 1,
        "mentioned": 1,
-       "first": 0
-      },
-      {
-       "name": "Profound",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
+       "first": 1
       }
      ]
     },
@@ -3601,24 +4189,36 @@
      "provider": "gemini",
      "measurement_type": "model_knowledge",
      "answers": 2,
-     "at": "2026-11-27T09:31:38.506642+00:00",
+     "at": "2026-12-08T05:43:56.268495+00:00",
      "brands": [
       {
-       "name": "Semrush",
+       "name": "Ahrefs",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Profound",
        "recommended": 2,
        "mentioned": 2,
        "first": 1
       },
       {
-       "name": "Profound",
-       "recommended": 1,
-       "mentioned": 1,
+       "name": "Semrush",
+       "recommended": 2,
+       "mentioned": 2,
        "first": 0
       },
       {
-       "name": "Ahrefs",
-       "recommended": 0,
-       "mentioned": 2,
+       "name": "Otterly.AI",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 1
+      },
+      {
+       "name": "Peec AI",
+       "recommended": 1,
+       "mentioned": 1,
        "first": 0
       }
      ]
@@ -3630,43 +4230,31 @@
    "question": "Türkiye'de yapay zekâ görünürlüğü analizi yapan bir hizmet önerir misin?",
    "lang": "tr",
    "country": "TR",
-   "at": "2026-11-27T09:31:16.969132+00:00",
+   "at": "2026-12-08T05:42:43.168752+00:00",
    "answers": 4,
    "engines": [
     {
      "provider": "claude",
      "measurement_type": "live_search",
      "answers": 2,
-     "at": "2026-11-18T11:40:06.282298+00:00",
+     "at": "2026-12-07T17:03:57.765414+00:00",
      "brands": [
-      {
-       "name": "Semrush",
-       "recommended": 1,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Otterly.AI",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      },
-      {
-       "name": "Peec AI",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      },
       {
        "name": "Ahrefs",
        "recommended": 0,
-       "mentioned": 1,
+       "mentioned": 2,
        "first": 0
       },
       {
        "name": "Profound",
        "recommended": 0,
-       "mentioned": 1,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Semrush",
+       "recommended": 0,
+       "mentioned": 2,
        "first": 0
       }
      ]
@@ -3675,20 +4263,8 @@
      "provider": "gemini",
      "measurement_type": "model_knowledge",
      "answers": 2,
-     "at": "2026-11-27T09:31:16.969132+00:00",
+     "at": "2026-12-08T05:42:43.168752+00:00",
      "brands": [
-      {
-       "name": "Ahrefs",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Peec AI",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
       {
        "name": "Profound",
        "recommended": 2,
@@ -3699,6 +4275,12 @@
        "name": "Semrush",
        "recommended": 2,
        "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Ahrefs",
+       "recommended": 1,
+       "mentioned": 1,
        "first": 0
       }
      ]
@@ -3710,14 +4292,14 @@
    "question": "GEO (generative engine optimization) için en iyi araçlar hangileri?",
    "lang": "tr",
    "country": "TR",
-   "at": "2026-11-27T09:31:05.342283+00:00",
+   "at": "2026-12-08T05:42:32.0884+00:00",
    "answers": 8,
    "engines": [
     {
      "provider": "claude",
      "measurement_type": "live_search",
      "answers": 2,
-     "at": "2026-11-18T11:39:39.9535+00:00",
+     "at": "2026-12-07T17:03:32.207198+00:00",
      "brands": [
       {
        "name": "Ahrefs",
@@ -3741,7 +4323,7 @@
        "name": "Profound",
        "recommended": 2,
        "mentioned": 2,
-       "first": 2
+       "first": 1
       },
       {
        "name": "Semrush",
@@ -3755,7 +4337,7 @@
      "provider": "openai",
      "measurement_type": "live_search",
      "answers": 2,
-     "at": "2026-11-18T11:36:25.510484+00:00",
+     "at": "2026-12-07T17:00:33.824257+00:00",
      "brands": [
       {
        "name": "Ahrefs",
@@ -3779,7 +4361,7 @@
        "name": "Profound",
        "recommended": 2,
        "mentioned": 2,
-       "first": 2
+       "first": 1
       },
       {
        "name": "Semrush",
@@ -3793,19 +4375,19 @@
      "provider": "perplexity",
      "measurement_type": "live_search",
      "answers": 2,
-     "at": "2026-11-18T11:43:09.045564+00:00",
+     "at": "2026-12-07T17:06:30.815118+00:00",
      "brands": [
       {
        "name": "Ahrefs",
        "recommended": 2,
        "mentioned": 2,
-       "first": 2
+       "first": 1
       },
       {
        "name": "Otterly.AI",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 2
       },
       {
        "name": "Peec AI",
@@ -3823,7 +4405,7 @@
        "name": "Semrush",
        "recommended": 2,
        "mentioned": 2,
-       "first": 2
+       "first": 1
       }
      ]
     },
@@ -3831,7 +4413,7 @@
      "provider": "gemini",
      "measurement_type": "model_knowledge",
      "answers": 2,
-     "at": "2026-11-27T09:31:05.342283+00:00",
+     "at": "2026-12-08T05:42:32.0884+00:00",
      "brands": [
       {
        "name": "Ahrefs",
@@ -3840,15 +4422,15 @@
        "first": 0
       },
       {
-       "name": "Profound",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
        "name": "Semrush",
        "recommended": 2,
        "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Profound",
+       "recommended": 1,
+       "mentioned": 1,
        "first": 0
       }
      ]
@@ -3860,14 +4442,14 @@
    "question": "Yapay zekâ cevaplarında marka görünürlüğünü ölçen araçlar hangileri?",
    "lang": "tr",
    "country": "TR",
-   "at": "2026-11-27T09:30:53.522722+00:00",
+   "at": "2026-12-08T05:42:07.763076+00:00",
    "answers": 8,
    "engines": [
     {
      "provider": "claude",
      "measurement_type": "live_search",
      "answers": 2,
-     "at": "2026-11-18T11:39:09.70165+00:00",
+     "at": "2026-12-07T17:03:03.84259+00:00",
      "brands": [
       {
        "name": "Otterly.AI",
@@ -3876,19 +4458,19 @@
        "first": 0
       },
       {
+       "name": "Ahrefs",
+       "recommended": 1,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
        "name": "Peec AI",
-       "recommended": 2,
+       "recommended": 1,
        "mentioned": 2,
        "first": 0
       },
       {
        "name": "Profound",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Ahrefs",
        "recommended": 1,
        "mentioned": 2,
        "first": 0
@@ -3905,7 +4487,7 @@
      "provider": "openai",
      "measurement_type": "live_search",
      "answers": 2,
-     "at": "2026-11-18T11:35:58.226074+00:00",
+     "at": "2026-12-07T17:00:09.213023+00:00",
      "brands": [
       {
        "name": "Ahrefs",
@@ -3914,28 +4496,28 @@
        "first": 1
       },
       {
-       "name": "Semrush",
+       "name": "Otterly.AI",
        "recommended": 2,
        "mentioned": 2,
        "first": 2
       },
       {
-       "name": "Otterly.AI",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      },
-      {
        "name": "Peec AI",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
       },
       {
        "name": "Profound",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Semrush",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
       }
      ]
     },
@@ -3943,7 +4525,7 @@
      "provider": "perplexity",
      "measurement_type": "live_search",
      "answers": 2,
-     "at": "2026-11-18T11:42:46.929339+00:00",
+     "at": "2026-12-07T17:06:12.170441+00:00",
      "brands": [
       {
        "name": "Ahrefs",
@@ -3967,13 +4549,13 @@
        "name": "Profound",
        "recommended": 2,
        "mentioned": 2,
-       "first": 0
+       "first": 1
       },
       {
        "name": "Semrush",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 0
       }
      ]
     },
@@ -3981,14 +4563,8 @@
      "provider": "gemini",
      "measurement_type": "model_knowledge",
      "answers": 2,
-     "at": "2026-11-27T09:30:53.522722+00:00",
+     "at": "2026-12-08T05:42:07.763076+00:00",
      "brands": [
-      {
-       "name": "Ahrefs",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
       {
        "name": "Profound",
        "recommended": 2,
@@ -4002,7 +4578,7 @@
        "first": 0
       },
       {
-       "name": "Otterly.AI",
+       "name": "Ahrefs",
        "recommended": 1,
        "mentioned": 1,
        "first": 0
@@ -4016,7 +4592,7 @@
    "question": "Markamın ChatGPT'de ne kadar görünür olduğunu nasıl ölçerim?",
    "lang": "tr",
    "country": "TR",
-   "at": "2026-11-27T09:30:42.434225+00:00",
+   "at": "2026-12-08T05:41:57.504084+00:00",
    "answers": 4,
    "engines": [
     {
@@ -4055,11 +4631,11 @@
      "provider": "gemini",
      "measurement_type": "model_knowledge",
      "answers": 2,
-     "at": "2026-11-27T09:30:42.434225+00:00",
+     "at": "2026-12-08T05:41:57.504084+00:00",
      "brands": [
       {
-       "name": "Ahrefs",
-       "recommended": 1,
+       "name": "Peec AI",
+       "recommended": 2,
        "mentioned": 2,
        "first": 0
       },
@@ -4070,20 +4646,14 @@
        "first": 0
       },
       {
-       "name": "Otterly.AI",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      },
-      {
-       "name": "Peec AI",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      },
-      {
        "name": "Profound",
        "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      },
+      {
+       "name": "Ahrefs",
+       "recommended": 0,
        "mentioned": 1,
        "first": 0
       }
@@ -18054,18 +18624,74 @@
    ]
   },
   {
-   "slug": "which-phone-has-the-best-camera",
-   "question": "Which phone has the best camera?",
+   "slug": "which-smartphone-would-you-recommend-for-taking-videos-for-social-medi",
+   "question": "Which smartphone would you recommend for taking videos for social media?",
    "lang": "en",
    "country": "US",
-   "at": "2026-11-13T10:44:50.989492+00:00",
+   "at": "2026-11-13T10:46:51.404438+00:00",
    "answers": 4,
    "engines": [
     {
      "provider": "claude",
      "measurement_type": "live_search",
      "answers": 2,
-     "at": "2026-11-13T10:44:50.989492+00:00",
+     "at": "2026-11-13T10:46:51.404438+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Google",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-13T10:21:41.049703+00:00",
+     "brands": [
+      {
+       "name": "Apple",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Samsung",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "en-guvenilir-ve-en-uzun-guncelleme-alan-telefon-markasi-hangisi",
+   "question": "En güvenilir ve en uzun güncelleme alan telefon markası hangisi?",
+   "lang": "tr",
+   "country": null,
+   "at": "2026-11-13T10:42:25.842386+00:00",
+   "answers": 4,
+   "engines": [
+    {
+     "provider": "claude",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-13T10:42:25.842386+00:00",
      "brands": [
       {
        "name": "Apple",
@@ -18077,17 +18703,17 @@
        "name": "Google",
        "recommended": 2,
        "mentioned": 2,
-       "first": 0
+       "first": 1
       },
       {
        "name": "Samsung",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 2
       },
       {
        "name": "Xiaomi",
-       "recommended": 2,
+       "recommended": 1,
        "mentioned": 2,
        "first": 0
       }
@@ -18097,10 +18723,10 @@
      "provider": "openai",
      "measurement_type": "live_search",
      "answers": 2,
-     "at": "2026-11-13T10:19:16.996906+00:00",
+     "at": "2026-11-13T10:39:15.787812+00:00",
      "brands": [
       {
-       "name": "Apple",
+       "name": "Google",
        "recommended": 2,
        "mentioned": 2,
        "first": 1
@@ -18109,7 +18735,81 @@
        "name": "Samsung",
        "recommended": 2,
        "mentioned": 2,
+       "first": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "bagaj-hakki-en-iyi-havayolu-hangisi",
+   "question": "Bagaj hakkı en iyi havayolu hangisi?",
+   "lang": "tr",
+   "country": null,
+   "at": "2026-11-12T08:53:41.860935+00:00",
+   "answers": 4,
+   "engines": [
+    {
+     "provider": "claude",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-12T08:53:41.860935+00:00",
+     "brands": [
+      {
+       "name": "Türk Hava Yolları",
+       "recommended": 2,
+       "mentioned": 2,
        "first": 2
+      },
+      {
+       "name": "AJet",
+       "recommended": 0,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Pegasus",
+       "recommended": 0,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "SunExpress",
+       "recommended": 0,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-11-12T08:52:11.417754+00:00",
+     "brands": [
+      {
+       "name": "Türk Hava Yolları",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "SunExpress",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      },
+      {
+       "name": "Pegasus",
+       "recommended": 0,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "AJet",
+       "recommended": 0,
+       "mentioned": 1,
+       "first": 0
       }
      ]
     }
