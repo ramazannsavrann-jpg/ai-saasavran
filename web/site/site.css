@@ -280,3 +280,32 @@ body.home { overflow-x: clip; }
 .final .btn.bright { background: #fff; border-color: #fff; color: var(--primary-ink); box-shadow: none; }
 .final .btn { min-height: 56px; padding: 0 28px; font-size: 1.05rem; }
 .home .foot { max-width: 1200px; padding: 24px 24px 40px; }
+
+/* ===== Örnek rapor (14 Aralık): uygulamadaki rapor kartlarının sitedeki örneği, gerçek ölçümle ===== */
+.sample { padding: 24px 0 8px; max-width: 760px; }
+.sample h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); }
+.sample-tag { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; background: var(--tint); color: var(--primary-ink); border-radius: 14px; padding: 10px 14px; font-size: .9rem; }
+.sample-tag b { background: var(--primary); color: #fff; border-radius: 999px; padding: 2px 10px; font-size: .8rem; }
+.rcards { display: grid; gap: 14px; margin: 18px 0; }
+.rc { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 1px 2px rgba(20, 32, 28, .05); }
+.rc h2 { font-family: var(--body); font-size: 1.05rem; font-weight: 600; margin: 0 0 6px; }
+.rc .big { margin: 2px 0 10px; font: 700 2.6rem/1 var(--display); letter-spacing: -0.02em; }
+.rc .big span { color: var(--primary); }
+.rc .sub { margin: 10px 0 0; font-size: .92rem; color: var(--muted); }
+.rc .ac-bars { margin-top: 14px; }
+.rc .race li.me .nm { color: var(--primary-ink); }
+.rc .race li.me .fill { background: var(--primary); }
+.rc .race li:not(.me) .fill { background: #8FB5AA; }
+.qmap-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.qmap-list a { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 48px; padding: 8px 12px; border-radius: 12px; background: var(--paper); color: var(--ink); text-decoration: none; }
+.qmap-list a:active { background: var(--tint); }
+.qmap-list .qm { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font-weight: 700; }
+.qmap-list .yes .qm { background: var(--primary); color: #fff; }
+.qmap-list .mid .qm { background: #FFF4E2; color: #8A4F06; border: 1px solid #E8C98F; }
+.qmap-list .no .qm { background: #FBE9E2; color: #9A3412; border: 1px solid #EFB9A3; }
+.qmap-list .qt { font-size: .95rem; }
+.qmap-list .qk { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .88rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 0 0; font-size: .85rem; color: var(--muted); }
+.rc.todo { border-left: 4px solid var(--primary); }
+.rc.todo p { margin: 0; }
+.sample-link { display: inline-block; margin-top: 4px; font-weight: 600; }
