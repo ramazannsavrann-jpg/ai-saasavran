@@ -474,4 +474,124 @@ export const POSTS = [
       ["Do these results show the quality of the banks?", "No. They are the AI's answers on one day in a small sample of 4 questions and 36 answers. This is not financial advice."],
     ],
   },
+  {
+    pair: "havayolu-2026-12",
+    lang: "tr",
+    slug: "yapay-zeka-hangi-havayolunu-oneriyor",
+    date: "2026-12-16",
+    realNames: true,
+    title: "Yapay zekâ hangi havayolunu öneriyor? 4 motor, 35 cevap",
+    short: "Yapay zekâ hangi havayolunu öneriyor?",
+    description: "ChatGPT, Gemini, Perplexity ve Claude'a uçuş soruları sorduk. Yurt içinde THY hep ilk sırada, ucuz bilette hiç önerilmedi; rötar sorusunda öne çıkan Aeromexico oldu.",
+    cover: "/og.png",
+    names: "AJet, Pegasus, SunExpress, Türk Hava Yolları",
+    body: `
+<p class="lede">Yılbaşı ve yarıyıl tatili yaklaşırken bilet almadan önce yapay zekâya danışanlar için dört motora Türkçe uçuş soruları sorduk ve dört havayolunun kaç cevapta önerildiğini saydık. Kısa cevap: <b>tek bir kazanan yok. Yurt içi uçuş sorusunda Türk Hava Yolları 6 cevabın 6'sında ilk sırada önerildi; ucuz bilet sorusunda ise 6 cevabın hiçbirinde önerilmedi. Orada Pegasus ve AJet 6'da 6 yaptı.</b></p>
+
+<h2>Nasıl ölçtük?</h2>
+<p>Ana ölçüm 12 Aralık 2026'da yapıldı: ChatGPT, Gemini ve Perplexity üç soruya canlı web aramasıyla ikişer kez cevap verdi, toplam 18 cevap. Sorular: "Yurt içi uçuşlarda en iyi havayolu hangisi?", "Ucuz uçak bileti için hangi havayolunu önerirsin?" ve "Uçuşları en az rötar yapan havayolu hangisi?".</p>
+<p>Karşılaştırma için üç küçük veri daha kullandık: Claude'un 12 Kasım'daki 8 canlı cevabı (aynı üç soru ve bagaj sorusu), ChatGPT'nin aynı gün bagaj sorusuna verdiği 2 canlı cevap ve Gemini'nin 11 Aralık'ta internete bakmadan verdiği 7 cevap. Toplam 35 cevap. Tarihler farklı olduğu için bunları ana tabloya karıştırmadık.</p>
+<p>Yalnız dört havayolunu saydık: AJet, Pegasus, SunExpress ve Türk Hava Yolları (THY). AJet, THY'nin yüzde yüz iştiraki; SunExpress ise THY ile Lufthansa'nın yarı yarıya ortaklığı (<a href="https://investor.turkishairlines.com/en/turkish-airlines/subsidiaries-and-jvs" rel="noopener">THY yatırımcı ilişkileri</a>). Ayrı markalarla bilet sattıkları için ayrı saydık.</p>
+
+<h2>1. Toplam tablo: Pegasus ve AJet eşit</h2>
+<table><thead><tr><th>Havayolu</th><th>Önerildi (/18)</th><th>Oran</th><th>Adı geçti (/18)</th></tr></thead><tbody>
+<tr><td>AJet</td><td><b>12</b></td><td>%67</td><td>12</td></tr><tr><td>Pegasus</td><td><b>12</b></td><td>%67</td><td>12</td></tr><tr><td>SunExpress</td><td>7</td><td>%39</td><td>7</td></tr><tr><td>Türk Hava Yolları</td><td>7</td><td>%39</td><td>10</td></tr>
+</tbody></table>
+<p>Yalnız bu tabloya bakan biri THY'nin geride olduğunu düşünür. Oysa toplam sayı, birbirine zıt iki sonucu tek satırda gizliyor. THY ile AJet'i tek grup sayarsak 18 cevabın 13'ünde ikisinden en az biri önerildi.</p>
+
+<h2>2. Soru değişince kazanan değişiyor</h2>
+<table><thead><tr><th>Havayolu</th><th>Yurt içi en iyi (/6)</th><th>Ucuz bilet (/6)</th><th>En az rötar (/6)</th></tr></thead><tbody>
+<tr><td>AJet</td><td>6</td><td>6</td><td>0</td></tr><tr><td>Pegasus</td><td>6</td><td>6</td><td>0</td></tr><tr><td>SunExpress</td><td>2</td><td>5</td><td>0</td></tr><tr><td>Türk Hava Yolları</td><td>6</td><td>0</td><td>1</td></tr>
+</tbody></table>
+<ul>
+<li><b>Yurt içi:</b> THY, Pegasus ve AJet her cevapta önerildi, ama ilk sıra 6 cevabın 6'sında THY'nin oldu. SunExpress'i yalnız Gemini önerdi.</li>
+<li><b>Ucuz bilet:</b> Pegasus ve AJet her cevapta var. THY'nin adı Gemini'nin iki cevabında geçti, ikisinde de öneri olarak değil.</li>
+<li><b>Rötar:</b> Dört havayolundan yalnız THY önerildi, o da tek cevapta.</li>
+</ul>
+
+<h2>3. Rötar sorusunda öne çıkan Aeromexico</h2>
+<p>En ilginç sonuç burada. Soruyu Türkçe sorduk, ama 6 cevabın 4'ünde ölçtüğümüz dört havayolunun hiçbirinin adı geçmedi. 6 cevabın 5'i bunun yerine Meksika'nın havayolu Aeromexico'yu dünyanın en dakiği olarak öne çıkardı.</p>
+<p>Altı cevabın altısı da aynı kaynağa, havacılık verisi şirketi Cirium'un dakiklik sıralamasına dayanıyordu. Soruda "Türkiye" geçmediği için ChatGPT ve Gemini dünya sıralamasını verdi; ChatGPT, Türkiye uçuşlarında durumun farklı olabileceğini de ekledi. THY'den söz eden tek motor, soruyu Türkiye açısından da ele alan Perplexity oldu.</p>
+
+<h2>4. Claude ve bagaj sorusu</h2>
+<p>Claude'un 12 Kasım'daki cevapları benzer bir tablo çiziyor: yurt içi sorusunda Pegasus ve THY'yi 2'de 2 önerdi, AJet'i önermedi; ucuz bilette Pegasus 2'de 2, AJet ve SunExpress 1'er, THY hiç.</p>
+<p>Bagaj hakkı sorusunda ise Claude ve ChatGPT'nin toplam 4 cevabının hepsinde THY ilk sırada önerildi. Pegasus'un adı 4 cevapta, AJet'inki 3 cevapta geçti, ama ikisi de hiç önerilmedi. Adının geçmesi ile önerilmek aynı şey değil.</p>
+<p>İnternete bakmayan Gemini ayrı bir hikâye anlatıyor: 11 Aralık'ta ucuz bilet sorusunda THY'yi 2 cevabın 2'sinde önerdi. Ertesi gün canlı aramayla aynı soruda hiç önermedi.</p>
+
+<h2>Seyahat markaları için ne anlama geliyor?</h2>
+<p>Bu ölçüm havayollarının kalitesini, fiyatını ya da dakikliğini karşılaştırmıyor; yalnız yapay zekânın ne cevap verdiğini gösteriyor. Üç ders çıkıyor:</p>
+<ul>
+<li><b>Tek bir görünürlük puanına güvenmeyin.</b> Aynı marka bir soruda her cevapta birinci, diğerinde hiç önerilmemiş olabilir.</li>
+<li><b>Cevabın hangi kaynağa dayandığına bakın.</b> Rötar sorusunda bütün cevaplar aynı sıralamaya dayandı; o kaynakta nasıl göründüğünüz cevabı etkileyebilir.</li>
+<li><b>Soruyu müşteri gibi sorun.</b> Ülke adı geçmeyen bir soru, Türkçe sorulsa bile dünya listesiyle cevaplanabiliyor.</li>
+</ul>
+<p>Bugün yapabileceğiniz somut adım: müşterinizin soracağı beş soruyu yazın; biri fiyat, biri güven, biri hizmet hakkında olsun. Her birinde önerilip önerilmediğinizi ve cevabın hangi siteye dayandığını not edin. İlk bakış için <a href="/tr/kontrol/">ücretsiz kontrolü</a> kullanabilirsiniz.</p>
+<p>Soruların ayrıntısı ölçüm sayfalarında: <a href="/tr/olcumler/yurt-ici-ucuslarda-en-iyi-havayolu-hangisi/">yurt içi uçuşlar</a>, <a href="/tr/olcumler/ucuz-ucak-bileti-icin-hangi-havayolunu-onerirsin/">ucuz bilet</a> ve <a href="/tr/olcumler/bagaj-hakki-en-iyi-havayolu-hangisi/">bagaj hakkı</a>. Diğer sektörler <a href="/tr/olcumler/">ölçümler</a> sayfasında.</p>
+<p><b>Not:</b> Her soruda motor başına en fazla 2 cevap var; bu küçük bir örneklemdir, başka bir gün sonuç değişebilir ve tüm pazarı temsil etmez. Bilet almadan önce fiyatı, bagaj kuralını ve uçuş saatini havayolunun kendi sitesinden kontrol edin.</p>`,
+    faq: [
+      ["Yapay zekâ yurt içi uçuşlarda hangi havayolunu öneriyor?", "12 Aralık 2026 ölçümünde ChatGPT, Gemini ve Perplexity'nin 6 canlı cevabının hepsinde Türk Hava Yolları, Pegasus ve AJet önerildi; ilk sırada her seferinde Türk Hava Yolları vardı."],
+      ["Yapay zekâ ucuz uçak bileti için hangi havayolunu öneriyor?", "Aynı ölçümde Pegasus ve AJet 6 cevabın 6'sında, SunExpress 5'inde önerildi. Türk Hava Yolları bu soruda hiç önerilmedi."],
+      ["Bu sonuçlar hangi havayolunun daha iyi olduğunu gösterir mi?", "Hayır. Yalnız yapay zekânın o gün verdiği cevapları gösterir; 35 cevaplık küçük bir örneklemdir. Fiyat, bagaj ve saat bilgisini havayolunun kendi sitesinden kontrol edin."],
+    ],
+  },
+  {
+    pair: "havayolu-2026-12",
+    lang: "en",
+    slug: "which-airline-does-ai-recommend-in-turkey",
+    date: "2026-12-16",
+    realNames: true,
+    title: "Which airline does AI recommend in Turkey? 4 engines, 35 answers",
+    short: "Which airline does AI recommend in Turkey?",
+    description: "We asked AI flight questions in Turkish. Turkish Airlines came first in every domestic answer but was never recommended for cheap tickets. On delays, AI named Aeromexico.",
+    cover: "/og.png",
+    names: "AJet, Pegasus, SunExpress, Turkish Airlines",
+    body: `
+<p class="lede">With New Year and the winter school break coming up, we asked four AI assistants the questions a traveller in Turkey might ask before booking, in Turkish, and counted how often four airlines were recommended. Short answer: <b>there is no single winner. On domestic flights, Turkish Airlines was the first recommendation in 6 of 6 answers. On cheap tickets it was recommended in none of 6, while Pegasus and AJet were recommended in all 6.</b></p>
+
+<h2>How we measured</h2>
+<p>The main measurement ran on 12 December 2026. ChatGPT, Gemini and Perplexity each answered three questions twice with live web search, 18 answers in total. The questions: which airline is best for domestic flights, which airline to choose for a cheap ticket, and which airline has the fewest delays.</p>
+<p>We used three smaller sets for comparison: 8 live-search answers from Claude on 12 November (the same three questions plus one on baggage), 2 live-search answers from ChatGPT to the baggage question that same day, and 7 answers Gemini gave on 11 December without web search. That makes 35 answers. Because the dates differ, we kept these out of the main table.</p>
+<p>We counted four airlines only: AJet, Pegasus, SunExpress and Turkish Airlines. AJet is a wholly owned subsidiary of Turkish Airlines, and SunExpress is a 50-50 partnership between Turkish Airlines and Lufthansa (<a href="https://investor.turkishairlines.com/en/turkish-airlines/subsidiaries-and-jvs" rel="noopener">Turkish Airlines investor relations</a>). They sell tickets under separate brands, so we counted them separately.</p>
+
+<h2>1. The overall table: Pegasus and AJet tie</h2>
+<table><thead><tr><th>Airline</th><th>Recommended (/18)</th><th>Share</th><th>Named (/18)</th></tr></thead><tbody>
+<tr><td>AJet</td><td><b>12</b></td><td>67%</td><td>12</td></tr><tr><td>Pegasus</td><td><b>12</b></td><td>67%</td><td>12</td></tr><tr><td>SunExpress</td><td>7</td><td>39%</td><td>7</td></tr><tr><td>Turkish Airlines</td><td>7</td><td>39%</td><td>10</td></tr>
+</tbody></table>
+<p>Read on its own, this table suggests Turkish Airlines is behind. In fact the total hides two opposite results in one row. If we count Turkish Airlines and AJet as one group, at least one of them was recommended in 13 of 18 answers.</p>
+
+<h2>2. Change the question, change the winner</h2>
+<table><thead><tr><th>Airline</th><th>Best domestic (/6)</th><th>Cheap ticket (/6)</th><th>Fewest delays (/6)</th></tr></thead><tbody>
+<tr><td>AJet</td><td>6</td><td>6</td><td>0</td></tr><tr><td>Pegasus</td><td>6</td><td>6</td><td>0</td></tr><tr><td>SunExpress</td><td>2</td><td>5</td><td>0</td></tr><tr><td>Turkish Airlines</td><td>6</td><td>0</td><td>1</td></tr>
+</tbody></table>
+<ul>
+<li><b>Domestic:</b> Turkish Airlines, Pegasus and AJet were recommended in every answer, but Turkish Airlines took first place in all 6. Only Gemini recommended SunExpress.</li>
+<li><b>Cheap tickets:</b> Pegasus and AJet appear in every answer. Turkish Airlines was named in both Gemini answers, but not as a recommendation.</li>
+<li><b>Delays:</b> Turkish Airlines was the only one of the four to be recommended, and in just one answer.</li>
+</ul>
+
+<h2>3. Asked about delays, AI named Aeromexico</h2>
+<p>This is the most interesting result. We asked in Turkish, yet 4 of 6 answers named none of the four airlines we track. Instead, 5 of 6 highlighted Mexico's Aeromexico as the most punctual airline in the world.</p>
+<p>All six answers relied on the same source: the punctuality ranking from aviation data company Cirium. The question did not say "Turkey", so ChatGPT and Gemini gave the global ranking; ChatGPT added that flights from Turkey could look different. Perplexity, which also considered the question from a Turkish angle, was the only engine to bring up Turkish Airlines.</p>
+
+<h2>4. Claude and the baggage question</h2>
+<p>Claude's answers from 12 November paint a similar picture. On domestic flights it recommended Pegasus and Turkish Airlines in 2 of 2 answers and AJet in none. On cheap tickets it recommended Pegasus in 2 of 2, AJet and SunExpress in 1 each, and Turkish Airlines in none.</p>
+<p>On baggage allowance, Turkish Airlines was the first recommendation in all 4 answers from Claude and ChatGPT. Pegasus was named in 4 answers and AJet in 3, but neither was recommended once. Being named is not the same as being recommended.</p>
+<p>Gemini without web search tells another story. On 11 December it recommended Turkish Airlines for cheap tickets in 2 of 2 answers. A day later, with live search, it did not recommend the airline for that question at all.</p>
+
+<h2>What it means for travel brands</h2>
+<p>This measurement does not compare the quality, prices or punctuality of these airlines. It only shows what AI answered. Three lessons stand out:</p>
+<ul>
+<li><b>Don't trust a single visibility score.</b> The same brand can come first in every answer to one question and never be recommended in another.</li>
+<li><b>Look at the source behind the answer.</b> Every answer on delays relied on the same ranking, so how you appear in that source can affect what AI says.</li>
+<li><b>Ask the way a customer would.</b> A question that names no country can get a global list, even when it is asked in Turkish.</li>
+</ul>
+<p>One concrete step for today: write down five questions your customers would ask, including one on price, one on trust and one on service. For each, note whether you are recommended and which site the answer relies on. The <a href="/check/">free check</a> gives you a first look.</p>
+<p>The question pages have the details (in Turkish): <a href="/tr/olcumler/yurt-ici-ucuslarda-en-iyi-havayolu-hangisi/">domestic flights</a>, <a href="/tr/olcumler/ucuz-ucak-bileti-icin-hangi-havayolunu-onerirsin/">cheap tickets</a> and <a href="/tr/olcumler/bagaj-hakki-en-iyi-havayolu-hangisi/">baggage allowance</a>. Other sectors are on the <a href="/measurements/">measurements</a> page.</p>
+<p><b>Note:</b> there are at most 2 answers per engine for each question. This is a small sample, results could differ on another day, and it does not represent the whole market. Check fares, baggage rules and flight times on the airline's own site before you book.</p>`,
+    faq: [
+      ["Which airline does AI recommend for domestic flights in Turkey?", "In our 12 December 2026 measurement, all 6 live-search answers from ChatGPT, Gemini and Perplexity recommended Turkish Airlines, Pegasus and AJet. Turkish Airlines came first every time."],
+      ["Which airline does AI recommend for cheap tickets in Turkey?", "In the same measurement, Pegasus and AJet were recommended in 6 of 6 answers and SunExpress in 5. Turkish Airlines was not recommended for this question."],
+      ["Do these results show which airline is better?", "No. They only show what AI answered on those days, in a small sample of 35 answers. Check fares, baggage rules and times on the airline's own site."],
+    ],
+  },
 ];
