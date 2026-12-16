@@ -434,7 +434,7 @@ export const SBirinci: React.FC<P> = ({i}) => {
   const titre = frame < o ? interpolate(frame, [6, o], [1, 7], kis) * Math.sin(frame * 1.9) : 0;
   const yuksel = interpolate(frame, [o + 3, o + 20], [0, 1], {...kis, easing: Easing.out(Easing.back(1.6))});
   const W = temaAdi() === 'kapadokya' ? 340 : 380;
-  const kutuY = temaAdi() === 'kapadokya' ? 440 : 470;
+  const kutuY = temaAdi() === 'kapadokya' ? 460 : 470;
   const ikinci = cumleBas(v, g[Math.min(1, g.length - 1)]);
   return (
     <>
@@ -455,13 +455,14 @@ export const SBirinci: React.FC<P> = ({i}) => {
           color: C.hl,
           whiteSpace: 'nowrap',
           textShadow: '0 8px 40px rgba(0,0,0,0.5)',
+          zIndex: 5,
           opacity: interpolate(frame, [o + 2, o + 6], [0, 1], kis),
           scale: interpolate(yuksel, [0, 1], [0.4, 1]),
         }}
       >
         {b1.ad}
       </div>
-      <div style={{position: 'absolute', left: 0, top: 290, width: 800, textAlign: 'center', fontSize: 40, fontWeight: 800, color: C.ink, opacity: ac(frame, o + 18, 8)}}>
+      <div style={{position: 'absolute', left: 0, top: 290, width: 800, textAlign: 'center', fontSize: 40, fontWeight: 800, color: C.ink, opacity: ac(frame, o + 18, 8), zIndex: 5, textShadow: '0 3px 14px rgba(8,20,48,0.9)'}}>
         {T.bir_once}
         <span style={{color: C.gold, fontSize: 56, fontWeight: 900}}>
           {' '}
