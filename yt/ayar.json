@@ -292,6 +292,12 @@
         "Yapay Zekâ Marka Karşılaştırmaları",
         "AI SaaSavran – Türkçe İçerikler"
       ]
+    },
+    "f8tUc02kyvw": {
+      "lang": "en",
+      "lists": [
+        "AI SaaSavran – English Content"
+      ]
     }
   },
   "delete": [],
@@ -324,7 +330,8 @@
     "h6U4zKfqCg8": "camasir-tr.jpg",
     "w-U0BIziLXE": "kibris-tr.jpg",
     "aRAZM-MtPck": "istanbul-tr.jpg",
-    "H-0nrshdSqQ": "hediye-tr.jpg"
+    "H-0nrshdSqQ": "hediye-tr.jpg",
+    "f8tUc02kyvw": "hediye-en.jpg"
   },
   "tutorials_private": false,
   "descriptions": {
