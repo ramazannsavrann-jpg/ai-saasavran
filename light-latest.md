@@ -1,10 +1,10 @@
-# GEO Otopilot raporu — 2026-12-14
+# GEO Otopilot raporu — 2026-12-16
 
 Mod: **ücretsiz kontrol** · Harcanan: **0 $** (tavan 0.4 $)
 
 ## Otomatik yapılanlar
-- IndexNow (Bing + Yandex): 267 sayfa bildirildi — kabul edildi
-- 267 sayfa kontrol edildi, 0 sayfada sorun var
+- IndexNow (Bing + Yandex): 60 sayfa bildirildi — kabul edildi
+- 269 sayfa kontrol edildi, 0 sayfada sorun var
 - Site denetimi: 13/13 kontrol geçti
 
 ## Claude'un sitede yapacakları (sonraki zamanlanmış görev, PR olarak)
