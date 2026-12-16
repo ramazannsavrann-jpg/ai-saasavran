@@ -1,0 +1,327 @@
+{
+ "tema": "kapadokya",
+ "order": [
+  "sohbet",
+  "kutular",
+  "birinci",
+  "s4",
+  "net",
+  "s8"
+ ],
+ "gruplar": "0,1,2|3,4,5|6,7|8,9,10|11,12,13|14,15",
+ "sohbet": [
+  [
+   "ChatGPT",
+   "Yılbaşı için **Argos**'u öneririm"
+  ],
+  [
+   "Claude",
+   "Parti için **Holiday Cave Hotel**"
+  ],
+  [
+   "Perplexity",
+   "Tek otel seçsem **Taşkonaklar** derim"
+  ],
+  [
+   "Gemini",
+   "En iddialısı **Taşkonaklar**"
+  ]
+ ],
+ "geri": [
+  [
+   4,
+   "Millstone",
+   15
+  ],
+  [
+   3,
+   "Argos",
+   21
+  ],
+  [
+   2,
+   "Museum Hotel",
+   24
+  ]
+ ],
+ "birinci": {
+  "ad": "Taşkonaklar",
+  "n": 35,
+  "motorlar": [
+   [
+    "Gemini",
+    13
+   ],
+   [
+    "Perplexity",
+    8
+   ],
+   [
+    "ChatGPT",
+    7
+   ],
+   [
+    "Claude",
+    7
+   ]
+  ]
+ },
+ "questions": [
+  [
+   "Çiftler için romantik mağara otel?",
+   [
+    [
+     "Taşkonaklar",
+     "6/8",
+     true
+    ]
+   ]
+  ],
+  [
+   "Yılbaşı galası olan oteller?",
+   [
+    [
+     "Suhan",
+     "8/8",
+     true
+    ]
+   ]
+  ],
+  [
+   "Yılbaşı için fiyat performans oteli?",
+   [
+    [
+     "Bu otellerin hiçbiri",
+     "0/8",
+     true
+    ]
+   ]
+  ]
+ ],
+ "footer": "ChatGPT, Claude, Perplexity, Gemini: canlı web araması (Türkiye) · 16 Aralık 2026",
+ "t": {
+  "rozet": "Yılbaşı Özel",
+  "hook": "Yapay zekâya sorduk: Kapadokya'da yılbaşı oteli",
+  "soru": "Kapadokya'da yılbaşı için en iyi otel hangisi?",
+  "soru_alt": "4 yapay zekâ · canlı web araması",
+  "geri_etiket": "Geri sayım",
+  "geri_baslik": "En çok önerilen oteller",
+  "geri_cevap": "cevap",
+  "bir_etiket": "1 numara",
+  "bir_once": "",
+  "bir_sonra": "cevapta önerildi",
+  "bir_not": "Perplexity: “Tek bir otel seçecek olsam Taşkonaklar derim”",
+  "tag_q": "Soru bazında",
+  "byq": "Soru değişince otel değişiyor",
+  "byq_sub": "Geçtiği cevap (soru başına 8) · altın = öne çıkan",
+  "cta": "Yapay zekâ işletmenizi öneriyor mu?",
+  "cta2": "ChatGPT, Gemini, Claude ve Perplexity'de her hafta takip edin.",
+  "free": "Ücretsiz kontrol, kayıt gerekmez",
+  "disc": "16 Aralık 2026 yapay zekâ cevapları (Türkiye, Türkçe sorular). ChatGPT, Claude, Perplexity ve Gemini canlı web aramasıyla 8 soruyu ikişer kez cevapladı (64 cevap). Sayım: otel adının cevapta geçmesi. Bunlar yapay zekânın cevaplarıdır; otel önerisi değildir. Küçük örneklem. Otel adları sahiplerine aittir.",
+  "tag_net": "Kaynak ağı",
+  "net": "Yapay zekâ nereye bakıyor?",
+  "net_sub": "Kaynak gösterilen 52 cevap · çizgi = siteyi gösterip oteli anan cevap",
+  "net_note": "Taşkonaklar'ın kendi sitesi 17 cevapta kaynak."
+ },
+ "rm": {
+  "baslik_vurgu": "yılbaşı oteli",
+  "toplam": 64,
+  "motorlar": [
+   "ChatGPT",
+   "Claude",
+   "Perplexity",
+   "Gemini"
+  ],
+  "canli_motor": 4,
+  "soru_sayisi": 8,
+  "soru_kelime": {
+   "0": "Romantik",
+   "1": "Gala",
+   "2": "Fiyat"
+  },
+  "kapak_sahne": 0,
+  "kart": [
+   "sohbet",
+   "kutular",
+   "birinci",
+   "s4",
+   "s8"
+  ],
+  "onizleme_video": true
+ },
+ "yt": {},
+ "brands": [
+  [
+   "Taşkonaklar",
+   35
+  ],
+  [
+   "Museum Hotel",
+   24
+  ],
+  [
+   "Argos",
+   21
+  ],
+  [
+   "Millstone",
+   15
+  ]
+ ],
+ "net": {
+  "left": [
+   [
+    "taskonaklar.com",
+    17
+   ],
+   [
+    "kapadokyabooking.com",
+    17
+   ],
+   [
+    "yilbasiprogramlari.com",
+    11
+   ],
+   [
+    "kucukoteller.com.tr",
+    10
+   ],
+   [
+    "mudavim.net",
+    6
+   ],
+   [
+    "museumhotel.com.tr",
+    5
+   ]
+  ],
+  "right": [
+   "Taşkonaklar",
+   "Museum Hotel",
+   "Argos",
+   "Millstone"
+  ],
+  "links": [
+   [
+    0,
+    0,
+    17
+   ],
+   [
+    0,
+    1,
+    11
+   ],
+   [
+    0,
+    2,
+    9
+   ],
+   [
+    0,
+    3,
+    4
+   ],
+   [
+    1,
+    0,
+    13
+   ],
+   [
+    1,
+    1,
+    7
+   ],
+   [
+    1,
+    2,
+    7
+   ],
+   [
+    1,
+    3,
+    2
+   ],
+   [
+    2,
+    0,
+    5
+   ],
+   [
+    2,
+    1,
+    5
+   ],
+   [
+    2,
+    2,
+    2
+   ],
+   [
+    2,
+    3,
+    11
+   ],
+   [
+    3,
+    0,
+    8
+   ],
+   [
+    3,
+    1,
+    4
+   ],
+   [
+    3,
+    2,
+    3
+   ],
+   [
+    3,
+    3,
+    8
+   ],
+   [
+    4,
+    0,
+    6
+   ],
+   [
+    4,
+    1,
+    5
+   ],
+   [
+    4,
+    2,
+    4
+   ],
+   [
+    4,
+    3,
+    3
+   ],
+   [
+    5,
+    0,
+    4
+   ],
+   [
+    5,
+    1,
+    5
+   ],
+   [
+    5,
+    2,
+    5
+   ],
+   [
+    5,
+    3,
+    1
+   ]
+  ]
+ }
+}

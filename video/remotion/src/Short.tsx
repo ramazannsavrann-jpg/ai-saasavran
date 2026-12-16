@@ -3,7 +3,7 @@ import React from 'react';
 import {AbsoluteFill, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Audio} from '@remotion/media';
 import {SAHNE_TURU} from './sahneler';
-import {Ayar, C, FONT, Kelime, Ust, VeriCtx, Zemin, ac, cumleBas, hazirla, temaUygula, useVeri, yumusak} from './ortak';
+import {Ayar, C, FONT, temaAdi, Kelime, Ust, VeriCtx, Zemin, ac, cumleBas, hazirla, temaUygula, useVeri, yumusak} from './ortak';
 
 export type ShortProps = {ad: string; dil: 'tr' | 'en'; ayar?: Ayar; kel?: Kelime[]};
 
@@ -52,7 +52,9 @@ const Altyazi: React.FC = () => {
     <div style={{position: 'absolute', left: 80, width: 800, top: 1205, height: 170, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
       <div
         style={{
-          background: 'rgba(30,22,18,0.88)',
+          background: temaAdi() === 'kapadokya' ? 'rgba(8,16,40,0.9)' : 'rgba(30,22,18,0.88)',
+          border: temaAdi() === 'kapadokya' ? '3px solid #D9A93E' : 'none',
+          boxShadow: temaAdi() === 'kapadokya' ? '0 0 26px rgba(245,196,81,0.35)' : 'none',
           borderRadius: 26,
           padding: '16px 28px',
           fontFamily: FONT,

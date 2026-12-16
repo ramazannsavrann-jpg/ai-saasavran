@@ -3,12 +3,13 @@
 import React from 'react';
 import {Easing, interpolate} from 'remotion';
 import {Highlight} from '@remotion/rough-notation';
-import {Baslik, C, Etiket, FONT, MOTOR_RENK, Sayac, ac, cumleBas, kelimeAn, useAn, zipla} from './ortak';
+import {Baslik, C, Etiket, FONT, MOTOR_RENK, Sayac, ac, cumleBas, kelimeAn, temaAdi, useAn, zipla} from './ortak';
 
 type P = {i: number};
 const kis = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const ilkKelime = (s: string) => String(s).split(/\s+/)[0];
-const KOYU = '#2B0E3F';
+// Altın/beyaz zemin üstündeki koyu yazı: temaya göre (gece: mor, kapadokya: lacivert)
+const koyuRenk = () => (temaAdi() === 'kapadokya' ? '#0B1A3A' : '#2B0E3F');
 
 // ---------- Hediye kutusu (SVG). acik: 0 kapalı → 1 kapak uçtu. salla: derece ----------
 export const Kutu: React.FC<{w: number; acik: number; salla?: number; govde?: string; serit?: string; yazi?: string}> = ({
@@ -54,6 +55,145 @@ export const Kutu: React.FC<{w: number; acik: number; salla?: number; govde?: st
     </svg>
   );
 };
+
+
+// ---------- Kapadokya: karlı peribacaları + numaralı sıcak hava balonu (SVG) ----------
+// Kutu ile aynı ölçü ve yerleşim (yerine geçer). acik: 0 balon aşağıda → 1 yükseldi ve parladı. salla: derece
+const Peribacasi: React.FC<{x: number; zemin: number; b: number; h: number; ton?: number; id: string}> = ({x, zemin, b, h, ton = 0, id}) => {
+  const tepe = zemin - h;
+  const govde = `M ${x - b} ${zemin} C ${x - b * 0.7} ${zemin - h * 0.35}, ${x - b * 0.32} ${tepe + h * 0.35}, ${x - b * 0.22} ${tepe + b * 0.12} L ${x + b * 0.22} ${tepe + b * 0.12} C ${x + b * 0.32} ${tepe + h * 0.35}, ${x + b * 0.7} ${zemin - h * 0.35}, ${x + b} ${zemin} Z`;
+  const pencere = [
+    [x - b * 0.28, zemin - h * 0.3],
+    [x + b * 0.22, zemin - h * 0.42],
+    [x - b * 0.05, zemin - h * 0.62],
+  ];
+  return (
+    <g opacity={1 - ton * 0.35}>
+      <defs>
+        <linearGradient id={`pg${id}`} x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor={ton ? '#6F5A4E' : '#D8B48C'} />
+          <stop offset="0.55" stopColor={ton ? '#5A4A44' : '#B98E68'} />
+          <stop offset="1" stopColor={ton ? '#3E3440' : '#7E5C47'} />
+        </linearGradient>
+      </defs>
+      <path d={govde} fill={`url(#pg${id})`} />
+      {/* karlı şapka */}
+      <ellipse cx={x} cy={tepe + b * 0.08} rx={b * 0.42} ry={b * 0.17} fill={ton ? '#7C6A62' : '#9A7457'} />
+      <path d={`M ${x - b * 0.44} ${tepe + b * 0.06} Q ${x} ${tepe - b * 0.26} ${x + b * 0.44} ${tepe + b * 0.06} Q ${x} ${tepe - b * 0.02} ${x - b * 0.44} ${tepe + b * 0.06} Z`} fill="#F4F8FF" />
+      {!ton
+        ? pencere.map(([px, py], j) => (
+            <g key={j}>
+              <circle cx={px} cy={py} r={b * 0.2} fill="#FFC85A" opacity={0.25} />
+              <path d={`M ${px - b * 0.07} ${py + b * 0.09} L ${px - b * 0.07} ${py - b * 0.02} Q ${px} ${py - b * 0.11} ${px + b * 0.07} ${py - b * 0.02} L ${px + b * 0.07} ${py + b * 0.09} Z`} fill="#FFD27A" />
+            </g>
+          ))
+        : null}
+    </g>
+  );
+};
+
+const Agac: React.FC<{x: number; y: number; s: number}> = ({x, y, s}) => (
+  <g>
+    <path d={`M ${x} ${y - s * 1.3} L ${x + s * 0.45} ${y - s * 0.6} L ${x - s * 0.45} ${y - s * 0.6} Z`} fill="#1F5E45" />
+    <path d={`M ${x} ${y - s * 0.95} L ${x + s * 0.6} ${y - s * 0.1} L ${x - s * 0.6} ${y - s * 0.1} Z`} fill="#17503A" />
+    <path d={`M ${x - s * 0.3} ${y - s * 0.62} Q ${x} ${y - s * 0.75} ${x + s * 0.3} ${y - s * 0.62}`} stroke="#F4F8FF" strokeWidth={s * 0.08} fill="none" />
+    <rect x={x - s * 0.07} y={y - s * 0.12} width={s * 0.14} height={s * 0.16} fill="#4A3324" />
+  </g>
+);
+
+export const Balon: React.FC<{w: number; acik: number; salla?: number; yazi?: string; frame: number; altin?: boolean}> = ({w, acik, salla = 0, yazi, frame, altin = false}) => {
+  const h = w * 0.66;
+  const kh = w * 0.15;
+  const ust = w * 0.42;
+  const zemin = kh + h;
+  const R = w * 0.27;
+  // Balon: zemin arkasından yükselir
+  const by = interpolate(acik, [0, 1], [zemin - R * 0.55, -ust * 0.35 + R * 0.4], {...kis, easing: Easing.out(Easing.cubic)}) + Math.sin(frame / 18) * w * 0.012;
+  const bx = w / 2;
+  const serit = altin ? ['#E0A82E', '#C8102E', '#F5C451', '#1E7B4F'] : ['#C8102E', '#F5C451', '#1E7B4F', '#F5C451'];
+  const zarf = `M ${bx} ${by + R * 1.18} C ${bx - R * 0.5} ${by + R * 0.95}, ${bx - R * 1.05} ${by + R * 0.4}, ${bx - R} ${by - R * 0.15} C ${bx - R * 0.95} ${by - R * 0.85}, ${bx - R * 0.45} ${by - R * 1.12}, ${bx} ${by - R * 1.12} C ${bx + R * 0.45} ${by - R * 1.12}, ${bx + R * 0.95} ${by - R * 0.85}, ${bx + R} ${by - R * 0.15} C ${bx + R * 1.05} ${by + R * 0.4}, ${bx + R * 0.5} ${by + R * 0.95}, ${bx} ${by + R * 1.18} Z`;
+  const sepetY = by + R * 1.42;
+  const isik = interpolate(acik, [0.4, 1], [0, 1], kis);
+  // ışık zinciri noktaları (iki peribacası arası)
+  const zincir = (x1: number, y1: number, x2: number, y2: number, n: number, k: string) =>
+    Array.from({length: n}).map((_, j) => {
+      const t = j / (n - 1);
+      const x = x1 + (x2 - x1) * t;
+      const y = y1 + (y2 - y1) * t + Math.sin(t * Math.PI) * w * 0.06;
+      return <circle key={`${k}${j}`} cx={x} cy={y} r={w * 0.011} fill="#FFE08A" opacity={0.55 + 0.45 * Math.sin(frame / 5 + j * 1.7)} />;
+    });
+  const kucuk = (x: number, y: number, s: number, renk: string, j: number) => {
+    const yy = y + Math.sin(frame / 22 + j) * w * 0.02;
+    return (
+      <g key={j} opacity={0.9}>
+        <ellipse cx={x} cy={yy} rx={s * 0.8} ry={s} fill={renk} />
+        <path d={`M ${x - s * 0.25} ${yy - s} L ${x - s * 0.25} ${yy + s * 0.95} M ${x + s * 0.25} ${yy - s} L ${x + s * 0.25} ${yy + s * 0.95}`} stroke="#F5C451" strokeWidth={s * 0.18} />
+        <rect x={x - s * 0.22} y={yy + s * 1.2} width={s * 0.44} height={s * 0.32} rx={s * 0.06} fill="#7A5230" />
+      </g>
+    );
+  };
+  return (
+    <svg width={w * 1.9} height={h + kh + ust + 30} viewBox={`${-w * 0.45} ${-ust} ${w * 1.9} ${h + kh + ust + 30}`} style={{overflow: 'visible'}}>
+      <defs>
+        <radialGradient id="bparilti">
+          <stop offset="0" stopColor="#FFE9A8" stopOpacity="0.55" />
+          <stop offset="1" stopColor="#F5C451" stopOpacity="0" />
+        </radialGradient>
+        <clipPath id="bzarf">
+          <path d={zarf} />
+        </clipPath>
+        <radialGradient id="bgolge" cx="0.35" cy="0.3" r="0.8">
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.35" />
+          <stop offset="0.6" stopColor="#FFFFFF" stopOpacity="0" />
+          <stop offset="1" stopColor="#000000" stopOpacity="0.35" />
+        </radialGradient>
+      </defs>
+      {/* arka küçük balonlar */}
+      {kucuk(-w * 0.18, -ust * 0.55, w * 0.07, '#C8102E', 1)}
+      {kucuk(w * 1.2, -ust * 0.35, w * 0.06, '#E0A82E', 2)}
+      {/* arka sıra peribacaları (soluk) */}
+      <Peribacasi x={w * 0.25} zemin={zemin} b={w * 0.16} h={w * 0.46} ton={1} id="a1" />
+      <Peribacasi x={w * 0.78} zemin={zemin} b={w * 0.15} h={w * 0.42} ton={1} id="a2" />
+      {/* balonun ışığı */}
+      <circle cx={bx} cy={by} r={R * 2.2 * (0.6 + 0.4 * isik)} fill="url(#bparilti)" opacity={0.35 + 0.65 * isik} />
+      {/* balon */}
+      <g style={{transform: `rotate(${salla}deg)`, transformOrigin: `${bx}px ${sepetY}px`}}>
+        <g clipPath="url(#bzarf)">
+          {Array.from({length: 8}).map((_, j) => (
+            <rect key={j} x={bx - R * 1.1 + (j * R * 2.2) / 8} y={by - R * 1.2} width={(R * 2.2) / 8 + 1} height={R * 2.5} fill={serit[j % serit.length]} />
+          ))}
+          <rect x={bx - R * 1.1} y={by + R * 0.55} width={R * 2.2} height={R * 0.12} fill="#F5C451" />
+          <path d={zarf} fill="url(#bgolge)" />
+        </g>
+        <path d={`M ${bx - R * 0.22} ${by + R * 1.12} L ${bx - R * 0.16} ${sepetY} M ${bx + R * 0.22} ${by + R * 1.12} L ${bx + R * 0.16} ${sepetY}`} stroke="#5A3A22" strokeWidth={w * 0.008} />
+        <rect x={bx - R * 0.2} y={sepetY} width={R * 0.4} height={R * 0.28} rx={R * 0.05} fill="#8A5A30" />
+        {yazi ? (
+          <g>
+            <circle cx={bx} cy={by - R * 0.12} r={R * 0.5} fill="#FFF7E0" opacity={0.92} />
+            <text x={bx} y={by - R * 0.12 + R * 0.24} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={R * 0.7} fill={altin ? '#C8102E' : '#0B1A3A'}>
+              {yazi}
+            </text>
+          </g>
+        ) : null}
+      </g>
+      {/* ön sıra peribacaları, ışık zinciri, ağaçlar, karlı zemin */}
+      <Peribacasi x={-w * 0.18} zemin={zemin + w * 0.02} b={w * 0.22} h={w * 0.62} id="o1" />
+      <Peribacasi x={w * 0.1} zemin={zemin + w * 0.03} b={w * 0.15} h={w * 0.4} id="o2" />
+      <Peribacasi x={w * 0.92} zemin={zemin + w * 0.03} b={w * 0.16} h={w * 0.44} id="o3" />
+      <Peribacasi x={w * 1.2} zemin={zemin + w * 0.02} b={w * 0.22} h={w * 0.6} id="o4" />
+      {zincir(-w * 0.12, zemin - w * 0.42, w * 0.1, zemin - w * 0.3, 9, 's')}
+      {zincir(w * 0.92, zemin - w * 0.32, w * 1.16, zemin - w * 0.42, 9, 'g')}
+      <path d={`M ${-w * 0.45} ${zemin + w * 0.02} Q ${w * 0.1} ${zemin - w * 0.06} ${w / 2} ${zemin + w * 0.02} Q ${w * 0.9} ${zemin + w * 0.09} ${w * 1.45} ${zemin} L ${w * 1.45} ${zemin + w * 0.12} Q ${w / 2} ${zemin + w * 0.2} ${-w * 0.45} ${zemin + w * 0.12} Z`} fill="#EEF3FF" />
+      <Agac x={-w * 0.36} y={zemin + w * 0.06} s={w * 0.13} />
+      <Agac x={w * 0.3} y={zemin + w * 0.05} s={w * 0.1} />
+      <Agac x={w * 1.36} y={zemin + w * 0.06} s={w * 0.14} />
+    </svg>
+  );
+};
+
+// Sahnedeki görsel: ayar.rm.gorsel === 'balon' → Kapadokya balonu, yoksa hediye kutusu
+const Gorsel: React.FC<{w: number; acik: number; salla?: number; yazi?: string; frame: number; altin?: boolean}> = ({w, acik, salla, yazi, frame, altin}) =>
+  temaAdi() === 'kapadokya' ? <Balon w={w} acik={acik} salla={(salla ?? 0) * 0.5} yazi={yazi} frame={frame} altin={altin} /> : altin ? <Kutu w={w} acik={acik} salla={salla} govde="#E0A82E" serit="#D3193F" yazi={yazi} /> : <Kutu w={w} acik={acik} salla={salla} yazi={yazi} />;
 
 // Kutudan yayılan ışık
 const Isik: React.FC<{p: number; boy: number; frame: number}> = ({p, boy, frame}) => (
@@ -132,6 +272,24 @@ export const SSohbet: React.FC<P> = ({i}) => {
   });
   return (
     <>
+      {T.rozet ? (
+        <div
+          style={{
+            display: 'inline-block',
+            border: `3px solid ${C.gold}`,
+            color: C.gold,
+            background: 'rgba(8,20,48,0.6)',
+            fontWeight: 800,
+            fontSize: 30,
+            padding: '6px 24px',
+            borderRadius: 40,
+            boxShadow: '0 0 22px rgba(245,196,81,0.45)',
+            scale: zipla(frame, 0, 10, 0.6),
+          }}
+        >
+          ✦ {T.rozet}
+        </div>
+      ) : null}
       <Baslik boy={66} frame={frame} gecikme={0}>
         {once}
         {vurgu ? (
@@ -146,7 +304,7 @@ export const SSohbet: React.FC<P> = ({i}) => {
           style={{
             maxWidth: 640,
             background: C.gold,
-            color: KOYU,
+            color: koyuRenk(),
             borderRadius: '34px 34px 8px 34px',
             padding: '20px 28px',
             fontSize: 36,
@@ -181,7 +339,7 @@ export const SSohbet: React.FC<P> = ({i}) => {
                   display: frame >= b ? 'block' : 'none',
                   maxWidth: 700,
                   background: '#fff',
-                  color: KOYU,
+                  color: koyuRenk(),
                   borderRadius: '8px 34px 34px 34px',
                   padding: '16px 26px 20px',
                   opacity: p,
@@ -257,7 +415,7 @@ export const SKutular: React.FC<P> = ({i}) => {
         const yer = ac(frame, uc[j] + 6, 8);
         return (
           <div key={`r${sira}`} style={{position: 'absolute', left: 0, top: satirY(sira), width: 800, height: 52, display: 'flex', alignItems: 'center'}}>
-            <div style={{width: 52, height: 52, borderRadius: 26, background: C.gold, color: KOYU, fontSize: 30, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: ac(frame, 6 + j * 2, 8)}}>
+            <div style={{width: 52, height: 52, borderRadius: 26, background: C.gold, color: koyuRenk(), fontSize: 30, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: ac(frame, 6 + j * 2, 8)}}>
               {sira}
             </div>
             <div style={{flex: 1}} />
@@ -280,7 +438,7 @@ export const SKutular: React.FC<P> = ({i}) => {
             <div style={{position: 'absolute', left: KUTU_W * 0.45 + KUTU_W / 2 - 260, top: -160, width: 520, height: 520, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
               <Isik p={acik} boy={520} frame={frame} />
             </div>
-            <Kutu w={KUTU_W} acik={acik} salla={titre} yazi={String(sira)} />
+            <Gorsel w={KUTU_W} acik={acik} salla={titre} yazi={String(sira)} frame={frame} />
           </div>
         );
       })}
@@ -321,7 +479,7 @@ export const SKutular: React.FC<P> = ({i}) => {
                 translate: '-50% 0px',
                 fontSize: 30,
                 fontWeight: 800,
-                color: KOYU,
+                color: koyuRenk(),
                 background: C.gold,
                 borderRadius: 30,
                 padding: '6px 22px',
@@ -357,7 +515,7 @@ export const SBirinci: React.FC<P> = ({i}) => {
   return (
     <>
       <Etiket frame={frame} renk={C.gold}>
-        <span style={{color: KOYU}}>{T.bir_etiket}</span>
+        <span style={{color: koyuRenk()}}>{T.bir_etiket}</span>
       </Etiket>
       <div style={{position: 'absolute', left: 400 - 330, top: kutuY - 330, width: 660, height: 660, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
         <Isik p={acik} boy={660} frame={frame} />
@@ -388,7 +546,7 @@ export const SBirinci: React.FC<P> = ({i}) => {
         <span style={{color: C.muted}}>/{toplam}</span> {T.bir_sonra}
       </div>
       <div style={{position: 'absolute', left: 400 - W * 0.95, top: kutuY - W * 0.42, translate: `0px ${(1 - zipla(frame, 0, 14, 0.4)) * 300}px`}}>
-        <Kutu w={W} acik={acik} salla={titre} govde="#E0A82E" serit="#D3193F" yazi="1" />
+        <Gorsel w={W} acik={acik} salla={titre} yazi="1" frame={frame} altin />
       </div>
       <Konfeti frame={frame} bas={o + 2} x={400} y={kutuY + 20} />
       <div style={{position: 'absolute', left: 0, top: 760, width: 800, display: 'flex', gap: 16}}>
@@ -397,8 +555,8 @@ export const SBirinci: React.FC<P> = ({i}) => {
           const b = Math.max(t - 4, o + 24 + j * 4);
           return (
             <div key={m} style={{flex: 1, background: '#fff', borderRadius: 24, padding: '12px 10px', textAlign: 'center', opacity: ac(frame, b, 8), scale: zipla(frame, b, 10, 0.6)}}>
-              <div style={{fontSize: 22, fontWeight: 800, color: MOTOR_RENK[m] ?? KOYU}}>{m}</div>
-              <div style={{fontSize: 52, fontWeight: 900, color: KOYU, lineHeight: 1.05}}>
+              <div style={{fontSize: 22, fontWeight: 800, color: MOTOR_RENK[m] ?? koyuRenk()}}>{m}</div>
+              <div style={{fontSize: 52, fontWeight: 900, color: koyuRenk(), lineHeight: 1.05}}>
                 <Sayac deger={n} bas={b} sure={12} frame={frame} />
               </div>
             </div>

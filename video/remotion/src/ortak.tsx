@@ -70,10 +70,31 @@ const TEMALAR: Record<string, Partial<typeof C>> = {
     rgbHl: '255,224,138',
     rgbMavi: '127,212,255',
   },
+  // "kapadokya" = gece mavisi zemin, altın vurgu, yavaş kar (16 Aralık, sahip isteği: Gemini'nin 4. önerisi). Kapadokya yılbaşı otelleri Short'u.
+  kapadokya: {
+    bg1: '#081430',
+    bg2: '#172E5C',
+    ink: '#FFFFFF',
+    muted: '#B9C6E4',
+    orange: '#D2263F',
+    gold: '#F5C451',
+    red: '#FF6B6B',
+    blue: '#7FD4FF',
+    card: '#FFFFFF',
+    hl: '#FFE08A',
+    barBg: 'rgba(255,255,255,0.14)',
+    altyaziVurgu: '#F5C451',
+    rgbVurgu: '245,196,81',
+    rgbHl: '255,224,138',
+    rgbMavi: '127,212,255',
+  },
 };
 let aktifTema = 'sicak';
+/** Koyu zeminli tema mı (beyaz kartlarda koyu yazı, altın çerçeveli altyazı) */
+export const koyuTema = () => aktifTema === 'gece' || aktifTema === 'kapadokya';
+export const temaAdi = () => aktifTema;
 // Beyaz kart üstündeki yazı: koyu temada (gece) açık ink beyaz kartta görünmez
-export const kartRenk = () => (aktifTema === 'gece' ? {ink: '#2A1030', muted: '#8A6A7E', blue: '#1F5FBF', gold: '#B86E00'} : {ink: C.ink, muted: C.muted, blue: C.blue, gold: C.gold});
+export const kartRenk = () => (koyuTema() ? {ink: '#2A1030', muted: '#8A6A7E', blue: '#1F5FBF', gold: '#B86E00'} : {ink: C.ink, muted: C.muted, blue: C.blue, gold: C.gold});
 /** Sahne çizilmeden önce çağrılır: ayar.tema'ya göre renkleri değiştirir. */
 export const temaUygula = (ayar: {tema?: string} | undefined) => {
   const t = ayar?.tema && TEMALAR[ayar.tema] ? ayar.tema : 'sicak';
@@ -191,6 +212,53 @@ export const Logo: React.FC<{s?: number}> = ({s = 64}) => (
 export const Zemin: React.FC = () => {
   const frame = useCurrentFrame();
   const nefes = 0.55 + 0.1 * Math.sin(frame / 40);
+  if (aktifTema === 'kapadokya') {
+    // Gece mavisi: ortada sıcak altın ışık, yavaş düşen kar, ara ara kar tanesi ve altın yıldız (yalnız zemin)
+    const kar = Array.from({length: 56}).map((_, i) => {
+      const x = (i * 197 + Math.sin(frame / 55 + i) * 22) % 1080;
+      const hiz = 0.35 + ((i * 37) % 10) / 16;
+      const y = ((i * 263 + frame * hiz * 2) % 2040) - 60;
+      const r = 1.5 + ((i * 13) % 5);
+      return {x, y, r, tur: i % 9 === 0 ? 'tane' : i % 7 === 0 ? 'yildiz' : 'nokta'};
+    });
+    const tane = (x: number, y: number, r: number, key: number, op: number) => (
+      <g key={key} transform={`translate(${x} ${y}) rotate(${frame * 0.4 + key * 20})`} stroke="#DCE6FF" strokeWidth={2.2} opacity={op} strokeLinecap="round">
+        {[0, 60, 120].map((a) => (
+          <g key={a} transform={`rotate(${a})`}>
+            <line x1={-r * 4} y1={0} x2={r * 4} y2={0} />
+            <line x1={r * 2.6} y1={0} x2={r * 3.6} y2={-r} />
+            <line x1={r * 2.6} y1={0} x2={r * 3.6} y2={r} />
+            <line x1={-r * 2.6} y1={0} x2={-r * 3.6} y2={-r} />
+            <line x1={-r * 2.6} y1={0} x2={-r * 3.6} y2={r} />
+          </g>
+        ))}
+      </g>
+    );
+    return (
+      <AbsoluteFill
+        style={{
+          background: `radial-gradient(circle at 50% 52%, rgba(245,196,81,${nefes * 0.16}) 0%, rgba(245,196,81,0) 40%), radial-gradient(circle at 50% -10%, rgba(90,140,230,0.35) 0%, rgba(90,140,230,0) 50%), linear-gradient(180deg, ${C.bg1} 0%, ${C.bg2} 100%)`,
+        }}
+      >
+        <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
+          {kar.map((k, i) =>
+            k.tur === 'tane' ? (
+              tane(k.x, k.y, 3 + (i % 4), i, 0.35)
+            ) : k.tur === 'yildiz' ? (
+              <path
+                key={i}
+                d={`M ${k.x} ${k.y - k.r * 3} L ${k.x + k.r * 0.7} ${k.y - k.r * 0.7} L ${k.x + k.r * 3} ${k.y} L ${k.x + k.r * 0.7} ${k.y + k.r * 0.7} L ${k.x} ${k.y + k.r * 3} L ${k.x - k.r * 0.7} ${k.y + k.r * 0.7} L ${k.x - k.r * 3} ${k.y} L ${k.x - k.r * 0.7} ${k.y - k.r * 0.7} Z`}
+                fill="#F5C451"
+                opacity={0.3 + 0.35 * Math.sin(frame / 7 + i)}
+              />
+            ) : (
+              <circle key={i} cx={k.x} cy={k.y} r={k.r} fill="#FFFFFF" opacity={0.22 + 0.12 * ((i * 7) % 3)} />
+            ),
+          )}
+        </svg>
+      </AbsoluteFill>
+    );
+  }
   if (aktifTema === 'gece') {
     // Gece: koyu mor → bordo, yavaş düşen beyaz kar, altın yıldız parıltıları (yalnız zemin)
     const kar = Array.from({length: 46}).map((_, i) => {
