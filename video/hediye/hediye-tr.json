@@ -1,0 +1,138 @@
+{
+  "tema": "gece",
+  "order": [
+    "sohbet",
+    "kutular",
+    "birinci",
+    "s4",
+    "s8"
+  ],
+  "gruplar": "0,1,2|3,4,5|6,7|8,9,10|11,12",
+  "sohbet": [
+    [
+      "ChatGPT",
+      "Mini bir **albüm** ve akşam yemeği planı"
+    ],
+    [
+      "Perplexity",
+      "El yazısı bir **mektup**, birlikte bir etkinlik"
+    ],
+    [
+      "Gemini",
+      "**Anı** kavanozu: birlikte yapılacaklar"
+    ]
+  ],
+  "geri": [
+    [
+      3,
+      "Chanel ve Casio",
+      10
+    ],
+    [
+      2,
+      "Dior",
+      11
+    ]
+  ],
+  "birinci": {
+    "ad": "Pandora",
+    "n": 15,
+    "motorlar": [
+      [
+        "Gemini",
+        7
+      ],
+      [
+        "Perplexity",
+        6
+      ],
+      [
+        "ChatGPT",
+        2
+      ]
+    ]
+  },
+  "questions": [
+    [
+      "Kız arkadaşa hangi marka?",
+      [
+        [
+          "Pandora",
+          "6/6",
+          true
+        ]
+      ]
+    ],
+    [
+      "Erkeğe saat ya da parfüm?",
+      [
+        [
+          "Dior",
+          "6/6",
+          true
+        ],
+        [
+          "Casio",
+          "6/6",
+          false
+        ]
+      ]
+    ],
+    [
+      "Uygun fiyatlı ama anlamlı?",
+      [
+        [
+          "Anı kavanozu",
+          "5/6",
+          true
+        ]
+      ]
+    ]
+  ],
+  "footer": "ChatGPT, Perplexity, Gemini: canlı web araması (Türkiye) · 16 Aralık 2026",
+  "t": {
+    "hook": "Sevgiliye yılbaşı hediyesi: yapay zekâya sordum",
+    "soru": "Sevgilime yılbaşında ne alayım?",
+    "soru_alt": "3 yapay zekâ · canlı web araması",
+    "geri_etiket": "Geri sayım",
+    "geri_baslik": "Marka sorunca en çok önerilenler",
+    "geri_cevap": "cevap",
+    "bir_etiket": "1 numara",
+    "bir_once": "",
+    "bir_sonra": "cevapta önerildi",
+    "bir_not": "ChatGPT ve Perplexity: “Tek marka söylemem gerekirse Pandora”",
+    "tag_q": "Soru bazında",
+    "byq": "Kime aldığınız cevabı değiştiriyor",
+    "byq_sub": "Geçtiği cevap (soru başına 6) · kırmızı = öne çıkan",
+    "cta": "Yapay zekâ markanızı öneriyor mu?",
+    "cta2": "ChatGPT, Gemini, Claude ve Perplexity'de her hafta takip edin.",
+    "free": "Ücretsiz kontrol, kayıt gerekmez",
+    "disc": "16 Aralık 2026 yapay zekâ cevapları (Türkiye, Türkçe sorular). ChatGPT, Perplexity ve Gemini canlı web aramasıyla 8 soruyu ikişer kez cevapladı (48 cevap). Mağaza zincirleri (ör. Sephora) sıralamaya alınmadı. Bunlar yapay zekânın cevaplarıdır; ürün önerisi değildir. Küçük örneklem. Markalar sahiplerine aittir."
+  },
+  "rm": {
+    "baslik_vurgu": "yılbaşı hediyesi",
+    "toplam": 48,
+    "motorlar": [
+      "ChatGPT",
+      "Perplexity",
+      "Gemini"
+    ],
+    "canli_motor": 3,
+    "soru_sayisi": 8,
+    "soru_kelime": {
+      "0": "Kız",
+      "1": "Erkeğe",
+      "2": "Uygun"
+    },
+    "kapak_sahne": 0,
+    "kart": [
+      "sohbet",
+      "kutular",
+      "birinci",
+      "s4",
+      "s8"
+    ],
+    "onizleme_video": true
+  },
+  "yt": {}
+}

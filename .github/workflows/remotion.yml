@@ -63,6 +63,11 @@ jobs:
           PY
           )
           for kv in $kareler; do n=${kv%%:*}; fr=${kv##*:}; npx remotion still Short "../../out/$n.png" --frame=$fr --props="$props" $BO --log=error; done
+          # İsteğe bağlı hareket önizlemesi (ayar.json rm.onizleme_video: true): yarım boy, sessiz mp4
+          if python3 -c "import json,sys;sys.exit(0 if json.load(open('public/$AD/ayar.json')).get('rm',{}).get('onizleme_video') else 1)"; then
+            [ -f "public/$AD/ses.wav" ] || ffmpeg -y -v error -f lavfi -i anullsrc=r=44100:cl=mono -t 60 "public/$AD/ses.wav"
+            npx remotion render Short ../../out/onizleme.mp4 --props="$props" --scale=0.5 --crf=26 --muted $BO --log=error
+          fi
           cd ../.. && cp $P/kelimeler.json out/
       # Bulut oturumu artifact deposuna (blob.core.windows.net) erişemiyor: çıktı git dalına konur.
       # Kareler -> "onizleme" dalı <ad>/ ; video -> "videolar" dalı shorts/, kapak/, instagram/

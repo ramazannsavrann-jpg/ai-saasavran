@@ -52,6 +52,24 @@ const TEMALAR: Record<string, Partial<typeof C>> = {
     rgbHl: '255,194,194',
     rgbMavi: '30,123,79',
   },
+  // "gece" = yılbaşı gecesi (koyu mor → bordo zemin, beyaz yazı, altın vurgu). 16 Aralık, hediye Short'u.
+  gece: {
+    bg1: '#2B0E3F',
+    bg2: '#5A0F2A',
+    ink: '#FFF7F0',
+    muted: '#E3C9D6',
+    orange: '#FF3D63',
+    gold: '#F5C451',
+    red: '#FF5A6E',
+    blue: '#7FD4FF',
+    card: '#FFFFFF',
+    hl: '#FFE08A',
+    barBg: 'rgba(255,255,255,0.16)',
+    altyaziVurgu: '#FFD36B',
+    rgbVurgu: '255,61,99',
+    rgbHl: '255,224,138',
+    rgbMavi: '127,212,255',
+  },
 };
 let aktifTema = 'sicak';
 /** Sahne çizilmeden önce çağrılır: ayar.tema'ya göre renkleri değiştirir. */
@@ -171,6 +189,38 @@ export const Logo: React.FC<{s?: number}> = ({s = 64}) => (
 export const Zemin: React.FC = () => {
   const frame = useCurrentFrame();
   const nefes = 0.55 + 0.1 * Math.sin(frame / 40);
+  if (aktifTema === 'gece') {
+    // Gece: koyu mor → bordo, yavaş düşen beyaz kar, altın yıldız parıltıları (yalnız zemin)
+    const kar = Array.from({length: 46}).map((_, i) => {
+      const x = (i * 197 + Math.sin(frame / 50 + i) * 18) % 1080;
+      const hiz = 0.5 + ((i * 37) % 10) / 12;
+      const y = ((i * 263 + frame * hiz * 2) % 2040) - 60;
+      const r = 2 + ((i * 13) % 5);
+      return {x, y, r, yildiz: i % 6 === 0};
+    });
+    return (
+      <AbsoluteFill
+        style={{
+          background: `radial-gradient(circle at 50% 46%, rgba(245,196,81,${nefes * 0.22}) 0%, rgba(245,196,81,0) 42%), radial-gradient(circle at 100% 0%, rgba(255,61,99,0.35) 0%, rgba(255,61,99,0) 45%), linear-gradient(180deg, ${C.bg1} 0%, ${C.bg2} 100%)`,
+        }}
+      >
+        <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
+          {kar.map((k, i) =>
+            k.yildiz ? (
+              <path
+                key={i}
+                d={`M ${k.x} ${k.y - k.r * 3} L ${k.x + k.r * 0.7} ${k.y - k.r * 0.7} L ${k.x + k.r * 3} ${k.y} L ${k.x + k.r * 0.7} ${k.y + k.r * 0.7} L ${k.x} ${k.y + k.r * 3} L ${k.x - k.r * 0.7} ${k.y + k.r * 0.7} L ${k.x - k.r * 3} ${k.y} L ${k.x - k.r * 0.7} ${k.y - k.r * 0.7} Z`}
+                fill="#F5C451"
+                opacity={0.35 + 0.35 * Math.sin(frame / 7 + i)}
+              />
+            ) : (
+              <circle key={i} cx={k.x} cy={k.y} r={k.r} fill="#FFFFFF" opacity={0.28} />
+            ),
+          )}
+        </svg>
+      </AbsoluteFill>
+    );
+  }
   if (aktifTema === 'yilbasi') {
     // Kırmızı köşe ışıkları + yavaş düşen kar taneleri + altın parıltılar (yalnız zemin; yazı/rakam yok)
     const kar = Array.from({length: 34}).map((_, i) => {

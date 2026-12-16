@@ -14,7 +14,7 @@ const Kap: React.FC<{children: React.ReactNode; sure: number; gecis: boolean}> =
   const cikis = gecis ? interpolate(frame, [sure - 6, sure], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 1;
   return (
     <AbsoluteFill style={{opacity: Math.min(giris, cikis)}}>
-      <div style={{position: 'absolute', left: 80, top: 280, width: 800, height: 880, translate: `0px ${(1 - giris) * 40}px`, fontFamily: FONT, color: '#1E1612'}}>
+      <div style={{position: 'absolute', left: 80, top: 280, width: 800, height: 880, translate: `0px ${(1 - giris) * 40}px`, fontFamily: FONT, color: C.ink}}>
         {children}
       </div>
     </AbsoluteFill>

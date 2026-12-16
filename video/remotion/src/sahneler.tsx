@@ -3,6 +3,7 @@
 import React from 'react';
 import {Easing, interpolate} from 'remotion';
 import {Circle, Highlight} from '@remotion/rough-notation';
+import {SBirinci, SKutular, SSohbet} from './hediye';
 import {Alt, Baslik, C, Etiket, FONT, L, MOTOR_RENK, Sayac, ac, cumleBas, cumleSon, kelimeAn, useAn, zipla} from './ortak';
 
 type P = {i: number};
@@ -576,4 +577,7 @@ export const SAHNE_TURU: Record<string, React.FC<P>> = {
   shop: SShopping,
   net: SKaynak,
   s8: SKapanis,
+  sohbet: SSohbet,
+  kutular: SKutular,
+  birinci: SBirinci,
 };
