@@ -384,7 +384,7 @@ export const SKutular: React.FC<P> = ({i}) => {
   const satirY = (sira: number) => 214 + (sira - 2) * 70;
   const KUTU_W = 270;
   const kutuX = 400 - KUTU_W / 2;
-  const kutuY = 600;
+  const kutuY = temaAdi() === 'kapadokya' ? 570 : 600;
   return (
     <>
       <Etiket frame={frame} renk={C.orange}>
