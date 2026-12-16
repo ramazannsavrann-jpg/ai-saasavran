@@ -74,7 +74,7 @@
         [
           "Casio",
           "6/6",
-          false
+          true
         ]
       ]
     ],
@@ -91,7 +91,7 @@
   ],
   "footer": "ChatGPT, Perplexity, Gemini: canlı web araması (Türkiye) · 16 Aralık 2026",
   "t": {
-    "hook": "Sevgiliye yılbaşı hediyesi: yapay zekâya sordum",
+    "hook": "Yapay zekâya sordum: sevgiliye yılbaşı hediyesi",
     "soru": "Sevgilime yılbaşında ne alayım?",
     "soru_alt": "3 yapay zekâ · canlı web araması",
     "geri_etiket": "Geri sayım",

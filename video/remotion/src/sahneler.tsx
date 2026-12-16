@@ -4,7 +4,7 @@ import React from 'react';
 import {Easing, interpolate} from 'remotion';
 import {Circle, Highlight} from '@remotion/rough-notation';
 import {SBirinci, SKutular, SSohbet} from './hediye';
-import {Alt, Baslik, C, Etiket, FONT, L, MOTOR_RENK, Sayac, ac, cumleBas, cumleSon, kelimeAn, useAn, zipla} from './ortak';
+import {Alt, Baslik, C, Etiket, FONT, L, MOTOR_RENK, Sayac, ac, cumleBas, cumleSon, kartRenk, kelimeAn, useAn, zipla} from './ortak';
 
 type P = {i: number};
 const dairePad = (n: number) => ({top: n, right: n, bottom: n, left: n});
@@ -330,11 +330,11 @@ export const SSorular: React.FC<P> = ({i}) => {
                 translate: `${(1 - ac(frame, 8 + j * 4, 10)) * 120}px 0px`,
               }}
             >
-              <div style={{fontSize: 26, fontWeight: 600, color: C.muted}}>{soru}</div>
+              <div style={{fontSize: 26, fontWeight: 600, color: kartRenk().muted}}>{soru}</div>
               <div style={{display: 'flex', gap: 30, marginTop: 6}}>
                 {cevaplar.map(([m, oran, degisti]) => (
-                  <div key={m} style={{fontSize: 38, fontWeight: 800, color: degisti ? C.orange : C.ink}}>
-                    {m} <span style={{fontWeight: 700, color: degisti ? C.orange : C.muted}}>{oran}</span>
+                  <div key={m} style={{fontSize: 38, fontWeight: 800, color: degisti ? C.orange : kartRenk().ink}}>
+                    {m} <span style={{fontWeight: 700, color: degisti ? C.orange : kartRenk().muted}}>{oran}</span>
                   </div>
                 ))}
               </div>
