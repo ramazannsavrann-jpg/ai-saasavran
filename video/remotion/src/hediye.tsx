@@ -218,7 +218,8 @@ export const SKutular: React.FC<P> = ({i}) => {
     const sonra = ac_.length ? (ac_[ac_.length - 1] + 6) / 30 + v.bas[i] : ilkCumle - 0.3;
     ac_.push(Math.max(an(kelimeAn(v, i, ilkKelime(ad), yedek, sonra)) - 6, 30 + j * 26));
   });
-  const son = an(sonSn) - 14;
+  // Instagram kartı son kareden 8 kare önce alınır: orada son marka da yerine oturmuş olsun
+  const son = an(sonSn) - (v.sabit != null ? 26 : 14);
   // Kutu j'nin geldiği an; marka j'nin listeye uçtuğu an = kutu j+1'in geldiği an
   const gel = ac_.map((o, j) => (j === 0 ? Math.max(8, o - 26) : Math.max(ac_[j - 1] + 22, o - 20)));
   const uc = ac_.map((_, j) => (j + 1 < ac_.length ? gel[j + 1] : son));
