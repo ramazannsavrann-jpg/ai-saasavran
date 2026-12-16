@@ -415,16 +415,17 @@ export const SShopping: React.FC<P> = ({i}) => {
   const birinciAn = birinci ? kelimeAn(v, i, birinci, cumleSon(v, g[0]) - 0.5) : 0;
   const vurguBas = cumleBas(v, g[g.length - 1]);
   const vurguSon = cumleSon(v, g[g.length - 1]) - 0.4;
+  const K = kartRenk();
   return (
     <>
       <Etiket frame={frame}>{T.tag_shop}</Etiket>
       <Baslik frame={frame}>{T.shop}</Baslik>
       <Alt frame={frame}>{T.shop_sub}</Alt>
       <div style={{background: '#fff', borderRadius: 30, padding: '16px 26px', marginTop: 28}}>
-        <div style={{display: 'flex', fontSize: 24, fontWeight: 800, color: C.muted, paddingBottom: 6}}>
+        <div style={{display: 'flex', fontSize: 24, fontWeight: 800, color: K.muted, paddingBottom: 6}}>
           <div style={{flex: 1}} />
-          <div style={{width: 200, textAlign: 'center', color: C.blue}}>{T.shop_col_ai}</div>
-          <div style={{width: 200, textAlign: 'center', color: C.gold}}>{T.shop_col_shop}</div>
+          <div style={{width: 200, textAlign: 'center', color: K.blue}}>{T.shop_col_ai}</div>
+          <div style={{width: 200, textAlign: 'center', color: K.gold}}>{T.shop_col_shop}</div>
         </div>
         {satirlar.map(([ad, yz, sh, vurgu], j) => {
           const fa = vurgu ? ac(frame, an(vurguBas), 10) : 0;
@@ -442,11 +443,11 @@ export const SShopping: React.FC<P> = ({i}) => {
                 translate: `${(1 - ac(frame, 8 + j * 4, 8)) * -80}px 0px`,
               }}
             >
-              <div style={{flex: 1, paddingLeft: 10, fontSize: 38, fontWeight: 800, color: vurgu ? C.red : C.ink}}>{ad}</div>
-              <div style={{width: 200, textAlign: 'center', fontSize: 40, fontWeight: 800, color: C.blue}}>{yz}</div>
-              <div style={{width: 200, textAlign: 'center', fontSize: 40, fontWeight: 800, color: C.gold}}>
+              <div style={{flex: 1, paddingLeft: 10, fontSize: 38, fontWeight: 800, color: vurgu ? C.red : K.ink}}>{ad}</div>
+              <div style={{width: 200, textAlign: 'center', fontSize: 40, fontWeight: 800, color: K.blue}}>{yz}</div>
+              <div style={{width: 200, textAlign: 'center', fontSize: 40, fontWeight: 800, color: K.gold}}>
                 {daire ? (
-                  <Circle color={vurgu ? C.red : C.gold} strokeWidth={4} padding={dairePad(10)} progress={ac(frame, an(vurgu ? vurguSon : birinciAn), 10)}>
+                  <Circle color={vurgu ? C.red : K.gold} strokeWidth={4} padding={dairePad(10)} progress={ac(frame, an(vurgu ? vurguSon : birinciAn), 10)}>
                     {sh}
                   </Circle>
                 ) : (

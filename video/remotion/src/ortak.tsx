@@ -73,7 +73,7 @@ const TEMALAR: Record<string, Partial<typeof C>> = {
 };
 let aktifTema = 'sicak';
 // Beyaz kart üstündeki yazı: koyu temada (gece) açık ink beyaz kartta görünmez
-export const kartRenk = () => (aktifTema === 'gece' ? {ink: '#2A1030', muted: '#8A6A7E'} : {ink: C.ink, muted: C.muted});
+export const kartRenk = () => (aktifTema === 'gece' ? {ink: '#2A1030', muted: '#8A6A7E', blue: '#1F5FBF', gold: '#B86E00'} : {ink: C.ink, muted: C.muted, blue: C.blue, gold: C.gold});
 /** Sahne çizilmeden önce çağrılır: ayar.tema'ya göre renkleri değiştirir. */
 export const temaUygula = (ayar: {tema?: string} | undefined) => {
   const t = ayar?.tema && TEMALAR[ayar.tema] ? ayar.tema : 'sicak';
