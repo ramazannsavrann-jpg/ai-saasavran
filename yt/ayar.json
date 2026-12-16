@@ -298,6 +298,13 @@
       "lists": [
         "AI SaaSavran – English Content"
       ]
+    },
+    "4hNmk5WR8Cg": {
+      "lang": "tr",
+      "lists": [
+        "Yapay Zekâ Marka Karşılaştırmaları",
+        "AI SaaSavran – Türkçe İçerikler"
+      ]
     }
   },
   "delete": [],
@@ -331,7 +338,8 @@
     "w-U0BIziLXE": "kibris-tr.jpg",
     "aRAZM-MtPck": "istanbul-tr.jpg",
     "H-0nrshdSqQ": "hediye-tr.jpg",
-    "f8tUc02kyvw": "hediye-en.jpg"
+    "f8tUc02kyvw": "hediye-en.jpg",
+    "4hNmk5WR8Cg": "kapadokya-tr.jpg"
   },
   "tutorials_private": false,
   "descriptions": {
