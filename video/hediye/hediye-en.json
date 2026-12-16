@@ -1,0 +1,327 @@
+{
+  "tema": "gece",
+  "order": [
+    "sohbet",
+    "kutular",
+    "birinci",
+    "s4",
+    "shop",
+    "net",
+    "s8"
+  ],
+  "gruplar": "0,1,2|3,4,5|6,7|8,9,10|11,12,13|14,15,16|17,18",
+  "sohbet": [
+    [
+      "ChatGPT",
+      "A mini photo **album** and a dinner plan"
+    ],
+    [
+      "Perplexity",
+      "A handwritten **letter**, an activity together"
+    ],
+    [
+      "Gemini",
+      "A **memory** jar: things to do together"
+    ]
+  ],
+  "geri": [
+    [
+      3,
+      "Chanel and Casio",
+      10
+    ],
+    [
+      2,
+      "Dior",
+      11
+    ]
+  ],
+  "birinci": {
+    "ad": "Pandora",
+    "n": 15,
+    "motorlar": [
+      [
+        "Gemini",
+        7
+      ],
+      [
+        "Perplexity",
+        6
+      ],
+      [
+        "ChatGPT",
+        2
+      ]
+    ]
+  },
+  "questions": [
+    [
+      "Which brand for a girlfriend?",
+      [
+        [
+          "Pandora",
+          "6/6",
+          true
+        ]
+      ]
+    ],
+    [
+      "For him: watch or perfume?",
+      [
+        [
+          "Dior",
+          "6/6",
+          true
+        ],
+        [
+          "Casio",
+          "6/6",
+          true
+        ]
+      ]
+    ],
+    [
+      "Affordable but meaningful?",
+      [
+        [
+          "Memory jar",
+          "5/6",
+          true
+        ]
+      ]
+    ]
+  ],
+  "footer": "ChatGPT, Perplexity, Gemini: live web search (Turkey) · Dec 16, 2026",
+  "t": {
+    "hook": "I asked AI: a New Year's gift for my partner",
+    "soru": "What should I get my partner for New Year's?",
+    "soru_alt": "3 AIs · live web search",
+    "geri_etiket": "Countdown",
+    "geri_baslik": "Most recommended brands",
+    "geri_cevap": "answers",
+    "bir_etiket": "Number 1",
+    "bir_once": "",
+    "bir_sonra": "answers",
+    "bir_not": "ChatGPT and Perplexity: “If I had to pick one brand: Pandora”",
+    "tag_q": "By question",
+    "byq": "Who it's for changes the answer",
+    "byq_sub": "Answers naming it (6 per question) · red = leader",
+    "cta": "Does AI recommend your brand?",
+    "cta2": "Track it weekly on ChatGPT, Gemini, Claude and Perplexity.",
+    "free": "Free check, no sign-up",
+    "disc": "AI answers from Dec 16, 2026 (Turkey, questions in Turkish). ChatGPT, Perplexity and Gemini with live web search answered 8 questions twice each (48 answers). Google Shopping search: Dec 16, 2026, Turkey. Store chains (e.g. Sephora) not ranked. These are AI answers, not product advice. Small sample. Names belong to their owners.",
+    "tag_shop": "Google Shopping (Turkey)",
+    "shop": "AI vs Google Shopping",
+    "shop_sub": "Search: \"New Year's gift for partner\" (in Turkish) · Casio: \"watch gift for him\" · top 20 listings",
+    "shop_col_ai": "AI",
+    "shop_col_shop": "Shopping",
+    "shop_note": "10 of the top 20 listings are ready-made gift boxes.",
+    "tag_net": "Source network",
+    "net": "Where does AI look?",
+    "net_sub": "17 answers with sources (ChatGPT, Gemini) · line = answers citing the site and naming the brand",
+    "net_note": "Pandora's own website wasn't cited in any answer."
+  },
+  "rm": {
+    "baslik_vurgu": "New Year's gift",
+    "toplam": 48,
+    "motorlar": [
+      "ChatGPT",
+      "Perplexity",
+      "Gemini"
+    ],
+    "canli_motor": 3,
+    "soru_sayisi": 8,
+    "soru_kelime": {
+      "0": "girlfriend",
+      "1": "him",
+      "2": "budget"
+    },
+    "kapak_sahne": 0,
+    "kart": [
+      "sohbet",
+      "kutular",
+      "birinci",
+      "s4",
+      "s8"
+    ],
+    "onizleme_video": false
+  },
+  "yt": {},
+  "brands": [
+    [
+      "Pandora",
+      15
+    ],
+    [
+      "Dior",
+      11
+    ],
+    [
+      "Chanel",
+      10
+    ],
+    [
+      "Casio",
+      10
+    ]
+  ],
+  "shop": {
+    "rows": [
+      [
+        "Pandora",
+        "1.",
+        "—",
+        true
+      ],
+      [
+        "Dior",
+        "2.",
+        "—",
+        false
+      ],
+      [
+        "Chanel",
+        "3.",
+        "—",
+        false
+      ],
+      [
+        "Casio",
+        "3.",
+        "3.",
+        false
+      ]
+    ]
+  },
+  "net": {
+    "left": [
+      [
+        "sephora.com.tr",
+        3
+      ],
+      [
+        "internethalleri.com",
+        2
+      ],
+      [
+        "swarovski.com",
+        2
+      ],
+      [
+        "marksandspencer.com.tr",
+        2
+      ],
+      [
+        "hipicon.com",
+        1
+      ],
+      [
+        "mudo.com.tr",
+        1
+      ]
+    ],
+    "right": [
+      "Pandora",
+      "Dior",
+      "Chanel",
+      "Casio"
+    ],
+    "links": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        3,
+        2
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        2
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        3,
+        2
+      ],
+      [
+        3,
+        0,
+        1
+      ],
+      [
+        3,
+        1,
+        1
+      ],
+      [
+        3,
+        2,
+        1
+      ],
+      [
+        4,
+        0,
+        1
+      ],
+      [
+        4,
+        1,
+        1
+      ],
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        4,
+        3,
+        1
+      ],
+      [
+        5,
+        0,
+        1
+      ],
+      [
+        5,
+        1,
+        1
+      ],
+      [
+        5,
+        2,
+        1
+      ],
+      [
+        5,
+        3,
+        1
+      ]
+    ]
+  }
+}
