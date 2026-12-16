@@ -98,7 +98,7 @@
    ]
   ]
  ],
- "footer": "ChatGPT, Claude, Perplexity, Gemini: canlı web araması (Türkiye) · 16 Aralık 2026",
+ "footer": "4 yapay zekâ, canlı web araması (Türkiye) · 16 Aralık 2026",
  "t": {
   "rozet": "Yılbaşı Özel",
   "hook": "Yapay zekâya sorduk: Kapadokya'da yılbaşı oteli",
@@ -147,7 +147,8 @@
    "s4",
    "s8"
   ],
-  "onizleme_video": true
+  "onizleme_video": true,
+  "net_sag_sigdir": true
  },
  "yt": {},
  "brands": [

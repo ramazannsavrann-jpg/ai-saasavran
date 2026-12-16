@@ -108,7 +108,7 @@ export const Balon: React.FC<{w: number; acik: number; salla?: number; yazi?: st
   const zemin = kh + h;
   const R = w * 0.27;
   // Balon: zemin arkasından yükselir
-  const by = interpolate(acik, [0, 1], [zemin - R * 0.55, -ust * 0.35 + R * 0.4], {...kis, easing: Easing.out(Easing.cubic)}) + Math.sin(frame / 18) * w * 0.012;
+  const by = interpolate(acik, [0, 1], [zemin - R * 0.9, zemin - R * 2.05], {...kis, easing: Easing.out(Easing.cubic)}) + Math.sin(frame / 18) * w * 0.012;
   const bx = w / 2;
   const serit = altin ? ['#E0A82E', '#C8102E', '#F5C451', '#1E7B4F'] : ['#C8102E', '#F5C451', '#1E7B4F', '#F5C451'];
   const zarf = `M ${bx} ${by + R * 1.18} C ${bx - R * 0.5} ${by + R * 0.95}, ${bx - R * 1.05} ${by + R * 0.4}, ${bx - R} ${by - R * 0.15} C ${bx - R * 0.95} ${by - R * 0.85}, ${bx - R * 0.45} ${by - R * 1.12}, ${bx} ${by - R * 1.12} C ${bx + R * 0.45} ${by - R * 1.12}, ${bx + R * 0.95} ${by - R * 0.85}, ${bx + R} ${by - R * 0.15} C ${bx + R * 1.05} ${by + R * 0.4}, ${bx + R * 0.5} ${by + R * 0.95}, ${bx} ${by + R * 1.18} Z`;
@@ -204,9 +204,9 @@ const Isik: React.FC<{p: number; boy: number; frame: number}> = ({p, boy, frame}
         <stop offset="1" stopColor="#F5C451" stopOpacity="0" />
       </radialGradient>
     </defs>
-    {Array.from({length: 12}).map((_, j) => (
-      <path key={j} d="M 0 0 L -9 -100 L 9 -100 Z" fill="#F5C451" opacity={0.22} transform={`rotate(${j * 30})`} />
-    ))}
+    {temaAdi() === 'kapadokya'
+      ? null
+      : Array.from({length: 12}).map((_, j) => <path key={j} d="M 0 0 L -9 -100 L 9 -100 Z" fill="#F5C451" opacity={0.22} transform={`rotate(${j * 30})`} />)}
     <circle r={62} fill="url(#ig)" />
   </svg>
 );
@@ -510,7 +510,7 @@ export const SBirinci: React.FC<P> = ({i}) => {
   const titre = frame < o ? interpolate(frame, [6, o], [1, 7], kis) * Math.sin(frame * 1.9) : 0;
   const yuksel = interpolate(frame, [o + 3, o + 20], [0, 1], {...kis, easing: Easing.out(Easing.back(1.6))});
   const W = 380;
-  const kutuY = 470;
+  const kutuY = temaAdi() === 'kapadokya' ? 425 : 470;
   const ikinci = cumleBas(v, g[Math.min(1, g.length - 1)]);
   return (
     <>
