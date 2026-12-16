@@ -1,0 +1,328 @@
+{
+ "tema": "kapadokya",
+ "order": [
+  "sohbet",
+  "kutular",
+  "birinci",
+  "s4",
+  "net",
+  "s8"
+ ],
+ "gruplar": "0,1,2|3,4,5|6,7|8,9,10|11,12,13|14,15",
+ "sohbet": [
+  [
+   "ChatGPT",
+   "For New Year's, I'd pick **Argos**"
+  ],
+  [
+   "Claude",
+   "For a party: **Holiday Cave Hotel**"
+  ],
+  [
+   "Perplexity",
+   "If I had to pick one: **Taşkonaklar**"
+  ],
+  [
+   "Gemini",
+   "Most ambitious: **Taşkonaklar**"
+  ]
+ ],
+ "geri": [
+  [
+   4,
+   "Millstone",
+   15
+  ],
+  [
+   3,
+   "Argos",
+   21
+  ],
+  [
+   2,
+   "Museum Hotel",
+   24
+  ]
+ ],
+ "birinci": {
+  "ad": "Taşkonaklar",
+  "n": 35,
+  "motorlar": [
+   [
+    "Gemini",
+    13
+   ],
+   [
+    "Perplexity",
+    8
+   ],
+   [
+    "ChatGPT",
+    7
+   ],
+   [
+    "Claude",
+    7
+   ]
+  ]
+ },
+ "questions": [
+  [
+   "Romantic cave hotel for couples?",
+   [
+    [
+     "Taşkonaklar",
+     "6/8",
+     true
+    ]
+   ]
+  ],
+  [
+   "Hotels with a New Year's gala?",
+   [
+    [
+     "Suhan",
+     "8/8",
+     true
+    ]
+   ]
+  ],
+  [
+   "Best value hotel for New Year's?",
+   [
+    [
+     "None of these hotels",
+     "0/8",
+     true
+    ]
+   ]
+  ]
+ ],
+ "footer": "4 AIs, live web search (Turkey) · Dec 16, 2026",
+ "t": {
+  "rozet": "New Year Special",
+  "hook": "We asked AI: a New Year's hotel in Cappadocia",
+  "soru": "What's the best hotel in Cappadocia for New Year's Eve?",
+  "soru_alt": "4 AIs · live web search",
+  "geri_etiket": "Countdown",
+  "geri_baslik": "Most recommended hotels",
+  "geri_cevap": "answers",
+  "bir_etiket": "Number 1",
+  "bir_once": "",
+  "bir_sonra": "answers",
+  "bir_not": "Perplexity: “If I had to pick one hotel, I'd say Taşkonaklar”",
+  "tag_q": "By question",
+  "byq": "Change the question, change the hotel",
+  "byq_sub": "Answers naming it (8 per question) · gold = leader",
+  "cta": "Does AI recommend your business?",
+  "cta2": "Track it weekly on ChatGPT, Gemini, Claude and Perplexity.",
+  "free": "Free check, no sign-up",
+  "disc": "AI answers from Dec 16, 2026 (Turkey, questions in Turkish). ChatGPT, Claude, Perplexity and Gemini with live web search answered 8 questions twice each (64 answers). Count: the hotel's name appears in the answer. These are AI answers, not hotel advice. Small sample. Names belong to their owners.",
+  "tag_net": "Source network",
+  "net": "Where does AI look?",
+  "net_sub": "52 answers with sources · line = answers citing the site and naming the hotel",
+  "net_note": "Taşkonaklar's own website was cited in 17 answers."
+ },
+ "rm": {
+  "baslik_vurgu": "New Year's hotel",
+  "toplam": 64,
+  "motorlar": [
+   "ChatGPT",
+   "Claude",
+   "Perplexity",
+   "Gemini"
+  ],
+  "canli_motor": 4,
+  "soru_sayisi": 8,
+  "soru_kelime": {
+   "0": "romantic",
+   "1": "gala",
+   "2": "value"
+  },
+  "kapak_sahne": 0,
+  "kart": [
+   "sohbet",
+   "kutular",
+   "birinci",
+   "s4",
+   "s8"
+  ],
+  "onizleme_video": true,
+  "net_sag_sigdir": true
+ },
+ "yt": {},
+ "brands": [
+  [
+   "Taşkonaklar",
+   35
+  ],
+  [
+   "Museum Hotel",
+   24
+  ],
+  [
+   "Argos",
+   21
+  ],
+  [
+   "Millstone",
+   15
+  ]
+ ],
+ "net": {
+  "left": [
+   [
+    "taskonaklar.com",
+    17
+   ],
+   [
+    "kapadokyabooking.com",
+    17
+   ],
+   [
+    "yilbasiprogramlari.com",
+    11
+   ],
+   [
+    "kucukoteller.com.tr",
+    10
+   ],
+   [
+    "mudavim.net",
+    6
+   ],
+   [
+    "museumhotel.com.tr",
+    5
+   ]
+  ],
+  "right": [
+   "Taşkonaklar",
+   "Museum Hotel",
+   "Argos",
+   "Millstone"
+  ],
+  "links": [
+   [
+    0,
+    0,
+    17
+   ],
+   [
+    0,
+    1,
+    11
+   ],
+   [
+    0,
+    2,
+    9
+   ],
+   [
+    0,
+    3,
+    4
+   ],
+   [
+    1,
+    0,
+    13
+   ],
+   [
+    1,
+    1,
+    7
+   ],
+   [
+    1,
+    2,
+    7
+   ],
+   [
+    1,
+    3,
+    2
+   ],
+   [
+    2,
+    0,
+    5
+   ],
+   [
+    2,
+    1,
+    5
+   ],
+   [
+    2,
+    2,
+    2
+   ],
+   [
+    2,
+    3,
+    11
+   ],
+   [
+    3,
+    0,
+    8
+   ],
+   [
+    3,
+    1,
+    4
+   ],
+   [
+    3,
+    2,
+    3
+   ],
+   [
+    3,
+    3,
+    8
+   ],
+   [
+    4,
+    0,
+    6
+   ],
+   [
+    4,
+    1,
+    5
+   ],
+   [
+    4,
+    2,
+    4
+   ],
+   [
+    4,
+    3,
+    3
+   ],
+   [
+    5,
+    0,
+    4
+   ],
+   [
+    5,
+    1,
+    5
+   ],
+   [
+    5,
+    2,
+    5
+   ],
+   [
+    5,
+    3,
+    1
+   ]
+  ]
+ }
+}
