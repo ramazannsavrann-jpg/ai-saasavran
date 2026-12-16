@@ -16,4 +16,8 @@ Ziyaret ekranında, hangi araziye en son ne zaman gidildiğini görürsünüz.
 
 Çiftçiyseniz çiftçi girişini seçin. Bayinizin gönderdiği planlar burada.
 
+İlaç bilgisinde, örneğin Desis yazın. Hasat için kaç gün bekleyeceğinizi, arı kovanını kaç gün çıkaracağınızı görün.
+
+Karışım ekranında, aynı bidona konmayacak gübrelere bakın.
+
 Lütfen yirmi Ocak'a kadar uygulamayı silmeyin. Teşekkürler!
