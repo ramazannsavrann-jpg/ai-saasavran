@@ -305,6 +305,12 @@
         "Yapay Zekâ Marka Karşılaştırmaları",
         "AI SaaSavran – Türkçe İçerikler"
       ]
+    },
+    "a_oKZ_hu3_U": {
+      "lang": "en",
+      "lists": [
+        "AI SaaSavran – English Content"
+      ]
     }
   },
   "delete": [],
@@ -339,7 +345,8 @@
     "aRAZM-MtPck": "istanbul-tr.jpg",
     "H-0nrshdSqQ": "hediye-tr.jpg",
     "f8tUc02kyvw": "hediye-en.jpg",
-    "4hNmk5WR8Cg": "kapadokya-tr.jpg"
+    "4hNmk5WR8Cg": "kapadokya-tr.jpg",
+    "a_oKZ_hu3_U": "kapadokya-en.jpg"
   },
   "tutorials_private": false,
   "descriptions": {
