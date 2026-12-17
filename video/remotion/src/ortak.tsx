@@ -89,9 +89,13 @@ const TEMALAR: Record<string, Partial<typeof C>> = {
     rgbMavi: '127,212,255',
   },
 };
+// "kiyafet" = kapadokya paleti (gece mavisi + altın) + sahne başına Gemini fotoğraf fonu (ayar.fonlar). 17 Aralık, yılbaşı kıyafet Short'u.
+TEMALAR.kiyafet = {...TEMALAR.kapadokya};
 let aktifTema = 'sicak';
 /** Koyu zeminli tema mı (beyaz kartlarda koyu yazı, altın çerçeveli altyazı) */
-export const koyuTema = () => aktifTema === 'gece' || aktifTema === 'kapadokya';
+export const koyuTema = () => aktifTema === 'gece' || aktifTema === 'kapadokya' || aktifTema === 'kiyafet';
+/** Gece mavisi ailesi (kapadokya, kiyafet): lacivert altyazı, altın çerçeve, kar */
+export const laciTema = () => aktifTema === 'kapadokya' || aktifTema === 'kiyafet';
 export const temaAdi = () => aktifTema;
 // Beyaz kart üstündeki yazı: koyu temada (gece) açık ink beyaz kartta görünmez
 export const kartRenk = () => (koyuTema() ? {ink: '#2A1030', muted: '#8A6A7E', blue: '#1F5FBF', gold: '#B86E00'} : {ink: C.ink, muted: C.muted, blue: C.blue, gold: C.gold});
@@ -212,7 +216,7 @@ export const Logo: React.FC<{s?: number}> = ({s = 64}) => (
 export const Zemin: React.FC = () => {
   const frame = useCurrentFrame();
   const nefes = 0.55 + 0.1 * Math.sin(frame / 40);
-  if (aktifTema === 'kapadokya') {
+  if (aktifTema === 'kapadokya' || aktifTema === 'kiyafet') {
     // Gece mavisi: ortada sıcak altın ışık, yavaş düşen kar, ara ara kar tanesi ve altın yıldız (yalnız zemin)
     const kar = Array.from({length: 56}).map((_, i) => {
       const x = (i * 197 + Math.sin(frame / 55 + i) * 22) % 1080;

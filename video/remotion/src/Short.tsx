@@ -1,9 +1,9 @@
 // Veri Shorts'u: ayar.json "order" sırasıyla sahneler, kelime kelime altyazı, hazır ses karışımı.
 import React from 'react';
-import {AbsoluteFill, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Audio} from '@remotion/media';
 import {SAHNE_TURU} from './sahneler';
-import {Ayar, C, FONT, temaAdi, Kelime, Ust, VeriCtx, Zemin, ac, cumleBas, hazirla, temaUygula, useVeri, yumusak} from './ortak';
+import {Ayar, C, FONT, laciTema, Kelime, Ust, VeriCtx, Zemin, ac, cumleBas, hazirla, temaUygula, useVeri, yumusak} from './ortak';
 
 export type ShortProps = {ad: string; dil: 'tr' | 'en'; ayar?: Ayar; kel?: Kelime[]};
 
@@ -17,6 +17,28 @@ const Kap: React.FC<{children: React.ReactNode; sure: number; gecis: boolean}> =
       <div style={{position: 'absolute', left: 80, top: 280, width: 800, height: 880, translate: `0px ${(1 - giris) * 40}px`, fontFamily: FONT, color: C.ink}}>
         {children}
       </div>
+    </AbsoluteFill>
+  );
+};
+
+
+// Sahne fonu (ayar.fonlar = {sahne_türü: "public içindeki görsel"}): Gemini fotoğrafı, yavaş yakınlaşma,
+// üstte/altta koyu geçiş (yazı ve altyazı okunsun). 17 Aralık, kıyafet Short'u (sahip kuralı: görseller Gemini'den).
+const Fon: React.FC<{src?: string; sure: number; gecis: boolean}> = ({src, sure, gecis}) => {
+  const frame = useCurrentFrame();
+  if (!src) return null;
+  const giris = gecis ? ac(frame, 0, 10) : 1;
+  const cikis = gecis ? interpolate(frame, [sure - 6, sure], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 1;
+  const z = interpolate(frame, [0, Math.max(1, sure)], [1.04, 1.12], {extrapolateRight: 'clamp'});
+  return (
+    <AbsoluteFill style={{opacity: Math.min(giris, cikis), overflow: 'hidden'}}>
+      <Img src={staticFile(src)} style={{width: 1080, height: 1920, objectFit: 'cover', scale: z}} />
+      <AbsoluteFill
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(6,12,32,0.86) 0%, rgba(6,12,32,0.62) 28%, rgba(6,12,32,0.55) 55%, rgba(6,12,32,0.72) 75%, rgba(6,12,32,0.9) 100%)',
+        }}
+      />
     </AbsoluteFill>
   );
 };
@@ -52,9 +74,9 @@ const Altyazi: React.FC = () => {
     <div style={{position: 'absolute', left: 80, width: 800, top: 1205, height: 170, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
       <div
         style={{
-          background: temaAdi() === 'kapadokya' ? 'rgba(8,16,40,0.9)' : 'rgba(30,22,18,0.88)',
-          border: temaAdi() === 'kapadokya' ? '3px solid #D9A93E' : 'none',
-          boxShadow: temaAdi() === 'kapadokya' ? '0 0 26px rgba(245,196,81,0.35)' : 'none',
+          background: laciTema() ? 'rgba(8,16,40,0.9)' : 'rgba(30,22,18,0.88)',
+          border: laciTema() ? '3px solid #D9A93E' : 'none',
+          boxShadow: laciTema() ? '0 0 26px rgba(245,196,81,0.35)' : 'none',
           borderRadius: 26,
           padding: '16px 28px',
           fontFamily: FONT,
@@ -98,6 +120,7 @@ export const Short: React.FC<ShortProps> = ({ayar, kel, dil, ad}) => {
           const sure = Math.round((son - bas) * fps);
           return (
             <Sequence key={i} name={`${i + 1}. ${tur}`} from={Math.round(bas * fps)} durationInFrames={sure}>
+              <Fon src={ayar.fonlar?.[tur]} sure={sure} gecis />
               <Kap sure={sure} gecis>
                 <Bilesen i={i} />
               </Kap>
@@ -130,6 +153,7 @@ export const Kapak: React.FC<ShortProps> = ({ayar, kel, dil}) => {
     <VeriCtx.Provider value={v}>
       <AbsoluteFill>
         <Zemin />
+        <Fon src={ayar.fonlar?.[ayar.order[i] as string]} sure={99999} gecis={false} />
         <Ust />
         <Kap sure={99999} gecis={false}>
           <Bilesen i={i} />

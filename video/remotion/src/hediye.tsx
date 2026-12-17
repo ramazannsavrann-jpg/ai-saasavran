@@ -9,7 +9,7 @@ type P = {i: number};
 const kis = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const ilkKelime = (s: string) => String(s).split(/\s+/)[0];
 // Altın/beyaz zemin üstündeki koyu yazı: temaya göre (gece: mor, kapadokya: lacivert)
-const koyuRenk = () => (temaAdi() === 'kapadokya' ? '#0B1A3A' : '#2B0E3F');
+const koyuRenk = () => (temaAdi() === 'kapadokya' || temaAdi() === 'kiyafet' ? '#0B1A3A' : '#2B0E3F');
 
 // ---------- Hediye kutusu (SVG). acik: 0 kapalı → 1 kapak uçtu. salla: derece ----------
 export const Kutu: React.FC<{w: number; acik: number; salla?: number; govde?: string; serit?: string; yazi?: string}> = ({
