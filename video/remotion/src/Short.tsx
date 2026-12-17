@@ -27,11 +27,12 @@ const Kap: React.FC<{children: React.ReactNode; sure: number; gecis: boolean}> =
 const Fon: React.FC<{src?: string; sure: number; gecis: boolean}> = ({src, sure, gecis}) => {
   const frame = useCurrentFrame();
   if (!src) return null;
+  // Yalnız açılışta belirir; kapanışta solmaz (bir sonraki sahnenin fonu üstüne gelir). 17 Aralık: sahne geçişinde
+  // iki fon birden solunca ekran bir an koyu laciverte dönüyordu ("siyah an").
   const giris = gecis ? ac(frame, 0, 10) : 1;
-  const cikis = gecis ? interpolate(frame, [sure - 6, sure], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 1;
   const z = interpolate(frame, [0, Math.max(1, sure)], [1.04, 1.12], {extrapolateRight: 'clamp'});
   return (
-    <AbsoluteFill style={{opacity: Math.min(giris, cikis), overflow: 'hidden'}}>
+    <AbsoluteFill style={{opacity: giris, overflow: 'hidden'}}>
       <Img src={staticFile(src)} style={{width: 1080, height: 1920, objectFit: 'cover', scale: z}} />
       <AbsoluteFill
         style={{
@@ -112,6 +113,34 @@ export const Short: React.FC<ShortProps> = ({ayar, kel, dil, ad}) => {
     <VeriCtx.Provider value={v}>
       <AbsoluteFill>
         <Zemin />
+        {/* Fonlar ayrı katmanda: aynı fonu kullanan ardışık sahneler tek parça; her fon bir sonrakinin fonu
+            tamamen belirene kadar (12 kare) yerinde kalır */}
+        {order
+          .map((tur, i) => ({src: ayar.fonlar?.[tur] as string | undefined, i}))
+          .filter((x, k, arr) => x.src && (k === 0 || arr[k - 1].src !== x.src))
+          .map(({src, i}) => {
+            let j = i;
+            while (j + 1 < order.length && ayar.fonlar?.[order[j + 1]] === src) j++;
+            const bas = Math.round(v.bas[i] * fps);
+            const son = Math.round((v.bas[j + 1] ?? v.sure) * fps);
+            return (
+              <Sequence key={`fon${i}`} name={`fon ${i + 1}`} from={bas} durationInFrames={son - bas + 12}>
+                <Fon src={src} sure={son - bas + 12} gecis={i > 0} />
+              </Sequence>
+            );
+          })}
+        {order.map((tur, i) => {
+          const src = ayar.fonlar?.[tur];
+          if (!src) return null;
+          const bas = Math.round(v.bas[i] * fps);
+          const son = Math.round((v.bas[i + 1] ?? v.sure) * fps);
+          const ayni = i > 0 && ayar.fonlar?.[order[i - 1]] === src;
+          return (
+            <Sequence key={`fon${i}`} name={`fon ${i + 1}`} from={bas} durationInFrames={son - bas + 12}>
+              <Fon src={src} sure={son - bas + 12} gecis={i > 0 && !ayni} />
+            </Sequence>
+          );
+        })}
         {order.map((tur, i) => {
           const Bilesen = SAHNE_TURU[tur];
           const bas = v.bas[i];
@@ -119,7 +148,6 @@ export const Short: React.FC<ShortProps> = ({ayar, kel, dil, ad}) => {
           const sure = Math.round((son - bas) * fps);
           return (
             <Sequence key={i} name={`${i + 1}. ${tur}`} from={Math.round(bas * fps)} durationInFrames={sure}>
-              <Fon src={ayar.fonlar?.[tur]} sure={sure} gecis />
               <Kap sure={sure} gecis>
                 <Bilesen i={i} />
               </Kap>
