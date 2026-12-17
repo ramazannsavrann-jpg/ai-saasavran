@@ -1,6 +1,6 @@
 // Instagram karusel sayfası (1080x1350): sahnelerin son hâli, alt şeritte site + sayfa no.
 import React from 'react';
-import {AbsoluteFill, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Img, staticFile, useVideoConfig} from 'remotion';
 import {SAHNE_TURU} from './sahneler';
 import {C, FONT, L, Ust, VeriCtx, Zemin, hazirla, temaUygula} from './ortak';
 import {ShortProps} from './Short';
@@ -23,6 +23,15 @@ export const Kart: React.FC<ShortProps & {sayfa: number}> = ({ayar, kel, dil, sa
     <VeriCtx.Provider value={v}>
       <AbsoluteFill>
         <Zemin />
+        {/* Sahnenin Gemini fotoğraf fonu (ayar.fonlar), yazılar okunsun diye koyu perde */}
+        {ayar.fonlar?.[tur] ? (
+          <AbsoluteFill>
+            <Img src={staticFile(ayar.fonlar[tur])} style={{width: 1080, height: 1350, objectFit: 'cover'}} />
+            <AbsoluteFill
+              style={{background: 'linear-gradient(180deg, rgba(6,12,32,0.84) 0%, rgba(6,12,32,0.6) 35%, rgba(6,12,32,0.55) 60%, rgba(6,12,32,0.9) 100%)'}}
+            />
+          </AbsoluteFill>
+        ) : null}
         <Ust top={64} />
         <div style={{position: 'absolute', left: 80, top: 170, width: 800, height: 1000, fontFamily: FONT, color: C.ink}}>
           <Bilesen i={i} />
