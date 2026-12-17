@@ -112,7 +112,6 @@ export const Short: React.FC<ShortProps> = ({ayar, kel, dil, ad}) => {
     <VeriCtx.Provider value={v}>
       <AbsoluteFill>
         <Zemin />
-        <Ust />
         {order.map((tur, i) => {
           const Bilesen = SAHNE_TURU[tur];
           const bas = v.bas[i];
@@ -127,6 +126,8 @@ export const Short: React.FC<ShortProps> = ({ayar, kel, dil, ad}) => {
             </Sequence>
           );
         })}
+        {/* Logo fonun (ayar.fonlar) üstünde kalsın */}
+        <Ust />
         <Altyazi />
         {/* İlk kare = kapak: Instagram Reels kapağı otomatik ilk kareden alır (API kapak seçtirmiyor) */}
         <Sequence from={0} durationInFrames={1} name="Kapak karesi">
