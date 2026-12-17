@@ -36,7 +36,7 @@ const Fon: React.FC<{src?: string; sure: number; gecis: boolean}> = ({src, sure,
       <AbsoluteFill
         style={{
           background:
-            'linear-gradient(180deg, rgba(6,12,32,0.86) 0%, rgba(6,12,32,0.62) 28%, rgba(6,12,32,0.55) 55%, rgba(6,12,32,0.72) 75%, rgba(6,12,32,0.9) 100%)',
+            'linear-gradient(180deg, rgba(6,12,32,0.82) 0%, rgba(6,12,32,0.55) 28%, rgba(6,12,32,0.42) 55%, rgba(6,12,32,0.66) 75%, rgba(6,12,32,0.88) 100%)',
         }}
       />
     </AbsoluteFill>
