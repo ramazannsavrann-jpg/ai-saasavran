@@ -1,0 +1,11 @@
+Harita'da bütün araziler renkli görünür; renk, oraya ne zamandır gidilmediğini söyler. Bir araziye dokunun: çiftçiyi, araziyi ve son ziyareti görün. Yol tarifi tek dokunuşla haritalar uygulamasını açar. Gideceğiniz arazileri Rotaya ekle ile toplayın, Rotayı haritada aç deyin. Gün sınırlarını Harita renkleri ayarından kendiniz belirleyin.
+
+Araziye plan yazdığınızda ziyaret kendiliğinden sayılır. Ziyaret sekmesinde uzun süredir gidilmeyen arazileri görün; arazinin Ziyaret geçmişi'nde hangi gün kimin gittiği yazar.
+
+Eski planları Gübreleme Planlaması listesinde tarihe ya da çiftçi adına göre bulun. Arazinin sayfasında da geçmiş sezonlar durur.
+
+İlaç Bilgisi'nde bitkiyi seçin, son ilaçlamayla hasat arasında kaç gün beklemek gerektiğini ve bombus bilgisini görün. Gübre Karışımı'nda aynı bidona konmayacak gübrelere bakın.
+
+Ayarlar'dan Sık kullanılanları, yazı boyutunu ve harita renklerini düzenleyin. Bayi bilgileriniz, raporlarınız ve üye numaranız da Diğer menüsünde.
+
+Savran Arazi Takip. Bayinizin işi telefonunuzda.

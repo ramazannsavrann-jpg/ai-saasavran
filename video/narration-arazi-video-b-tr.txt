@@ -1,0 +1,7 @@
+Yeni plan'a dokunun, çiftçiyi ve araziyi seçin. En sık yazdığınız gübreler en üstte, Sık kullanılanlar satırında. On altı sekiz yirmi dört ile yirmi on yirmiyi seçin, dekara miktarı yazın. Not ekleyin ve Çiftçiye gönder'e basın.
+
+Aradığınız gübre listede yok mu? Kendi ürününü ekle ile bayinize özel ürün ekleyin. Bu ürünleri yalnız siz görürsünüz.
+
+Yanlış giden planı Düzenle ile düzeltin; eski hâli Geçmiş'te saklanır. Gerekirse planı iptal edin. İptal edilen plan silinmez, İptal Edilenler bölümünde kimin ve ne zaman iptal ettiğiyle durur.
+
+Çiftçiye bağlantı kodu verin. Çiftçi dört rakamlı kodu yazar, kareyi okutur ya da WhatsApp'tan gelen bağlantıya dokunur. Plan gönderilince telefonuna bildirim düşer, plan açılır.
