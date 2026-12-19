@@ -1,9 +1,9 @@
 Müşterileriniz, arazileriniz ve gübreleme planlarınız tek telefonda: Savran Arazi Takip.
 
-Uygulamayı açın, Bayi, Danışman girişine dokunun. Google hesabınızla ya da e-postanızla kaydolun. Bayi bilgilerinizi yazıp başvurunuzu gönderin; onaylanınca başlarsınız.
+Bayi, Danışman girişine dokunun ve Hesap oluştur deyin. Adınızı, e-postanızı ve şifrenizi yazın, e-postanıza gelen kodu girin. Sonra bayi adını, telefonunu, il ve ilçeyi yazıp başvurunuzu gönderin.
 
-Çalışanınız önce uygulamaya kaydolur ve üye numarasını size verir. Diğer menüsünden Çalışanlar'a girin, numarayı yazın; çalışanınız telefonunda Onayla'ya basınca ekibinize katılır.
+Çalışanınız önce uygulamaya kaydolur ve üye numarasını size verir. Diğer menüsünden Çalışanlar'a girin, numarayı yazıp Çalışan ekle'ye basın. Çalışanınız Onayla deyince ekibinize katılır.
 
-Çiftçiler sekmesinde Çiftçi ekle'ye dokunun. Sadece ad ve telefon yeterli.
+Çiftçiler sekmesinde Çiftçi ekle'ye dokunun. Adı ve telefonu yazıp kaydedin.
 
-Çiftçinin arazisini ekleyin: adı, ekili ürünü ve dekarı. Araziye gidince Konumu belirle'ye basın, iğneyi oturtup Bu konumu kaydet deyin.
+Sonra Arazi ekle ile araziyi ekleyin: adı, dekarı ve ekili ürünü. Araziye gidince Konumu belirle'ye basın, haritada yeri seçip Bu konumu kaydet deyin.

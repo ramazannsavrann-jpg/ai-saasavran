@@ -1,7 +1,7 @@
-Yeni plan'a dokunun, çiftçiyi ve araziyi seçin. En sık yazdığınız gübreler en üstte, Sık kullanılanlar satırında. On altı sekiz yirmi dört ile yirmi on yirmiyi seçin, dekara miktarı yazın. Not ekleyin ve Çiftçiye gönder'e basın.
+Yeni plan'a dokunup çiftçiyi seçin. Gübre ekle'ye basın; en sık yazdığınız gübreler Sık kullanılanlar satırında. Gübreyi seçin ya da arayın, dekar başına miktarı ve birimi yazın. Sulama ekle ile ikinci sulamayı ekleyin, not yazın, kaydedin ve Çiftçiye gönder'e basın.
 
-Aradığınız gübre listede yok mu? Kendi ürününü ekle ile bayinize özel ürün ekleyin. Bu ürünleri yalnız siz görürsünüz.
+Aradığınız gübre katalogda yok mu? Gübre kataloğunda Kendi ürününü ekle ile bayinize özel ürün ekleyin. Bu ürünleri yalnız siz görürsünüz.
 
-Yanlış giden planı Düzenle ile düzeltin; eski hâli Geçmiş'te saklanır. Gerekirse planı iptal edin. İptal edilen plan silinmez, İptal Edilenler bölümünde kimin ve ne zaman iptal ettiğiyle durur.
+Planı Düzenle ile düzeltin; gönderilen plan değişmez, yeni hâli kaydedilir, eskisi Geçmiş'te durur. Gerekirse Planı iptal et'e basın. İptal edilen plan silinmez, İptal Edilenler bölümünde kimin iptal ettiğiyle saklanır.
 
-Çiftçiye bağlantı kodu verin. Çiftçi dört rakamlı kodu yazar, kareyi okutur ya da WhatsApp'tan gelen bağlantıya dokunur. Plan gönderilince telefonuna bildirim düşer, plan açılır.
+Çiftçiyi uygulamaya bağlamak için Bağlantı kodu oluştur'a basın. Çiftçi dört rakamlı kodu kendi telefonunda Bayi kodunu gir'e yazar ya da kareyi okutur. Gönderdiğiniz planlar çiftçinin telefonuna bildirimle gelir.
