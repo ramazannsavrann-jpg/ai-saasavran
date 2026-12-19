@@ -632,6 +632,7 @@ Contact: ${SITE.email}
 - [Peec AI alternative](${SITE.url}/guides/peec-ai-alternative/): when AI SaaSavran fits (free plan, Turkish and English questions, Claude included) and when another tool fits better.
 - [AthenaHQ alternative](${SITE.url}/guides/athenahq-alternative/): AthenaHQ vs AI SaaSavran on engines, price and free plan, from AthenaHQ's official pricing page.
 - [Profound alternatives](${SITE.url}/guides/profound-alternative/): affordable alternatives after Profound retired its Starter and Growth plans, with prices from each tool's official page and the date checked.
+- [Otterly.AI alternative](${SITE.url}/guides/otterly-ai-alternative/): Otterly.AI's plans, engine credits and how AI SaaSavran differs, from Otterly's official pricing page with the date checked.
 
 ## Pricing
 - [Plans](${SITE.url}/pricing/): Free ($0), Silver ($130/month), Gold ($250/month), Platinum ($400/month), Diamond ($1500/month). Monthly billing, cancel anytime, 14-day money-back guarantee.
