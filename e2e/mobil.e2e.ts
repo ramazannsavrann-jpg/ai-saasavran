@@ -247,11 +247,11 @@ test("Mobil: kayıt → işletme kurulumu → ölçüm → rakip → bildirimler
   await page.getByRole("button", { name: "Geri" }).click();
   await page.getByRole("button", { name: "Geri" }).click();
   await page.getByRole("button", { name: /^Bilgi doğruluğu/ }).click();
-  await expect(page.getByRole("heading", { name: "Bilgi doğruluğu" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Bilgi doğruluğu", exact: true })).toBeVisible();
   await noOverflow(page); await shot(page, "08-dogruluk");
   await page.getByRole("button", { name: "Geri" }).click();
   await page.getByRole("button", { name: /^Kaynaklar/ }).click();
-  await expect(page.getByRole("heading", { name: "Kaynaklar" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Kaynaklar", exact: true })).toBeVisible();
   await noOverflow(page);
   await page.getByRole("button", { name: "Geri" }).click();
   await page.getByRole("button", { name: /^Ziyaretçiler/ }).click();
