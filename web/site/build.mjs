@@ -16,6 +16,7 @@ import { MEASUREMENTS, mPath, mIndex, measurementBody, indexBody, leadSentence }
 import { selfBox } from "./self.mjs";
 import { sampleReportBody, sPath } from "./sample-report.mjs";
 import { buildIndex, indexReportBody, indexCsv, idxPath, idxCsvPath } from "./visibility-index.mjs";
+import { FAQ_PATH, faqPageBody, faqPairs } from "./faq.mjs";
 
 const DIST = "dist";
 if (!existsSync(join(DIST, "index.html"))) throw new Error("Önce vite build çalışmalı");
@@ -90,9 +91,9 @@ ${body}
 </main>
 <footer class="foot">
   ${en ? `<p><b>AI SaaSavran</b> measures whether ChatGPT, Gemini, Claude and Perplexity recommend your business. Early access.</p>
-  <p><a href="/pricing/">Pricing</a> · <a href="/sample-report/">Sample report</a> · <a href="/guides/">Guides</a> · <a href="/blog/">Blog</a> · <a href="/ai-visibility-index/">AI Visibility Index</a> · <a href="/tutorials/">Tutorials</a> · <a href="/about/">About</a> · <a href="/founder/">Founder</a> · <a href="/methodology/">Methodology</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refund/">Refunds</a> · <a href="/delete-account/">Delete account</a> · <a href="/tr/">Türkçe</a></p>
+  <p><a href="/pricing/">Pricing</a> · <a href="/faq/">FAQ</a> · <a href="/sample-report/">Sample report</a> · <a href="/guides/">Guides</a> · <a href="/blog/">Blog</a> · <a href="/ai-visibility-index/">AI Visibility Index</a> · <a href="/tutorials/">Tutorials</a> · <a href="/about/">About</a> · <a href="/founder/">Founder</a> · <a href="/methodology/">Methodology</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refund/">Refunds</a> · <a href="/delete-account/">Delete account</a> · <a href="/tr/">Türkçe</a></p>
   <p>Contact: <a href="mailto:${SITE.email}">${SITE.email}</a></p>` : `<p><b>AI SaaSavran</b>: markaların yapay zekâ asistanlarındaki görünürlüğünü ölçen araç. Erken erişim.</p>
-  <p><a href="/tr/#fiyatlar">Fiyatlar</a> · <a href="/tr/ornek-rapor/">Örnek rapor</a> · <a href="/rehber/">Rehberler</a> · <a href="/tr/blog/">Blog</a> · <a href="/tr/yapay-zeka-gorunurluk-endeksi/">Görünürlük Endeksi</a> · <a href="/tr/egitim/">Eğitim</a> · <a href="/tr/hakkimizda/">Hakkımızda</a> · <a href="/tr/kurucu/">Kurucu</a> · <a href="/tr/metodoloji/">Metodoloji</a> · <a href="/durum">Ürün durumu</a> · <a href="/kosullar">Kullanım koşulları</a> · <a href="/gizlilik">Gizlilik</a> · <a href="/iade/">İade</a> · <a href="/tr/hesap-silme/">Hesap silme</a> · <a href="/">English</a></p>
+  <p><a href="/tr/#fiyatlar">Fiyatlar</a> · <a href="/tr/sss/">SSS</a> · <a href="/tr/ornek-rapor/">Örnek rapor</a> · <a href="/rehber/">Rehberler</a> · <a href="/tr/blog/">Blog</a> · <a href="/tr/yapay-zeka-gorunurluk-endeksi/">Görünürlük Endeksi</a> · <a href="/tr/egitim/">Eğitim</a> · <a href="/tr/hakkimizda/">Hakkımızda</a> · <a href="/tr/kurucu/">Kurucu</a> · <a href="/tr/metodoloji/">Metodoloji</a> · <a href="/durum">Ürün durumu</a> · <a href="/kosullar">Kullanım koşulları</a> · <a href="/gizlilik">Gizlilik</a> · <a href="/iade/">İade</a> · <a href="/tr/hesap-silme/">Hesap silme</a> · <a href="/">English</a></p>
   <p>İletişim: <a href="mailto:${SITE.email}">${SITE.email}</a></p>`}
 </footer>
 <script src="/site/site.js?v=${JS_V}" defer></script>
@@ -594,26 +595,19 @@ if (IDX_SECTORS) {
   writeFileSync(join(DIST, idxCsvPath.slice(1)), indexCsv(IDX));
 }
 
-const urls = ["/", "/about/", "/founder/", "/tr/kurucu/", ...METHOD_PAGES.filter((m) => m.lang === "en").map((m) => m.path), "/pricing/", "/check/", "/guides/", ...GUIDES_EN.map((g) => `/guides/${g.slug}/`), "/blog/", ...posts.filter((p) => p.lang === "en").map(postPath), "/tutorials/", "/tr/", "/tr/fiyatlar/", "/tr/hakkimizda/", ...METHOD_PAGES.filter((m) => m.lang === "tr").map((m) => m.path), "/tr/kontrol/", "/rehber/", ...GUIDES.map((g) => `/rehber/${g.slug}/`), "/tr/blog/", ...posts.filter((p) => p.lang === "tr").map(postPath), "/tr/egitim/", ...(MITEMS.some((m) => m.lang === "en") ? ["/measurements/"] : []), ...(MITEMS.some((m) => m.lang === "tr") ? ["/tr/olcumler/"] : []), ...(IDX_SECTORS ? [idxPath("en"), idxPath("tr")] : []), ...MITEMS.map(mPath), ...(existsSync(join(DIST, sPath("tr"), "index.html")) ? [sPath("en"), sPath("tr")] : [])];
+// Elle güncellenen sayfaların son değişiklik tarihi (site haritası; diğerleri SITE.updated). 20 Aralık: SSS sayfası ve soru cevapları.
+const LASTMOD = Object.fromEntries([FAQ_PATH.tr, FAQ_PATH.en, "/rehber/yapay-zeka-gorunurluk-araclari/", "/guides/ai-visibility-tools-compared/", "/rehber/ajanslar-icin-yapay-zeka-gorunurluk-takibi/", "/guides/ai-visibility-tracking-for-agencies/", "/rehber/turkiyede-yapay-zeka-gorunurlugu-analizi/", "/guides/ai-visibility-analysis-turkey/"].map((u) => [u, "2026-12-20"]));
+const urls = ["/", "/about/", "/founder/", "/tr/kurucu/", ...METHOD_PAGES.filter((m) => m.lang === "en").map((m) => m.path), "/pricing/", FAQ_PATH.en, "/refund/", "/check/", "/guides/", ...GUIDES_EN.map((g) => `/guides/${g.slug}/`), "/blog/", ...posts.filter((p) => p.lang === "en").map(postPath), "/tutorials/", "/tr/", "/tr/fiyatlar/", FAQ_PATH.tr, "/iade/", "/tr/hakkimizda/", ...METHOD_PAGES.filter((m) => m.lang === "tr").map((m) => m.path), "/tr/kontrol/", "/rehber/", ...GUIDES.map((g) => `/rehber/${g.slug}/`), "/tr/blog/", ...posts.filter((p) => p.lang === "tr").map(postPath), "/tr/egitim/", ...(MITEMS.some((m) => m.lang === "en") ? ["/measurements/"] : []), ...(MITEMS.some((m) => m.lang === "tr") ? ["/tr/olcumler/"] : []), ...(IDX_SECTORS ? [idxPath("en"), idxPath("tr")] : []), ...MITEMS.map(mPath), ...(existsSync(join(DIST, sPath("tr"), "index.html")) ? [sPath("en"), sPath("tr")] : [])];
 writeFileSync(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${posts.find((p) => postPath(p) === u)?.date ?? MITEMS.find((m) => mPath(m) === u)?.at.slice(0, 10) ?? (u === "/measurements/" || u === "/tr/olcumler/" || u === idxPath("en") || u === idxPath("tr") ? MEASUREMENTS.updated ?? SITE.updated : SITE.updated)}</lastmod></url>`).join("\n")}
+${urls.map((u) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${LASTMOD[u] ?? posts.find((p) => postPath(p) === u)?.date ?? MITEMS.find((m) => mPath(m) === u)?.at.slice(0, 10) ?? (u === "/measurements/" || u === "/tr/olcumler/" || u === idxPath("en") || u === idxPath("tr") ? MEASUREMENTS.updated ?? SITE.updated : SITE.updated)}</lastmod></url>`).join("\n")}
 </urlset>
 `);
-writeFileSync(join(DIST, "robots.txt"), `User-agent: *
-Allow: /
-Disallow: /app/
-Disallow: /panel
-Disallow: /marka/
-Disallow: /hesap
-Disallow: /demo-lab
-Disallow: /calisma-alani/
-Disallow: /rapor/
-Disallow: /davet/
-Disallow: /yonetim
-
-Sitemap: ${SITE.url}/sitemap.xml
-`);
+// Yapay zekâ tarayıcıları adıyla da izinli (20 Aralık, kendi raporumuzun önerisi). Adı geçen bot yalnız kendi grubuna
+// baktığı için kapalı yollar her grupta aynen tekrarlanır.
+const ROBOTS_DISALLOW = ["/app/", "/panel", "/marka/", "/hesap", "/demo-lab", "/calisma-alani/", "/rapor/", "/davet/", "/yonetim"];
+const AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot"];
+writeFileSync(join(DIST, "robots.txt"), [["*"], AI_BOTS].map((g) => `${g.map((u) => `User-agent: ${u}`).join("\n")}\nAllow: /\n${ROBOTS_DISALLOW.map((d) => `Disallow: ${d}`).join("\n")}`).join("\n\n") + `\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 writeFileSync(join(DIST, "llms.txt"), `# AI SaaSavran
 
 > ${DEF.en} Brand visibility and product visibility are measured and reported separately. For businesses, product brands, agencies and content creators. Early access; free plan available. Each question is asked several times, results come with confidence ranges, and live-search and model-knowledge answers are labelled separately.
@@ -636,6 +630,8 @@ Contact: ${SITE.email}
 
 ## Pricing
 - [Plans](${SITE.url}/pricing/): Free ($0), Silver ($130/month), Gold ($250/month), Platinum ($400/month), Diamond ($1500/month). Monthly billing, cancel anytime, 14-day money-back guarantee.
+- [Refund policy](${SITE.url}/refund/): full refund within 14 days of the first payment; renewal refunds within 7 days if unused. Payments via Paddle.
+- [FAQ](${SITE.url}${FAQ_PATH.en}): direct answers on prices, the guarantee, engines measured, agencies, Turkey and alternatives to Profound. Turkish: [SSS](${SITE.url}${FAQ_PATH.tr})
 - [Free AI visibility check](${SITE.url}/check/): no signup; checks whether Gemini mentions a business for its category.
 
 ## Official profiles
@@ -663,6 +659,7 @@ ${MITEMS.slice(0, 15).map((m) => `- [${m.question}](${SITE.url}${mPath(m)}): ${l
 
 ## Türkçe
 - [Türkçe ana sayfa](${SITE.url}/tr/)
+- [Sık sorulan sorular](${SITE.url}${FAQ_PATH.tr}) · [İade politikası](${SITE.url}/iade/): 14 gün koşulsuz para iadesi, fiyatlar, motorlar, ajanslar
 - [Blog (Türkçe)](${SITE.url}/tr/blog/)
 - [Eğitim: nasıl kullanılır?](${SITE.url}/tr/egitim/)
 - [Metodoloji](${SITE.url}/tr/metodoloji/) · [Marka görünürlüğü](${SITE.url}/tr/marka-gorunurlugu/) · [Ürün görünürlüğü](${SITE.url}/tr/urun-gorunurlugu/)
@@ -677,6 +674,9 @@ writeFileSync(join(DIST, `${SITE.indexnow}.txt`), SITE.indexnow);
 const APP_ROUTES = ["/giris", "/kayit", "/sifre", "/durum", "/durum-ic", "/gizlilik", "/kosullar", "/panel", "/hesap", "/demo-lab", "/yonetim", "/calisma-alani/*", "/marka/*", "/rapor/*", "/davet/*"];
 write("/check/", page({ lang: "en", alt: "/tr/kontrol/", path: "/check/", title: "Free AI visibility check | AI SaaSavran", description: "Check for free whether Gemini mentions your business when customers ask about your category. No signup.", body: checkHtml(true), schema: [APP, faqLd(CHECK_FAQ_EN)] }));
 write("/tr/kontrol/", page({ lang: "tr", alt: "/check/", path: "/tr/kontrol/", title: "Ücretsiz yapay zekâ görünürlük kontrolü | AI SaaSavran", description: "İşletmeniz Gemini cevaplarında geçiyor mu? Üye olmadan ücretsiz kontrol edin.", body: checkHtml(false), schema: [APP, faqLd(CHECK_FAQ_TR)] }));
+// Sık sorulan sorular (20 Aralık): her soru birebir başlık, ilk paragraf doğrudan cevap; FAQPage şeması.
+write(FAQ_PATH.tr, page({ lang: "tr", path: FAQ_PATH.tr, alt: FAQ_PATH.en, title: "Sık sorulan sorular: fiyat, garanti, motorlar | AI SaaSavran", description: "AI SaaSavran hakkında doğrudan cevaplar: fiyatlar, 14 gün para iadesi, ölçülen motorlar, ajanslar, Türkiye ve Profound alternatifleri.", body: faqPageBody(false, esc), schema: [faqLd(faqPairs(false)), crumbs([["AI SaaSavran", "/tr/"], ["SSS", FAQ_PATH.tr]])] }));
+write(FAQ_PATH.en, page({ lang: "en", path: FAQ_PATH.en, alt: FAQ_PATH.tr, title: "FAQ: pricing, guarantee, engines | AI SaaSavran", description: "Direct answers about AI SaaSavran: prices, the 14-day money-back guarantee, engines measured, agencies, Turkey and Profound alternatives.", body: faqPageBody(true, esc), schema: [faqLd(faqPairs(true)), crumbs([["AI SaaSavran", "/"], ["FAQ", FAQ_PATH.en]])] }));
 write("/tr/fiyatlar/", page({ lang: "tr", path: "/tr/fiyatlar/", alt: "/pricing/", title: "Fiyatlar: yapay zekâ görünürlük aracı | AI SaaSavran", description: "AI SaaSavran paketleri: Ücretsiz, Gümüş aylık 130 $, Altın aylık 250 $, Platin aylık 400 $, Elmas aylık 1500 $. Aylık ödeme, istediğiniz zaman iptal, 14 gün para iadesi.", body: `<section class="article"><h1>Fiyatlar</h1><p>Ücretsiz başlayın. Ücretli paketler canlı web aramalı ChatGPT, Gemini, Claude ve Perplexity ölçümü, daha fazla marka ve soru ekler. Aylık ödeme, istediğiniz zaman iptal, 14 gün para iadesi (<a href="/iade/">iade koşulları</a>).</p></section>${plansHtml(false)}`, schema: [APP] }));
 write("/pricing/", page({ lang: "en", path: "/pricing/", alt: "/tr/fiyatlar/", title: "Pricing: AI visibility tracking tool | AI SaaSavran", description: "AI SaaSavran plans: Free, Silver $130/month, Gold $250/month, Platinum $400/month, Diamond $1500/month.", body: `<section class="article"><h1>Pricing</h1><p>Start free. Paid plans add live-search ChatGPT, Gemini, Claude and Perplexity, more brands and more questions. Monthly billing, cancel anytime, 14-day money-back guarantee (<a href="/refund/">refund policy</a>).</p></section>${plansHtml(true)}`, schema: [APP] }));
 // Mobil uygulamada Google ile girişten dönüş (24 Kasım). Google girişi telefonun tarayıcısında olur; Supabase buraya
