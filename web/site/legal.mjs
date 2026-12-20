@@ -50,6 +50,7 @@ export const LEGAL = {
 <li><b>Perplexity</b>: Perplexity live web-search measurement on paid plans.</li>
 <li><b>Paddle</b>: payments, invoicing and tax for paid plans on the website.</li>
 <li><b>Google Play</b>: subscription and extra-pack payments in the mobile app. We never see your payment details; we only verify with Google that the purchase is valid.</li>
+<li><b>Apple</b>: Sign in with Apple and App Store subscription payments in the iPhone app. We never see your payment details; we only verify with Apple that the purchase is valid. With Sign in with Apple you can choose to hide your email address.</li>
 <li><b>Firebase Cloud Messaging</b>: phone notifications in the mobile app when a measurement is done, if you allow them. We store your phone's notification token and delete it when you turn notifications off or sign out.</li>
 <li><b>Resend</b>: sending the weekly summary email (you can turn it off from your account page or with one click in the email).</li>
 <li><b>GitHub</b>: the automation that runs measurements.</li></ul>

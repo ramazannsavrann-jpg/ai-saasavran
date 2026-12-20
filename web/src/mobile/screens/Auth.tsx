@@ -7,6 +7,7 @@ import { SITE_ORIGIN } from "../../lib/env";
 import { Err, Icon, greeting } from "../ui";
 import { Browser } from "@capacitor/browser";
 import { GOOGLE_AVAILABLE, OAUTH_BRIDGE, googleSignIn } from "../oauth";
+import { APPLE_AVAILABLE, appleSignIn } from "../apple";
 import { draftReady, getDraft } from "../draft";
 
 const REMEMBER = "mobil-son-eposta";
@@ -14,6 +15,25 @@ export const rememberEmail = (e: string) => { try { localStorage.setItem(REMEMBE
 const remembered = () => { try { return localStorage.getItem(REMEMBER) ?? ""; } catch { return ""; } };
 const isEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
 const initials = (email: string) => (email.split("@")[0].replace(/[^a-zA-ZçğıöşüÇĞİÖŞÜ]/g, " ").trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 2) || "?").toLocaleUpperCase("tr");
+
+/** "Apple ile devam et": yalnız iPhone'da, Google düğmesinin üstünde (Apple kuralı 4.8 ve tasarım rehberi). */
+export function AppleButton() {
+  const [err, setErr] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  if (!APPLE_AVAILABLE) return null;
+  return (
+    <>
+      <button type="button" className="btn btn-apple" disabled={busy} onClick={async () => {
+        setErr(null); setBusy(true);
+        try { await appleSignIn(); } catch (e) { setErr(friendlyError(e)); } finally { setBusy(false); }
+      }}>
+        <svg width="18" height="22" viewBox="0 0 17 21" aria-hidden="true"><path fill="currentColor" d="M14.2 11.2c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM11.6 3.6c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+        {busy ? L("Apple açılıyor…", "Opening Apple…") : L("Apple ile devam et", "Continue with Apple")}
+      </button>
+      <Err msg={err} />
+    </>
+  );
+}
 
 /** "Google ile devam et": yalnız telefonda (uygulamada) görünür. Hata dönüşü olay ile gelir. */
 export function GoogleButton() {
@@ -105,6 +125,7 @@ export function Login() {
       <Err msg={err} />
       <button className="btn btn-primary" disabled={busy}>{busy ? L("Giriş yapılıyor…", "Signing in…") : L("Giriş yap", "Sign in")}</button>
       <Link to="/sifre" style={{ textAlign: "center", fontWeight: 600 }}>{L("Şifremi unuttum", "Forgot password")}</Link>
+      <AppleButton />
       <GoogleButton />
       <p className="muted" style={{ textAlign: "center", margin: "auto 0 0" }}>{L("Hesabınız yok mu?", "No account?")} <Link to="/kayit">{L("Ücretsiz hesap açın", "Create a free account")}</Link></p>
     </form>

@@ -90,7 +90,8 @@ export function Account() {
     if (data !== "deleted") { setErr(L("Hesap silinemedi. Lütfen info@aisaasavran.com adresine yazın.", "Could not delete the account. Please email info@aisaasavran.com.")); return; }
     await disablePush().catch(() => undefined);
     await sb().auth.signOut().catch(() => undefined);
-    try { localStorage.clear(); } catch { /* yok say */ }
+    // Hesap verisi telefondan silinir; yapay zekâ onayı (hesaptan bağımsız, cihaz ayarı) kalır
+    try { const yz = localStorage.getItem("yz-onay-v1"); localStorage.clear(); if (yz) localStorage.setItem("yz-onay-v1", yz); } catch { /* yok say */ }
     nav("/", { replace: true });
   }
   const u = usage.data;
