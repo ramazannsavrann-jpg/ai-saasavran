@@ -1,11 +1,17 @@
 // Uygulama içi ödeme (Google Play; App Store sonra). Fiyatlar mağazadan okunur (ülkenin parasıyla).
 // Satın alma sunucuda Google'a sorularak doğrulanır (/api/store/google); onay sunucuda yapılır.
+// Abonelik çalışma alanına bağlıdır: nereden alınırsa alınsın (site/Paddle, Google Play, App Store) her yerde aynı paket açılır.
+// Çift ücret olmasın (20 Aralık, sahibin kararı): alanda yenilenecek bir abonelik varken başka platformda satın alma kapalıdır.
 import { Capacitor, CapacitorHttp } from "@capacitor/core";
 import { NativePurchases, PURCHASE_TYPE, type Product } from "@capgo/native-purchases";
 import { API_BASE } from "../lib/env";
 import { sb } from "../lib/supabase";
+import { HOLD, STORE_SUB_COLUMNS, summarizeStoreSubs, storeName, type StorePlatform, type StoreSubRow, type StoreSubState } from "../lib/store-subs";
+export { manageHint, storeIn, storeName, summarizeStoreSubs, type StorePlatform, type StoreSubRow, type StoreSubState } from "../lib/store-subs";
 
-export const STORE_AVAILABLE = Capacitor.getPlatform() === "android";
+/** Bu cihazın mağazası (web'de null). */
+export const DEVICE_STORE: StorePlatform | null = Capacitor.getPlatform() === "android" ? "google_play" : Capacitor.getPlatform() === "ios" ? "app_store" : null;
+export const STORE_AVAILABLE = DEVICE_STORE === "google_play";
 export const SUBS = [
   { id: "gumus", plan: "starter", tr: "Gümüş", en: "Silver", brands: 1, prompts: 25, calls: 760 },
   { id: "altin", plan: "altin", tr: "Altın", en: "Gold", brands: 3, prompts: 30, calls: 2520 },
@@ -109,29 +115,26 @@ async function restoreOnce(workspace: string, silent: boolean): Promise<number> 
 
 export const manage = () => NativePurchases.manageSubscriptions();
 
-export interface StoreSubRow { purchase_token: string; product_id: string; state: string; active: boolean; auto_renewing: boolean | null; expiry_at: string | null; updated_at: string }
-const HOLD = ["SUBSCRIPTION_STATE_ON_HOLD", "SUBSCRIPTION_STATE_PAUSED"];
-const DAY = 864e5;
 
 /**
- * Alanın Google Play abonelik durumu (yeni abonelik satışını kapatmak için; asıl kontrol sunucuda).
+ * Alanın mağaza (Google Play / App Store) abonelik durumu (yeni abonelik satışını kapatmak için; asıl kontrol sunucuda).
  * renewing: etkin ve yenilenecek abonelik var. hold: ödemesi alınamadığı için askıda ("hold") ya da duraklatılmış ("paused")
  * ama yenilenecek abonelik var: ödeme düzelince Google ücret alır, yanına ikinci abonelik alınmamalı.
  */
-export async function storeSubState(workspace: string): Promise<{ renewing: boolean; hold: "hold" | "paused" | null; rows: StoreSubRow[] }> {
+export async function storeSubState(workspace: string): Promise<StoreSubState> {
   const { data, error } = await sb().from("store_subscriptions")
-    .select("purchase_token, product_id, state, active, auto_renewing, expiry_at, updated_at").eq("workspace_id", workspace);
+    .select(STORE_SUB_COLUMNS).eq("workspace_id", workspace);
   if (error) throw new Error(error.message);
-  const rows = (data ?? []) as StoreSubRow[];
-  const willRenew = (r: StoreSubRow) => r.auto_renewing !== false;
-  const recent = (r: StoreSubRow) => Date.parse(r.expiry_at ?? r.updated_at) > Date.now() - 90 * DAY;
-  const held = rows.find((r) => !r.active && willRenew(r) && HOLD.includes(r.state) && recent(r));
-  return {
-    renewing: rows.some((r) => r.active && willRenew(r)),
-    hold: held ? (held.state === "SUBSCRIPTION_STATE_PAUSED" ? "paused" : "hold") : null,
-    rows,
-  };
+  return summarizeStoreSubs((data ?? []) as StoreSubRow[]);
 }
+
+/** Kullanıcının üyesi olduğu alanlardaki yenilenecek mağaza aboneliğinin mağazası (hesap silme mesajı için). */
+export async function myRenewingStore(): Promise<StorePlatform | null> {
+  const { data } = await sb().from("store_subscriptions")
+    .select(STORE_SUB_COLUMNS);
+  return summarizeStoreSubs((data ?? []) as StoreSubRow[]).on;
+}
+
 
 /**
  * Paketler ekranı açılınca mevcut aboneliği Google'a yeniden sorar (Google Play'de yapılan iptal/ödeme düzeltmesi hemen yansısın).
@@ -139,7 +142,7 @@ export async function storeSubState(workspace: string): Promise<{ renewing: bool
  */
 export async function refreshStoreSubs(workspace: string, rows: StoreSubRow[]): Promise<number> {
   if (!STORE_AVAILABLE) return 0;
-  const live = rows.filter((r) => r.active || HOLD.includes(r.state) || r.state === "SUBSCRIPTION_STATE_IN_GRACE_PERIOD")
+  const live = rows.filter((r) => r.platform === DEVICE_STORE).filter((r) => r.active || HOLD.includes(r.state) || r.state === "SUBSCRIPTION_STATE_IN_GRACE_PERIOD")
     .filter((r) => SUBS.some((s) => s.id === r.product_id));
   let n = 0;
   for (const r of live) {
@@ -148,21 +151,26 @@ export async function refreshStoreSubs(workspace: string, rows: StoreSubRow[]): 
   return n;
 }
 
-/** Sunucu sonuç kodunu kullanıcıya anlatır. */
-export function resultText(code: string, L: (tr: string, en: string) => string): string {
+/** Sunucu sonuç kodunu kullanıcıya anlatır. Reddedilen ödemenin iadesi mağazaya göre anlatılır: Google onaylanmayan
+ *  satın almayı kendisi iade eder; Apple'da ücret hemen alınır, iade Apple'dan istenir. */
+export function resultText(code: string, L: (tr: string, en: string) => string, store: StorePlatform | null = DEVICE_STORE): string {
+  const refund: [string, string] = store === "app_store"
+    ? ["Ücret alındıysa iadeyi Apple'dan isteyin (App Store → hesabınız → Satın Alınanlar → Sorun bildir) ya da info@aisaasavran.com'a yazın.", "If you were charged, request a refund from Apple (App Store → your account → Purchased → Report a Problem) or email info@aisaasavran.com."]
+    : ["Bu ödeme birkaç gün içinde iade edilir.", "This payment will be refunded within a few days."];
+  const name = storeName(store);
   const m: Record<string, [string, string]> = {
     ok: ["Aboneliğiniz açıldı.", "Your subscription is active."],
     pack_ok: ["Ek soru hakkınız eklendi.", "Your extra credits were added."],
     already_granted: ["Ek soru hakkınız eklendi.", "Your extra credits were added."],
     restored: ["Satın almalarınız geri yüklendi.", "Your purchases were restored."],
     pending: ["Ödemeniz bekleniyor. Ödeme tamamlanınca paketiniz kendiliğinden açılır.", "Your payment is pending. Your plan opens automatically once the payment completes."],
-    already_subscribed_web: ["Bu hesabın başka bir platformda etkin aboneliği var. Google ödemeyi birkaç gün içinde iade eder.", "This account already has an active subscription on another platform. Google will refund the payment within a few days."],
-    already_subscribed_store: ["Bu hesabın Google Play'de yenilenen ya da ödemesi bekleyen bir aboneliği var. Paket değiştirmek için önce mevcut aboneliği Google Play'de iptal edin. Bu ödeme birkaç gün içinde iade edilir.", "This account already has a Google Play subscription that renews or is waiting for payment. To switch plans, cancel the current one in Google Play first. This payment will be refunded within a few days."],
-    quota_not_exhausted: ["Ek paket, soru hakkınız bitince alınabilir. Ödeme birkaç gün içinde iade edilir.", "Extra packs can be bought once your credits run out. The payment will be refunded within a few days."],
-    not_subscriber: ["Ek paket yalnız abonelere açık. Ödeme birkaç gün içinde iade edilir.", "Extra packs are for subscribers only. The payment will be refunded within a few days."],
+    already_subscribed_web: [`Bu hesabın başka bir platformda etkin aboneliği var. ${refund[0]}`, `This account already has an active subscription on another platform. ${refund[1]}`],
+    already_subscribed_store: [`Bu hesabın yenilenen ya da ödemesi bekleyen bir aboneliği var. Paket değiştirmek için önce mevcut aboneliği aldığınız yerde iptal edin. ${refund[0]}`, `This account already has a subscription that renews or is waiting for payment. To switch plans, cancel the current one where you bought it first. ${refund[1]}`],
+    quota_not_exhausted: [`Ek paket, soru hakkınız bitince alınabilir. ${refund[0]}`, `Extra packs can be bought once your credits run out. ${refund[1]}`],
+    not_subscriber: [`Ek paket yalnız abonelere açık. ${refund[0]}`, `Extra packs are for subscribers only. ${refund[1]}`],
     not_member: ["Bu hesapta ödeme yapma yetkiniz yok.", "You don't have permission to pay for this account."],
     none: ["Geri yüklenecek satın alma bulunamadı.", "No purchases to restore."],
-    store_not_configured: ["Mağaza ödemesi henüz açılmadı.", "In-app payments aren't open yet."],
+    store_not_configured: [`${name} ödemesi henüz açılmadı.`, `${name} payments aren't open yet.`],
   };
   const t = m[code];
   return t ? L(t[0], t[1]) : L("Ödeme doğrulanamadı. Ücret alındıysa \"Satın almaları geri yükle\"ye dokunun ya da info@aisaasavran.com'a yazın.", "The payment couldn't be verified. If you were charged, tap \"Restore purchases\" or email info@aisaasavran.com.");
