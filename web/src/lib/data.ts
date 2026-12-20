@@ -61,7 +61,7 @@ export interface SiteAudit {
 
 export interface BrandAction { id: string; brand_id: string; title: string; note: string | null; done_on: string; created_at: string; rec_id: string | null; tasks: { t: string; done: boolean }[] | null }
 
-export interface Product { id: string; brand_id: string; name: string; price: string | null; facts: string | null; rival_of: string | null; rival_brand: string | null; check_requested_at: string | null; shopping_query: string | null; shopping_requested_at: string | null; created_at: string }
+export interface Product { id: string; brand_id: string; name: string; price: string | null; facts: string | null; rival_of: string | null; rival_brand: string | null; check_requested_at: string | null; shopping_query: string | null; shopping_requested_at: string | null; created_at: string; facts_updated_at?: string | null }
 export interface ApiKey { id: string; name: string; prefix: string; created_at: string; last_used_at: string | null }
 export interface TeamMember { user_id: string; email: string; role: string; joined_at: string; is_me: boolean }
 export interface Invite { id: string; token: string; email: string; role: string; expires_at: string }
@@ -236,7 +236,7 @@ export const api = {
   async updateActionTasks(id: string, tasks: { t: string; done: boolean }[]) { must(await sb().from("brand_actions").update({ tasks }).eq("id", id)); },
   async deleteAction(id: string) { must(await sb().from("brand_actions").delete().eq("id", id)); },
   async products(brandId: string): Promise<Product[]> {
-    return must(await sb().from("products").select("id,brand_id,name,price,facts,rival_of,rival_brand,check_requested_at,shopping_query,shopping_requested_at,created_at").eq("brand_id", brandId).order("created_at"));
+    return must(await sb().from("products").select("id,brand_id,name,price,facts,rival_of,rival_brand,check_requested_at,shopping_query,shopping_requested_at,created_at,facts_updated_at").eq("brand_id", brandId).order("created_at"));
   },
   async addProduct(p: { workspace_id: string; brand_id: string; name: string; price: string | null; facts: string }) { must(await sb().from("products").insert(p)); },
   async addRival(p: { workspace_id: string; brand_id: string; name: string; rival_of: string; rival_brand: string | null }) { must(await sb().from("products").insert(p)); },

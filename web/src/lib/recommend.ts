@@ -8,6 +8,7 @@ import { sourceOpportunities } from "./report";
 import { engineComparison, ownedSourceShare } from "../../../engine/src/insights.ts";
 import { buildRecommendations, previousSameTypeRun, type RecInput } from "../../../engine/src/recommendations.ts";
 import { truthSummary } from "../../../engine/src/truth.ts";
+import { currentWrongClaims } from "../../../engine/src/product.ts";
 
 /** İyileştirme rehberi girdisi ve önerileri: Öneriler sekmesi ve rapordaki "Bu hafta yapılacak iş" kartı aynı hesabı kullanır. */
 export function useRecommendations(brand: Brand, type: MeasurementType, runs: Run[]) {
@@ -40,7 +41,8 @@ export function useRecommendations(brand: Brand, type: MeasurementType, runs: Ru
     const [checks, shops] = ids.length ? await Promise.all([api.productChecks(own.map((p) => p.id)), api.shoppingChecks(own.map((p) => p.id))]) : [[], []];
     const latest = <T extends { product_id: string; created_at: string }>(xs: T[]) => [...new Map([...xs].sort((a, b) => a.created_at.localeCompare(b.created_at)).map((x) => [x.product_id, x])).values()];
     const name = (id: string) => prods.find((p) => p.id === id)?.name ?? "";
-    const wrongClaims = latest(checks).flatMap((c) => c.claims.filter((x) => x.status === "wrong").map((x) => ({ product: name(c.product_id), claim: x.claim, fact: x.fact })));
+    // Eski (bilgiler sonra değişti) ya da başka ürünü anlatan kontroller sayılmaz (20 Aralık)
+    const wrongClaims = currentWrongClaims(checks, own);
     const shoppingBehind = latest(shops).flatMap((sc) => sc.rivals.filter((r) => sc.own_position == null || r.position < sc.own_position).slice(0, 1)
       .map((r) => ({ product: name(sc.product_id), ownPos: sc.own_position, rival: name(r.id), rivalPos: r.position })));
     const tc = brand.fact_card ? await api.truthChecks(brand.id).catch(() => []) : [];

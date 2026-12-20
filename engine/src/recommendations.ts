@@ -189,7 +189,8 @@ export function buildRecommendations(i: RecInput): Recommendation[] {
     add({
       id: "wrong_claims", priority: "yüksek",
       title: en ? `AI states ${i.wrongClaims.length} wrong product fact${i.wrongClaims.length > 1 ? "s" : ""}` : `Yapay zekâ ürününüz hakkında ${i.wrongClaims.length} yanlış bilgi veriyor`,
-      why: en ? `${w.product}: ${claim}. Correct: ${w.fact}` : `${w.product}: ${claim}. Doğrusu: ${w.fact}`,
+      // Ürün adı ile iddia ayrı okunmalı ("Gümüş paketi: “X” görünmüyor" karışık okunuyordu, 20 Aralık)
+      why: en ? `About ${w.product}, the AI says: ${claim}. Correct: ${w.fact}` : `${w.product} hakkında yapay zekâ şunu söylüyor: ${claim}. Doğrusu: ${w.fact}`,
       action: en ? "Fix this fact on your product page, marketplace listings and structured data (Product/Offer). Old reviews and price sites that repeat it also matter."
         : "Bu bilgiyi ürün sayfanızda, pazar yeri ilanlarında ve yapılandırılmış veride (Product/Offer) düzeltin. Eski bilgiyi tekrarlayan inceleme ve fiyat siteleri de önemlidir.",
       check: en ? "Next accuracy check: is the claim now correct?" : "Sonraki doğruluk kontrolü: bu iddia doğru çıkıyor mu?",
