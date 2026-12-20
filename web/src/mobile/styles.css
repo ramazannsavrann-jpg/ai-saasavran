@@ -240,3 +240,6 @@ svg .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s ease
 .rdetails summary::-webkit-details-marker { display: none; }
 .rdetails summary::after { content: "+"; margin-left: auto; font-size: 22px; color: var(--muted); }
 .rdetails[open] summary::after { content: "−"; }
+
+/* "?" açıklaması rozetin yanında (20 Aralık) */
+.badge-q { display: inline-flex; align-items: center; gap: 4px; }

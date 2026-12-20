@@ -45,6 +45,7 @@ web/src/mobile       Mobil uygulama ekranları (Capacitor, Android: web/android)
                      Tasarım (12–13 Aralık, sahibin kararı): her zaman açık zemin + yeşil (#0F6E5C, mavi değil); alt menü Ana sayfa,
                      Rapor, ortada Ölç, Yapılacak, Diğer (site, web paneli ve uygulamada aynı adlar; site ve panel de koyu modda açık); günlük Türkçe; ≥44 px dokunma;
                      renk yanında ✓/✗; hareket bir kez ve hareketi azaltma ayarına uyar; rakip uyarısı bildirimi yok.
+                     Zor kelimelere "?" açıklaması (20 Aralık): metin yalnız `web/src/lib/glossary.json`, bileşen `<Term k>`.
                      Mobil ekran tasarımından önce taste-skill okunur (.claude/skills/taste-skill:
                      SKILL.md + references/copy-tells.md): "yapay zekâ yapmış gibi" görünmesin (23 Kasım)
 functions/api/       Cloudflare Pages Functions (check, report, paddle, mcp, v1 API…)

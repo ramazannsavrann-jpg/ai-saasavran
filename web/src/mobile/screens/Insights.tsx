@@ -13,6 +13,7 @@ import { appendToFactCard, sourceMix, statSummary, truthSummary, type SourceType
 import { botSummary, snippet, trafficSummary, workerCode, SOURCE_PROVIDER, type AiSource, type BotKind } from "../../../../engine/src/traffic.ts";
 import { Head, Icon, LoadError, SendToDev, Sheet, Spinner, goBack, haptic, isPaid, shareText } from "../ui";
 import { useSelectedBrand, NoBrand } from "./Home";
+import { Term, type TermKey } from "../../components/Term";
 
 
 /** Ekran iskeleti: geri düğmesi, başlık, seçili marka. */
@@ -30,7 +31,7 @@ function Frame({ title, children }: { title: string; children: (b: Brand) => Rea
 }
 
 const Note = ({ children }: { children: ReactNode }) => <p className="muted small" style={{ margin: 0 }}>{children}</p>;
-const Section = ({ title, children }: { title: string; children: ReactNode }) => <section style={{ display: "flex", flexDirection: "column", gap: 10 }}><h2 className="label">{title}</h2>{children}</section>;
+const Section = ({ title, term, children }: { title: string; term?: TermKey; children: ReactNode }) => <section style={{ display: "flex", flexDirection: "column", gap: 10 }}><h2 className="label">{title}{term && <> <Term k={term} /></>}</h2>{children}</section>;
 function PaidOnly({ text }: { text: string }) {
   const nav = useNavigate();
   return (
@@ -93,7 +94,7 @@ function AccuracyBody({ brand }: { brand: Brand }) {
   return (
     <>
       <Note>{L("Yapay zekâların işletmeniz hakkında söyledikleri sizin yazdığınız doğru bilgilerle karşılaştırılır.", "What the AIs say about your business is checked against the facts you wrote.")}</Note>
-      <Section title={L("Doğru mu söylüyorlar?", "Are they right?")}>
+      <Section title={L("Doğru mu söylüyorlar?", "Are they right?")} term="truthguard">
         {!paid ? <PaidOnly text={L("Fiyat, adres, çalışma saati gibi iddiaların sizin bilgilerinizle karşılaştırılması.", "Checking claims like prices, address and opening hours against your facts.")} />
           : !brand.fact_card ? <FactDraftCard brand={brand} onWrite={() => nav("/marka-duzenle")} /> : s.checks === 0 ? <Note>{s.stale > 0
               ? L("Doğru bilgileriniz güncellendi. Son 7 günün cevapları yeni bilgilerinizle yeniden kontrol ediliyor; sonuç genelde bir saat içinde burada görünür.", "Your facts were updated. Answers from the last 7 days are being re-checked against them; results usually appear here within an hour.")
@@ -136,7 +137,7 @@ function AccuracyBody({ brand }: { brand: Brand }) {
       </Section>
 
       {paid && okConfl.length > 0 && (
-        <Section title={L("Yapay zekâlar arasında çelişki", "Contradictions between AIs")}>
+        <Section title={L("Yapay zekâlar arasında çelişki", "Contradictions between AIs")} term="celiski">
           {conflicts.length === 0 ? <Note>{L(`Son 30 gün: ${okConfl.length} soruda cevaplar karşılaştırıldı, çelişki yok.`, `Last 30 days: ${okConfl.length} questions compared, no contradictions.`)}</Note> : (
             <>
               <Note>{L("Farklı yapay zekâlar işletmeniz hakkında farklı şeyler söylüyor. En az biri yanlış; doğrusunu sitenizde açıkça yazın.", "Different AIs say different things about your business. At least one is wrong; state the correct version clearly on your website.")}</Note>
@@ -177,7 +178,7 @@ function AccuracyBody({ brand }: { brand: Brand }) {
       </Section>
 
       {stats && stats.unsourced + stats.oldDates > 0 && (
-        <Section title={L("Kaynaksız sayılar ve eski bilgi", "Unsourced numbers and old info")}>
+        <Section title={L("Kaynaksız sayılar ve eski bilgi", "Unsourced numbers and old info")} term="kaynaksiz">
           <Note>{L(`${stats.answersWithFlags} cevapta ${stats.unsourced} kaynaksız sayı ve ${stats.oldDates} eski tarih. Arkasında kaynak olmayan bir sayı doğrulanmamış olabilir.`, `${stats.unsourced} unsourced numbers and ${stats.oldDates} old dates in ${stats.answersWithFlags} answers. A number with no source may be unverified.`)}</Note>
           {stats.examples.map((e) => (
             <article key={e.kind + e.sentence} className="card" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -312,7 +313,7 @@ function SourcesBody({ brand }: { brand: Brand }) {
         </Section>
       )}
       {net.length > 0 && (
-        <Section title={L("En çok bakılan siteler", "Most-cited sites")}>
+        <Section title={L("En çok bakılan siteler", "Most-cited sites")} term="kaynak">
           <div className="list">{net.map((n) => (
             <div key={n.domain} className="row" style={{ flexDirection: "column", alignItems: "stretch", gap: 4 }}>
               <span style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><b style={{ overflowWrap: "anywhere" }}>{n.domain}</b>{role(n.role) && <span className={`badge ${n.role === "yours" ? "b-rec" : n.role === "rival" ? "b-no" : "b-men"}`}>{role(n.role)}</span>}</span>
@@ -425,7 +426,7 @@ function TrafficBody({ brand }: { brand: Brand }) {
         {!brand.website && <Note>{L("Sayım için işletme bilgilerinde web sitenizin yazılı olması gerekir.", "Your website must be set in business details for counting.")}</Note>}
       </Section>
 
-      <Section title={L("Yapay zekâ botları", "AI crawlers")}>
+      <Section title={L("Yapay zekâ botları", "AI crawlers")} term="botlar">
         {hasB ? (
           <>
             <Note>{L(`Son 30 gün: yapay zekâ botları sitenizi ${bs.total} kez okudu.`, `Last 30 days: AI bots read your site ${bs.total} times.`)}</Note>

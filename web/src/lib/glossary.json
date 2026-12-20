@@ -1,0 +1,185 @@
+{
+  "_": "Zor kelimelerin yanındaki \"?\" açıklamaları (20 Aralık). Uygulama, panel ve site aynı metni kullanır. Her açıklama günlük dille 1-2 kısa cümle; tanımlar koddaki hesapla aynı olmalı (engine/src/metrics.ts, truth.ts, web/src/lib/report.ts).",
+  "terms": {
+    "onda": {
+      "tr": [
+        "10'da X",
+        "Yapay zekânın her 10 cevabından kaçında önerildiğiniz. 10'da 3, cevapların yaklaşık üçte birinde önerildiniz demek."
+      ],
+      "en": [
+        "X in 10",
+        "How many of every 10 AI answers recommended you. 3 in 10 means about a third of the answers."
+      ]
+    },
+    "oneri": {
+      "tr": [
+        "Önerildi",
+        "Yapay zekâ sizi açıkça tavsiye ettiyse, örneğin seçenekler listesinde saydıysa önerildi sayılır. Adınızın yalnızca geçmesi yetmez."
+      ],
+      "en": [
+        "Recommended",
+        "Counted when the AI clearly suggests you, for example in a list of options. Just being named isn't enough."
+      ]
+    },
+    "anilma": {
+      "tr": [
+        "Adınız geçti",
+        "Cevapta adınız var ama tavsiye edilmiyorsunuz. Örneğin \"X de var ama pahalı\" gibi bir cümle."
+      ],
+      "en": [
+        "Mentioned",
+        "Your name is in the answer, but you aren't recommended. For example: \"X is also around, but it's pricey.\""
+      ]
+    },
+    "pay": {
+      "tr": [
+        "Önerilerdeki payınız",
+        "Takip ettiğiniz markalara yapılan bütün önerilerin yüzde kaçı size gitti. Rakip ekleyip çıkarınca değişir."
+      ],
+      "en": [
+        "Share of recommendations",
+        "Of all recommendations made to the brands you track, the part that went to you. It changes when you add or remove competitors."
+      ]
+    },
+    "aralik": {
+      "tr": [
+        "Aralık",
+        "Sorulan cevap sayısı sınırlı olduğu için oran biraz oynayabilir. Gerçek oran büyük ihtimalle bu iki sayının arasındadır."
+      ],
+      "en": [
+        "Range",
+        "With a limited number of answers the rate can wobble. The true rate is most likely between these two numbers."
+      ]
+    },
+    "onsonuc": {
+      "tr": [
+        "Ön sonuç",
+        "Henüz 20'den az cevap ya da 10'dan az farklı soru var. Soru ekleyip ölçtükçe sonuç netleşir."
+      ],
+      "en": [
+        "Early result",
+        "There are fewer than 20 answers or fewer than 10 different questions so far. The result firms up as you add questions and measure."
+      ]
+    },
+    "guven": {
+      "tr": [
+        "Güven puanı",
+        "Sonucun ne kadar sağlam olduğunu gösterir: kaç soru, kaç cevap var, aynı soru tekrar sorulunca aynı sonuç çıkıyor mu. Markanızın iyi ya da kötü olduğunu göstermez."
+      ],
+      "en": [
+        "Confidence score",
+        "Shows how solid the result is: how many questions and answers, and whether asking again gives the same result. It doesn't say whether your brand is doing well."
+      ]
+    },
+    "harita": {
+      "tr": [
+        "Soru haritası",
+        "Sorduğumuz her soru bir kutu. ✓ önerildiniz, ~ adınız geçti ama önerilmediniz, ✗ önerilmediniz."
+      ],
+      "en": [
+        "Question map",
+        "Each question we asked is one box. ✓ recommended, ~ named but not recommended, ✗ not recommended."
+      ]
+    },
+    "canli": {
+      "tr": [
+        "Canlı aramalı",
+        "Yapay zekâ cevap vermeden önce internette arama yaptı. Siteniz ve güncel bilgiler cevaba girebilir."
+      ],
+      "en": [
+        "Live search",
+        "The AI searched the web before answering. Your site and recent information can make it into the answer."
+      ]
+    },
+    "aramasiz": {
+      "tr": [
+        "Aramasız",
+        "Yapay zekâ internete bakmadan, daha önce öğrendikleriyle cevap verdi. Yeni ya da küçük işletmeleri tanımayabilir."
+      ],
+      "en": [
+        "No search",
+        "The AI answered from what it learned earlier, without looking at the web. It may not know new or small businesses."
+      ]
+    },
+    "kaynak": {
+      "tr": [
+        "Kaynak",
+        "Yapay zekânın cevabında bilgiyi aldığını gösterdiği site bağlantıları. Yalnızca internette arama yaptığı ölçümlerde olur."
+      ],
+      "en": [
+        "Source",
+        "The website links the AI shows as where its information came from. They only appear when it searched the web."
+      ]
+    },
+    "sitepayi": {
+      "tr": [
+        "Kendi site payı",
+        "Yapay zekânın gösterdiği kaynakların ne kadarı sizin sitenizden. Yüksekse sizi kendi sayfalarınızdan anlatıyor demektir."
+      ],
+      "en": [
+        "Owned-source share",
+        "How much of the sources the AI showed come from your own site. If it's high, the AI describes you from your own pages."
+      ]
+    },
+    "firsat": {
+      "tr": [
+        "Kaynak fırsatları",
+        "Rakibiniz önerilip siz önerilmediğinizde yapay zekânın baktığı siteler. Bu sitelerde yer almak işinize yarayabilir."
+      ],
+      "en": [
+        "Source opportunities",
+        "Sites the AI looked at when a competitor was recommended and you weren't. Getting listed there may help."
+      ]
+    },
+    "truthguard": {
+      "tr": [
+        "Bilgi doğruluğu (TruthGuard)",
+        "Yapay zekânın hakkınızda söylediklerini, bilgi kartınıza yazdığınız doğru bilgilerle karşılaştırırız. Yanlış ya da eski olanları gösteririz."
+      ],
+      "en": [
+        "Accuracy (TruthGuard)",
+        "We compare what the AI says about you with the facts you entered in your fact card, and show what's wrong or outdated."
+      ]
+    },
+    "dogrulanamadi": {
+      "tr": [
+        "Doğrulanamadı",
+        "Yapay zekâ bir şey söyledi ama bilgi kartınızda bununla ilgili satır yok. Bu yüzden doğru mu yanlış mı bilemiyoruz."
+      ],
+      "en": [
+        "Can't verify",
+        "The AI said something, but your fact card has no line about it, so we can't tell whether it's right."
+      ]
+    },
+    "kaynaksiz": {
+      "tr": [
+        "Kaynaksız sayı",
+        "Cevapta \"%40\" ya da \"1 milyon kullanıcı\" gibi bir sayı var ama hiç kaynak gösterilmemiş. Doğrulanmamış olabilir."
+      ],
+      "en": [
+        "Unsourced number",
+        "The answer gives a figure such as \"40%\" or \"1 million users\" but shows no source at all. It may be unverified."
+      ]
+    },
+    "celiski": {
+      "tr": [
+        "Çelişki",
+        "Farklı yapay zekâlar aynı konuda farklı şey söylüyor. En az biri yanlış."
+      ],
+      "en": [
+        "Contradiction",
+        "Different AIs say different things on the same topic. At least one is wrong."
+      ]
+    },
+    "botlar": {
+      "tr": [
+        "Yapay zekâ botları",
+        "Yapay zekâ şirketlerinin sitenizi okumak için gönderdiği otomatik programlar. Sitenizi okuyamayan yapay zekâ oradaki bilgiyi cevabına koyamaz."
+      ],
+      "en": [
+        "AI crawlers",
+        "Automated programs AI companies send to read your site. An AI that can't read your site can't use what's on it."
+      ]
+    }
+  }
+}

@@ -185,3 +185,49 @@
 
 })();
 
+
+// "?" açıklamaları (20 Aralık, uygulamadaki Term ile aynı davranış): dokununca altında 1-2 cümle açılır;
+// tekrar dokunma, dışarı dokunma ya da Esc kapatır; kayınca kelimeyle birlikte kayar. Bu dosya yoksa düğmeler gizli kalır.
+(function () {
+  var btns = document.querySelectorAll(".term-q[data-term-body]");
+  if (!btns.length) return;
+  var tip = null, owner = null;
+  function close() {
+    if (!tip) return;
+    tip.remove(); tip = null;
+    if (owner) { owner.setAttribute("aria-expanded", "false"); owner.removeAttribute("aria-describedby"); owner.classList.remove("on"); }
+    owner = null;
+  }
+  function place() {
+    if (!tip || !owner) return;
+    var r = owner.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight, m = 12, gap = 6;
+    var w = Math.min(300, vw - 2 * m);
+    tip.style.width = w + "px";
+    var h = tip.offsetHeight;
+    var left = Math.max(m, Math.min(r.left + r.width / 2 - w / 2, vw - m - w));
+    var below = r.bottom - 8 + gap, flip = below + h > vh - m && r.top + 8 - gap - h > m;
+    tip.style.left = left + "px";
+    tip.style.top = (flip ? r.top + 8 - gap - h : below) + "px";
+    tip.style.setProperty("--arrow", Math.max(14, Math.min(r.left + r.width / 2 - left, w - 14)) + "px");
+    tip.classList.toggle("up", flip);
+  }
+  function open(b) {
+    close();
+    owner = b;
+    tip = document.createElement("div");
+    tip.className = "term-tip"; tip.id = "term-tip"; tip.setAttribute("role", "status");
+    var t = document.createElement("b"); t.textContent = b.getAttribute("data-term-title");
+    tip.appendChild(t); tip.appendChild(document.createTextNode(" " + b.getAttribute("data-term-body")));
+    document.body.appendChild(tip);
+    place();
+    b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "term-tip"); b.classList.add("on");
+  }
+  btns.forEach(function (b) {
+    b.hidden = false;
+    b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); if (owner === b) close(); else open(b); });
+  });
+  document.addEventListener("pointerdown", function (e) { if (tip && !tip.contains(e.target) && !(owner && owner.contains(e.target))) close(); }, true);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && owner) { var o = owner; close(); o.focus(); } });
+  window.addEventListener("scroll", place, true); // kayınca kelimeyle birlikte kayar
+  window.addEventListener("resize", close);
+})();
