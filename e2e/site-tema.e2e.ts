@@ -52,6 +52,13 @@ test("örnek rapor: gerçek ölçümle uygulamadaki rapor kartları, etiketli", 
   await shot(page, "site-08-ornek-rapor");
   await page.getByRole("heading", { name: "Soru haritası" }).scrollIntoViewIfNeeded();
   await shot(page, "site-09-ornek-rapor-harita");
+  // "?" açıklaması (20 Aralık): uygulamadakiyle aynı metin
+  await page.getByRole("button", { name: "“Soru haritası” ne demek?" }).click();
+  await expect(page.locator(".term-tip")).toContainText("✓ önerildiniz");
+  await page.waitForTimeout(400); // açılış hareketi bitsin
+  await shot(page, "site-09b-ornek-rapor-aciklama");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".term-tip")).toHaveCount(0);
   await shot(page, "site-10-ornek-rapor-tam", true);
   // Soru haritası satırı o sorunun gerçek ölçüm sayfasına gider
   await page.locator(".qmap-list a").first().click();

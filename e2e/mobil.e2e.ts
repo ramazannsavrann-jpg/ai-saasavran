@@ -106,6 +106,13 @@ test("Mobil: kayıt → işletme kurulumu → ölçüm → rakip → bildirimler
   await expect(page.getByText("Sıradaki işiniz")).toBeVisible();
   await page.waitForTimeout(1400); // noktalar bir kez dolsun
   await noOverflow(page); await shot(page, "04-ana-sayfa-sonuc");
+  // Zor kelimelerde "?" (20 Aralık): dokununca kısa açıklama açılır, Esc kapatır
+  await page.getByRole("button", { name: "“Önerildi” ne demek?" }).click();
+  await expect(page.locator(".term-tip")).toContainText("Adınızın yalnızca geçmesi yetmez");
+  await page.waitForTimeout(400); // açılış hareketi bitsin
+  await shot(page, "04a-ana-sayfa-aciklama");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".term-tip")).toHaveCount(0);
 
   // Ölç (alt menünün ortası): sorular görünür, tek büyük düğme
   await page.getByRole("navigation", { name: "Alt menü" }).getByRole("link", { name: "Ölç" }).click();
@@ -122,10 +129,27 @@ test("Mobil: kayıt → işletme kurulumu → ölçüm → rakip → bildirimler
   await expect(page.getByRole("heading", { name: "Soru haritası" })).toBeVisible();
   await page.waitForTimeout(1600); // sayı, noktalar ve çubuklar bir kez dolsun
   await shot(page, "05a0-rapor-ust");
+  const harita = page.getByRole("button", { name: "“Soru haritası” ne demek?" });
+  await expect(harita).toHaveAttribute("aria-expanded", "false");
+  await harita.click();
+  await expect(harita).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator(".term-tip")).toContainText("✓ önerildiniz, ~ adınız geçti");
+  const box = await harita.boundingBox();
+  expect(box!.width).toBeGreaterThanOrEqual(44); expect(box!.height).toBeGreaterThanOrEqual(44); // dokunma alanı
+  await page.waitForTimeout(400); // açılış hareketi bitsin
+  await shot(page, "05a1-rapor-soru-aciklama");
+  await page.getByRole("heading", { name: "Kim önde?" }).click(); // dışarı dokununca kapanır
+  await expect(page.locator(".term-tip")).toHaveCount(0);
   await page.locator(".qcell").first().click();
   await expect(page.locator(".qdetail")).toBeVisible();
   await page.getByText("Ölçüm ayrıntıları").click();
   await expect(page.getByText(/Güven puanı \d+\/100/)).toBeVisible();
+  await page.getByRole("button", { name: "“Güven puanı” ne demek?" }).click();
+  await expect(page.locator(".term-tip")).toContainText("Markanızın iyi ya da kötü olduğunu göstermez");
+  await page.waitForTimeout(400); // açılış hareketi bitsin
+  await shot(page, "05a1b-rapor-guven-aciklama");
+  await page.getByRole("button", { name: "“Güven puanı” ne demek?" }).click(); // ikinci dokunuş kapatır
+  await expect(page.locator(".term-tip")).toHaveCount(0);
   await page.waitForTimeout(1600); // bir kez çalışan hareketler bitsin
   await noOverflow(page); await shot(page, "05a-rapor-ozet");
   await page.mouse.wheel(0, 700); await page.waitForTimeout(300); await shot(page, "05a2-rapor-ozet-alt");
@@ -223,11 +247,11 @@ test("Mobil: kayıt → işletme kurulumu → ölçüm → rakip → bildirimler
   await page.getByRole("button", { name: "Geri" }).click();
   await page.getByRole("button", { name: "Geri" }).click();
   await page.getByRole("button", { name: /^Bilgi doğruluğu/ }).click();
-  await expect(page.getByRole("heading", { name: "Bilgi doğruluğu" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Bilgi doğruluğu", exact: true })).toBeVisible();
   await noOverflow(page); await shot(page, "08-dogruluk");
   await page.getByRole("button", { name: "Geri" }).click();
   await page.getByRole("button", { name: /^Kaynaklar/ }).click();
-  await expect(page.getByRole("heading", { name: "Kaynaklar" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Kaynaklar", exact: true })).toBeVisible();
   await noOverflow(page);
   await page.getByRole("button", { name: "Geri" }).click();
   await page.getByRole("button", { name: /^Ziyaretçiler/ }).click();

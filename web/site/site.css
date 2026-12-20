@@ -309,3 +309,17 @@ body.home { overflow-x: clip; }
 .rc.todo { border-left: 4px solid var(--primary); }
 .rc.todo p { margin: 0; }
 .sample-link { display: inline-block; margin-top: 4px; font-weight: 600; }
+
+/* "?" açıklaması (20 Aralık; uygulamadaki web/src/components/term.css ile aynı görünüm) */
+.term-q { position: relative; display: inline-grid; place-items: center; vertical-align: middle; width: 44px; height: 44px; margin: -12px -10px -12px -8px; padding: 0; background: none; border: 0; cursor: pointer; color: var(--primary); font: 700 13px/1 system-ui, sans-serif; letter-spacing: 0; }
+.term-q[hidden] { display: none; }
+.term-q > span { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid currentColor; background: var(--surface, #fff); }
+.term-q.on > span, .term-q:active > span { background: var(--primary); color: #fff; border-color: transparent; }
+.term-q:focus-visible { outline: none; }
+.term-q:focus-visible > span { outline: 2px solid var(--primary); outline-offset: 2px; }
+.term-tip { position: fixed; z-index: 1000; box-sizing: border-box; padding: 12px 14px; background: var(--ink, #17302B); color: #fff; border-radius: 14px; font: 400 15px/1.45 var(--body); text-align: left; box-shadow: 0 6px 20px rgba(15, 32, 26, .22); animation: term-in .14s ease-out; }
+.term-tip b { font-weight: 700; }
+.term-tip::before { content: ""; position: absolute; left: var(--arrow, 50%); top: -6px; width: 12px; height: 12px; margin-left: -6px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
+.term-tip.up::before { top: auto; bottom: -6px; }
+@keyframes term-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .term-tip { animation: none; } }

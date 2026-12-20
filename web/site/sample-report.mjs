@@ -2,8 +2,16 @@
 // ne yapmalıyım) sitede bir örneği. Veri UYDURMA DEĞİL: Growth Lab'in gerçek ölçümü (web/site/data/measurements.json,
 // her pazartesi yenilenir). Marka yalnız örnek için seçildi, müşterimiz değil; sayfada açıkça yazar.
 // Ana ölçü canlı web aramalı cevaplardır; Gemini web araması olmadan ölçüldüğü için bu karta katılmaz (ölçüm standardı).
+import { readFileSync } from "node:fs";
 import { MEASUREMENTS, mPath } from "./measurements.mjs";
 import { sectorOf } from "./visibility-index.mjs";
+
+// "?" açıklamaları (20 Aralık): uygulamayla aynı metin (web/src/lib/glossary.json). Düğme site.js yoksa gizli kalır.
+const GLOSS = JSON.parse(readFileSync(new URL("../src/lib/glossary.json", import.meta.url), "utf8")).terms;
+export function termBtn(k, en, esc) {
+  const [t, b] = GLOSS[k][en ? "en" : "tr"];
+  return `<button type="button" class="term-q" hidden aria-expanded="false" aria-label="${esc(en ? `What does “${t}” mean?` : `“${t}” ne demek?`)}" data-term-title="${esc(t)}" data-term-body="${esc(b)}"><span aria-hidden="true">?</span></button>`;
+}
 
 const ENG = { openai: "ChatGPT", claude: "Claude", perplexity: "Perplexity", gemini: "Gemini" };
 const SAMPLE = { sector: "phones", lang: "tr", brand: "Xiaomi" };
@@ -81,13 +89,13 @@ export function sampleReportBody(lang, esc) {
     ? `This is the report you get in the app, filled with one of our real measurements. We picked ${esc(d.target)} only as an example: they are not our customer.`
     : `Uygulamada göreceğiniz raporun aynısı, kendi ölçümlerimizden biriyle dolduruldu. ${esc(d.target)} yalnız örnek için seçildi, müşterimiz değil.`}</p>
   <p class="sample-tag" role="note"><b>${en ? "Real data" : "Gerçek veri"}</b> ${en
-    ? `${fmt(d.at, false)} · ${d.questions.length} questions asked in Turkey (in Turkish) · ${engs} with live web search · ${d.n} answers`
-    : `${fmt(d.at, true)} · Türkiye'de sorulan ${d.questions.length} soru · ${engs}, canlı web araması · ${d.n} cevap`}</p>
+    ? `${fmt(d.at, false)} · ${d.questions.length} questions asked in Turkey (in Turkish) · ${engs} with live web search ${termBtn("canli", en, esc)} · ${d.n} answers`
+    : `${fmt(d.at, true)} · Türkiye'de sorulan ${d.questions.length} soru · ${engs}, canlı web araması ${termBtn("canli", en, esc)} · ${d.n} cevap`}</p>
 
   <div class="rcards">
     <article class="rc">
-      <h2>${en ? `Does AI recommend ${esc(d.target)}?` : `Yapay zekâ ${esc(d.target)}'yi öneriyor mu?`}</h2>
-      <p class="big">${en ? `<span>${t}</span> in 10` : `10'da <span>${t}</span>`}</p>
+      <h2>${en ? `Does AI recommend ${esc(d.target)}?` : `Yapay zekâ ${esc(d.target)}'yi öneriyor mu?`} ${termBtn("oneri", en, esc)}</h2>
+      <p class="big">${en ? `<span>${t}</span> in 10` : `10'da <span>${t}</span>`} ${termBtn("onda", en, esc)}</p>
       ${dots(t, ten(t, en))}
       <p class="sub">${en ? `Recommended in ${d.k} of ${d.n} answers. ${ord(d.rank)} of ${d.total} brands.` : `${d.n} cevabın ${trIn(d.k)} önerildi. ${d.total} marka arasında ${d.rank}. sırada.`}</p>
       ${d.engines.length > 1 ? `<ul class="ac-bars eng">${d.engines.map((e) => { const x = ofTen(e.k, e.n); return `<li><span class="nm">${e.name}</span><span class="track"><span class="fill" style="width:${x * 10}%"></span></span><span class="k">${ten(x, en)}</span></li>`; }).join("")}</ul>` : ""}
@@ -100,7 +108,7 @@ export function sampleReportBody(lang, esc) {
     </article>
 
     <article class="rc">
-      <h2>${en ? "Question map" : "Soru haritası"}</h2>
+      <h2>${en ? "Question map" : "Soru haritası"} ${termBtn("harita", en, esc)}</h2>
       <p class="sub">${en ? "Each question, and whether you were recommended. Tap one to see the full measurement." : "Her soru ve önerilip önerilmediğiniz. Dokununca o sorunun ölçümü açılır."}</p>
       <ul class="qmap-list">${d.questions.map((q) => `<li class="${q.state}"><a href="${q.path}"><span class="qm" aria-label="${mark[q.state][1]}">${mark[q.state][0]}</span><span class="qt"${en ? ' lang="tr"' : ""}>${esc(q.q)}</span><span class="qk">${q.rec}/${q.a}</span></a></li>`).join("")}</ul>
       <p class="legend"><span>✓ ${mark.yes[1]}</span><span>~ ${mark.mid[1]}</span><span>✗ ${mark.no[1]}</span></p>

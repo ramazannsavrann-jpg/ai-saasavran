@@ -13,6 +13,7 @@ import { L, isEn } from "../../lib/i18n";
 import { Confirm, Err, Head, Icon, LoadError, Sheet, Spinner, shownType } from "../ui";
 import { Dots, NoBrand, outOfTen, useSelectedBrand } from "./Home";
 import { RivalsBody } from "./Rivals";
+import { Term } from "../../components/Term";
 
 const TABS = [
   { id: "ozet", tr: "Özet", en: "Summary" },
@@ -113,8 +114,8 @@ function Summary({ brandId, pts, rows, type, onTab }: { brandId: string; pts: Re
   return (
     <>
       <section className="card rcard" aria-label={L("Öneriliyor muyum?", "Am I recommended?")}>
-        <h2 className="h2">{L("Öneriliyor muyum?", "Am I recommended?")}</h2>
-        <div className="score"><span className="big">{isEn() ? <><CountUp to={ten} /> in 10</> : <>10'da <CountUp to={ten} /></>}</span>{lowSample(last.recommend) && <span className="badge b-men">{L("Ön sonuç", "Early result")}</span>}</div>
+        <h2 className="h2">{L("Öneriliyor muyum?", "Am I recommended?")} <Term k="oneri" /></h2>
+        <div className="score"><span className="big">{isEn() ? <><CountUp to={ten} /> in 10</> : <>10'da <CountUp to={ten} /></>}</span>{lowSample(last.recommend) && <span className="badge-q"><span className="badge b-men">{L("Ön sonuç", "Early result")}</span><Term k="onsonuc" /></span>}</div>
         <Dots on={ten} label={L(`10 noktanın ${ten} tanesi yeşil`, `${ten} of 10 dots green`)} />
         <p className="m0">{L(`Son ölçümde ${last.recommend.n} cevabın ${numLoc(last.recommend.k)} önerildiniz.`, `Recommended in ${last.recommend.k} of ${last.recommend.n} answers last time.`)}</p>
         {byEngine.length > 1 && (
@@ -161,7 +162,7 @@ function Summary({ brandId, pts, rows, type, onTab }: { brandId: string; pts: Re
 
       {qmap.length > 0 && (
         <section className="card rcard" aria-label={L("Soru haritası", "Question map")}>
-          <h2 className="h2">{L("Soru haritası", "Question map")}</h2>
+          <h2 className="h2">{L("Soru haritası", "Question map")} <Term k="harita" /></h2>
           <span className="muted small">{L(`${qmap.length} sorunun ${numLoc(qmap.filter((r) => r.target_recommended > 0).length)} önerildiniz. Bir soruya dokunun.`, `Recommended for ${qmap.filter((r) => r.target_recommended > 0).length} of ${qmap.length} questions. Tap one.`)}</span>
           <div className="qmap">
             {qmap.map((r) => {
@@ -208,10 +209,10 @@ function Summary({ brandId, pts, rows, type, onTab }: { brandId: string; pts: Re
       <details className="card rdetails">
         <summary>{L("Ölçüm ayrıntıları", "Measurement details")}</summary>
         <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 10 }}>
-          <span className="small">{type === "simulated" ? <b>{L("SİMÜLASYON: gerçek ölçüm değil", "SIMULATION: not a real measurement")}</b> : type === "live_search" ? L("Yapay zekâ internette arayarak cevap verdi.", "The AI searched the web to answer.") : L("Yapay zekâ internette arama yapmadan, kendi bildikleriyle cevap verdi.", "The AI answered from what it already knows, without searching the web.")}</span>
+          <span className="small">{type === "simulated" ? <b>{L("SİMÜLASYON: gerçek ölçüm değil", "SIMULATION: not a real measurement")}</b> : type === "live_search" ? <>{L("Yapay zekâ internette arayarak cevap verdi.", "The AI searched the web to answer.")} <Term k="canli" /></> : <>{L("Yapay zekâ internette arama yapmadan, kendi bildikleriyle cevap verdi.", "The AI answered from what it already knows, without searching the web.")} <Term k="aramasiz" /></>}</span>
           <span className="small">{L(`Son ölçüm: ${formatDateTime(last.at)}. Adınızın geçtiği cevaplar: ${last.mention.n} cevabın ${numLoc(last.mention.k)}.`, `Last measurement: ${formatDateTime(last.at)}. Answers naming you: ${last.mention.k} of ${last.mention.n}.`)}</span>
           {lowSample(last.recommend) && <span className="small">{L(`Henüz ${last.recommend.n} cevap var. Soru ekledikçe sonuç netleşir.`, `Only ${last.recommend.n} answers so far. Adding questions makes it clearer.`)}</span>}
-          {c && <span className="small"><b>{L("Güven puanı", "Confidence")} {c.score}/100.</b> {L(`Sorular yapay zekâya ${c.clusters} kez soruldu, toplam ${c.answers} cevap.`, `Questions were put to the AI ${c.clusters} times, ${c.answers} answers in total.`)}{c.consistency != null ? L(` Tekrar sorulan sorularda aynı sonuç oranı %${pct(c.consistency)}.`, ` Same result when asked again: ${pct(c.consistency)}%.`) : ""}</span>}
+          {c && <span className="small"><b>{L("Güven puanı", "Confidence")} {c.score}/100.</b> <Term k="guven" /> {L(`Sorular yapay zekâya ${c.clusters} kez soruldu, toplam ${c.answers} cevap.`, `Questions were put to the AI ${c.clusters} times, ${c.answers} answers in total.`)}{c.consistency != null ? L(` Tekrar sorulan sorularda aynı sonuç oranı %${pct(c.consistency)}.`, ` Same result when asked again: ${pct(c.consistency)}%.`) : ""}</span>}
         </div>
       </details>
     </>
