@@ -89,8 +89,8 @@ export function sampleReportBody(lang, esc) {
     ? `This is the report you get in the app, filled with one of our real measurements. We picked ${esc(d.target)} only as an example: they are not our customer.`
     : `Uygulamada göreceğiniz raporun aynısı, kendi ölçümlerimizden biriyle dolduruldu. ${esc(d.target)} yalnız örnek için seçildi, müşterimiz değil.`}</p>
   <p class="sample-tag" role="note"><b>${en ? "Real data" : "Gerçek veri"}</b> ${en
-    ? `${fmt(d.at, false)} · ${d.questions.length} questions asked in Turkey (in Turkish) · ${engs} with live web search ${termBtn("canli", en, esc)} · ${d.n} answers`
-    : `${fmt(d.at, true)} · Türkiye'de sorulan ${d.questions.length} soru · ${engs}, canlı web araması ${termBtn("canli", en, esc)} · ${d.n} cevap`}</p>
+    ? `${fmt(d.at, false)} · ${d.questions.length} questions asked in Turkey (in Turkish) · ${engs} with <span class="nw">live web search ${termBtn("canli", en, esc)}</span> · ${d.n} answers`
+    : `${fmt(d.at, true)} · Türkiye'de sorulan ${d.questions.length} soru · ${engs}, <span class="nw">canlı web araması ${termBtn("canli", en, esc)}</span> · ${d.n} cevap`}</p>
 
   <div class="rcards">
     <article class="rc">
