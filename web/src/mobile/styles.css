@@ -49,6 +49,7 @@ button.row, a.row { cursor: pointer; }
 .btn { min-height: 52px; border-radius: 14px; border: 0; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; cursor: pointer; padding: 0 16px; }
 .btn-primary { background: var(--brand); color: var(--on-brand); }
 .btn-ghost { background: transparent; border: 1px solid var(--line2); color: var(--text); }
+.btn-apple { background: #000; color: #fff; border: 1px solid #000; } /* Apple ile giriş: Apple tasarım rehberi (siyah düğme) */
 .btn-text { background: transparent; color: var(--accent); min-height: 48px; width: auto; padding: 0 12px; }
 .btn-lg { min-height: 56px; font-size: 18px; border-radius: 16px; }
 .btn-primary:active { background: var(--brand-press); }

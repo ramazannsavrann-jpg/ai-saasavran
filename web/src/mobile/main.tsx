@@ -1,5 +1,6 @@
 // AI SaaSavran mobil uygulaması (Android/iOS, Capacitor). Ekranlar telefonun içinde çalışır;
 // veri katmanı sitedekiyle aynıdır (web/src/lib): aynı hesap, aynı markalar, aynı ölçümler.
+import { AiConsentGate } from "./screens/AiConsent";
 import { StrictMode, useEffect, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { HashRouter, Navigate, Outlet, Route, Routes, useNavigate } from "react-router-dom";
@@ -73,6 +74,7 @@ function App() {
   navRef.current = nav;
   useEffect(() => initOAuthReturn((err) => { if (err) window.dispatchEvent(new CustomEvent("oauth-hata", { detail: err })); else navRef.current("/ana", { replace: true }); }), []);
   return (
+    <AiConsentGate>
     <Routes>
       <Route path="/" element={<PublicOnly><div className="app"><Welcome /></div></PublicOnly>} />
       <Route path="/basla" element={<PublicOnly><div className="app"><StartBusiness /></div></PublicOnly>} />
@@ -103,6 +105,7 @@ function App() {
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </AiConsentGate>
   );
 }
 

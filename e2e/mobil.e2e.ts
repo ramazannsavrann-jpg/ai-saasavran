@@ -28,6 +28,11 @@ const noOverflow = async (page: import("@playwright/test").Page) =>
 
 test("Mobil: kayıt → işletme kurulumu → ölçüm → rakip → bildirimler → hesap silme", async ({ page }) => {
   await page.goto("/");
+  // İlk açılış: üçüncü taraf yapay zekâya veri gönderme onayı (App Store 5.1.2(i), 20 Aralık)
+  await expect(page.getByRole("heading", { name: "Yapay zekâ ile ölçüm hakkında" })).toBeVisible();
+  await expect(page.getByText("ChatGPT (OpenAI)")).toBeVisible();
+  await noOverflow(page); await shot(page, "00-yz-onay");
+  await page.getByRole("button", { name: "Onaylıyorum, devam et" }).click();
   await expect(page.getByRole("heading", { name: "Yapay zekâ işletmenizi öneriyor mu?" })).toBeVisible();
   await noOverflow(page); await shot(page, "01-karsilama");
   // Üye olmadan dene: 3 adım, üyelik en sonda (13 Aralık)

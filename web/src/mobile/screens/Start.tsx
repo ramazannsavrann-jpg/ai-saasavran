@@ -8,7 +8,8 @@ import { L } from "../../lib/i18n";
 import { SITE_ORIGIN } from "../../lib/env";
 import { Err, Icon, Sheet, haptic } from "../ui";
 import { draftReady, getDraft, saveDraft } from "../draft";
-import { GoogleButton } from "./Auth";
+import { AppleButton, GoogleButton } from "./Auth";
+import { APPLE_AVAILABLE } from "../apple";
 import { GOOGLE_AVAILABLE } from "../oauth";
 
 function Steps({ k, back, children }: { k: number; back: () => void; children: ReactNode }) {
@@ -132,9 +133,10 @@ export function StartAccount() {
       <h1>{L("Sonucu size nasıl ulaştıralım?", "Where should we send your result?")}</h1>
       <p className="muted m0">{L(`Ölçüm, hesabınızı açınca başlar. ${d.name} için yazdıklarınız ve ${d.questions.length} soru kaybolmaz.`, `Measuring starts once you create your account. What you entered for ${d.name} and the ${d.questions.length} questions are kept.`)}</p>
       <div className="sp" />
+      <AppleButton />
       <GoogleButton />
       <Link className={`btn ${GOOGLE_AVAILABLE ? "btn-ghost" : "btn-primary btn-lg"}`} to="/kayit">{Icon.mail}{L("E-posta ile devam et", "Continue with email")}</Link>
-      {GOOGLE_AVAILABLE && <p className="muted small m0">{L("Google ile devam ederek ", "By continuing with Google you accept the ")}<a href={`${SITE_ORIGIN}/kosullar`} target="_blank" rel="noreferrer">{L("Kullanım Koşulları", "Terms")}</a>{L("'nı ve ", " and the ")}<a href={`${SITE_ORIGIN}/gizlilik`} target="_blank" rel="noreferrer">{L("Gizlilik Bildirimi", "Privacy Notice")}</a>{L("'ni kabul etmiş olursunuz.", ".")}</p>}
+      {GOOGLE_AVAILABLE && <p className="muted small m0">{APPLE_AVAILABLE ? L("Apple ya da Google ile devam ederek ", "By continuing with Apple or Google you accept the ") : L("Google ile devam ederek ", "By continuing with Google you accept the ")}<a href={`${SITE_ORIGIN}/kosullar`} target="_blank" rel="noreferrer">{L("Kullanım Koşulları", "Terms")}</a>{L("'nı ve ", " and the ")}<a href={`${SITE_ORIGIN}/gizlilik`} target="_blank" rel="noreferrer">{L("Gizlilik Bildirimi", "Privacy Notice")}</a>{L("'ni kabul etmiş olursunuz.", ".")}</p>}
       <p className="muted small m0">{L("Ücretsiz. Kart bilgisi istenmez.", "Free. No card required.")}</p>
       <Link to="/giris" style={{ fontWeight: 600, minHeight: 48, display: "grid", placeItems: "center" }}>{L("Hesabım var, giriş yap", "I have an account, sign in")}</Link>
     </div>
