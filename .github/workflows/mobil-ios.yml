@@ -1,0 +1,72 @@
+name: iPhone (TestFlight)
+# iPhone uygulamasını GitHub'ın Mac sunucusunda imzalı derler ve App Store Connect'e (TestFlight) yükler. Mac gerekmez.
+# İmza: App Store Connect API anahtarıyla Xcode otomatik imzası (sertifika ve profil Apple'da kendiliğinden oluşur).
+# Gizli değer: ASC_KEY_P8 (AuthKey_DD87T77U63.p8 içeriği; Savran Arazi Takip ile aynı hesap anahtarı). Key ID, Issuer ID ve
+# Team ID gizli değil. Uygulamanın App Store Connect'te kayıtlı olması gerekir (Uygulamalar → Yeni Uygulama, paket kimliği
+# com.aisaasavran.app). Başlatma: web/ios/IOS_SURUM (sürüm numarası, ör. 1.0.0) değişip main'e gelince ya da elle.
+# İncelemeye göndermez; yalnız TestFlight'a yükler. Bildirim yok (VITE_PUSH açılmaz).
+# IOS_SURUM dosyası bilerek henüz yok: ilk yükleme App Store Connect'i değiştirdiği için sahibin onayıyla eklenir (20 Aralık).
+on:
+  push:
+    branches: [main]
+    paths: ["web/ios/IOS_SURUM"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mobil-ios
+  cancel-in-progress: false
+
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      ASC_KEY_ID: DD87T77U63
+      ASC_ISSUER_ID: 8f7b6cc1-4ad9-418f-870f-319b222a3070
+      TEAM_ID: 6V4TJ97D8Q
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: App Store Connect anahtarı
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          test -n "$ASC_KEY_P8" || { echo "ASC_KEY_P8 gizli değeri yok (GitHub → Settings → Secrets → Actions)"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey_$ASC_KEY_ID.p8"
+          grep -q "BEGIN PRIVATE KEY" "$RUNNER_TEMP/keys/AuthKey_$ASC_KEY_ID.p8" || { echo "ASC_KEY_P8 bir .p8 dosyası gibi görünmüyor"; exit 1; }
+          echo "ASC_KEY_PATH=$RUNNER_TEMP/keys/AuthKey_$ASC_KEY_ID.p8" >> "$GITHUB_ENV"
+      - name: Uygulama kimliği ve Apple ile giriş yeteneği
+        run: |
+          python3 -m pip install -q pyjwt cryptography requests
+          python3 .github/ios/yetenekler.py
+      - run: npm ci --prefix web
+      - name: Ekranları derle ve iOS projesine kopyala
+        working-directory: web
+        run: |
+          npm run build:mobile
+          npx cap sync ios
+      - name: Arşivle (imzalı)
+        working-directory: web/ios/App
+        run: |
+          V="$(tr -d '[:space:]' < ../IOS_SURUM)"
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" archive \
+            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic MARKETING_VERSION="$V" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
+            -allowProvisioningUpdates -authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            | tail -60
+          test "${PIPESTATUS[0]}" -eq 0
+      - name: TestFlight'a yükle
+        run: |
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportOptionsPlist .github/ios/ExportOptions.plist \
+            -exportPath "$RUNNER_TEMP/out" \
+            -allowProvisioningUpdates -authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            | tail -60
+          test "${PIPESTATUS[0]}" -eq 0
+          echo "Yüklendi: sürüm $(cat web/ios/IOS_SURUM), derleme $GITHUB_RUN_NUMBER. App Store Connect birkaç dakika işler, sonra TestFlight'ta görünür."
+      - name: Anahtarı sil
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"
