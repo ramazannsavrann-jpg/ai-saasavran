@@ -55,6 +55,7 @@ test("örnek rapor: gerçek ölçümle uygulamadaki rapor kartları, etiketli", 
   // "?" açıklaması (20 Aralık): uygulamadakiyle aynı metin
   await page.getByRole("button", { name: "“Soru haritası” ne demek?" }).click();
   await expect(page.locator(".term-tip")).toContainText("✓ önerildiniz");
+  await page.waitForTimeout(400); // açılış hareketi bitsin
   await shot(page, "site-09b-ornek-rapor-aciklama");
   await page.keyboard.press("Escape");
   await expect(page.locator(".term-tip")).toHaveCount(0);

@@ -109,6 +109,7 @@ test("Mobil: kayıt → işletme kurulumu → ölçüm → rakip → bildirimler
   // Zor kelimelerde "?" (20 Aralık): dokununca kısa açıklama açılır, Esc kapatır
   await page.getByRole("button", { name: "“Önerildi” ne demek?" }).click();
   await expect(page.locator(".term-tip")).toContainText("Adınızın yalnızca geçmesi yetmez");
+  await page.waitForTimeout(400); // açılış hareketi bitsin
   await shot(page, "04a-ana-sayfa-aciklama");
   await page.keyboard.press("Escape");
   await expect(page.locator(".term-tip")).toHaveCount(0);
@@ -135,6 +136,7 @@ test("Mobil: kayıt → işletme kurulumu → ölçüm → rakip → bildirimler
   await expect(page.locator(".term-tip")).toContainText("✓ önerildiniz, ~ adınız geçti");
   const box = await harita.boundingBox();
   expect(box!.width).toBeGreaterThanOrEqual(44); expect(box!.height).toBeGreaterThanOrEqual(44); // dokunma alanı
+  await page.waitForTimeout(400); // açılış hareketi bitsin
   await shot(page, "05a1-rapor-soru-aciklama");
   await page.getByRole("heading", { name: "Kim önde?" }).click(); // dışarı dokununca kapanır
   await expect(page.locator(".term-tip")).toHaveCount(0);
@@ -144,6 +146,7 @@ test("Mobil: kayıt → işletme kurulumu → ölçüm → rakip → bildirimler
   await expect(page.getByText(/Güven puanı \d+\/100/)).toBeVisible();
   await page.getByRole("button", { name: "“Güven puanı” ne demek?" }).click();
   await expect(page.locator(".term-tip")).toContainText("Markanızın iyi ya da kötü olduğunu göstermez");
+  await page.waitForTimeout(400); // açılış hareketi bitsin
   await shot(page, "05a1b-rapor-guven-aciklama");
   await page.getByRole("button", { name: "“Güven puanı” ne demek?" }).click(); // ikinci dokunuş kapatır
   await expect(page.locator(".term-tip")).toHaveCount(0);

@@ -1,6 +1,6 @@
 // Zor kelimelerin yanındaki "?" (20 Aralık; 12 Aralık tasarım planının son maddesi).
 // Dokununca kelimenin altında 1-2 cümlelik açıklama açılır; tekrar dokununca, dışarı dokununca, Esc'e basınca
-// ya da sayfa kayınca kapanır. Dokunma alanı 44 px (görünen daire küçük). Metin web/src/lib/glossary.json'dan;
+// kapanır; sayfa kayınca açıklama kelimeyle birlikte kayar. Dokunma alanı 44 px (görünen daire küçük). Metin web/src/lib/glossary.json'dan;
 // site de aynı dosyayı kullanır. Uygulama ve panel ortak kullanır.
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
@@ -60,16 +60,16 @@ export function Term({ k, className }: { k: TermKey; className?: string }) {
     const away = () => setOpen(false);
     document.addEventListener("pointerdown", down, true);
     document.addEventListener("keydown", key);
-    window.addEventListener("scroll", away, true);
+    window.addEventListener("scroll", place, true); // kayınca kelimeyle birlikte kayar
     window.addEventListener("resize", away);
     return () => {
       if (closeOpen === close) closeOpen = null;
       document.removeEventListener("pointerdown", down, true);
       document.removeEventListener("keydown", key);
-      window.removeEventListener("scroll", away, true);
+      window.removeEventListener("scroll", place, true);
       window.removeEventListener("resize", away);
     };
-  }, [open, close]);
+  }, [open, close, place]);
 
   return (
     <>
