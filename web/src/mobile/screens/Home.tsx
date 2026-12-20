@@ -14,6 +14,7 @@ import { SITE_ORIGIN } from "../../lib/env";
 import { Err, Icon, LoadError, Sheet, Spinner, greeting, haptic, shownType } from "../ui";
 import { useMeasure } from "../measure";
 import { clearDraft } from "../draft";
+import { Term } from "../../components/Term";
 
 const KEY = "mobil-marka";
 const PRELIM = 20; // bundan az cevap: ön sonuç
@@ -204,7 +205,7 @@ export function Home() {
 
       <section className="card result" aria-label={L("Yapay zekâ sizi öneriyor mu?", "Do AIs recommend you?")}>
         {sim && <span className="badge b-men" style={{ alignSelf: "flex-start" }}>{L("SİMÜLASYON · gerçek ölçüm değil", "SIMULATION · not a real measurement")}</span>}
-        <span className="lead">{L("Yapay zekâ sizi öneriyor mu?", "Do AIs recommend you?")}</span>
+        <span className="lead">{L("Yapay zekâ sizi öneriyor mu?", "Do AIs recommend you?")}{has && <> <Term k="oneri" /></>}</span>
         {!has ? (
           <>
             <p className="m0">{L("Müşterilerinizin soracağı soruları yapay zekâya sorup sizi önerip önermediğine bakacağız.", "We'll ask the AIs the questions your customers would ask and check whether they recommend you.")}</p>
@@ -220,7 +221,7 @@ export function Home() {
           <>
             <div className="score">
               <span className="big">{isEn() ? `${ten} in 10` : `10'da ${ten}`}</span>
-              {prelim && <span className="badge b-men">{L("Ön sonuç", "Early result")}</span>}
+              {prelim && <span className="badge-q"><span className="badge b-men">{L("Ön sonuç", "Early result")}</span><Term k="onsonuc" /></span>}
             </div>
             <Dots on={ten} label={L(`10 noktanın ${ten} tanesi yeşil`, `${ten} of 10 dots green`)} />
             <span className="verdict">{plainVerdict(last!.recommend.k, last!.recommend.n, engines.map((e) => e.name))}</span>

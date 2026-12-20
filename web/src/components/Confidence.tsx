@@ -2,6 +2,7 @@
 // Puan engine/src/metrics.ts confidenceScore() ile hesaplanır; girdiler veritabanındaki run_confidence() fonksiyonundan gelir.
 import { confidenceScore, type ConfidenceInput } from "../../../engine/src/metrics.ts";
 import { L, isEn } from "../lib/i18n";
+import { Term } from "./Term";
 
 const LEVEL = { high: () => L("Yüksek", "High"), medium: () => L("Orta", "Medium"), low: () => L("Düşük", "Low") };
 const REASON: Record<string, () => string> = {
@@ -19,7 +20,7 @@ export function ConfidenceCard({ rows, provider }: { rows: ConfidenceInput[]; pr
   return (
     <div className={`confidence conf-${c.level}`}>
       <p className="conf-head">
-        <span>{L("Güven puanı", "Confidence score")}</span>
+        <span>{L("Güven puanı", "Confidence score")} <Term k="guven" /></span>
         <strong className="num">{c.score}<span className="muted">/100</span></strong>
         <span className="conf-level">{LEVEL[c.level]()}</span>
       </p>

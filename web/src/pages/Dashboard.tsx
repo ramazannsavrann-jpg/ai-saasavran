@@ -13,6 +13,7 @@ import { L, isEn } from "../lib/i18n";
 import { planName } from "../lib/billing";
 import { MyInvites } from "../components/Team";
 import { Button, DataNotice, Empty, ErrorBox, Field, Loading, Meter, Select, TypeBadge } from "../components/ui";
+import { Term } from "../components/Term";
 
 
 export function Dashboard() {
@@ -136,8 +137,8 @@ function WorkspaceView() {
           ) : (
             <dl className="facts">
               <div><dt>{L("Hangi yapay zekâlar", "Which AIs")}</dt><dd>{ws.paid_live_allowed
-                ? L("ChatGPT, Gemini, Claude, Perplexity (canlı web aramasıyla)", "ChatGPT, Gemini, Claude, Perplexity (with live web search)")
-                : L("Gemini (aramasız). ChatGPT, Claude ve Perplexity ücretli paketlerde.", "Gemini (no search). ChatGPT, Claude and Perplexity on paid plans.")}</dd></div>
+                ? <>{L("ChatGPT, Gemini, Claude, Perplexity (canlı web aramasıyla)", "ChatGPT, Gemini, Claude, Perplexity (with live web search)")} <Term k="canli" /></>
+                : <>{L("Gemini (aramasız). ChatGPT, Claude ve Perplexity ücretli paketlerde.", "Gemini (no search). ChatGPT, Claude and Perplexity on paid plans.")} <Term k="aramasiz" /></>}</dd></div>
               <div><dt>{L("Otomatik ölçüm", "Automatic measurement")}</dt><dd>{ws.paid_live_allowed
                 ? L("Her hafta (kısa ölçüm) + istediğiniz zaman soru hakkıyla tam ölçüm", "Weekly (short) + a full measurement whenever you want, with question credits")
                 : L("Ayda 1 ölçüm", "1 measurement a month")}</dd></div>

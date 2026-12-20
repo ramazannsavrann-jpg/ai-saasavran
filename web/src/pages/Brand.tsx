@@ -23,6 +23,7 @@ import { guessIntent } from "../../../engine/src/discovery.ts";
 import { sourceNetwork } from "../../../engine/src/network.ts";
 import { botSummary, snippet, SOURCE_PROVIDER, trafficSummary, visibilityVsVisits, workerCode, type AiSource, type BotKind } from "../../../engine/src/traffic.ts";
 import { appendToFactCard, sourceMix, statSummary, truthSummary, type SourceMix, type SourceType, type TruthClaim } from "../../../engine/src/truth.ts";
+import { Term } from "../components/Term";
 
 // 13 Aralık tasarım yenilemesi: 6 sekme yerine 3 (uygulamayla aynı adlar: Rapor, Yapılacak, Diğer).
 // Rapor'un içinde uygulamadaki gibi Özet, Sorular, Rakipler, Ölçümler. Eski bağlantılar (?sekme=sorular gibi) çalışmaya devam eder.
@@ -620,7 +621,7 @@ function BrandEditForm({ brand, onDone }: { brand: Brand; onDone: (changed: bool
       )}
       {brand.data_origin !== "simulated" && (
         <label className="field" htmlFor="fact_card">
-          <span className="field-label">{L("Doğru bilgi kartı (TruthGuard)", "Fact card (TruthGuard)")}</span>
+          <span className="field-label">{L("Doğru bilgi kartı (TruthGuard)", "Fact card (TruthGuard)")} <Term k="truthguard" /></span>
           <textarea id="fact_card" name="fact_card" rows={5} maxLength={FACT_CARD_MAX} defaultValue={brand.fact_card ?? ""}
             placeholder={L("Örn. Kuruluş: 2009. Merkez: Kadıköy, İstanbul. Şubeler: Kadıköy, Moda. Hafta içi 08:00–22:00. Filtre kahve 85 TL. Paket servis var, rezervasyon yok.", "e.g. Founded 2009. HQ: Austin, TX. Locations: Austin, Dallas. Mon–Fri 8am–10pm. Drip coffee $4. Delivery yes, no reservations.")} />
           <span className="field-hint">{L("Yapay zekânın markanız hakkında söyledikleri bu bilgilerle karşılaştırılır (ücretli paketler). Kısa ve kesin cümleler yazın; yazmadığınız konular \"doğrulanamadı\" sayılır.", "What the AI says about your brand is checked against these facts (paid plans). Write short, exact sentences; anything you leave out counts as \"can't verify\".")}</span>
@@ -917,12 +918,12 @@ function Report({ brand, type, onBrandChange, paid = false, runs = [] }: { brand
                 : <>{engine}, <strong>{last.recommend.n}</strong> cevabın <strong>{numLoc(last.recommend.k)}</strong> {brand.name} markasını önerdi.</>}
             </p>
             <dl className="metrics">
-              <div><dt>{L("Önerilme", "Recommended")}</dt><dd className="num">{pct(last.recommend.value)}</dd><dd className="range">{L("aralık", "range")} {rangeText(last.recommend)}</dd></div>
-              <div><dt>{L("Anılma", "Mentioned")}</dt><dd className="num">{pct(last.mention.value)}</dd><dd className="range">{L("aralık", "range")} {rangeText(last.mention)}</dd></div>
-              <div><dt>{L("Önerilerdeki payınız", "Share of recommendations")}</dt><dd className="num">{pct(last.share)}</dd><dd className="range">{L("rakiplerle birlikte", "among tracked brands")}</dd></div>
+              <div><dt>{L("Önerilme", "Recommended")} <Term k="oneri" /></dt><dd className="num">{pct(last.recommend.value)}</dd><dd className="range">{L("aralık", "range")} {rangeText(last.recommend)} <Term k="aralik" /></dd></div>
+              <div><dt>{L("Anılma", "Mentioned")} <Term k="anilma" /></dt><dd className="num">{pct(last.mention.value)}</dd><dd className="range">{L("aralık", "range")} {rangeText(last.mention)}</dd></div>
+              <div><dt>{L("Önerilerdeki payınız", "Share of recommendations")} <Term k="pay" /></dt><dd className="num">{pct(last.share)}</dd><dd className="range">{L("rakiplerle birlikte", "among tracked brands")}</dd></div>
               {live
-                ? <div><dt>{L("Sitenizin kaynak gösterilmesi", "Your site cited")}</dt><dd className="num">{pct(last.cite.value)}</dd><dd className="range">{last.cite.k}/{last.cite.n} {L("cevapta", "answers")}</dd></div>
-                : <div><dt>{L("Kaynak gösterilme", "Cited")}</dt><dd className="num na">{L("Ölçülmedi", "Not measured")}</dd><dd className="range">{L("yalnızca canlı aramada vardır", "only with live search")}</dd></div>}
+                ? <div><dt>{L("Sitenizin kaynak gösterilmesi", "Your site cited")} <Term k="kaynak" /></dt><dd className="num">{pct(last.cite.value)}</dd><dd className="range">{last.cite.k}/{last.cite.n} {L("cevapta", "answers")}</dd></div>
+                : <div><dt>{L("Kaynak gösterilme", "Cited")} <Term k="kaynak" /></dt><dd className="num na">{L("Ölçülmedi", "Not measured")}</dd><dd className="range">{L("yalnızca canlı aramada vardır", "only with live search")}</dd></div>}
             </dl>
             {conf.data && <ConfidenceCard rows={conf.data} provider={eng} />}
             {lowSample(last.recommend) && (
@@ -1065,7 +1066,7 @@ function Report({ brand, type, onBrandChange, paid = false, runs = [] }: { brand
               const part = (n: number, t: number) => (t ? pct(n / t) : "–");
               return (
                 <section className="panel" id="kendi-site-payi">
-                  <h2>{L("Kendi site payı", "Owned-source share")}</h2>
+                  <h2>{L("Kendi site payı", "Owned-source share")} <Term k="sitepayi" /></h2>
                   <p className="muted">{L("Yapay zekânın gösterdiği kaynakların ne kadarı sizin siteniz (veya kanalınız), ne kadarı rakiplerin siteleri, ne kadarı üçüncü taraf siteler. Her cevapta her site bir kez sayılır.", "How much of the sources the AI cited are your own site (or channel), competitors' sites, or third-party sites. Each site counts once per answer.")}</p>
                   {o.total === 0 ? <p>{L("Bu ölçümde kaynak gösterilmedi.", "No sources were cited in this measurement.")}</p> : (
                     <>
@@ -1104,7 +1105,7 @@ function Report({ brand, type, onBrandChange, paid = false, runs = [] }: { brand
             })()}
             {!live && type !== "simulated" && (
               <section className="panel" id="kendi-site-payi">
-                <h2>{L("Kendi site payı", "Owned-source share")}</h2>
+                <h2>{L("Kendi site payı", "Owned-source share")} <Term k="sitepayi" /></h2>
                 <p className="muted">{L("Veri yok: kaynaklar yalnız canlı internet aramalı ölçümde oluşur (ChatGPT, Gemini, Claude ve Perplexity, ücretli paketler).", "No data: sources only exist in live web-search measurements (ChatGPT, Gemini, Claude and Perplexity, paid plans).")}</p>
               </section>
             )}
@@ -1130,7 +1131,7 @@ function Report({ brand, type, onBrandChange, paid = false, runs = [] }: { brand
             )}
             {live && (
               <section className="panel">
-                <h2>{L("Kaynak fırsatları", "Source opportunities")}</h2>
+                <h2>{L("Kaynak fırsatları", "Source opportunities")} <Term k="firsat" /></h2>
                 <p className="muted">{L("Rakibiniz önerilip sizin önerilmediğiniz cevaplarda yapay zekânın kaynak gösterdiği siteler; sayı bağlantı sayısıdır. Rakiplerin kendi siteleri ayrıca işaretlendi; diğerleri yer almayı deneyebileceğiniz yerlerdir (içerik, liste, inceleme, basın). Birlikte görülmek neden olduğunu kanıtlamaz.", "Sites the AI cited in answers that recommended a competitor but not you; the number is links. Competitors' own sites are marked; the rest are places you could try to get featured on (content, lists, reviews, press). Appearing together isn't proof of cause.")}</p>
                 {ments.loading || comps.loading ? <Loading /> : opps.length === 0 ? <p>{L("Bu ölçümde böyle bir cevap yok.", "No such answers in this measurement.")}</p> : (
                   <ol className="domains">
@@ -1423,7 +1424,7 @@ function AiBotsPanel({ brand, paid }: { brand: Brand; paid: boolean }) {
   const copy = async (k: string, v: string) => { try { await navigator.clipboard.writeText(v); setCopied(k); } catch { /* yok say */ } };
   return (
     <section className="panel" id="ai-botlar">
-      <h2>{L("Yapay zekâ botları", "AI crawlers")}</h2>
+      <h2>{L("Yapay zekâ botları", "AI crawlers")} <Term k="botlar" /></h2>
       {has ? (
         <>
           <p className="muted">{isEn() ? `Last 30 days: AI bots read your site ${s.total} times.` : `Son 30 gün: yapay zekâ botları sitenizi ${s.total} kez okudu.`}</p>
@@ -1610,7 +1611,7 @@ function TruthGuardPanel({ brand, paid, mix, stats }: { brand: Brand; paid: bool
   const sl = (t: SourceType) => (isEn() ? SOURCE_LABEL[t][1] : SOURCE_LABEL[t][0]);
   if (!paid) return (
     <section className="panel" id="truthguard">
-      <h2>TruthGuard</h2>
+      <h2>TruthGuard <Term k="truthguard" /></h2>
       <p className="muted">{L("Yapay zekâ markanız hakkında yanlış bilgi veriyor mu? Fiyat, adres, kuruluş yılı, hizmetler gibi iddialar sizin bilgilerinizle karşılaştırılır; kaynakların güvenilirliği gösterilir. Ücretli paketlerde.", "Is the AI saying wrong things about your brand? Claims about prices, address, founding year and services are checked against your facts, and source reliability is shown. On paid plans.")} <Link to="/hesap#paket">{L("Paketler", "Plans")}</Link></p>
     </section>
   );
@@ -1618,7 +1619,7 @@ function TruthGuardPanel({ brand, paid, mix, stats }: { brand: Brand; paid: bool
   const total = s.correct + s.wrong + s.outdated + s.unverifiable;
   return (
     <section className="panel" id="truthguard">
-      <h2>TruthGuard</h2>
+      <h2>TruthGuard <Term k="truthguard" /></h2>
       {!brand.fact_card ? (
         <><FactCardInline brand={brand} /><p className="muted">{L("Kartı sonra sayfanın üstündeki \"Düzenle\" ile değiştirebilirsiniz.", "You can change it later with \"Edit\" at the top of the page.")}</p></>
       ) : null}
@@ -1638,7 +1639,7 @@ function TruthGuardPanel({ brand, paid, mix, stats }: { brand: Brand; paid: bool
             <div><dt>{L("Yanlış", "Wrong")}</dt><dd className={`num ${s.wrong ? "truth-bad" : ""}`}>{s.wrong}</dd></div>
             <div><dt>{L("Eski bilgi", "Outdated")}</dt><dd className={`num ${s.outdated ? "truth-bad" : ""}`}>{s.outdated}</dd><dd className="range">{L("eskiden doğruydu", "was true before")}</dd></div>
             <div><dt>{L("Doğru", "Correct")}</dt><dd className="num">{s.correct}</dd></div>
-            <div><dt>{L("Doğrulanamadı", "Can't verify")}</dt><dd className="num">{s.unverifiable}</dd><dd className="range">{L("kartta yok", "not in your card")}</dd></div>
+            <div><dt>{L("Doğrulanamadı", "Can't verify")} <Term k="dogrulanamadi" /></dt><dd className="num">{s.unverifiable}</dd><dd className="range">{L("kartta yok", "not in your card")}</dd></div>
           </dl>
           )}
           {s.failed > 0 && <p className="src-sup muted">{isEn() ? `${s.failed} more check(s) failed with a technical error and are not counted; they are retried about a week later.` : `${s.failed} kontrol daha teknik hata yüzünden yapılamadı ve sayılmadı; yaklaşık bir hafta sonra yeniden denenir.`}</p>}
@@ -1671,7 +1672,7 @@ function TruthGuardPanel({ brand, paid, mix, stats }: { brand: Brand; paid: bool
       )}
       {checked > 0 && (
         <>
-          <h3>{L("Motorlar arası çelişki", "Contradictions between engines")}</h3>
+          <h3>{L("Motorlar arası çelişki", "Contradictions between engines")} <Term k="celiski" /></h3>
           {conflicts.length === 0
             ? <p className="muted">{isEn() ? `Last 30 days: ${checked} questions compared across engines; no contradictions about your brand.` : `Son 30 gün: ${checked} soruda motorların cevapları karşılaştırıldı; markanız hakkında çelişki yok.`}</p>
             : (
@@ -1691,7 +1692,7 @@ function TruthGuardPanel({ brand, paid, mix, stats }: { brand: Brand; paid: bool
       )}
       {stats && (
         <>
-          <h3>{L("Kaynaksız sayılar ve eski bilgi", "Unsourced numbers and outdated info")}</h3>
+          <h3>{L("Kaynaksız sayılar ve eski bilgi", "Unsourced numbers and outdated info")} <Term k="kaynaksiz" /></h3>
           {stats.unsourced + stats.oldDates === 0
             ? <p className="muted">{L("Bu ölçümde markanızla ilgili kaynaksız istatistik veya eski tarihli \"güncel\" bilgi bulunmadı.", "No unsourced statistics or outdated \"current\" info about your brand in this measurement.")}</p>
             : (
