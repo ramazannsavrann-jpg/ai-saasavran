@@ -1,4 +1,5 @@
-// Paketler: uygulamada abonelik ve ek soru paketi (Google Play). Fiyatlar mağazadan, ülkenin parasıyla gelir.
+// Paketler: uygulamada abonelik ve ek soru paketi (Google Play; App Store'da yalnız abonelik). Fiyatlar mağazadan, ülkenin parasıyla gelir.
+// Abonelik alana bağlı: başka platformda (site, Google Play, App Store) yenilenecek abonelik varken burada satış kapalı (çift ücret yok).
 // Elmas yalnız sitede (uygulamada anılmaz). Sitede (Paddle) aboneliği olan hesap uygulamadan ikinci abonelik almaz.
 // Google Play kuralı: uygulamada başka ödeme yoluna (site) yönlendiren bağlantı/metin yok.
 import { useEffect, useRef, useState } from "react";
@@ -7,7 +8,7 @@ import { useApp, useLoad } from "../../lib/app";
 import { api } from "../../lib/data";
 import { L } from "../../lib/i18n";
 import { Err, Head, LoadError, Spinner, goBack, haptic } from "../ui";
-import { PACKS, STORE_AVAILABLE, SUBS, buyPack, buySubscription, loadPrices, manage, refreshStoreSubs, restore, resultText, storeSubState, type StorePrices } from "../store";
+import { DEVICE_STORE, PACKS, STORE_AVAILABLE, SUBS, manageHint, storeIn, storeName, type StorePlatform, buyPack, buySubscription, loadPrices, manage, refreshStoreSubs, restore, resultText, storeSubState, type StorePrices } from "../store";
 
 export function Plans() {
   const nav = useNavigate();
@@ -44,13 +45,15 @@ export function Plans() {
   const b = bill.data;
   const active = ["active", "trialing", "past_due"].includes(b.subscription_status ?? "");
   const onWeb = active && b.billing_source === "paddle";
-  const onStore = active && b.billing_source === "google_play";
+  const billStore = b.billing_source === "google_play" || b.billing_source === "app_store" ? (b.billing_source as StorePlatform) : null;
+  const onStore = active && !!billStore;
   const until = b.current_period_end ? new Date(b.current_period_end).toLocaleDateString(L("tr-TR", "en-US"), { day: "numeric", month: "long" }) : null;
   const reload = () => { bill.reload(); quota.reload(); canPack.reload(); renewing.reload(); void reloadApp().catch(() => {}); };
   const st = renewing.data;
   const hold = st?.hold ?? null;
   // Bilinmiyorsa (yükleniyor/hata) Google Play ile ödeyen alanda satış kapalı
-  const lockedByStore = st ? st.renewing || !!hold : b.billing_source === "google_play";
+  const lockedByStore = st ? st.renewing || !!hold : b.billing_source !== "paddle";
+  const heldOn: StorePlatform = st?.on ?? billStore ?? DEVICE_STORE ?? "google_play";
 
   async function run(key: string, f: () => Promise<string>) {
     setBusy(key); setErr(null); setMsg(null); haptic.tap();
@@ -80,17 +83,21 @@ export function Plans() {
       ) : onStore ? (
         <div className="card" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           <b>{SUBS.find((s) => s.plan === b.plan) ? L(SUBS.find((s) => s.plan === b.plan)!.tr, SUBS.find((s) => s.plan === b.plan)!.en) : b.plan}</b>
-          {until && <span className="muted">{b.subscription_status === "past_due" ? L(`Ödeme alınamadı; Google Play'de ödeme yönteminizi kontrol edin.`, `Payment failed; check your payment method in Google Play.`) : L(`Sonraki yenileme ya da bitiş: ${until}`, `Next renewal or end: ${until}`)}</span>}
-          <button className="btn btn-ghost" onClick={() => void manage()}>{L("Google Play'de yönet", "Manage in Google Play")}</button>
+          {until && <span className="muted">{b.subscription_status === "past_due" ? L(`Ödeme alınamadı; ${storeName(billStore)} ödeme yönteminizi kontrol edin.`, `Payment failed; check your ${storeName(billStore)} payment method.`) : L(`Sonraki yenileme ya da bitiş: ${until}`, `Next renewal or end: ${until}`)}</span>}
+          {billStore === DEVICE_STORE
+            ? <button className="btn btn-ghost" onClick={() => void manage()}>{L(`${storeIn(billStore)} yönet`, `Manage in ${storeName(billStore)}`)}</button>
+            : <span className="muted">{manageHint(billStore!, L)}</span>}
           <span className="muted small">{L("İptal ederseniz ödediğiniz dönemin sonuna kadar kullanmaya devam edersiniz.", "If you cancel, you keep using it until the end of the period you paid for.")}</span>
         </div>
       ) : hold ? (
         <div className="card" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           <b>{hold === "paused" ? L("Aboneliğiniz duraklatıldı", "Your subscription is paused") : L("Ödeme alınamadı", "Payment failed")}</b>
           <span className="muted">{hold === "paused"
-            ? L("Google Play aboneliğiniz duraklatılmış. Devam ettirmek için Google Play'de yönetin; devam edince paketiniz kendiliğinden açılır. Yeni abonelik almayın, iki kez ücretlendirilirsiniz.", "Your Google Play subscription is paused. Resume it in Google Play; your plan reopens automatically. Don't buy a new subscription, or you'll be charged twice.")
-            : L("Google Play aboneliğinizin ödemesi alınamadı. Google Play'de ödeme yönteminizi güncelleyin; ödeme alınınca paketiniz kendiliğinden açılır. Yeni abonelik almayın, iki kez ücretlendirilirsiniz.", "Google Play couldn't charge your subscription. Update your payment method in Google Play; your plan reopens automatically once payment goes through. Don't buy a new subscription, or you'll be charged twice.")}</span>
-          <button className="btn btn-ghost" onClick={() => void manage()}>{L("Google Play'de yönet", "Manage in Google Play")}</button>
+            ? L(`${storeName(heldOn)} aboneliğiniz duraklatılmış. Devam ettirmek için ${storeIn(heldOn)} yönetin; devam edince paketiniz kendiliğinden açılır. Yeni abonelik almayın, iki kez ücretlendirilirsiniz.`, `Your ${storeName(heldOn)} subscription is paused. Resume it in ${storeName(heldOn)}; your plan reopens automatically. Don't buy a new subscription, or you'll be charged twice.`)
+            : L(`${storeName(heldOn)} aboneliğinizin ödemesi alınamadı. ${storeIn(heldOn)} ödeme yönteminizi güncelleyin; ödeme alınınca paketiniz kendiliğinden açılır. Yeni abonelik almayın, iki kez ücretlendirilirsiniz.`, `${storeName(heldOn)} couldn't charge your subscription. Update your payment method in ${storeName(heldOn)}; your plan reopens automatically once payment goes through. Don't buy a new subscription, or you'll be charged twice.`)}</span>
+          {heldOn === DEVICE_STORE
+            ? <button className="btn btn-ghost" onClick={() => void manage()}>{L(`${storeIn(heldOn)} yönet`, `Manage in ${storeName(heldOn)}`)}</button>
+            : <span className="muted">{manageHint(heldOn, L)}</span>}
         </div>
       ) : null}
 
@@ -109,7 +116,7 @@ export function Plans() {
       {!onWeb && (
         <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <h2 className="label">{onStore ? L("Diğer paketler", "Other plans") : L("Paketler", "Plans")}</h2>
-          {lockedByStore && !hold && <p className="muted small" style={{ margin: 0 }}>{L("Paket değiştirmek için önce mevcut aboneliğinizi Google Play'de iptal edin. İptal ettiğiniz paket dönem sonuna kadar açık kalır. Yeni paketi şimdi alırsanız hemen başlar ve ücreti hemen alınır.", "To switch plans, first cancel your current subscription in Google Play. The canceled plan stays active until its period ends. A new plan bought now starts right away and is charged right away.")}</p>}
+          {lockedByStore && !hold && <p className="muted small" style={{ margin: 0 }}>{L(`Paket değiştirmek için önce mevcut aboneliğinizi ${storeIn(heldOn)} iptal edin. İptal ettiğiniz paket dönem sonuna kadar açık kalır. Yeni paketi şimdi alırsanız hemen başlar ve ücreti hemen alınır.`, `To switch plans, first cancel your current subscription in ${storeName(heldOn)}. The canceled plan stays active until its period ends. A new plan bought now starts right away and is charged right away.`)}</p>}
           {!STORE_AVAILABLE || prices === null ? (
             <div className="card" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               <span>{L("Paketler şu an yüklenemedi. Biraz sonra tekrar deneyin.", "Plans couldn't be loaded right now. Please try again later.")}</span>
@@ -127,7 +134,9 @@ export function Plans() {
               </article>
             );
           })}
-          <p className="muted small" style={{ margin: 0 }}>{L("Ödeme Google Play hesabınızdan alınır ve her ay yenilenir. İstediğiniz zaman Google Play'den iptal edebilirsiniz; ödediğiniz dönemin sonuna kadar kullanırsınız.", "Payment is charged to your Google Play account and renews monthly. Cancel any time in Google Play; you keep access until the end of the paid period.")}</p>
+          <p className="muted small" style={{ margin: 0 }}>{DEVICE_STORE === "app_store"
+            ? L("Ödeme Apple hesabınızdan alınır ve iptal etmezseniz her ay otomatik yenilenir. Yenilemeyi dönem bitmeden en az 24 saat önce iPhone'da Ayarlar → adınız → Abonelikler'den kapatabilirsiniz; ödediğiniz dönemin sonuna kadar kullanırsınız.", "Payment is charged to your Apple account and renews automatically every month unless cancelled. Turn off renewal at least 24 hours before the period ends in Settings → your name → Subscriptions; you keep access until the end of the paid period.")
+            : L("Ödeme Google Play hesabınızdan alınır ve her ay yenilenir. İstediğiniz zaman Google Play'den iptal edebilirsiniz; ödediğiniz dönemin sonuna kadar kullanırsınız.", "Payment is charged to your Google Play account and renews monthly. Cancel any time in Google Play; you keep access until the end of the paid period.")}</p>
         </section>
       )}
       <Err msg={err} />

@@ -605,6 +605,47 @@ console.log("ok tanımsız paket atanamıyor");
   await db.query(`update workspaces set kind=$2, plan=$3, subscription_status=$4, paid_live_allowed=$5, status=$6, billing_source=$7, paddle_subscription_id=$8, current_period_end=$9 where id=$1`, [A, prev.kind, prev.plan, prev.subscription_status, prev.paid_live_allowed, prev.status, prev.billing_source, prev.paddle_subscription_id, prev.current_period_end]);
   console.log("ok 0078: askıdaki abonelik yeniden sorulur ve ikinci aboneliği engeller, süresi geçen hemen sorulur, Paddle mağaza aboneliğini ezmez");
 }
+// 20 Aralık: App Store (iPhone) — üç platform arasında aynı ay için ikinci ücret yok (sahibin kararı). Ek migration gerekmez:
+// mağaza abonelikleri platformdan bağımsız tek tabloda; bu blok Google Play ↔ App Store ↔ Paddle çaprazını doğrular.
+{
+  const prev = (await db.query(`select kind, plan, subscription_status, paid_live_allowed, status, billing_source, paddle_subscription_id, current_period_end from workspaces where id=$1`, [A])).rows[0];
+  await db.query(`update workspaces set kind='business', plan='free', subscription_status=null, paid_live_allowed=false, paddle_subscription_id=null, billing_source='paddle' where id=$1`, [A]);
+  const exp = new Date(Date.now() + 20 * 864e5).toISOString(), old = new Date(Date.now() - 20 * 864e5).toISOString();
+  const call = (args) => db.query(`select apply_store_subscription($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) r`, args).then((x) => x.rows[0].r);
+  const ws = () => db.query(`select plan, subscription_status, billing_source, paid_live_allowed from workspaces where id=$1`, [A]).then((x) => x.rows[0]);
+  // App Store aboneliği paketi açar; kaynak app_store
+  assert.equal(await call(["app_store", "ios-1", A, U1, "altin", "SUBSCRIPTION_STATE_ACTIVE", exp, true, "2000000001", null]), "ok");
+  let w = await ws();
+  assert.deepEqual([w.plan, w.billing_source, w.paid_live_allowed], ["altin", "app_store", true], "App Store aboneliği paket açar");
+  // Aynı ay: Google Play'den ikinci abonelik reddedilir (Google onaylamaz, iade eder)
+  assert.equal(await call(["google_play", "gp-x", A, U1, "gumus", "SUBSCRIPTION_STATE_ACTIVE", exp, true, "GPA.x", null]), "already_subscribed_store", "App Store aboneliği varken Google Play aboneliği bağlanmaz");
+  assert.equal((await db.query(`select count(*)::int n from store_subscriptions where purchase_token='gp-x'`)).rows[0].n, 0, "reddedilen satın alma kaydedilmez");
+  // Aynı ay: sitede (Paddle) ödeme paketi açmaz, çakışma kaydına düşer (iade için)
+  assert.equal((await db.query(`select apply_subscription($1,'pro','active','sub_ios','ctm_ios',$2) r`, [A, exp])).rows[0].r, "store_subscription_active");
+  assert.equal((await ws()).billing_source, "app_store", "Paddle olayı App Store aboneliğini ezmez");
+  // Hesap silme: yenilenecek App Store aboneliği varken önce iptal
+  assert.equal((await as(U1, `select delete_my_account() r`)).rows[0].r, "active_store_subscription", "yenilenecek App Store aboneliği hesap silmeyi engeller");
+  // Ödeme alınamadı (Apple billing retry → ON_HOLD): paket kapanır ama ikinci abonelik yine alınamaz
+  assert.equal(await call(["app_store", "ios-1", A, null, "altin", "SUBSCRIPTION_STATE_ON_HOLD", old, true, null, null]), "ok");
+  assert.equal((await ws()).plan, "free");
+  assert.equal(await call(["google_play", "gp-y", A, U1, "gumus", "SUBSCRIPTION_STATE_ACTIVE", exp, true, "GPA.y", null]), "already_subscribed_store", "askıdaki App Store aboneliği varken Google Play'den alınamaz");
+  // Yenileme kapatıldı (iptal), süre bitti: artık başka platformdan alınabilir
+  assert.equal(await call(["app_store", "ios-1", A, null, "altin", "SUBSCRIPTION_STATE_EXPIRED", old, false, null, null]), "ok");
+  assert.equal(await call(["google_play", "gp-z", A, U1, "gumus", "SUBSCRIPTION_STATE_ACTIVE", exp, true, "GPA.z", null]), "ok", "eski abonelik bitince başka platformdan alınabilir");
+  w = await ws();
+  assert.deepEqual([w.plan, w.billing_source], ["starter", "google_play"]);
+  // Tersi: Google Play aboneliği varken App Store'dan ikinci abonelik reddedilir
+  assert.equal(await call(["app_store", "ios-2", A, U1, "platin", "SUBSCRIPTION_STATE_ACTIVE", exp, true, "2000000002", null]), "already_subscribed_store", "Google Play aboneliği varken App Store aboneliği bağlanmaz");
+  // Sitede (Paddle) etkin abonelik varken App Store aboneliği bağlanmaz
+  await db.query(`delete from store_subscriptions where workspace_id=$1`, [A]);
+  await db.query(`update workspaces set plan='starter', subscription_status='active', paid_live_allowed=true, billing_source='paddle', paddle_subscription_id='sub_w' where id=$1`, [A]);
+  assert.equal(await call(["app_store", "ios-3", A, U1, "altin", "SUBSCRIPTION_STATE_ACTIVE", exp, true, "2000000003", null]), "already_subscribed_web", "Paddle aboneliği varken App Store aboneliği bağlanmaz");
+  assert.equal((await ws()).billing_source, "paddle");
+  await db.query(`delete from billing_conflicts where workspace_id=$1`, [A]);
+  await db.query(`delete from store_subscriptions where workspace_id=$1`, [A]);
+  await db.query(`update workspaces set kind=$2, plan=$3, subscription_status=$4, paid_live_allowed=$5, status=$6, billing_source=$7, paddle_subscription_id=$8, current_period_end=$9 where id=$1`, [A, prev.kind, prev.plan, prev.subscription_status, prev.paid_live_allowed, prev.status, prev.billing_source, prev.paddle_subscription_id, prev.current_period_end]);
+  console.log("ok App Store: Paddle, Google Play ve App Store arasında aynı ay için ikinci abonelik bağlanmaz");
+}
 // 0079: TruthGuard v2 — Growth Lab'de bilgi kartı olan rakip de kontrol sırasına girer; müşteri alanında rakip girmez
 {
   const G = "79797979-0000-0000-0000-000000000001";

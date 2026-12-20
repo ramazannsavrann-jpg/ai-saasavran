@@ -4,6 +4,8 @@ import { useApp } from "../lib/app";
 import { api } from "../lib/data";
 import { Button, ErrorBox } from "./ui";
 import { L, isEn } from "../lib/i18n";
+import { sb } from "../lib/supabase";
+import { STORE_SUB_COLUMNS, storeName, summarizeStoreSubs, type StoreSubRow, type StoreSubState } from "../lib/store-subs";
 import { PLAN_INFO, billingSummary, openCheckout, openPortal, paymentsEnabled, planName, purchasablePlans, PLAN_DATIVE, RECOMMENDED_PLAN, type BillingSummary, type PaidPlan } from "../lib/billing";
 
 const FEATURES: Record<PaidPlan, () => string> = {
@@ -13,6 +15,14 @@ const FEATURES: Record<PaidPlan, () => string> = {
   agency: () => L("15 marka, her biri 30 soru, marka başına 10 rakip. Ajanslar için.", "15 brands, 30 questions each, 10 competitors per brand. For agencies."),
 };
 const ACTIVE = ["active", "trialing", "past_due"];
+// Mağazadaki abonelik sayfaları (sitede Paddle dışı aboneliği yönetmek için)
+const STORE_SUBS_URL = { google_play: "https://play.google.com/store/account/subscriptions?package=com.aisaasavran.app", app_store: "https://apps.apple.com/account/subscriptions" } as const;
+
+/** Alanın mağaza aboneliği durumu; okunamazsa boş sayılır (veritabanı yine çakışmayı yakalar ve kaydeder). */
+async function loadStoreState(workspace: string): Promise<StoreSubState> {
+  const { data } = await sb().from("store_subscriptions").select(STORE_SUB_COLUMNS).eq("workspace_id", workspace);
+  return summarizeStoreSubs((data ?? []) as StoreSubRow[]);
+}
 
 /** Hesap sayfası: paket ve ödeme. Ücretli pakete geçiş Paddle penceresiyle; abonelik yönetimi Paddle portalında. */
 export function BillingPanel() {
@@ -25,7 +35,14 @@ export function BillingPanel() {
   const autoOpened = useRef(false);
 
   const [source, setSource] = useState<string>("paddle");
-  const refresh = async () => { if (current) { setSum(await billingSummary(current.id)); setSource((await api.billingState(current.id).catch(() => null))?.billing_source ?? "paddle"); } };
+  // Mağazada (Google Play / App Store) yenilenecek ya da ödemesi askıda abonelik varken sitede satış kapalı: aynı ay için ikinci ücret olmasın
+  const [storeSt, setStoreSt] = useState<StoreSubState | null>(null);
+  const refresh = async () => {
+    if (!current) return;
+    setSum(await billingSummary(current.id));
+    setSource((await api.billingState(current.id).catch(() => null))?.billing_source ?? "paddle");
+    setStoreSt(await loadStoreState(current.id).catch(() => summarizeStoreSubs([])));
+  };
   useEffect(() => { refresh(); }, [current?.id]);
 
   // Ödeme sonrası: bildirim gelene kadar kısa aralıklarla yenile
@@ -43,6 +60,8 @@ export function BillingPanel() {
 
   const customerWs = current && (current.kind === "business" || current.kind === "agency");
   const subscribed = !!sum && ACTIVE.includes(sum.subscription_status ?? "");
+  const storeLocked = !!storeSt && (storeSt.renewing || !!storeSt.hold);
+  const onStore = source === "google_play" || source === "app_store" ? source : null;
 
   async function upgrade(plan: PaidPlan) {
     if (!current) return;
@@ -64,11 +83,11 @@ export function BillingPanel() {
   // Fiyat sayfasından gelen ?plan=… ile pencereyi bir kez otomatik aç
   useEffect(() => {
     const p = params.get("plan") as PaidPlan | null;
-    if (!p || !(p in PLAN_INFO) || autoOpened.current || !current || !customerWs || !sum || subscribed || !paymentsEnabled()) return;
+    if (!p || !(p in PLAN_INFO) || autoOpened.current || !current || !customerWs || !sum || !storeSt || storeLocked || subscribed || !paymentsEnabled()) return;
     autoOpened.current = true;
     params.delete("plan"); setParams(params, { replace: true });
     upgrade(p);
-  }, [current?.id, sum]);
+  }, [current?.id, sum, storeSt]);
 
   // Paket bağlantısıyla (#paket) gelindiyse bölüme kaydır
   useEffect(() => { if (location.hash === "#paket") setTimeout(() => document.getElementById("paket")?.scrollIntoView({ behavior: "smooth" }), 300); }, []);
@@ -101,10 +120,17 @@ export function BillingPanel() {
       </p>
       {notice && <p className="success-box">{notice}</p>}
       <ErrorBox message={err} />
-      {subscribed && source === "google_play" ? (
+      {subscribed && onStore ? (
         <div className="stack">
-          <p className="muted">{L("Aboneliğiniz mobil uygulamadan, Google Play üzerinden alındı. Paket değiştirmek ya da iptal etmek için uygulamada Hesap → Paketler ve ödeme bölümünü ya da Google Play'deki abonelikler sayfasını kullanın. İptal, ödenmiş dönemin sonunda geçerli olur.", "Your subscription was bought in the mobile app through Google Play. To change or cancel it, use Account → Plans and payment in the app or the subscriptions page in Google Play. Cancellation takes effect at the end of the paid period.")}</p>
-          <a className="btn btn-quiet" href="https://play.google.com/store/account/subscriptions?package=com.aisaasavran.app" target="_blank" rel="noreferrer">{L("Google Play aboneliklerini aç", "Open Google Play subscriptions")}</a>
+          <p className="muted">{onStore === "app_store"
+            ? L("Aboneliğiniz mobil uygulamadan, App Store üzerinden alındı. Paket değiştirmek ya da iptal etmek için iPhone'da Ayarlar → adınız → Abonelikler bölümünü kullanın. İptal, ödenmiş dönemin sonunda geçerli olur.", "Your subscription was bought in the mobile app through the App Store. To change or cancel it, use Settings → your name → Subscriptions on your iPhone. Cancellation takes effect at the end of the paid period.")
+            : L("Aboneliğiniz mobil uygulamadan, Google Play üzerinden alındı. Paket değiştirmek ya da iptal etmek için uygulamada Hesap → Paketler ve ödeme bölümünü ya da Google Play'deki abonelikler sayfasını kullanın. İptal, ödenmiş dönemin sonunda geçerli olur.", "Your subscription was bought in the mobile app through Google Play. To change or cancel it, use Account → Plans and payment in the app or the subscriptions page in Google Play. Cancellation takes effect at the end of the paid period.")}</p>
+          <a className="btn btn-quiet" href={STORE_SUBS_URL[onStore]} target="_blank" rel="noreferrer">{L(`${storeName(onStore)} aboneliklerini aç`, `Open ${storeName(onStore)} subscriptions`)}</a>
+        </div>
+      ) : !subscribed && storeLocked && storeSt?.on ? (
+        <div className="stack">
+          <p className="muted">{L(`Bu alanın ${storeName(storeSt.on)} aboneliği ${storeSt.hold === "paused" ? "duraklatılmış" : storeSt.hold ? "ödeme bekliyor" : "yenileniyor"}. Ödeme düzelince paketiniz kendiliğinden açılır. Burada yeni abonelik alırsanız aynı ay için iki kez ücret ödersiniz, bu yüzden sitede satın alma kapalı.`, `This workspace's ${storeName(storeSt.on)} subscription is ${storeSt.hold === "paused" ? "paused" : storeSt.hold ? "waiting for payment" : "renewing"}. Your plan reopens automatically once payment goes through. Buying here would charge you twice for the same month, so purchases on the site are closed.`)}</p>
+          <a className="btn btn-quiet" href={STORE_SUBS_URL[storeSt.on]} target="_blank" rel="noreferrer">{L(`${storeName(storeSt.on)} aboneliklerini aç`, `Open ${storeName(storeSt.on)} subscriptions`)}</a>
         </div>
       ) : subscribed ? (
         <div className="stack">
