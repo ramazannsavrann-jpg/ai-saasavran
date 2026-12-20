@@ -34,4 +34,7 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           GOOGLE_PLAY_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_SERVICE_ACCOUNT }}
+          # App Store (iPhone) aboneliği: In-App Purchase anahtarı (App Store Connect). Yoksa App Store satırları atlanır.
+          ASC_IAP_KEY_P8: ${{ secrets.ASC_IAP_KEY_P8 }}
+          ASC_IAP_KEY_ID: ${{ secrets.ASC_IAP_KEY_ID }}
         run: node scripts/store-sync.ts

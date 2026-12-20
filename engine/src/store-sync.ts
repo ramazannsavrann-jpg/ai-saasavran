@@ -1,20 +1,41 @@
-// Mağaza aboneliklerini Google'a yeniden sorar (gündüz işçide, gece store-sync.yml ile; her saat): yenileme, iptal, süre dolması, iade.
+// Mağaza aboneliklerini Google'a / Apple'a yeniden sorar (gündüz işçide, gece store-sync.yml ile; her saat): yenileme, iptal, süre dolması, iade.
 // Satır başına 6 saatte bir; süresi geçmiş ve bitişten sonra sorulmamış satır hemen (0078).
 // Gerçek zamanlı bildirim (RTDN) kurulmadan da paket durumu doğru kalır. Hizmet hesabı yoksa kapalı.
 import type { SupabaseClient } from "@supabase/supabase-js";
 // @ts-ignore — düz JS modülü (Cloudflare Pages Functions ile ortak)
 import { accessToken, getSubscription, subscriptionFields, ackIfNeeded } from "../../functions/api/store/_google.js";
+// @ts-ignore — düz JS modülü (App Store, 20 Aralık)
+import { appleToken, refreshAppleSubscription } from "../../functions/api/store/_apple.js";
+
+/** App Store anahtarı (In-App Purchase .p8 + anahtar kimliği); yoksa App Store satırları atlanır. */
+export interface AppleKeys { ASC_IAP_KEY_P8?: string; ASC_IAP_KEY_ID?: string; SUPABASE_URL?: string; SUPABASE_SERVICE_ROLE_KEY?: string }
 
 type FetchLike = (url: string, init?: RequestInit) => Promise<Response>;
 
-export async function syncStoreSubscriptions(db: SupabaseClient, saJson: string | undefined, fetchFn: FetchLike = fetch): Promise<{ checked: number; changed: number; failed?: number } | "kapalı"> {
-  if (!saJson) return "kapalı";
+export async function syncStoreSubscriptions(db: SupabaseClient, saJson: string | undefined, fetchFn: FetchLike = fetch, apple: AppleKeys = {}): Promise<{ checked: number; changed: number; failed?: number } | "kapalı"> {
+  const appleOn = !!(apple.ASC_IAP_KEY_P8 && apple.ASC_IAP_KEY_ID && apple.SUPABASE_URL && apple.SUPABASE_SERVICE_ROLE_KEY);
+  if (!saJson && !appleOn) return "kapalı";
   const { data, error } = await db.rpc("store_subscriptions_due", { p_limit: 50 });
   if (error) throw new Error(error.message);
-  const rows = (data ?? []) as { purchase_token: string; workspace_id: string; product_id: string }[];
-  if (!rows.length) return { checked: 0, changed: 0 };
-  const at = await accessToken(JSON.parse(saJson), fetchFn);
+  const all = (data ?? []) as { purchase_token: string; workspace_id: string; product_id: string; platform?: string }[];
+  const rows = saJson ? all.filter((r) => (r.platform ?? "google_play") === "google_play") : [];
+  const appleRows = appleOn ? all.filter((r) => r.platform === "app_store") : [];
+  if (!rows.length && !appleRows.length) return { checked: 0, changed: 0 };
   let changed = 0, failed = 0;
+  if (appleRows.length) {
+    const at = await appleToken(apple);
+    for (const r of appleRows) {
+      try {
+        const res = await refreshAppleSubscription({ env: apple, original: r.purchase_token, workspace: r.workspace_id, product: r.product_id, at, fetchFn });
+        if (res === "ok") changed++;
+      } catch (e) {
+        failed++;
+        console.log(`App Store aboneliği eşitlenemedi (${r.purchase_token.slice(0, 6)}…): ${(e as Error).message}`);
+      }
+    }
+  }
+  if (!rows.length) return { checked: appleRows.length, changed, failed };
+  const at = await accessToken(JSON.parse(saJson!), fetchFn);
   for (const r of rows) {
     // Bir aboneliğin hatası diğerlerini durdurmaz; bir sonraki turda yeniden denenir
     try {
@@ -33,5 +54,5 @@ export async function syncStoreSubscriptions(db: SupabaseClient, saJson: string 
       console.log(`mağaza aboneliği eşitlenemedi (${r.purchase_token.slice(0, 8)}…): ${(e as Error).message}`);
     }
   }
-  return { checked: rows.length, changed, failed };
+  return { checked: rows.length + appleRows.length, changed, failed };
 }

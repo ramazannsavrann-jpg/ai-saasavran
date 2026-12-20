@@ -37,3 +37,21 @@ Elmas uygulamada satılmaz (yalnız site, Paddle).
    onaylanmaz; Google 3 gün içinde iade eder.
 3. Yenileme, iptal, süre dolması RTDN ile gelir; iptalde paket ödenen dönemin sonuna kadar sürer.
 4. Sitede (Paddle) aboneliği olan alan uygulamadan ikinci abonelik alamaz (`already_subscribed_web`).
+
+# App Store (iPhone) — kurulum (20 Aralık)
+
+Kod: `web/src/mobile/store.ts` (iPhone'da StoreKit 2, aynı eklenti), `functions/api/store/_apple.js` (doğrulama),
+`apple.js` (uygulamadan), `apple-notify.js` (App Store sunucu bildirimleri V2), `engine/src/store-sync.ts` (işçi, 0085).
+- Ürünler (otomatik yenilenen abonelik, tek abonelik grubu "AI SaaSavran", aylık): `gumus`, `altin`, `platin` — Google Play ile aynı
+  kimlikler ve fiyatlar (129,99 / 249,99 / 399,99 USD; TL: 6.599 / 12.599 / 20.599 en yakın basamak). Elmas ve ek paket iPhone'da yok
+  (ek paket ay sonunda bittiği için Apple 3.1.1'e aykırı).
+- Satın alma alanla işaretlenir (appAccountToken = çalışma alanı kimliği); sunucu bunu Apple'dan kontrol eder.
+  Tabloda token = originalTransactionId (yenileme ve paket değişikliğinde aynı kalır).
+- Apple durumu → ortak durum: 1 etkin (yenileme kapalıysa CANCELED, dönem sonuna kadar açık), 2 bitti, 3 ödeme yeniden deneniyor
+  (ON_HOLD: paket kapanır ama ikinci abonelik alınamaz), 4 ek süre, 5 iade/geri alındı (EXPIRED).
+- Çift ücret yok: site (Paddle), Google Play ve App Store arasında aynı alanda yenilenecek abonelik varken başka yerde satış kapalı
+  (uygulama ve site düğmeleri + veritabanı). Apple ücreti hemen alır; yine de geçerse kullanıcıya iadeyi Apple'dan istemesi söylenir.
+- GitHub Secrets: `ASC_IAP_KEY_P8` (App Store Connect → Kullanıcılar ve Erişim → Entegrasyonlar → In-App Purchase anahtarının
+  .p8 içeriği), `ASC_IAP_KEY_ID` (aynı sayfadaki anahtar kimliği). CI Cloudflare'e ve işçiye aktarır. Issuer ID gizli değil (kodda).
+- App Store Connect → uygulama → App Information → App Store Server Notifications (V2), canlı ve sandbox:
+  `https://aisaasavran.com/api/store/apple-notify`

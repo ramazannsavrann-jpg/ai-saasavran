@@ -65,7 +65,7 @@ let pushes: unknown;
 try { pushes = await processRunPushes(db, process.env.FCM_SERVICE_ACCOUNT); } catch (e) { pushes = `hata: ${(e as Error).message}`; }
 // Google Play abonelikleri: Google'a yeniden sor (hizmet hesabı yoksa kapalı)
 let storeSync: unknown;
-try { storeSync = await syncStoreSubscriptions(db, process.env.GOOGLE_PLAY_SERVICE_ACCOUNT); } catch (e) { storeSync = `hata: ${(e as Error).message}`; }
+try { storeSync = await syncStoreSubscriptions(db, process.env.GOOGLE_PLAY_SERVICE_ACCOUNT, fetch, process.env); } catch (e) { storeSync = `hata: ${(e as Error).message}`; }
 // Telafi ölçümü bitince müşteriye "sonuçlarınız hazır" e-postası (bir kez)
 let recoveryEmails: unknown;
 try { recoveryEmails = await sendRecoveryEmails(db, process.env.RESEND_API_KEY); } catch (e) { recoveryEmails = `hata: ${(e as Error).message}`; }

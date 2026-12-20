@@ -629,6 +629,10 @@ console.log("ok tanımsız paket atanamıyor");
   assert.equal(await call(["app_store", "ios-1", A, null, "altin", "SUBSCRIPTION_STATE_ON_HOLD", old, true, null, null]), "ok");
   assert.equal((await ws()).plan, "free");
   assert.equal(await call(["google_play", "gp-y", A, U1, "gumus", "SUBSCRIPTION_STATE_ACTIVE", exp, true, "GPA.y", null]), "already_subscribed_store", "askıdaki App Store aboneliği varken Google Play'den alınamaz");
+  // 0085: askıdaki App Store aboneliği işçide Apple'a yeniden sorulur (platform satırla gelir)
+  await db.query(`update store_subscriptions set updated_at = now() - interval '7 hours' where purchase_token='ios-1'`);
+  const dueRow = (await db.query(`select platform from store_subscriptions_due(50) where purchase_token='ios-1'`)).rows[0];
+  assert.equal(dueRow?.platform, "app_store", "App Store aboneliği işçinin sorma listesinde, platformuyla");
   // Yenileme kapatıldı (iptal), süre bitti: artık başka platformdan alınabilir
   assert.equal(await call(["app_store", "ios-1", A, null, "altin", "SUBSCRIPTION_STATE_EXPIRED", old, false, null, null]), "ok");
   assert.equal(await call(["google_play", "gp-z", A, U1, "gumus", "SUBSCRIPTION_STATE_ACTIVE", exp, true, "GPA.z", null]), "ok", "eski abonelik bitince başka platformdan alınabilir");
