@@ -1,5 +1,7 @@
-// Uygulama içi ödeme (Google Play; App Store sonra). Fiyatlar mağazadan okunur (ülkenin parasıyla).
-// Satın alma sunucuda Google'a sorularak doğrulanır (/api/store/google); onay sunucuda yapılır.
+// Uygulama içi ödeme: Android'de Google Play, iPhone'da App Store. Fiyatlar mağazadan okunur (ülkenin parasıyla).
+// Satın alma sunucuda mağazaya sorularak doğrulanır (/api/store/google, /api/store/apple); Google onayı sunucuda yapılır,
+// Apple işlemi sunucu cevap verince uygulamada bitirilir (finishTransaction). iPhone'da ek soru paketi yok (Apple 3.1.1:
+// satın alınan kredinin süresi dolamaz; bizim ek paketler ay sonunda biter). Elmas hiçbir mağazada yok.
 // Abonelik çalışma alanına bağlıdır: nereden alınırsa alınsın (site/Paddle, Google Play, App Store) her yerde aynı paket açılır.
 // Çift ücret olmasın (20 Aralık, sahibin kararı): alanda yenilenecek bir abonelik varken başka platformda satın alma kapalıdır.
 import { Capacitor, CapacitorHttp } from "@capacitor/core";
@@ -11,7 +13,9 @@ export { manageHint, storeIn, storeName, summarizeStoreSubs, type StorePlatform,
 
 /** Bu cihazın mağazası (web'de null). */
 export const DEVICE_STORE: StorePlatform | null = Capacitor.getPlatform() === "android" ? "google_play" : Capacitor.getPlatform() === "ios" ? "app_store" : null;
-export const STORE_AVAILABLE = DEVICE_STORE === "google_play";
+export const STORE_AVAILABLE = DEVICE_STORE !== null;
+/** Ek soru paketi yalnız Google Play'de. */
+export const PACKS_AVAILABLE = DEVICE_STORE === "google_play";
 export const SUBS = [
   { id: "gumus", plan: "starter", tr: "Gümüş", en: "Silver", brands: 1, prompts: 25, calls: 760 },
   { id: "altin", plan: "altin", tr: "Altın", en: "Gold", brands: 3, prompts: 30, calls: 2520 },
@@ -47,7 +51,7 @@ async function loadPricesOnce(): Promise<StorePrices | null> {
   if (!ok) return null;
   const [s, p] = await Promise.all([
     NativePurchases.getProducts({ productIdentifiers: SUBS.map((x) => x.id), productType: PURCHASE_TYPE.SUBS }),
-    NativePurchases.getProducts({ productIdentifiers: PACKS.map((x) => x.id), productType: PURCHASE_TYPE.INAPP }),
+    PACKS_AVAILABLE ? NativePurchases.getProducts({ productIdentifiers: PACKS.map((x) => x.id), productType: PURCHASE_TYPE.INAPP }) : Promise.resolve({ products: [] as Product[] }),
   ]);
   const subs: Record<string, Product> = {}, packs: Record<string, Product> = {};
   for (const x of s.products) { const id = x.planIdentifier ?? x.identifier; if (!subs[id]) subs[id] = x; }
@@ -58,7 +62,7 @@ async function loadPricesOnce(): Promise<StorePrices | null> {
 async function verify(kind: "sub" | "pack", product: string, token: string, workspace: string): Promise<string> {
   const { data } = await sb().auth.getSession();
   const res = await CapacitorHttp.post({
-    url: `${API_BASE}/api/store/google`,
+    url: `${API_BASE}/api/store/${DEVICE_STORE === "app_store" ? "apple" : "google"}`,
     headers: { "content-type": "application/json", Authorization: `Bearer ${data.session?.access_token ?? ""}` },
     data: { kind, product, token, workspace },
   });
@@ -75,7 +79,21 @@ export async function buySubscription(product: Product, workspace: string): Prom
     productIdentifier: productId, planIdentifier: product.identifier, offerToken: product.offerToken,
     productType: PURCHASE_TYPE.SUBS, appAccountToken: workspace, autoAcknowledgePurchases: false,
   });
+  if (DEVICE_STORE === "app_store") return verifyAndFinish(productId, t.transactionId, workspace);
   return verify("sub", productId, t.purchaseToken ?? t.transactionId, workspace);
+}
+
+// Sunucunun kesin cevabı (kabul ya da ret) gelince Apple işlemi bitirilir; ağ hatasında bitirilmez, açılışta yeniden denenir.
+const FINAL = ["already_subscribed_web", "already_subscribed_store", "account_mismatch", "not_member", "token_other_workspace", "product_mismatch", "wrong_app", "bad_product", "not_customer_workspace", "unknown_product"];
+async function verifyAndFinish(productId: string, transactionId: string, workspace: string): Promise<string> {
+  try {
+    const r = await verify("sub", productId, transactionId, workspace);
+    await NativePurchases.finishTransaction({ transactionId }).catch(() => undefined);
+    return r;
+  } catch (e) {
+    if (FINAL.includes((e as Error).message)) await NativePurchases.finishTransaction({ transactionId }).catch(() => undefined);
+    throw e;
+  }
 }
 
 export async function buyPack(product: Product, workspace: string): Promise<string> {
@@ -98,6 +116,19 @@ export async function restore(workspace: string, silent = false): Promise<number
 
 async function restoreOnce(workspace: string, silent: boolean): Promise<number> {
   let n = 0;
+  if (DEVICE_STORE === "app_store") {
+    // Sessiz: bitirilmemiş (sunucuya ulaşmamış) işlemler. Elle: bu Apple hesabının geçerli abonelikleri.
+    const list = silent
+      ? (await NativePurchases.getUnfinishedTransactions()).transactions
+      : (await NativePurchases.getPurchases({ productType: PURCHASE_TYPE.SUBS, appAccountToken: workspace })).purchases;
+    for (const p of list) {
+      const id = p.productIdentifier, tok = p.transactionId;
+      if (!id || !tok || !SUBS.some((s) => s.id === id)) continue;
+      if (p.appAccountToken && p.appAccountToken.toLowerCase() !== workspace.toLowerCase()) continue; // başka alanın satın alması
+      try { await verifyAndFinish(id, tok, workspace); n++; } catch { /* başka alana ait ya da süresi dolmuş */ }
+    }
+    return n;
+  }
   for (const [type, kind] of [[PURCHASE_TYPE.SUBS, "sub"], [PURCHASE_TYPE.INAPP, "pack"]] as const) {
     const { purchases } = await NativePurchases.getPurchases({ productType: type, appAccountToken: workspace });
     for (const p of purchases) {

@@ -10,5 +10,5 @@ if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
   process.exit(0);
 }
 const db = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
-const storeSync = await syncStoreSubscriptions(db, GOOGLE_PLAY_SERVICE_ACCOUNT);
+const storeSync = await syncStoreSubscriptions(db, GOOGLE_PLAY_SERVICE_ACCOUNT, fetch, process.env);
 console.log(JSON.stringify({ storeSync }));

@@ -8,7 +8,8 @@ import { useApp, useLoad } from "../../lib/app";
 import { api } from "../../lib/data";
 import { L } from "../../lib/i18n";
 import { Err, Head, LoadError, Spinner, goBack, haptic } from "../ui";
-import { DEVICE_STORE, PACKS, STORE_AVAILABLE, SUBS, manageHint, storeIn, storeName, type StorePlatform, buyPack, buySubscription, loadPrices, manage, refreshStoreSubs, restore, resultText, storeSubState, type StorePrices } from "../store";
+import { SITE_ORIGIN } from "../../lib/env";
+import { DEVICE_STORE, PACKS, PACKS_AVAILABLE, STORE_AVAILABLE, SUBS, manageHint, storeIn, storeName, type StorePlatform, buyPack, buySubscription, loadPrices, manage, refreshStoreSubs, restore, resultText, storeSubState, type StorePrices } from "../store";
 
 export function Plans() {
   const nav = useNavigate();
@@ -101,7 +102,7 @@ export function Plans() {
         </div>
       ) : null}
 
-      {quota.data?.hybrid && (canPack.data ? (
+      {PACKS_AVAILABLE && quota.data?.hybrid && (canPack.data ? (
         <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <h2 className="label">{L("Ek soru hakkı", "Extra question credits")}</h2>
           <p className="muted small" style={{ margin: 0 }}>{L(`Bu ayki soru hakkınız bitmek üzere (kalan: ${quota.data.manual_left}). Ek paket bu ayın sonuna kadar geçerlidir.`, `This month's credits are almost used up (${quota.data.manual_left} left). An extra pack is valid until the end of this month.`)}</p>
@@ -141,6 +142,11 @@ export function Plans() {
       )}
       <Err msg={err} />
       {msg && <p className="ok" role="status">{msg}</p>}
+      {/* Abonelik bilgisi (Apple 3.1.2, Play): koşullar ve gizlilik satın alma ekranından açılabilir */}
+      <p className="muted small" style={{ margin: 0, textAlign: "center" }}>
+        <a href={`${SITE_ORIGIN}/kosullar`} target="_blank" rel="noreferrer">{L("Kullanım Koşulları", "Terms of Use")}</a>{" · "}
+        <a href={`${SITE_ORIGIN}/gizlilik`} target="_blank" rel="noreferrer">{L("Gizlilik Bildirimi", "Privacy Notice")}</a>
+      </p>
       {STORE_AVAILABLE && !onWeb && <button className="btn btn-text" disabled={!!busy} onClick={() => run("restore", async () => { const n = await restore(current.id); return n > 0 ? "restored" : "none"; })}>{L("Satın almaları geri yükle", "Restore purchases")}</button>}
     </div>
   );
