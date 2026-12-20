@@ -63,3 +63,37 @@ export async function judgeProduct(opts: {
   if (!verdict) throw new Error("judge: sonuç okunamadı");
   return { verdict, inputTokens, outputTokens, costUsd: estimateCost({ ...opts.price, perCall: 0 }, inputTokens, outputTokens) };
 }
+
+/**
+ * Kontrol, ürünün adı/fiyatı/bilgileri değiştirilmeden önce yapıldıysa eskidir: "Doğrusu" satırları eski bilgiyi gösterir
+ * (20 Aralık: kendi "Gümüş paketi"miz için eski "Plus 20 $" kaydı rehberde doğru bilgi diye görünüyordu).
+ */
+export function isStaleProductCheck(check: { created_at: string }, product?: { facts_updated_at?: string | null } | null): boolean {
+  const f = product?.facts_updated_at;
+  if (!f) return false;
+  const c = Date.parse(check.created_at), u = Date.parse(f);
+  return Number.isFinite(c) && Number.isFinite(u) && c < u;
+}
+
+/**
+ * İyileştirme rehberindeki "yanlış bilgi" maddesi için güncel yanlış iddialar: her ürünün yalnız son kontrolü.
+ * Son kontrol eskiyse (bilgiler sonra değişti) ya da cevap başka bir ürünü anlatıyorsa (recognized=false) sayılmaz:
+ * ikisinde de "Doğrusu" satırı bugünkü ürün için anlamlı değildir.
+ */
+export function currentWrongClaims(
+  checks: { product_id: string; created_at: string; recognized: boolean | null; claims: { claim: string; status: string; fact: string }[] }[],
+  products: { id: string; name: string; facts_updated_at?: string | null }[],
+): { product: string; claim: string; fact: string }[] {
+  const latest = new Map<string, (typeof checks)[number]>();
+  for (const c of checks) {
+    const prev = latest.get(c.product_id);
+    if (!prev || c.created_at > prev.created_at) latest.set(c.product_id, c);
+  }
+  const out: { product: string; claim: string; fact: string }[] = [];
+  for (const c of latest.values()) {
+    const p = products.find((x) => x.id === c.product_id);
+    if (!p || c.recognized === false || isStaleProductCheck(c, p)) continue;
+    for (const x of c.claims) if (x.status === "wrong") out.push({ product: p.name, claim: x.claim, fact: x.fact });
+  }
+  return out;
+}

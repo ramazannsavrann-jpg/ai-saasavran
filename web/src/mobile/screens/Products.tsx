@@ -8,6 +8,7 @@ import { friendlyError } from "../../lib/supabase";
 import { MIN_SAMPLE, pct, providerLabel } from "../../lib/report";
 import { L, isEn } from "../../lib/i18n";
 import { compareProducts, productVisibility, rivalReasons, shoppingSources } from "../../../../engine/src/insights.ts";
+import { isStaleProductCheck } from "../../../../engine/src/product.ts";
 import { Confirm, Err, Head, Icon, LoadError, Sheet, Spinner, goBack, haptic } from "../ui";
 import { useSelectedBrand, NoBrand } from "./Home";
 
@@ -69,13 +70,15 @@ function ProductList({ brand }: { brand: Brand }) {
                 const ans = v ? v.engines.reduce((a, e) => a + e.answers, 0) : 0, rec = v ? v.engines.reduce((a, e) => a + e.recommended, 0) : 0, men = v ? v.engines.reduce((a, e) => a + e.mentioned, 0) : 0;
                 const last = (d.checks.data ?? []).find((c) => c.product_id === p.id);
                 const wrong = (last?.claims ?? []).filter((c) => c.status === "wrong").length;
+                const stale = !!last && isStaleProductCheck(last, p);
                 return (
                   <button key={p.id} className="row" onClick={() => nav(`/urunler/${p.id}`)} style={{ alignItems: "center" }}>
                     <span style={{ display: "flex", flexDirection: "column", gap: 4, textAlign: "left", minWidth: 0 }}>
                       <span style={{ fontWeight: 600 }}>{p.name}</span>
                       <span className="muted small">{!v ? L("Ölçüm bekleniyor", "Waiting for a measurement")
                         : men === 0 ? L("Cevaplarda adı geçmedi", "Not named in answers")
-                        : L(`${ans} cevabın ${rec} tanesinde önerildi`, `Recommended in ${rec} of ${ans} answers`)}{last && last.judge !== null && (wrong > 0 ? L(` · ${wrong} yanlış bilgi`, ` · ${wrong} wrong claims`) : L(" · bilgiler doğru", " · facts correct"))}</span>
+                        : L(`${ans} cevabın ${rec} tanesinde önerildi`, `Recommended in ${rec} of ${ans} answers`)}{last && (stale ? L(" · bilgiler değişti, yeniden kontrol edin", " · facts changed, check again")
+                          : last.judge !== null && last.recognized !== false && (wrong > 0 ? L(` · ${wrong} yanlış bilgi`, ` · ${wrong} wrong claims`) : L(" · bilgiler doğru", " · facts correct")))}</span>
                     </span>
                     {Icon.chevron}
                   </button>
@@ -133,7 +136,9 @@ function ProductBody({ brand }: { brand: Brand }) {
   const last = (d.checks.data ?? []).find((c) => c.product_id === p.id);
   const pending = !!p.check_requested_at && (!last || last.created_at < p.check_requested_at);
   const order = { wrong: 0, unverifiable: 1, correct: 2 } as const;
-  const claims = [...(last?.claims ?? [])].sort((a, b) => order[a.status] - order[b.status]);
+  const stale = !!last && isStaleProductCheck(last, p);
+  // Eski kontrolün "Doğrusu" satırları eski bilgiyi gösterir; satırları göstermeyiz (20 Aralık)
+  const claims = stale ? [] : [...(last?.claims ?? [])].sort((a, b) => order[a.status] - order[b.status]);
   const STATUS = { wrong: L("Yanlış", "Wrong"), correct: L("Doğru", "Correct"), unverifiable: L("Doğrulanamadı", "Can't verify") } as const;
   const sc = (d.shop.data ?? []).filter((c) => c.product_id === p.id);
   const shopLast = sc[0];
@@ -222,7 +227,8 @@ function ProductBody({ brand }: { brand: Brand }) {
         <Note>{L("Yapay zekâya ürününüzü sorarız, cevabını sizin yazdığınız bilgilerle karşılaştırırız. Karşılaştırmayı yapay zekâ yapar ve yanılabilir; \"Yanlış\" satırlarını cevaptan kontrol edin.", "We ask the AI about your product and compare its answer with your facts. The comparison is done by AI and can be wrong; verify \"Wrong\" rows against the answer.")}</Note>
         {last ? (
           <article className="card" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-            <b>{last.recognized === false ? L("Yapay zekâ farklı bir ürünü anlatmış olabilir.", "The AI may have described a different product.")
+            <b>{stale ? L("Bu kontrol, ürün bilgilerinizi değiştirmeden önce yapıldı ve eski bilgilerle karşılaştırıldı. Güncel sonuç için yeniden kontrol edin.", "This check ran before you changed the product's facts, so it compared against the old facts. Check again for a current result.")
+              : last.recognized === false ? L("Yapay zekâ farklı bir ürünü anlatmış olabilir.", "The AI may have described a different product.")
               : last.judge === null ? L("Cevap alındı ama karşılaştırma yapılamadı.", "Got the answer, but couldn't compare.")
               : claims.some((c) => c.status === "wrong") ? L(`${claims.filter((c) => c.status === "wrong").length} bilgi sizinkiyle çelişiyor.`, `${claims.filter((c) => c.status === "wrong").length} claims contradict your facts.`)
               : L("Bilgilerinizle çelişen bir şey bulunmadı.", "Nothing contradicts your facts.")}</b>

@@ -220,6 +220,23 @@ console.log("ok tanımsız paket atanamıyor");
   console.log("ok 0015: ürün yalnız kendi markasına eklenir; kontrol isteği yalnız ücretli alanda ve yalnız fonksiyonla" + (own ? "" : " (marka yok, RLS adımı atlandı)"));
 }
 {
+  // 0084: ürün bilgisi değişince zaman damgası (eski doğruluk kontrolü eskir)
+  const own = (await db.query(`select id from brands where workspace_id=$1 and not is_competitor limit 1`, [A])).rows[0];
+  if (own) {
+    await as(U1, `insert into products (workspace_id, brand_id, name, facts, facts_updated_at) values ('${A}', '${own.id}', 'Paket Y', 'Aylık 20 dolar, 1 marka', '2000-01-01')`);
+    const p0 = (await db.query(`select id, facts_updated_at from products where brand_id=$1 and name='Paket Y'`, [own.id])).rows[0];
+    assert.ok(new Date(p0.facts_updated_at).getFullYear() > 2000, "istemci zamanı geçmişe yazamaz");
+    await as(U1, `update products set facts_updated_at='2000-01-01', shopping_query='paket y' where id='${p0.id}'`);
+    const p1 = (await db.query(`select facts_updated_at from products where id=$1`, [p0.id])).rows[0];
+    assert.equal(new Date(p1.facts_updated_at).getTime(), new Date(p0.facts_updated_at).getTime(), "bilgi değişmeden zaman değişmez");
+    await as(U1, `update products set facts='Aylık 130 dolar, 1 marka' where id='${p0.id}'`);
+    const p2 = (await db.query(`select facts_updated_at from products where id=$1`, [p0.id])).rows[0];
+    assert.ok(new Date(p2.facts_updated_at).getTime() >= new Date(p0.facts_updated_at).getTime(), "bilgi değişince zaman yenilenir");
+    await db.query(`delete from products where id=$1`, [p0.id]);
+  }
+  console.log("ok 0084: ürün bilgisi değişince zaman damgası sunucuda yazılır" + (own ? "" : " (marka yok, adım atlandı)"));
+}
+{
   // 0018: rakip ürünler
   const own = (await db.query(`select id from brands where workspace_id=$1 and not is_competitor limit 1`, [A])).rows[0];
   if (own) {

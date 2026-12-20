@@ -17,6 +17,7 @@ import { downloadCsv, fileSlug } from "../lib/csv";
 import { relatedBrand, untrackedNames } from "../../../engine/src/metrics.ts";
 import { ConfidenceCard } from "../components/Confidence";
 import { aiVsShopping, type AiShopBrand } from "../../../engine/src/shopping.ts";
+import { isStaleProductCheck } from "../../../engine/src/product.ts";
 import { campaignFor, taskProgress } from "../../../engine/src/campaign.ts";
 import { useRecommendations } from "../lib/recommend";
 import { guessIntent } from "../../../engine/src/discovery.ts";
@@ -502,7 +503,9 @@ function Products({ brand, paidAllowed, manualShopping }: { brand: Brand; paidAl
               const last = (checks.data ?? []).find((c) => c.product_id === p.id);
               const rivals = (products.data ?? []).filter((r) => r.rival_of === p.id);
               const pending = !!p.check_requested_at && (!last || last.created_at < p.check_requested_at);
-              const claims = [...(last?.claims ?? [])].sort((a, b) => order[a.status] - order[b.status]);
+              const stale = !!last && isStaleProductCheck(last, p);
+              // Eski kontrolün "sizin bilginiz" satırları eski bilgiyi gösterir; satırları göstermeyiz (20 Aralık)
+              const claims = stale ? [] : [...(last?.claims ?? [])].sort((a, b) => order[a.status] - order[b.status]);
               const wrong = claims.filter((c) => c.status === "wrong").length;
               return (
                 <li key={p.id}>
@@ -527,7 +530,8 @@ function Products({ brand, paidAllowed, manualShopping }: { brand: Brand; paidAl
                     vis={visAnswers.data && visComps.data && lastIds.length > 0 ? productVisibility(visAnswers.data, { id: p.id, name: p.name }, { name: brand.name, website: brand.website }, visComps.data) : null} />
                   {last && (
                     <div className="loss-card">
-                      <p className="loss-title">{formatDateTime(last.created_at)}: {last.recognized === false ? L("ChatGPT farklı bir ürünü anlatmış olabilir.", "ChatGPT may have described a different product.")
+                      <p className="loss-title">{formatDateTime(last.created_at)}: {stale ? L("Bu kontrol, ürün bilgilerinizi değiştirmeden önce yapıldı ve eski bilgilerle karşılaştırıldı. Güncel sonuç için yeniden kontrol edin.", "This check ran before you changed the product's facts, so it compared against the old facts. Check again for a current result.")
+                        : last.recognized === false ? L("ChatGPT farklı bir ürünü anlatmış olabilir.", "ChatGPT may have described a different product.")
                         : last.judge === null ? L("Cevap alındı ama karşılaştırma yapılamadı.", "Got the answer, but the comparison couldn't run.")
                         : wrong > 0 ? (isEn() ? `${wrong} ${wrong > 1 ? "claims contradict" : "claim contradicts"} your facts.` : `${wrong} iddia sizin bilgilerinizle çelişiyor.`)
                         : L("Bilgilerinizle çelişen iddia bulunmadı.", "No claims contradict your facts.")}</p>
