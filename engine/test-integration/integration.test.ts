@@ -501,7 +501,8 @@ test("Yeniden analiz: takma ad eklenince marka işaretlenir, işçi eski cevapla
   assert.equal(stack.sql(`select mentioned from mentions where response_id='${resp.id}' and brand_id='${b.id}'`), "t");
   // LLM kararı ve algı korunur; artık izlenmeyen markanın bütün satırları silinir, diğerleri kalır
   const resp2 = ok(await svc.from("responses").insert({ workspace_id: ws, run_id: run.id, prompt_id: p.id, provider: "gemini", model: "m", method: "api_no_search", repetition: 2, answer_text: "1. QNB kart", measurement_type: "model_knowledge", data_origin: "live_api", billing: "free" }).select("id").single()) as any;
-  const other = ok(await svc.from("brands").insert({ workspace_id: ws, name: "Eski Rakip" }).select("id").single()) as any;
+  const ws2 = ok(await R.c.rpc("create_workspace", { p_name: "Reanaliz 2", p_kind: "business" })) as string;
+  const other = ok(await svc.from("brands").insert({ workspace_id: ws2, name: "Eski Rakip" }).select("id").single()) as any;
   for (const id of [resp.id, resp2.id]) ok(await svc.from("mentions").insert({ response_id: id, workspace_id: ws, brand_id: other.id, mentioned: false, recommended: false, cited: false, classifier: "rules_v2" }));
   ok(await svc.from("mentions").update({ recommended: false, classifier: "llm:test", perception: { tone: "x" } }).eq("response_id", resp.id).eq("brand_id", qnb.id));
   const { reanalyzeBrand } = await import("../src/worker.ts");
