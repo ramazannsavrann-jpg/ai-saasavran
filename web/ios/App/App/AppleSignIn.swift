@@ -40,6 +40,7 @@ public class AppleSignInPlugin: CAPPlugin, CAPBridgedPlugin, ASAuthorizationCont
         }
         call.resolve([
             "identityToken": token,
+            "authorizationCode": cred.authorizationCode.flatMap { String(data: $0, encoding: .utf8) } ?? "",
             "givenName": cred.fullName?.givenName ?? "",
             "familyName": cred.fullName?.familyName ?? "",
             "email": cred.email ?? "",

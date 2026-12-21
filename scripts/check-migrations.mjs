@@ -605,6 +605,24 @@ console.log("ok tanımsız paket atanamıyor");
   await db.query(`update workspaces set kind=$2, plan=$3, subscription_status=$4, paid_live_allowed=$5, status=$6, billing_source=$7, paddle_subscription_id=$8, current_period_end=$9 where id=$1`, [A, prev.kind, prev.plan, prev.subscription_status, prev.paid_live_allowed, prev.status, prev.billing_source, prev.paddle_subscription_id, prev.current_period_end]);
   console.log("ok 0078: askıdaki abonelik yeniden sorulur ve ikinci aboneliği engeller, süresi geçen hemen sorulur, Paddle mağaza aboneliğini ezmez");
 }
+// 0086: mağaza aboneliği hesap silmeyi yalnız uyarır; onayla silinir. Elle verilen paket engel değil. Paddle engeli onayla aşılmaz.
+{
+  const X = "aaaaaaaa-0000-0000-0000-0000000000e1", Z = "aaaaaaaa-0000-0000-0000-0000000000e2", S = "55555555-5555-5555-5555-555555555511", P = "55555555-5555-5555-5555-555555555512";
+  await db.exec(`insert into auth.users values ('${X}','m@ornek.com'), ('${Z}','p@ornek.com');
+    insert into workspaces (id,name,kind) values ('${S}','Mağaza Abonesi','business'), ('${P}','Paddle Abonesi','business');
+    insert into workspace_members values ('${S}','${X}','owner',now()), ('${P}','${Z}','owner',now());
+    update workspaces set subscription_status='active' where id='${P}';`);
+  const exp = new Date(Date.now() + 20 * 864e5).toISOString();
+  assert.equal((await db.query(`select apply_store_subscription('app_store','ack-1',$1,$2,'gumus','SUBSCRIPTION_STATE_ACTIVE',$3,true,'1',null) r`, [S, X, exp])).rows[0].r, "ok");
+  assert.equal((await as(X, "select delete_my_account() r")).rows[0].r, "active_store_subscription", "önce uyarı");
+  assert.equal((await db.query(`select count(*)::int n from auth.users where id=$1`, [X])).rows[0].n, 1, "uyarıda silinmez");
+  assert.equal((await as(X, "select delete_my_account(true) r")).rows[0].r, "deleted", "onayla silinir");
+  assert.equal((await db.query(`select (select count(*) from auth.users where id=$1)::int + (select count(*) from workspaces where id=$2)::int + (select count(*) from store_subscriptions where purchase_token='ack-1')::int n`, [X, S])).rows[0].n, 0);
+  assert.equal((await as(Z, "select delete_my_account(true) r")).rows[0].r, "active_subscription", "Paddle aboneliği mağaza onayıyla aşılmaz");
+  await db.query(`update workspaces set comped=true where id=$1`, [P]);
+  assert.equal((await as(Z, "select delete_my_account() r")).rows[0].r, "deleted", "elle verilen paket engel değil");
+  console.log("ok 0086: mağaza aboneliği uyarır, onayla hesap silinir; Paddle engeli sürer; elle verilen paket engel değil");
+}
 // 20 Aralık: App Store (iPhone) — üç platform arasında aynı ay için ikinci ücret yok (sahibin kararı). Ek migration gerekmez:
 // mağaza abonelikleri platformdan bağımsız tek tabloda; bu blok Google Play ↔ App Store ↔ Paddle çaprazını doğrular.
 {

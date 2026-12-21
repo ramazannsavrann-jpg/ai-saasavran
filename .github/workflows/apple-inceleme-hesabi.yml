@@ -1,0 +1,30 @@
+name: Apple inceleme hesabı
+# Hesabı açar (ya da şifresini yeniler) ve giriş bilgisini App Store Connect'e yazar. Şifre yazdırılmaz. İncelemeye göndermez.
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/ios/inceleme-hesabi.mjs", ".github/workflows/apple-inceleme-hesabi.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: apple-inceleme-hesabi
+  cancel-in-progress: false
+jobs:
+  hesap:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: node scripts/ios/inceleme-hesabi.mjs
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: DD87T77U63

@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 import { isEn } from "../lib/i18n";
 
 export const CONTACT_EMAIL = "info@aisaasavran.com";
-const UPDATED = "24 Kasım 2026";
-const UPDATED_EN = "24 November 2026";
+const UPDATED = "21 Aralık 2026";
+const UPDATED_EN = "21 December 2026";
 
 function DraftNotice() {
   if (isEn()) return (
@@ -121,9 +121,10 @@ export function Terms() {
       <h2>Ücretler, iptal ve iade</h2>
       <p>Paketler ve fiyatlar ana sayfadaki fiyat bölümünde yazar: Free (0 $), Gümüş (aylık 130 $), Altın (aylık 250 $), Platin (aylık 400 $), Elmas (aylık 1500 $).</p>
       <ul className="plain">
-        <li>Ücretli paketler aylık yenilenir. Siparişler, tüm siparişlerimizde yetkili satıcı (merchant of record) olan çevrim içi satıcımız Paddle.com üzerinden alınır; faturayı, vergileri ve ödeme sorularını Paddle düzenler.</li>
+        <li>Ücretli paketler aylık yenilenir. Web sitesindeki siparişler, bu siparişlerin tümünde yetkili satıcı (merchant of record) olan çevrim içi satıcımız Paddle.com üzerinden alınır; faturayı, vergileri ve ödeme sorularını Paddle düzenler.</li>
         <li>Aboneliğinizi istediğiniz zaman iptal edebilirsiniz; iptal, ödenmiş dönemin sonunda geçerli olur.</li>
-        <li>Memnun kalmazsanız ilk ödemenizden sonraki 14 gün içinde {CONTACT_EMAIL} adresine yazarak tam iade isteyebilirsiniz.</li>
+        <li>iPhone uygulamasında aldığınız abonelikte ödemeyi Apple, Android uygulamasında aldığınızda Google Play alır ve her ay yeniler; fiyatı satın almadan önce mağaza gösterir. İptal, aboneliği aldığınız mağazanın abonelikler bölümünden yapılır. İade isteği Apple&apos;a (reportaproblem.apple.com) ya da Google Play&apos;e yapılır; kararı mağaza verir.</li>
+        <li>Web sitesinden aldığınız pakette memnun kalmazsanız ilk ödemenizden sonraki 14 gün içinde {CONTACT_EMAIL} adresine yazarak tam iade isteyebilirsiniz.</li>
       </ul>
 
       <h2>Sorumluluğun sınırı</h2>
@@ -219,9 +220,10 @@ function TermsEn() {
       <h2>Fees, cancellation and refunds</h2>
       <p>Plans and prices are listed in the pricing section of our home page: Free ($0), Silver ($130/month), Gold ($250/month), Platinum ($400/month), Diamond ($1500/month).</p>
       <ul className="plain">
-        <li>Paid plans renew monthly. Our order process is conducted by our online reseller Paddle.com, the merchant of record for all our orders, which handles invoices, sales tax and billing enquiries.</li>
+        <li>Paid plans renew monthly. Orders on our website are conducted by our online reseller Paddle.com, the merchant of record for all website orders, which handles invoices, sales tax and billing enquiries.</li>
         <li>You can cancel at any time; cancellation takes effect at the end of the period you've paid for.</li>
-        <li>If you're not satisfied, email {CONTACT_EMAIL} within 14 days of your first payment for a full refund.</li>
+        <li>Subscriptions bought in the iPhone app are charged and renewed monthly by Apple, and those bought in the Android app by Google Play; the store shows the price before you buy. Cancel in the subscriptions section of the store you bought from. Refund requests go to Apple (reportaproblem.apple.com) or Google Play, and the store decides.</li>
+        <li>For plans bought on our website: if you're not satisfied, email {CONTACT_EMAIL} within 14 days of your first payment for a full refund.</li>
       </ul>
 
       <h2>Limitation of liability</h2>
