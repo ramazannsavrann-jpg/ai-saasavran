@@ -1,0 +1,46 @@
+name: Apple mağaza sayfası
+# App Store Connect sayfalarını hazırlar. Derleme yüklemez, incelemeye göndermez, yayınlamaz.
+# Hangi adımın çalışacağı scripts/ios/MAGAZA_ADIM dosyasında: durum (yalnız okur), ekran, yaz.
+on:
+  push:
+    paths: ["scripts/ios/MAGAZA_ADIM"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: apple-magaza
+  cancel-in-progress: false
+jobs:
+  magaza:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      ASC_KEY_ID: DD87T77U63
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: adim
+        run: echo "a=$(tr '\n' ' ' < scripts/ios/MAGAZA_ADIM)" >> "$GITHUB_OUTPUT"
+      - if: contains(steps.adim.outputs.a, 'yaz')
+        run: node scripts/ios/magaza-yaz.mjs
+      - if: contains(steps.adim.outputs.a, 'durum')
+        run: node scripts/ios/magaza-durum.mjs
+      - if: contains(steps.adim.outputs.a, 'ekran')
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          FIYATLAR: '{"gumus":"₺6.599,99","altin":"₺12.599,99","platin":"₺20.599,99"}'
+        run: |
+          npm ci && npm ci --prefix web && npm run build:mobile --prefix web
+          npx playwright install --with-deps chromium > /dev/null
+          node scripts/ios/ekran-cek.mjs
+      - if: contains(steps.adim.outputs.a, 'ekran')
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekran
+          path: ekran
+          retention-days: 3
