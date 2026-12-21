@@ -68,7 +68,7 @@ const CHECK_INFO_TR = `
     <li><b>Geçmedi:</b> Bu soruda Gemini sizi bilmiyor ya da başka işletmeleri seçti. Cevapta geçen diğer adlar, kimin önde olduğunu gösterir.</li>
   </ul>
   <h2>Sınırları</h2>
-  <p>Bu bir ilk bakıştır, tam ölçüm değildir: yalnız Gemini, internete bakmadan (model bilgisiyle) ve her soru bir kez sorulur. Yapay zekâ aynı soruya farklı zamanlarda farklı cevap verebilir. Avrupa Ekonomik Alanı, İsviçre ve Birleşik Krallık'tan ücretsiz Gemini kontrolü yapılamaz. Tam ölçümde her soru birkaç kez, her motor ayrı ve canlı web aramasıyla sorulur; yöntem: <a href="/tr/metodoloji/">metodoloji</a>.</p>
+  <p>Bu bir ilk bakıştır, tam ölçüm değildir: yalnız Gemini, internete bakmadan (model bilgisiyle) ve her soru bir kez sorulur. Yapay zekâ aynı soruya farklı zamanlarda farklı cevap verebilir. Avrupa Ekonomik Alanı, İsviçre ve Birleşik Krallık'tan ücretsiz Gemini kontrolü yapılamaz. Ücretli paketlerde her soru, seçtiğiniz yapay zekâların her birine canlı web aramasıyla, her hafta yeniden sorulur; yöntem: <a href="/tr/metodoloji/">metodoloji</a>.</p>
   <h2>Sonra ne yapmalı?</h2>
   <ol>
     <li>Sonucunuz ne olursa olsun, düzenli ölçüm için <a href="/kayit">ücretsiz hesap</a> açın: 1 marka, 15 soru, 3 rakip, ayda 1 otomatik ölçüm.</li>
@@ -100,7 +100,7 @@ const CHECK_INFO_EN = `
     <li><b>Not found:</b> Gemini doesn't know you for this question or chose others. The other names show who is ahead.</li>
   </ul>
   <h2>Limits</h2>
-  <p>This is a first look, not a full measurement: Gemini only, without web search (model knowledge), each question asked once. AI can answer the same question differently at different times. The free Gemini check isn't available from the European Economic Area, Switzerland or the UK. A full measurement asks each question several times, per engine, with live web search; see the <a href="/methodology/">methodology</a>.</p>
+  <p>This is a first look, not a full measurement: Gemini only, without web search (model knowledge), each question asked once. AI can answer the same question differently at different times. The free Gemini check isn't available from the European Economic Area, Switzerland or the UK. On paid plans each question goes to every AI you choose, with live web search, again every week; see the <a href="/methodology/">methodology</a>.</p>
   <h2>What next?</h2>
   <ol>
     <li>Whatever the result, open a <a href="/kayit">free account</a> for regular measurement: 1 brand, 15 questions, 3 competitors, 1 automatic measurement a month.</li>

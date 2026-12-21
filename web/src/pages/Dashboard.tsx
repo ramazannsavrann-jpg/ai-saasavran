@@ -7,6 +7,7 @@ import { PAUSE_TEXT } from "../lib/messages";
 import { downloadCsv } from "../lib/csv";
 import { portfolioRows, type PortfolioStatus } from "../../../engine/src/portfolio.ts";
 import { confidenceScore, type Confidence } from "../../../engine/src/metrics.ts";
+import { ENGINE_NAMES, engineList } from "../components/EnginePicker";
 import { CREDIT_TEXT } from "../lib/plans";
 import { formatDateTime, lowSample, numLoc, rangeText, series, pct, usd } from "../lib/report";
 import { SECTORS, starterQuestions } from "../lib/sectors";
@@ -29,6 +30,7 @@ function WorkspaceView() {
   const type: MeasurementType = ws.kind === "demo_lab" ? "simulated" : "model_knowledge";
   const usage = useLoad(() => api.usage(ws.id), [ws.id]);
   const quota = useLoad(() => api.quota(ws.id), [ws.id]);
+  const eng = useLoad(() => (ws.paid_live_allowed ? api.engines(ws.id) : Promise.resolve(null)), [ws.id, ws.paid_live_allowed]);
   const brands = useLoad(() => api.brands(ws.id), [ws.id]);
   const own = (brands.data ?? []).filter((b) => !b.is_competitor);
   const u = usage.data;
@@ -56,7 +58,7 @@ function WorkspaceView() {
         <p className="error-box" role="alert">{PAUSE_TEXT[ws.paused_reason ?? ""] ?? L("Bu çalışma alanı durduruldu.", "This workspace is paused.")}</p>
       )}
 
-      {ws.paid_live_allowed ? (
+      {ws.paid_live_allowed && ws.kind !== "growth_lab" ? null : ws.paid_live_allowed ? (
         <aside className="notice notice-live" role="note">
           <strong>{L("Bu alanda iki tür ölçüm var", "This workspace has two kinds of measurement")}</strong>
           {isEn()
@@ -137,10 +139,10 @@ function WorkspaceView() {
           ) : (
             <dl className="facts">
               <div><dt>{L("Hangi yapay zekâlar", "Which AIs")}</dt><dd>{ws.paid_live_allowed
-                ? <>{L("ChatGPT, Gemini, Claude, Perplexity (canlı web aramasıyla)", "ChatGPT, Gemini, Claude, Perplexity (with live web search)")} <Term k="canli" /></>
+                ? <>{L(`${engineList(eng.data?.engines ?? Object.keys(ENGINE_NAMES))} (canlı web aramasıyla)`, `${engineList(eng.data?.engines ?? Object.keys(ENGINE_NAMES))} (with live web search)`)} <Term k="canli" /></>
                 : <>{L("Gemini (aramasız). ChatGPT, Claude ve Perplexity ücretli paketlerde.", "Gemini (no search). ChatGPT, Claude and Perplexity on paid plans.")} <Term k="aramasiz" /></>}</dd></div>
               <div><dt>{L("Otomatik ölçüm", "Automatic measurement")}</dt><dd>{ws.paid_live_allowed
-                ? L("Her hafta otomatik; yanıt hakkınız varsa istediğiniz zaman da başlatabilirsiniz", "Automatic every week; you can also start one any time while you have answer credits")
+                ? L("Her hafta", "Every week")
                 : L("Ayda 1 ölçüm", "1 measurement a month")}</dd></div>
             </dl>
           )}

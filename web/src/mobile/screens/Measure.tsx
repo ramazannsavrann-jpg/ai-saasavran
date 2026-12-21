@@ -61,7 +61,7 @@ export function Measure() {
           <div>
             <h2 className="h2">{qs.length ? L("Yapay zekâya bunları soracağız", "We'll ask the AIs these") : L("Henüz soru yok", "No questions yet")}</h2>
             <p className="m0 muted small">{qs.length
-              ? L("Müşterilerinizin soracağı sorular. Her biri birkaç kez sorulur; sizi önerip önermediğine bakılır.", "Questions your customers would ask. Each is asked a few times to see whether you're recommended.")
+              ? L("Müşterilerinizin soracağı sorular. Her birini yapay zekâya sorar, sizi önerip önermediğine bakarız.", "Questions your customers would ask. We ask the AI each one and check whether it recommends you.")
               : L("Ölçüm için en az bir soru gerekiyor. Müşterinizin yapay zekâya soracağı bir soru ekleyin.", "A measurement needs at least one question. Add a question your customer would ask an AI.")}</p>
           </div>
           {qs.length > 0 && (

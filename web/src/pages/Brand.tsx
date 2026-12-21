@@ -87,7 +87,9 @@ export function BrandPage() {
   const hasLive = runList.some((r) => r.measurement_type === "live_search" && r.status === "done");
   // Canlı ölçüm varsa rapor canlı görünümle açılır; "aramasiz" seçilirse model bilgisi (18 Kasım denetimi)
   const view = hasLive && params.get("tur") !== "aramasiz" ? "live_search" : null;
-  const type: MeasurementType = current?.kind === "demo_lab" ? "simulated" : view ?? "model_knowledge";
+  // Aboneye, hiç ölçümü yokken "aramasız Gemini" uyarıları gösterilmez: ilk ölçümü zaten canlı aramalıdır (0088)
+  const firstLive = !!current?.paid_live_allowed && !runs.loading && !runList.some((r) => r.status === "done");
+  const type: MeasurementType = current?.kind === "demo_lab" ? "simulated" : view ?? (firstLive ? "live_search" : "model_knowledge");
   const setView = (v: "canli" | "aramasiz") => { const n = new URLSearchParams(params); n.set("tur", v); setParams(n, { replace: true }); };
 
   return (

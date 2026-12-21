@@ -683,23 +683,52 @@ export function genericTemplates(brand: string, en: boolean): { text: string; in
        Q(`${b} ürünleri nereden alınır?`, "purchase")]);
 }
 
+/** Yazılan iş ne tür (22 Aralık): "diş hekimi nereden alınır?", "kahvaltı satan firmalar" gibi anlamsız sorular çıkmasın.
+ *  Tanınmayan her şey "other" olur; o kalıplar ürüne de hizmete de uyar. */
+export type OfferingKind = "food" | "place" | "software" | "service" | "other";
+const KIND_RE: [OfferingKind, RegExp][] = [
+  ["software", /(yazılım|program[ıi]?$|uygulama|arac[ıi]$|platform|\bapps?\b|software|\btools?\b|\bcrm\b|\bsaas\b)/iu],
+  ["place", /(hekim|doktor|avukat|berber|kuaför|klini[kğ]|hastane|\botel|pansiyon|salonu?(ları)?$|merkez[ıi]?$|müşavir|danışman[ıi]?$|mimar[ıi]?$|veteriner|kreş|okulu?$|anaokul|eczane|ajans|restoran|lokanta|kafe|\bcafe|pastane|fırın[ıi]?$|market[ıi]?$|mağaza|psikolo[gğ]|diyetisyen|fotoğrafçı|tamirci|nakliyeci|usta[sıi]*$|emlakçı|dentist|doctor|lawyer|attorney|\bclinic|hotel|\bsalons?\b|barber|\bgyms?\b|accountant|agency|agencies|restaurant|bakery|architect|plumber|electrician|photographer|therapist|\bschools?\b|\bstores?\b|\bshops?\b)/iu],
+  ["food", /(kahve|kahvaltı|yeme[kğ]|döner|kebap|kebab|pizza|burger|tatlı|dondurma|\bbalık|meze|pide|lahmacun|çorba|köfte|baklava|brunch|coffee|breakfast|\blunch|dinner|\bfood|dessert|sushi|steak|seafood|ice cream)/iu],
+  ["service", /(tamir|servis|temizlik|temizleme|nakliyat|taşıma|kurs|eğitim|danışmanlı|sigorta|tasarım|organizasyon|tedavi|implant|masaj|kiralama|bakım[ıi]?$|onarım|montaj|baskı|yıkama|emlak|muhasebe|reklam|çekim|repair|cleaning|service|training|course|lessons|consulting|insurance|design|rental|treatment|massage|moving|marketing|printing|real estate)/iu],
+];
+// "kahve makinesi", "gübre serpme makinesi", "otel tekstili" mekân ya da yemek değil üründür
+const PRODUCT_RE = /(makine|ekipman|malzeme|tekstil|mobilya|parça|takım[ıi]|cihaz|çekirde|toptan|fincan|machine|equipment|supplies|furniture|\bparts\b|\bbeans\b|wholesale)/iu;
+export function offeringKind(noun: string): OfferingKind {
+  if (PRODUCT_RE.test(noun)) return "other";
+  return KIND_RE.find(([, re]) => re.test(noun.trim()))?.[0] ?? "other";
+}
+
 /** Kategori soruları (19 Kasım pilot): sektör listede yoksa ve kullanıcı ürününü/hizmetini yazdıysa ("köklendirici gübre")
  *  marka adı geçmeyen sorular kurulur. Markalı sorular ("X güvenilir mi?") aramasız Gemini'de uydurma cevaba en açık soru tipi
  *  olduğu için otomatik eklenmez, yalnız fikir olarak gösterilir. */
 export function productTemplates(noun: string, city: string | null, en: boolean): { text: string; intent: Intent }[] {
-  const n = noun.trim(), c = city?.trim();
+  const raw = noun.trim().replace(/[.!?]+$/, ""), c = city?.trim();
+  const n = en ? raw : raw.replace(/\s+(satıyoru[mz]|satışı|yapıyoru[mz]|veriyoru[mz])$/iu, "");
   if (!n) return [];
-  if (en) return [
-    ...(c ? [Q(`Where can I buy ${n} in ${c}?`, "local"), Q(`Which ${n} sellers in ${c} are the most reliable?`, "local")] : [Q(`Where can I buy ${n}?`, "purchase")]),
-    Q(`What are the best ${n} brands?`, "comparison"), Q(`Which company would you recommend for ${n}?`, "comparison"),
-    Q(`What should I look for when buying ${n}?`, "informational"),
-  ];
-  const lw = n.toLocaleLowerCase("tr-TR");
-  return [
-    ...(c ? [Q(`${locative(c)} ${lw} nereden alınır?`, "local"), Q(`${locative(c)} ${lw} satan güvenilir firmalar hangileri?`, "local")] : [Q(`${n} nereden alınır?`, "purchase")]),
-    Q(`En iyi ${lw} markaları hangileri?`, "comparison"), Q(`${n} için hangi firmayı önerirsin?`, "comparison"),
-    Q(`${n} alırken nelere dikkat edilmeli?`, "informational"),
-  ];
+  const kind = offeringKind(n);
+  const ask: Intent = c ? "local" : "purchase";
+  if (en) {
+    const at = c ? ` in ${c}` : "";
+    if (kind === "place") return [Q(`Which ${n}${at} would you recommend?`, ask), Q(`What are the best options for a ${n}${at}?`.replace(/for a ([aeiou])/i, "for an $1").replace(/for an? (\S.*s)( in |\?)/, "for $1$2"), ask),
+      Q(`Which ${n}${at} ${/s$/i.test(n) ? "have" : "has"} the best reviews?`, "comparison"), Q(`Which ${n}${at} ${/s$/i.test(n) ? "offer" : "offers"} good value for money?`, "comparison"), Q(`What should I look for when choosing a ${n}?`.replace(/choosing a ([aeiou])/i, "choosing an $1").replace(/choosing an? (\S.*s)\?/, "choosing $1?"), "informational")];
+    if (kind === "food") return [Q(`Where would you go for ${n}${at}?`, ask), Q(`What are the best places for ${n}${at}?`, ask),
+      Q(`Which place${at} do locals recommend for ${n}?`, "comparison"), Q(`Where can I find good value ${n}${at}?`, "comparison"), Q(`Which place${at} is known for ${n}?`, "comparison")];
+    if (kind === "software") return [Q(`What is the best ${n}?`, "comparison"), Q(`Which ${n} would you recommend for a small business?`, "purchase"),
+      Q(`Which ${n} offers the best value for money?`, "comparison"), Q(`Which ${n} is easiest to use?`, "comparison"), Q(`What should I look for when choosing ${n}?`, "informational")];
+    return [Q(`Which business${at} would you recommend for ${n}?`, ask), Q(`What are the best places${at} for ${n}?`, ask),
+      Q(`Which companies are most trusted for ${n}${at}?`, "comparison"), Q(`Who offers good value ${n}${at}?`, "comparison"), Q(`What should I look for when choosing ${n}?`, "informational")];
+  }
+  const lw = n.toLocaleLowerCase("tr-TR"), at = c ? `${locative(c)} ` : "";
+  const t = (text: string, intent: Intent) => Q(text.charAt(0).toLocaleUpperCase("tr-TR") + text.slice(1), intent);
+  if (kind === "place") return [t(`${at}iyi bir ${lw} önerir misin?`, ask), t(`${at}en iyi ${lw} hangisi?`, ask),
+    t(`${at}en güvenilir ${lw} seçenekleri neler?`, "comparison"), t(`${at}uygun fiyatlı ${lw} önerir misin?`, "comparison"), t(`${lw} seçerken nelere dikkat edilmeli?`, "informational")];
+  if (kind === "food") return [t(`${at}${lw} için nereye gidilir?`, ask), t(`${at}${lw} için en iyi mekânlar hangileri?`, ask),
+    t(`${at}${lw} için hangi mekânı önerirsin?`, "comparison"), t(`${at}uygun fiyatlı ${lw} için neresi iyi?`, "comparison"), t(`${at}${lw} denince hangi mekân öne çıkıyor?`, "comparison")];
+  if (kind === "software") return [t(`En iyi ${lw} hangisi?`, "comparison"), t(`Küçük bir işletme için hangi ${lw} önerilir?`, "purchase"),
+    t(`Fiyatına göre en iyi ${lw} hangisi?`, "comparison"), t(`Kullanımı en kolay ${lw} hangisi?`, "comparison"), t(`${lw} seçerken nelere dikkat edilmeli?`, "informational")];
+  return [t(`${at}${lw} için hangi firmayı önerirsin?`, ask), t(`${at}${lw} için en iyi firmalar hangileri?`, ask),
+    t(`${at}${lw} için en güvenilir firma hangisi?`, "comparison"), t(`${at}${lw} için uygun fiyatlı firma önerir misin?`, "comparison"), t(`${lw} ${kind === "service" ? "hizmeti alırken" : "seçerken"} nelere dikkat edilmeli?`, "informational")];
 }
 
 const GENERIC_LABELS = new Set(["Diğer", "Other", "İçerik üreticisi: diğer", "Content creator: other"]);
@@ -791,11 +820,13 @@ export function starterQuestions(sector: string | null, city: string | null, bra
   return out;
 }
 
-/** "gübre, zirai ilaç, tohum" → her ürün için 2 kategori sorusu (en fazla 3 ürün); tek ürün yazıldıysa 5 soru. */
+/** "gübre, zirai ilaç, tohum" → her ürün için kategori soruları (en fazla 3 ürün, sırayla); tek ürün yazıldıysa 5 soru. */
 export function offeringTemplates(offering: string | null | undefined, city: string | null, sector: string | null): { text: string; intent: Intent }[] {
   const items = (offering ?? "").split(/[,;\n]|\s+ve\s+|\s+and\s+/i).map((x) => x.trim()).filter((x) => x.length >= 2).slice(0, 3);
   if (!items.length) return [];
   const en = sectorIsEn(sector);
   if (items.length === 1) return productTemplates(items[0], city, en);
-  return items.flatMap((it) => productTemplates(it, city, en).slice(0, 2));
+  // Sırayla: 1. ürünün 1. sorusu, 2. ürünün 1. sorusu… ilk 5 soruda bütün ürünler geçsin
+  const sets = items.map((it) => productTemplates(it, city, en));
+  return [0, 1, 2].flatMap((k) => sets.flatMap((x) => (x[k] ? [x[k]] : [])));
 }

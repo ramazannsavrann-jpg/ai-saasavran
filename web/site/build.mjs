@@ -232,7 +232,7 @@ const home = `
   <h2>Üç adımda nerede durduğunuzu görün</h2>
   <ol>
     <li><h3>Markanızı ve rakiplerinizi ekleyin</h3><p>Sektörünüzü seçin; örnek rakipler ve hazır Türkçe sorular gelsin.</p></li>
-    <li><h3>Ölçümü başlatın</h3><p>Her soru birden fazla kez sorulur; sonuç güven aralığı ve 0–100 güven puanıyla gösterilir.</p></li>
+    <li><h3>Ölçümü başlatın</h3><p>Her soru seçilen yapay zekâların her birine sorulur, ücretli paketlerde her hafta yeniden; sonuç güven aralığı ve 0–100 güven puanıyla gösterilir.</p></li>
     <li><h3>Ne yapacağınızı görün</h3><p>Web siteniz kontrol edilir, eksikler önem sırasına göre listelenir. Haftalık ölçümle değişimi izleyin.</p></li>
   </ol>
 </section>
@@ -251,7 +251,7 @@ ${demoHtml(false)}
     <div>${icon("shop")}<h3>Yapay zekâ ↔ Google Shopping</h3><p>Yapay zekânın en çok önerdiği marka ile Google Shopping'de 1. sıradaki aynı mı? Ürünleriniz haftada bir aranır.</p></div>
     <div>${icon("merge")}<h3>Aynı şirket, tek rakip</h3><p>Bir rakibin alt markası ya da sahibi olan şirket cevaplarda ayrı adla geçerse birleştirmeniz önerilir; aynı şirket iki kez sayılmaz.</p></div>
   </div>
-  <p class="small">Motor farkı, kaynak etkisi, TruthGuard ve Google Shopping canlı aramalı ölçümde, ücretli paketlerdedir. Gemini internete bakmadan, model bilgisiyle ölçülür ve raporda açıkça yazar. <a href="/durum">Ayrıntılı ürün durumu</a></p>
+  <p class="small">Motor farkı ve kaynak etkisi ücretli paketlerde, TruthGuard ve Google Shopping Gümüş ve üstü paketlerdedir. Ücretsiz pakette Gemini internete bakmadan, model bilgisiyle cevaplar ve raporda açıkça yazar. <a href="/durum">Ayrıntılı ürün durumu</a></p>
 </section>
 
 ${selfBox(false)}
@@ -284,7 +284,7 @@ const enHome = `
   <p class="eyebrow">Method</p>
   <h2>Built to be honest about the numbers</h2>
   <ol>
-    <li><h3>Every question is asked more than once</h3><p>One answer is luck; rates over many answers are signal.</p></li>
+    <li><h3>Every question goes to each AI you choose</h3><p>On paid plans it is asked again every week. One answer is luck; rates over many answers are signal.</p></li>
     <li><h3>Ranges, not false precision</h3><p>Results come with a confidence range, a 0–100 confidence score and a warning when the sample is small.</p></li>
     <li><h3>Live search or not, always labelled</h3><p>Answers from model knowledge and answers from live web search are never mixed.</p></li>
   </ol>
@@ -304,7 +304,7 @@ ${demoHtml(true)}
     <div>${icon("shop")}<h3>AI ↔ Google Shopping</h3><p>Is AI's most recommended brand also #1 on Google Shopping? Your products are searched once a week.</p></div>
     <div>${icon("merge")}<h3>One company, one competitor</h3><p>When a competitor's sub-brand or parent company shows up under another name, you're prompted to merge them, so one company isn't counted twice.</p></div>
   </div>
-  <p class="small">Engine gaps, source impact, TruthGuard and Google Shopping are part of live-search measurement on paid plans. Gemini is measured from model knowledge (no live search) and labelled as such. The app is in English and Turkish.</p>
+  <p class="small">Engine gaps and source impact are on paid plans; TruthGuard and Google Shopping are on Silver and above. On the free plan Gemini answers from model knowledge (no live search), labelled as such. The app is in English and Turkish.</p>
 </section>
 
 ${selfBox(true)}
@@ -433,7 +433,7 @@ const ABOUT = {
   <p class="lede"><b>${DEF.en}</b> It is an independent web application at aisaasavran.com. How we measure: <a href="/methodology/">methodology</a>.</p>
   <h2>What it does</h2>
   <ul>
-    <li>Asks AI assistants the questions your customers would ask, in Turkish or English, several times.</li>
+    <li>Asks AI assistants the questions your customers would ask, in Turkish or English, and repeats them on a schedule.</li>
     <li>Reports each engine separately: Gemini without live web search on the free plan; ChatGPT, Gemini, Claude and Perplexity with live web search on paid plans.</li>
     <li>Separates mention, recommendation and citation; shows competitor comparisons, the sites the AI cited and the share of your own site among them.</li>
     <li>Checks product-level facts (price, specifications) and compares them with shopping results.</li>
@@ -616,7 +616,7 @@ const AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude
 writeFileSync(join(DIST, "robots.txt"), [["*"], AI_BOTS].map((g) => `${g.map((u) => `User-agent: ${u}`).join("\n")}\nAllow: /\n${ROBOTS_DISALLOW.map((d) => `Disallow: ${d}`).join("\n")}`).join("\n\n") + `\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 writeFileSync(join(DIST, "llms.txt"), `# AI SaaSavran
 
-> ${DEF.en} Brand visibility and product visibility are measured and reported separately. For businesses, product brands, agencies and content creators. Early access; free plan available. Each question is asked several times, results come with confidence ranges, and live-search and model-knowledge answers are labelled separately.
+> ${DEF.en} Brand visibility and product visibility are measured and reported separately. For businesses, product brands, agencies and content creators. Early access; free plan available. Each question is asked to each selected engine and repeated on a schedule, results come with confidence ranges, and live-search and model-knowledge answers are labelled separately.
 
 Contact: ${SITE.email}
 

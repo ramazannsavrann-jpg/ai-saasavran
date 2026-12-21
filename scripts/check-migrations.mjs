@@ -492,12 +492,17 @@ console.log("ok tanımsız paket atanamıyor");
   await spend(m, 15); // 175/175
   const reserveA = async () => (await db.query(`select reserve_engine_call($1,'openai','paid',0.01,null) r`, [A])).rows[0].r;
   assert.notEqual(await reserveA(), "ok", "hak bitince motor çağrısı reddedilir");
-  await db.query(`update workspaces set status='active', paused_reason=null where id=$1`, [A]);
+  const durum = async () => (await db.query(`select status from workspaces where id=$1`, [A])).rows[0].status;
+  assert.equal(await durum(), "paused");
   await db.query(`insert into quota_extras (workspace_id, source, purchase_token, product_id, credits, expires_at) values ($1, 'google_play', 'pk-test-88', 'ek_250', 250, now() + interval '5 days')`, [A]);
+  assert.equal(await durum(), "active", "ek paket alınca duraklatılan alan hemen açılır");
   assert.equal((await quota()).manual_left, 250);
   assert.equal(await reserveA(), "ok", "ek paket motor çağrısında geçerli");
   await db.query(`delete from quota_extras where workspace_id=$1`, [A]);
   await db.query(`delete from cost_ledger where workspace_id=$1`, [A]);
+  await db.query(`update workspaces set status='paused', paused_reason='monthly_call_quota', paused_at=now() where id=$1`, [A]);
+  await db.query(`update workspaces set plan='starter' where id=$1`, [A]);
+  assert.equal(await durum(), "active", "paket yükselince duraklatılan alan hemen açılır");
   // Gümüş 3, Altın 4 motor; paket yükselince eklemek ay içinde serbest
   await setPlan("starter");
   assert.deepEqual([(await engines()).engines.length, (await quota()).total, (await db.query(`select has_extras($1) x`, [A])).rows[0].x], [3, 800, true]);

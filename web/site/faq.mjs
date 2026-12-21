@@ -48,7 +48,7 @@ export const FAQ_PAGE_TR = [
 
 export const FAQ_PAGE_EN = [
   ["What is AI SaaSavran?",
-    "AI SaaSavran is software that measures how often your brand and products are mentioned and recommended in ChatGPT, Gemini, Claude and Perplexity answers. It asks each engine the questions your customers would ask, several times, compares you with competitors, lists the websites the AI cited and recommends what to do next. It was founded in 2026 in Antalya, Turkey.",
+    "AI SaaSavran is software that measures how often your brand and products are mentioned and recommended in ChatGPT, Gemini, Claude and Perplexity answers. It asks each engine the questions your customers would ask, repeats them on a schedule, compares you with competitors, lists the websites the AI cited and recommends what to do next. It was founded in 2026 in Antalya, Turkey.",
     `<p>How we measure: <a href="/methodology/">methodology</a> · Founder: <a href="/founder/">Ramazan Savran</a>.</p>`],
   ["How does AI SaaSavran's guarantee work?",
     "Paid plans come with a 14-day money-back guarantee: request a refund within 14 days of your first payment and you get the full amount back. Plans renew monthly, you can cancel any time and keep access until the end of the paid period. We don't guarantee results: AI SaaSavran measures your visibility and recommends improvements; nobody can guarantee that an AI will recommend you.",

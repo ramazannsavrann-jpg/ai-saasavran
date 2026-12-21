@@ -571,3 +571,22 @@ create or replace function run_confidence(p_run uuid) returns table (
          count(*) filter (where case when g.reps >= 2 then (g.own_yes or not g.own_any) else g.all_reps >= 2 and (g.all_yes or not g.any_yes) end)::int
   from g group by g.provider order by g.provider;
 $$;
+
+-- Hakkı bitince duraklatılan alan, ek paket alınca ya da paket yükselince hemen açılır (0012 yalnız yeni ayda açıyordu:
+-- ödeyen müşteri ay sonuna kadar kullanamıyordu). Sınır hâlâ doluysa sonraki çağrı yeniden duraklatır.
+create or replace function reopen_quota_paused() returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if tg_table_name = 'quota_extras' then
+    update workspaces set status = 'active', paused_reason = null, paused_at = null
+     where id = new.workspace_id and status = 'paused' and paused_reason in ('monthly_call_quota', 'monthly_cost_cap');
+  elsif new.status = 'paused' and new.paused_reason in ('monthly_call_quota', 'monthly_cost_cap')
+    and (select monthly_engine_calls from plans where id = new.plan) > (select monthly_engine_calls from plans where id = old.plan) then
+    new.status := 'active'; new.paused_reason := null; new.paused_at := null;
+  end if;
+  return new;
+end $$;
+revoke all on function reopen_quota_paused() from public;
+drop trigger if exists quota_extras_reopen on quota_extras;
+create trigger quota_extras_reopen after insert on quota_extras for each row execute function reopen_quota_paused();
+drop trigger if exists workspaces_plan_reopen on workspaces;
+create trigger workspaces_plan_reopen before update of plan on workspaces for each row when (new.plan is distinct from old.plan) execute function reopen_quota_paused();
