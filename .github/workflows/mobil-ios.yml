@@ -8,7 +8,7 @@ name: iPhone (TestFlight)
 # İlk yükleme 22 Aralık, sahip onayıyla.
 on:
   push:
-    branches: [main, ios-imza]
+    branches: [main]
     paths: ["web/ios/IOS_SURUM"]
   workflow_dispatch:
 permissions:
