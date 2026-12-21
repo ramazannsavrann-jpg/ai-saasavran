@@ -146,33 +146,34 @@ export function lossCards(answers: InsightAnswer[], mentions: InsightMention[], 
 }
 
 // ---------------- Koşullu Görünürlük Haritası ----------------
-export interface ConditionInput { intent: string; answers: number; target_mentioned: number; target_recommended: number; top_competitor: string | null; top_competitor_recs: number }
+export interface ConditionInput { prompt_id?: string; prompt_text?: string; intent: string; answers: number; target_mentioned: number; target_recommended: number; top_competitor: string | null; top_competitor_recs: number }
 export interface ConditionRow {
   key: string; answers: number; recommended: number; mentioned: number;
-  low: number; high: number;            // önerilme oranının %95 Wilson aralığı
+  low: number; high: number;            // önerilme oranının %95 aralığı (soru bazlı)
   topCompetitor: string | null;
   lowSample: boolean;                   // 20'den az cevap: yorum yapılmaz
 }
-import { wilson } from "./metrics.ts";
+import { questionInterval, questionStats, type QuestionStats } from "./metrics.ts";
 
 /** Soruları bir koşula (bugün: soru niyeti) göre gruplar; birden çok ölçüm verilirse cevapları toplar. */
 export function conditionMap(runs: ConditionInput[][], minSample = 20): ConditionRow[] {
-  const acc = new Map<string, { answers: number; rec: number; men: number; comp: Map<string, number> }>();
+  const acc = new Map<string, { answers: number; rec: number; men: number; comp: Map<string, number>; qs: { q: string; k: number; n: number }[] }>();
   for (const rows of runs) for (const r of rows) {
-    const a = acc.get(r.intent) ?? { answers: 0, rec: 0, men: 0, comp: new Map<string, number>() };
+    const a = acc.get(r.intent) ?? { answers: 0, rec: 0, men: 0, comp: new Map<string, number>(), qs: [] };
+    a.qs.push({ q: r.prompt_id ?? r.prompt_text ?? `#${a.qs.length}`, k: r.target_recommended, n: r.answers });
     a.answers += r.answers; a.rec += r.target_recommended; a.men += r.target_mentioned;
     if (r.top_competitor) a.comp.set(r.top_competitor, (a.comp.get(r.top_competitor) ?? 0) + r.top_competitor_recs);
     acc.set(r.intent, a);
   }
   return [...acc.entries()].map(([key, a]) => ({
-    key, answers: a.answers, recommended: a.rec, mentioned: a.men, ...wilson(a.rec, a.answers),
+    key, answers: a.answers, recommended: a.rec, mentioned: a.men, ...questionInterval(a.rec, a.answers, questionStats(a.qs)),
     topCompetitor: [...a.comp.entries()].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))[0]?.[0] ?? null,
     lowSample: a.answers < minSample,
   })).sort((x, y) => (y.answers ? y.recommended / y.answers : 0) - (x.answers ? x.recommended / x.answers : 0) || x.key.localeCompare(y.key));
 }
 
 // ---------------- Aksiyon ve Sonuç Takibi ----------------
-export interface ImpactPoint { at: string; k: number; n: number }
+export interface ImpactPoint { at: string; k: number; n: number; q?: QuestionStats | number | null }
 export type ImpactVerdict = "no_before" | "no_after" | "up" | "down" | "unclear";
 export interface Impact {
   before: (ImpactPoint & { low: number; high: number }) | null;
@@ -189,7 +190,7 @@ export function actionImpact(points: ImpactPoint[], doneOn: string): Impact {
   const cut = doneOn.slice(0, 10);
   const b = sorted.filter((p) => p.at.slice(0, 10) < cut).pop() ?? null;
   const a = sorted.filter((p) => p.at.slice(0, 10) > cut).pop() ?? null;
-  const w = (p: ImpactPoint | null) => (p ? { ...p, ...wilson(p.k, p.n) } : null);
+  const w = (p: ImpactPoint | null) => (p ? { ...p, ...questionInterval(p.k, p.n, p.q) } : null);
   const before = w(b), after = w(a);
   const verdict: ImpactVerdict = !before ? "no_before" : !after ? "no_after" : after.low > before.high ? "up" : after.high < before.low ? "down" : "unclear";
   return { before, after, verdict };
@@ -229,6 +230,7 @@ export function productVisibility(
   ];
   const mentions: InsightMention[] = [];
   const per = new Map<string, { answers: number; mentioned: number; recommended: number; wins: number }>();
+  const qs = new Map<string, { q: string; k: number; n: number }[]>();
   const promptsMentioned = new Set<string>();
   for (const a of answers) {
     const hits = analyzeResponse({ promptId: a.prompt_id, provider: a.provider, answerText: a.answer_text, citedUrls: a.cited_urls ?? [] }, refs);
@@ -239,6 +241,7 @@ export function productVisibility(
       if (h.brandId === product.id) {
         if (h.mentioned) { e.mentioned++; promptsMentioned.add(a.prompt_id); }
         if (h.recommended) e.recommended++;
+        qs.set(a.provider, [...(qs.get(a.provider) ?? []), { q: a.prompt_id, k: h.recommended ? 1 : 0, n: 1 }]);
         if (h.recommended && h.rank === 1) e.wins++; // kazanma: listede 1. sırada önerildi
       }
     }
@@ -250,7 +253,7 @@ export function productVisibility(
   ];
   return {
     productId: product.id,
-    engines: [...per.entries()].map(([provider, e]) => ({ provider, ...e, ...wilson(e.recommended, e.answers) })).sort((x, y) => x.provider.localeCompare(y.provider)),
+    engines: [...per.entries()].map(([provider, e]) => ({ provider, ...e, ...questionInterval(e.recommended, e.answers, questionStats(qs.get(provider) ?? [])) })).sort((x, y) => x.provider.localeCompare(y.provider)),
     losses: lossCards(answers, mentions, insightBrands),
     promptsMentioned: [...promptsMentioned],
   };
@@ -272,15 +275,18 @@ export function promptKind(text: string, brand: { name: string; aliases?: string
 export interface KindSplit { kind: "branded" | "unbranded"; prompts: number; answers: number; recommended: number; mentioned: number; low: number; high: number }
 /** Soru bazlı sonuçları markalı ve markasız olarak ayırır; her grup için önerilme oranı ve Wilson aralığı. */
 export function splitByKind(
-  rows: { prompt_text: string; answers: number; target_mentioned: number; target_recommended: number }[],
+  rows: { prompt_id?: string; prompt_text: string; answers: number; target_mentioned: number; target_recommended: number }[],
   brand: { name: string; aliases?: string[] },
 ): KindSplit[] {
   const acc = { branded: { prompts: 0, answers: 0, recommended: 0, mentioned: 0 }, unbranded: { prompts: 0, answers: 0, recommended: 0, mentioned: 0 } };
+  const qs = { branded: [] as { q: string; k: number; n: number }[], unbranded: [] as { q: string; k: number; n: number }[] };
   for (const r of rows) {
-    const k = promptKind(r.prompt_text, brand) === "branded" ? acc.branded : acc.unbranded;
+    const kind = promptKind(r.prompt_text, brand) === "branded" ? "branded" as const : "unbranded" as const;
+    const k = acc[kind];
+    qs[kind].push({ q: r.prompt_id ?? r.prompt_text, k: r.target_recommended, n: r.answers });
     k.prompts++; k.answers += r.answers; k.recommended += r.target_recommended; k.mentioned += r.target_mentioned;
   }
-  return (["unbranded", "branded"] as const).filter((k) => acc[k].prompts > 0).map((k) => ({ kind: k, ...acc[k], ...wilson(acc[k].recommended, acc[k].answers) }));
+  return (["unbranded", "branded"] as const).filter((k) => acc[k].prompts > 0).map((k) => ({ kind: k, ...acc[k], ...questionInterval(acc[k].recommended, acc[k].answers, questionStats(qs[k])) }));
 }
 
 // ---------------- Rakip ürün karşılaştırması ----------------
@@ -349,6 +355,7 @@ export function compareProducts(
     return { id: p.id, name: p.name, aliases: [...full, ...(bare.length >= 3 ? [bare] : [])], domain: "", exactOnly: true };
   });
   const stats = new Map<string, Map<string, { answers: number; mentioned: number; recommended: number }>>();
+  const qs = new Map<string, { q: string; k: number; n: number }[]>();
   const h2h = new Map<string, { bothMentioned: number; ownWins: number; rivalWins: number }>(rivals.map((r) => [r.id, { bothMentioned: 0, ownWins: 0, rivalWins: 0 }]));
   for (const a of answers) {
     const hits = analyzeResponse({ promptId: a.prompt_id, provider: a.provider, answerText: a.answer_text, citedUrls: a.cited_urls ?? [] }, refs);
@@ -356,6 +363,8 @@ export function compareProducts(
     for (const r of refs) {
       const m = stats.get(r.id) ?? new Map(); const e = m.get(a.provider) ?? { answers: 0, mentioned: 0, recommended: 0 };
       const h = by.get(r.id); e.answers++; if (h?.mentioned) e.mentioned++; if (h?.recommended) e.recommended++;
+      const qk = `${r.id}|${a.provider}`;
+      qs.set(qk, [...(qs.get(qk) ?? []), { q: a.prompt_id, k: h?.recommended ? 1 : 0, n: 1 }]);
       m.set(a.provider, e); stats.set(r.id, m);
     }
     const o = by.get(own.id);
@@ -370,7 +379,7 @@ export function compareProducts(
   }
   return [{ ...own, isOwn: true }, ...rivals.map((r) => ({ id: r.id, name: r.rival_brand && !r.name.toLocaleLowerCase("tr-TR").startsWith(r.rival_brand.toLocaleLowerCase("tr-TR")) ? `${r.rival_brand} ${r.name}` : r.name, isOwn: false }))].map((p) => ({
     id: p.id, name: p.name, isOwn: p.isOwn,
-    byEngine: Object.fromEntries([...(stats.get(p.id) ?? new Map()).entries()].map(([k, e]) => [k, { ...e, ...wilson(e.recommended, e.answers) }])),
+    byEngine: Object.fromEntries([...(stats.get(p.id) ?? new Map()).entries()].map(([k, e]) => [k, { ...e, ...questionInterval(e.recommended, e.answers, questionStats(qs.get(`${p.id}|${k}`) ?? [])) }])),
     headToHead: p.isOwn ? null : h2h.get(p.id) ?? null,
   }));
 }
@@ -402,7 +411,23 @@ export function shoppingSources(answers: ProductAnswer[], productId: string, pro
 }
 
 // ---------------- Motor karşılaştırması ve motorlar arası tutarsızlık ----------------
-export interface EngineVisRow { provider: string; brand_id: string; brand_name: string; is_target: boolean; n: number; mentioned: number; recommended: number }
+/** brand_visibility satırındaki soru bazlı toplamlar (0087): e = bu motor, r = ölçümün bütün motorları (soru, motorlar arasında tek küme) */
+export interface VisClusterSums { n: number; g: number; nn: number; men: [number, number]; rec: [number, number]; cite: [number, number] }
+export interface VisClusters { e: VisClusterSums; r: VisClusterSums }
+/**
+ * Aynı ölçüm ve markanın satırları için soru toplamları: tek motorsa o motorun, bütün motorlarsa ölçümün toplamı.
+ * Eski veride (toplam yoksa) farklı soru sayısı döner: motorlar aynı soruları cevapladığı için en büyük soru sayısı.
+ */
+export function visStats(rows: { n: number; prompts?: number | null; cl?: VisClusters | null }[], what: "men" | "rec" | "cite"): QuestionStats | number | undefined {
+  if (!rows.length) return undefined;
+  const n = rows.reduce((a, r) => a + r.n, 0);
+  const c = rows.length === 1 ? rows[0].cl?.e : rows[0].cl?.r;
+  if (c && c.n === n) return { g: c.g, nn: c.nn, kk: c[what][0], kn: c[what][1] };
+  if (rows.some((r) => r.prompts == null)) return undefined;
+  return Math.max(...rows.map((r) => r.prompts!));
+}
+
+export interface EngineVisRow { provider: string; brand_id: string; brand_name: string; is_target: boolean; n: number; mentioned: number; recommended: number; prompts?: number | null; cl?: VisClusters | null }
 export interface EngineCell { k: number; n: number; mentioned: number; rate: number; low: number; high: number; /** Takip edilen markaların o motordaki tüm önerileri içindeki pay (0–1) */ share: number }
 export type GapLevel = "clear" | "large" | "none";
 export interface EngineCompareRow {
@@ -419,7 +444,7 @@ export interface EngineCompareRow {
 
 /**
  * Aynı ölçümde motorları yan yana koyar. Ek API çağrısı yok.
- * Tutarsızlık "clear" ancak iki motorun Wilson aralıkları ayrışıyorsa verilir; aksi hâlde küçük örneklemde fark "large" olarak işaretlenir.
+ * Tutarsızlık "clear" ancak iki motorun aralıkları ayrışıyorsa verilir; aksi hâlde küçük örneklemde fark "large" olarak işaretlenir.
  * Bir cevap birden fazla marka önerebilir; oranlar pazar payı değildir.
  */
 export function engineComparison(rows: EngineVisRow[]): EngineCompareRow[] {
@@ -427,7 +452,7 @@ export function engineComparison(rows: EngineVisRow[]): EngineCompareRow[] {
   const byBrand = new Map<string, EngineCompareRow>();
   for (const r of rows) {
     const b = byBrand.get(r.brand_id) ?? { brandId: r.brand_id, name: r.brand_name, isTarget: r.is_target, byEngine: {}, gap: 0, level: "none" as GapLevel, high: null, low: null, ignoredBy: [] };
-    b.byEngine[r.provider] = { k: r.recommended, n: r.n, mentioned: r.mentioned, rate: r.n ? r.recommended / r.n : 0, ...wilson(r.recommended, r.n), share: 0 };
+    b.byEngine[r.provider] = { k: r.recommended, n: r.n, mentioned: r.mentioned, rate: r.n ? r.recommended / r.n : 0, ...questionInterval(r.recommended, r.n, visStats([r], "rec")), share: 0 };
     byBrand.set(r.brand_id, b);
   }
   for (const e of engines) {
@@ -536,13 +561,14 @@ export function ownedSourceShare(answers: (InsightAnswer & { provider?: string }
 }
 
 // ---------------- AI Görünürlük Skoru (0–100) ----------------
+export interface ScoreRate { k: number; n: number; q?: QuestionStats | number | null }
 export interface ScoreInput {
-  recommend: { k: number; n: number };
-  mention: { k: number; n: number };
+  recommend: ScoreRate;
+  mention: ScoreRate;
   /** Takip edilen markalar arasında önerilerdeki pay (0–1) */
   share: number;
   /** Sitenin kaynak gösterilmesi; yalnız canlı aramada vardır, aramasız ölçümde null */
-  cite: { k: number; n: number } | null;
+  cite: ScoreRate | null;
 }
 export type ScorePartKey = "recommend" | "mention" | "share" | "cite";
 export interface VisibilityScore {
@@ -556,7 +582,7 @@ export interface VisibilityScore {
 export const SCORE_WEIGHTS: Record<ScorePartKey, number> = { recommend: 45, mention: 20, share: 20, cite: 15 };
 
 /**
- * Tek skor: oranların ağırlıklı ortalaması × 100. Aralık, önerilme/anılma/kaynak oranlarının Wilson alt ve üst
+ * Tek skor: oranların ağırlıklı ortalaması × 100. Aralık, önerilme/anılma/kaynak oranlarının alt ve üst
  * sınırlarıyla aynı formülden hesaplanır (pay sabit tutulur). Eğilim skora katılmaz; önceki ölçümle fark ayrıca gösterilir.
  */
 export function visibilityScore(x: ScoreInput, minSample = 20): VisibilityScore | null {
@@ -566,7 +592,7 @@ export function visibilityScore(x: ScoreInput, minSample = 20): VisibilityScore 
   const keys: ScorePartKey[] = citeMissing ? ["recommend", "mention", "share"] : ["recommend", "mention", "share", "cite"];
   const totalW = keys.reduce((a, k) => a + SCORE_WEIGHTS[k], 0);
   const r = (s: { k: number; n: number }) => (s.n ? s.k / s.n : 0);
-  const w = (s: { k: number; n: number }) => (s.n ? wilson(s.k, s.n) : { low: 0, high: 0 });
+  const w = (s: ScoreRate) => (s.n ? questionInterval(s.k, s.n, s.q) : { low: 0, high: 0 });
   const mid: Record<ScorePartKey, number> = { recommend: r(x.recommend), mention: r(x.mention), share: clamp01(x.share), cite: citeMissing ? 0 : r(x.cite!) };
   const lo: Record<ScorePartKey, number> = { recommend: w(x.recommend).low, mention: w(x.mention).low, share: mid.share, cite: citeMissing ? 0 : w(x.cite!).low };
   const hi: Record<ScorePartKey, number> = { recommend: w(x.recommend).high, mention: w(x.mention).high, share: mid.share, cite: citeMissing ? 0 : w(x.cite!).high };
@@ -723,7 +749,7 @@ export function ownCitedRivals(answers: InsightAnswer[], mentions: InsightMentio
 // Ek API çağrısı yok: mentions.rank ve recommended alanlarından hesaplanır.
 export interface WinRow { brandId: string; name: string; isTarget: boolean; wins: number; n: number; rate: number; low: number; high: number }
 export function winRates(
-  answers: { id: string; provider: string }[],
+  answers: { id: string; provider: string; prompt_id?: string }[],
   mentions: { response_id: string; brand_id: string; recommended: boolean; rank?: number | null }[],
   brands: { id: string; name: string; isTarget: boolean }[],
 ): { brands: WinRow[]; targetByEngine: { provider: string; wins: number; n: number; rate: number }[] } {
@@ -737,7 +763,7 @@ export function winRates(
   const n = ids.size;
   const rows = brands.map((b) => {
     const wins = won.get(b.id)?.size ?? 0;
-    const w = wilson(wins, n);
+    const w = questionInterval(wins, n, questionStats(answers.map((a) => ({ q: a.prompt_id ?? a.id, k: won.get(b.id)?.has(a.id) ? 1 : 0, n: 1 }))));
     return { brandId: b.id, name: b.name, isTarget: b.isTarget, wins, n, rate: n ? wins / n : 0, low: w.low, high: w.high };
   }).sort((a, b) => b.wins - a.wins || Number(b.isTarget) - Number(a.isTarget));
   const target = brands.find((b) => b.isTarget);

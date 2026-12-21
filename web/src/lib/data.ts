@@ -2,6 +2,7 @@
 import { sb } from "./supabase";
 import { API_BASE } from "./env";
 import { L } from "./i18n";
+import type { VisClusters } from "../../../engine/src/insights.ts";
 
 export type MeasurementType = "live_search" | "model_knowledge" | "simulated";
 export type WorkspaceKind = "business" | "agency" | "demo_lab" | "growth_lab";
@@ -46,6 +47,8 @@ export interface VisRow {
   is_target: boolean; n: number; mentioned: number; recommended: number; cited: number;
   /** Farklı soru sayısı (0050); eski satırlarda yok */
   prompts?: number | null;
+  /** Soru bazlı toplamlar (0087); aralık hesabı için */
+  cl?: VisClusters | null;
 }
 export interface PromptResult {
   prompt_id: string; prompt_text: string; intent: Intent; answers: number; target_mentioned: number;

@@ -27,14 +27,27 @@ export interface BrandHit {
   rank: number | null;
 }
 
-// Türkçe büyük/küçük harf ve aksan normalizasyonu ("İ" → "i", "ı" → "i", "Ş" → "s")
+// Kelimeleri boşlukla ayırmayan yazılar (Çince, Japonca, Tayca, Laoca, Khmerce, Birmanca)
+const NO_SPACE = "\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}ー\\p{Script=Thai}\\p{Script=Lao}\\p{Script=Khmer}\\p{Script=Myanmar}";
+const NO_SPACE_FIRST = new RegExp(`^[${NO_SPACE}]`, "u");
+const NO_SPACE_LAST = new RegExp(`[${NO_SPACE}]\\p{M}*$`, "u");
+// Latin/rakam ile başka bir alfabe bitişik yazılmışsa araya boşluk konur: "推荐Apple手机" → "推荐 apple 手机", "Apple은" → "apple 은"
+const SCRIPT_EDGE = /(?<=[a-z0-9])(?=(?!\p{Script=Latin})\p{L})|(?<=(?!\p{Script=Latin})\p{L}\p{M}*)(?=[a-z0-9])/gu;
+
+/**
+ * Büyük/küçük harf ve aksan normalizasyonu ("İ" → "i", "ı" → "i", "Ş" → "s"). Bütün alfabelerin harfleri korunur
+ * (21 Aralık: yalnız a-z kaldığı için Яндекс, 华为, أرامكس, Σκλαβενίτης hiç bulunmuyordu).
+ */
 export function normalize(s: string): string {
   return s
     .toLocaleLowerCase("tr-TR")
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
+    .replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, "") // Latin/Yunan/Kiril aksanları, Arapça hareke ve hemze, uzatma çizgisi
+    .normalize("NFC") // Korece heceler ve Japonca ses işaretleri yeniden birleşir
     .replace(/ı/g, "i")
-    .replace(/[^a-z0-9\s.]/g, " ")
+    .replace(/ς/g, "σ")
+    .replace(/[^\p{L}\p{M}\p{Nd}\s.]|[ªº]/gu, " ")
+    .replace(SCRIPT_EDGE, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -89,7 +102,7 @@ const insteadOf = (normalizedSentence: string, needle: string) =>
 // Cümleyi parçalara böl: noktalı virgül, tire, "ama/fakat/ancak/but/however/while"
 // (ham metinde bölünür; normalize noktalama işaretlerini sildiği için önce bölünür, sonra her parça normalize edilir)
 // 1 Aralık: önce cümlelere bölünür; "Enpara iyi. Akbank kapandı." cümlesinde olumsuzluk Enpara'ya sızmasın
-const CLAUSE_SPLIT = /[;,]|\s[-—–]\s|\s(?:ama|fakat|ancak|lakin|but|however|while|whereas)\s/i;
+const CLAUSE_SPLIT = /[;,，；،؛]|\s[-—–]\s|\s(?:ama|fakat|ancak|lakin|but|however|while|whereas)\s/i;
 const clauses = (rawLine: string) => sentences(rawLine).flatMap((s) => s.split(CLAUSE_SPLIT));
 // Liste maddesinin başı ("2. Akbank – …", "- **Akbank**: …"): maddenin geri kalanı bu markayı anlatır
 const ITEM_HEAD = /\s[-—–]\s|:\s|：/;
@@ -97,23 +110,62 @@ const ITEM_HEAD = /\s[-—–]\s|:\s|：/;
 // Türkçe çekim ekleri (normalize edilmiş hâlde): "Garantinin", "Akbanka", "Enparadan", "Migroslar"
 const TR_SUFFIX = /^(?:y?[iu]|[nsy]?[iu]n|y?[ae]|[dt][ae]n?|l[ae]r(?:[iu]n?)?|l[iu]|s[iu]|y?l[ae]|ki|c[ae])$/;
 
+// Diğer dillerin çekim ekleri (normalize edilmiş hâlde, yalnız en az 4 harfli ad; Korece en az 2 hece)
+const CYR_SUFFIX = /^(?:а|у|ом|е|ы|и|ов|ам|ами|ах|ой|ою|ю|я|ем|ью)$/;
+const KO_PARTICLE = /^(?:은|는|이|가|을|를|의|에|와|과|도|로|으로|에서|만|이나|나|보다|부터|까지|에게|입니다|이다)$/;
+// Arapçada bağlaç ve edatlar kelimeye bitişir: "وأرامكس", "بأرامكس", "لأرامكس"
+const AR_PREFIX = /^[وف]?[بلك]?(?:ال)?$/;
+const isArabic = (s: string) => /^\p{Script=Arabic}/u.test(s);
+const isKatakana = (s: string) => /^[\p{Script=Katakana}ー]+$/u.test(s);
+
 /**
  * Normalize edilmiş metinde marka adı tam kelime olarak geçiyor mu? (rules_v3)
  * Kabul: tam kelime ("akbank"), alan adı ("akbank.com.tr"), ya da en az 4 harfli adın Türkçe ekli hâli ("garantinin").
  * Ret: başka bir kelimenin başı ("Ada" ≠ "Adalet", "Nova" ≠ "Novartis").
+ * Boşluksuz yazılan dillerde (Çince, Japonca, Tayca…) kelime sınırı aranmaz; yalnız katakana ad daha uzun bir katakana
+ * kelimenin parçasıysa sayılmaz ("アップル" ≠ "アップルパイ").
  */
 export function hasName(normalizedText: string, needle: string): boolean {
+  if (!needle) return false;
   const t = ` ${normalizedText} `;
-  let from = 0;
-  for (;;) {
-    const i = t.indexOf(` ${needle}`, from);
-    if (i < 0) return false;
-    const end = i + 1 + needle.length;
-    const sp = t.indexOf(" ", end);
-    const rest = t.slice(end, sp < 0 ? undefined : sp).replace(/\.+$/, "");
-    if (rest === "" || rest.startsWith(".") || (needle.length >= 4 && TR_SUFFIX.test(rest))) return true;
-    from = i + 1;
+  const freeLeft = NO_SPACE_FIRST.test(needle), freeRight = NO_SPACE_LAST.test(needle);
+  const kata = isKatakana(needle), arabic = isArabic(needle);
+  for (let i = t.indexOf(needle); i >= 0; i = t.indexOf(needle, i + 1)) {
+    const end = i + needle.length;
+    if (kata && (isKatakana(t[i - 1]) || isKatakana(t[end]))) continue;
+    if (!freeLeft && t[i - 1] !== " " && !(arabic && AR_PREFIX.test(t.slice(t.lastIndexOf(" ", i - 1) + 1, i)))) continue;
+    if (freeRight) return true;
+    const rest = t.slice(end, t.indexOf(" ", end)).replace(/\.+$/, "");
+    if (rest === "" || rest.startsWith(".")) return true;
+    if (needle.length >= 4 && (TR_SUFFIX.test(rest) || (/\p{Script=Cyrillic}$/u.test(needle) && CYR_SUFFIX.test(rest)))) return true;
+    if (needle.length >= 2 && /\p{Script=Hangul}$/u.test(needle) && KO_PARTICLE.test(rest)) return true;
   }
+  // Yunanca: "Σκλαβενίτης" → "Σκλαβενίτη" (son σ düşer)
+  if (needle.length >= 6 && /\p{Script=Greek}σ$/u.test(needle)) return t.includes(` ${needle.slice(0, -1)} `) || t.includes(` ${needle.slice(0, -1)}.`);
+  return false;
+}
+
+// ---- Karşıtlıkla dışlama: "X değil, Y", "not X but Y", "Y, not X" (21 Aralık) ----
+// Olumsuz DEĞİL: "Sadece X değil, Y de", "not only X", "X değil mi?", "en ucuzu X değil" (başka bir özellik).
+const CONTRAST_SUFFIX = "(?: ?(?:y?[iu]|[nsy]?[iu]n|y?[ae]|[dt][ae]n?|l[ae]r(?:[iu]n?)?|y?l[ae]))?";
+const NOT_EXCLUSION_TR = /(?:^| )(?:sadece|yalniz|yalnizca|sirf|tek|bir tek)(?: |$)/;
+const OTHER_SUPERLATIVE_TR = /(?:^| )en (?!iyi|dogru|mantikli|uygun|guvenilir|cok onerilen)\p{L}+/u;
+const reEsc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** Cümle parçasında ad doğrudan dışlanıyor mu? names: bu markanın adları; all: izlenen bütün adlar ("X ve Z değil, Y"). */
+function contrastExcluded(rawClause: string, names: string[], all: string[]): boolean {
+  const c = normalize(rawClause);
+  const any = all.map(reEsc).join("|");
+  for (const n of names) {
+    const e = reEsc(n);
+    const tr = c.match(new RegExp(`(?:^| )${e}${CONTRAST_SUFFIX}(?: (?:ve|veya|ya da|ile) (?:${any})${CONTRAST_SUFFIX})* degil(?:dir)?(?= |\\.|$)(?! mi(?: |\\.|$))(?! (?:sadece|yalniz|yalnizca|sirf))`));
+    if (tr) {
+      const before = c.slice(0, tr.index);
+      if (!NOT_EXCLUSION_TR.test(before) && !OTHER_SUPERLATIVE_TR.test(before)) return true;
+    }
+    const en = c.match(new RegExp(`(?:^| )not (?:the |a |an )?(?:(?:${any}) (?:or|and|nor) )*${e}(?= |\\.|$)(?! (?:s|alone|only|just)(?: |\\.|$))`));
+    if (en && !/(?:^| )(?:why|or|if|whether)$/.test(c.slice(0, en.index))) return true;
+  }
+  return false;
 }
 
 // Markdown tablo satırı ("| **Otterly.AI** | … |"). Ayraç satırı ve başlık satırı (ayraçtan önceki) madde sayılmaz.
@@ -133,7 +185,7 @@ function tableBody(lines: string[]): Map<number, { head: string; rest: string }>
 }
 
 // Satır başı listeleme ("1. X", "- X", "**X**", "### X") → öneri listesi işareti
-const LIST_LINE = /^\s*(\d+[.)]|[-*•]\s|\*\*|#{2,4}\s)/;
+const LIST_LINE = /^\s*(\d+[.)、]|[-*•]\s|\*\*|#{2,4}\s)/;
 
 // Öneri ifadeleri (rules_v2): aynı cümlede marka + bu ifade → öneri sayılır
 const RECOMMEND_CUES = [
@@ -191,7 +243,7 @@ function commonWordCaps(name: string): RegExp | null {
 }
 
 function sentences(line: string): string[] {
-  return line.split(/(?<=[!?])\s+|(?<=[a-zçğıöşü)\]*][.])\s+/i).filter(Boolean);
+  return line.split(/(?<=[!?])\s+|(?<=[。！？؟])|(?<=[\p{L})\]*][.])\s+/u).filter(Boolean);
 }
 
 /** Marka adı / takma adları metinde geçiyor mu? Peec yöntemi: yalnız tam ad ve tanımlı takma adlar sayılır;
@@ -214,6 +266,8 @@ export function analyzeResponse(resp: AIResponse, brands: BrandRef[], opts: { qu
   const rowByLine = new Map([...table].map(([i, r]) => [lines[i], r]));
 
   const matchers = brands.map((b) => brandMatcher(b));
+  const namesOf = (b: BrandRef) => [b.name, ...countableAliases(b.aliases)].map(normalize).filter((n) => n.length >= 2);
+  const allNames = brands.flatMap(namesOf);
   const hits = brands.map((b, bi): BrandHit => {
     const containsBrand = matchers[bi];
     const otherBrand = (text: string) => matchers.some((m, j) => j !== bi && m(text));
@@ -231,6 +285,9 @@ export function analyzeResponse(resp: AIResponse, brands: BrandRef[], opts: { qu
     const clauseNegative = (line: string) => clauses(line).some((c) => containsBrand(c) && isNegative(normalize(c))) || itemNegative(line) ||
       [b.name, ...countableAliases(b.aliases)].map(normalize).some((n) => n.length >= 2 && insteadOf(normalize(line), n));
 
+    // "X değil, Y" / "not X but Y": yalnız geçtiği satırdaki öneriyi kaldırır; markanın başka satırdaki gerçek önerisi durur
+    const ownNames = namesOf(b);
+    const excluded = (text: string) => clauses(text).some((c) => containsBrand(c) && contrastExcluded(c, ownNames, allNames));
     const mentionIdx = lines.map((l, i) => (containsBrand(l) ? i : -1)).filter((i) => i >= 0);
     const mentionLines = mentionIdx.map((i) => lines[i]);
     const mentioned = mentionLines.length > 0;
@@ -251,11 +308,12 @@ export function analyzeResponse(resp: AIResponse, brands: BrandRef[], opts: { qu
     const negative = mentionIdx.some((i) => clauseNegative(lines[i]) || (LIST_LINE.test(lines[i]) && underNegativeHeading(i)));
     // Tablo gövdesinde ilk hücrede (seçenek sütunu) geçen marka liste maddesi gibi sayılır
     const tableItem = (i: number) => { const r = table.get(i); return !!r && containsBrand(r.head) && !otherBrand(r.head); };
-    const inList = mentionIdx.some((i) => (LIST_LINE.test(lines[i]) && !sideItem(i) && !sourceItem(i)) || (tableItem(i) && !underNegativeHeading(i)));
+    const inList = mentionIdx.some((i) => !excluded(lines[i]) && ((LIST_LINE.test(lines[i]) && !sideItem(i) && !sourceItem(i)) || (tableItem(i) && !underNegativeHeading(i))));
+    const onlyExcluded = mentionIdx.length > 0 && mentionIdx.every((i) => sentences(lines[i]).filter(containsBrand).every(excluded));
     const onlySources = mentionIdx.length > 0 && mentionIdx.every(sourceItem);
     const cueSentence = mentionLines.some((l) => sentences(l).some((sn) => {
       const n = normalize(sn);
-      return containsBrand(sn) && RECOMMEND_CUES.some((c) => n.includes(c)) && !clauseNegative(sn);
+      return containsBrand(sn) && RECOMMEND_CUES.some((c) => n.includes(c)) && !clauseNegative(sn) && !excluded(sn);
     }));
 
     const cited =
@@ -270,7 +328,7 @@ export function analyzeResponse(resp: AIResponse, brands: BrandRef[], opts: { qu
     const askedByName = !!opts.question && containsBrand(opts.question);
     if (mentioned && cueSentence && !(askedByName && negative)) recommended = true;
     else if (mentioned && !negative && inList && !askedByName) recommended = true;
-    else if (mentioned && !negative && !inList && !onlySources) ambiguous = true; // düz metinde ya da yalnız yan bölümde geçiyor: öneri mi, bilgi mi?
+    else if (mentioned && !negative && !inList && !onlySources && !onlyExcluded) ambiguous = true; // düz metinde ya da yalnız yan bölümde geçiyor: öneri mi, bilgi mi?
 
     return { brandId: b.id, mentioned, recommended, ambiguous, cited, rank: null };
   });
@@ -285,7 +343,7 @@ export function analyzeResponse(resp: AIResponse, brands: BrandRef[], opts: { qu
   return hits;
 }
 
-const NUMBERED = /^\s{0,1}(#{2,4}\s+)?(\*\*)?(\d+)[.)]\s+/;
+const NUMBERED = /^\s{0,1}(#{2,4}\s+)?(\*\*)?(\d+)(?:[.)]\s+|、\s*)/;
 /** Liste maddeleri; her öğe [satır, liste içi sıra]. Numaralı liste "1." ile yeniden başlarsa yeni liste sayılır
  *  (20 Kasım: "Premium" listesinin 1 numarası, önceki listenin uzunluğu kadar geriye düşmesin). */
 function listItems(answerText: string): Array<[string, number]> {
@@ -324,19 +382,47 @@ export function wilson(successes: number, n: number, z = 1.96): { low: number; h
 }
 
 /**
- * Aynı sorunun tekrarları bağımsız değildir (Growth Lab, 18 Kasım: 4.736 tekrar çiftinde sonuç yalnız %15 değişti, ICC ≈ 0,67).
- * Aralık bu yüzden "etkin örneklem" ile hesaplanır: n_eff = n / (1 + (m − 1)·ICC), m = küme (soru × motor) başına cevap.
+ * Soru bazlı (kümelenmiş) %95 aralık (21 Aralık). Aynı sorunun tekrarları ve farklı motorlardaki cevapları birbirine benzer;
+ * bağımsız birim SORUDUR. Yöntem: oran tahmininin soru bazlı (sandviç) varyansı → tasarım etkisi → etkin örneklem →
+ * Wilson aralığı, z yerine t(soru − 1). Az soruda varyans tahmini oynak olduğu için, 5 soruluk ağırlıkla ön değere
+ * (soru içi benzerlik 0,60; canlı ölçümlerimizde 0,44–0,55) çekilir; %0 ve %100'de yalnız ön değer kullanılır.
+ * Simülasyon testi: engine/test/interval.test.ts.
  */
-export const REPEAT_ICC = 0.67;
-export function effectiveN(n: number, clusters?: number, icc = REPEAT_ICC): number {
-  if (!clusters || clusters <= 0 || clusters >= n) return n;
-  const m = n / clusters;
-  return n / (1 + (m - 1) * icc);
+export const QUESTION_ICC = 0.6;
+const PRIOR_QUESTIONS = 5;
+/** Soru bazlı toplamlar: g soru; nn = Σn², kk = Σk², kn = Σk·n (n: sorunun cevabı, k: olumlu cevap) */
+export interface QuestionStats { g: number; nn: number; kk: number; kn: number }
+/** Cevapları soru kimliğine göre toplar. */
+export function questionStats(rows: Iterable<{ q: string; k: number; n: number }>): QuestionStats {
+  const by = new Map<string, { k: number; n: number }>();
+  for (const r of rows) { const c = by.get(r.q) ?? { k: 0, n: 0 }; c.k += r.k; c.n += r.n; by.set(r.q, c); }
+  const s: QuestionStats = { g: 0, nn: 0, kk: 0, kn: 0 };
+  for (const c of by.values()) if (c.n > 0) { s.g++; s.nn += c.n * c.n; s.kk += c.k * c.k; s.kn += c.k * c.n; }
+  return s;
 }
-/** Soru (küme) bazında düzeltilmiş Wilson aralığı. clusters verilmezse düz Wilson. */
-export function clusteredWilson(k: number, n: number, clusters?: number, icc = REPEAT_ICC): { low: number; high: number } {
-  const ne = effectiveN(n, clusters, icc);
-  return ne >= n ? wilson(k, n) : wilson((k * ne) / n, ne);
+const T_975 = [12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228];
+/** t dağılımının %97,5 noktası (df > 10 için Cornish–Fisher açılımı; hata < 0,001) */
+export function t975(df: number): number {
+  if (df < 1) return T_975[0];
+  if (df <= 10) return T_975[Math.floor(df) - 1];
+  const z = 1.959964, z3 = z ** 3, z5 = z ** 5, z7 = z ** 7;
+  return z + (z3 + z) / (4 * df) + (5 * z5 + 16 * z3 + 3 * z) / (96 * df ** 2) + (3 * z7 + 19 * z5 + 17 * z3 - 15 * z) / (384 * df ** 3);
+}
+/**
+ * q: soru bazlı toplamlar ya da yalnız soru sayısı (toplamlar yoksa ön değerle hesaplanır). Soru bilgisi hiç yoksa düz Wilson.
+ */
+export function questionInterval(k: number, n: number, q?: QuestionStats | number | null): { low: number; high: number } {
+  const g = typeof q === "number" ? q : q?.g;
+  if (!n || !g) return wilson(k, n);
+  const p = k / n;
+  const perQuestion = typeof q === "object" && q ? q.nn / n : n / g;
+  let deff = 1 + Math.max(0, perQuestion - 1) * QUESTION_ICC;
+  if (typeof q === "object" && q && g > 1 && k > 0 && k < n) {
+    const v = (g / (g - 1)) * Math.max(0, q.kk - 2 * p * q.kn + p * p * q.nn) / (n * n);
+    deff = ((g - 1) * (v / ((p * (1 - p)) / n)) + PRIOR_QUESTIONS * deff) / (g - 1 + PRIOR_QUESTIONS);
+  }
+  const ne = n / Math.max(1, deff);
+  return wilson(p * ne, ne, t975(g - 1));
 }
 /** Küçük örneklem: 20 cevaptan az ya da (biliniyorsa) 10 farklı sorudan az. */
 export const MIN_PROMPTS = 10;
@@ -347,11 +433,11 @@ export function isLowSample(n: number, prompts?: number): boolean {
  * İki oran "başa baş" mı? Fark 10 puandan küçükse ya da aralıklar çakışıyorsa sıra verilmez (18 Kasım ölçüm standardı).
  */
 export const TIE_POINTS = 0.10;
-export function isTie(a: { k: number; n: number; clusters?: number }, b: { k: number; n: number; clusters?: number }): boolean {
+export function isTie(a: { k: number; n: number; q?: QuestionStats | number | null }, b: { k: number; n: number; q?: QuestionStats | number | null }): boolean {
   if (!a.n || !b.n) return false;
   const pa = a.k / a.n, pb = b.k / b.n;
   if (Math.abs(pa - pb) < TIE_POINTS) return true;
-  const ia = clusteredWilson(a.k, a.n, a.clusters), ib = clusteredWilson(b.k, b.n, b.clusters);
+  const ia = questionInterval(a.k, a.n, a.q), ib = questionInterval(b.k, b.n, b.q);
   return ia.low <= ib.high && ib.low <= ia.high;
 }
 
