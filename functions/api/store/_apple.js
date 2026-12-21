@@ -111,7 +111,9 @@ export async function verifyApplePurchase({ env, user, input, fetchFn = fetch })
   // İstenen ürün ya bu işlemin ürünü ya da aboneliğin şu anki ürünü olmalı (paket değişikliğinden sonra ikisi ayrılır)
   if (s.product !== product && s.f.product !== product) return { error: "product_mismatch", status: 400 };
   // Satın alma uygulamada bu çalışma alanı adına başlatıldı mı (appAccountToken = alan kimliği)
-  if (String(s.account ?? "").toLowerCase() !== String(workspace).toLowerCase()) return { error: "account_mismatch", status: 403 };
+  // Kimlik yoksa satın alma mağaza sayfasından yapılmıştır (Apple bunu kapattırmıyor): uygulamayı açan ilk alana bağlanır.
+  // Başka alana bağlanmış abonelik apply_store_subscription'da reddedilir (token_other_workspace).
+  if (s.account && String(s.account).toLowerCase() !== String(workspace).toLowerCase()) return { error: "account_mismatch", status: 403 };
   if (!SUB_PRODUCTS.includes(s.f.product)) return { error: "bad_product", status: 400 };
   const result = await serviceRpc(env, "apply_store_subscription", {
     p_platform: "app_store", p_token: s.original, p_workspace: workspace, p_user: user, p_product: s.f.product, p_state: s.f.state,

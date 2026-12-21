@@ -118,7 +118,9 @@ async function restoreOnce(workspace: string, silent: boolean): Promise<number> 
     // Sessiz: bitirilmemiş (sunucuya ulaşmamış) işlemler. Elle: bu Apple hesabının geçerli abonelikleri.
     const list = silent
       ? (await NativePurchases.getUnfinishedTransactions()).transactions
-      : (await NativePurchases.getPurchases({ productType: PURCHASE_TYPE.SUBS, appAccountToken: workspace })).purchases;
+      // Alan kimliğiyle süzme eklentiye bırakılmaz: Apple kimliği BÜYÜK harfle döner, eklenti birebir karşılaştırır ve hiçbir
+      // aboneliği bulamaz. Süzme aşağıda harf büyüklüğüne bakmadan yapılır.
+      : (await NativePurchases.getPurchases({ productType: PURCHASE_TYPE.SUBS, onlyCurrentEntitlements: true })).purchases;
     for (const p of list) {
       const id = p.productIdentifier, tok = p.transactionId;
       if (!id || !tok || !SUBS.some((s) => s.id === id)) continue;

@@ -58,7 +58,6 @@ test("deneme ortamı (TestFlight, App Review): canlıda bulunamazsa sandbox'a so
 test("başka alan adına alınmış, başka uygulamanın ya da başka ürünün işlemi reddedilir; veritabanına dokunulmaz", async () => {
   for (const [t, inp, err] of [
     [tx({ appAccountToken: "33333333-3333-4333-8333-333333333333" }), input(), "account_mismatch"],
-    [tx({ appAccountToken: undefined }), input(), "account_mismatch"],
     [tx({ bundleId: "com.baska.app" }), input(), "wrong_app"],
     [tx(), input({ product: "gumus" }), "product_mismatch"],
   ] as const) {
@@ -67,6 +66,19 @@ test("başka alan adına alınmış, başka uygulamanın ya da başka ürünün 
     assert.equal(r.error, err);
     assert.ok(!f.calls.some((c) => c.includes("/rpc/")));
   }
+});
+
+test("mağaza sayfasından alınan abonelikte alan kimliği yoktur: uygulamayı açan alana bağlanır", async () => {
+  const t = tx({ appAccountToken: undefined });
+  const f = fake({ tx: t, st: statuses(1, 1, t) });
+  assert.deepEqual(await verifyApplePurchase({ env, user: USER, input: input(), fetchFn: f.fetchFn }), { result: "ok" });
+  assert.ok(f.calls.some((c) => c.includes("apply_store_subscription")));
+});
+
+test("geri yükleme: alan kimliği süzgeci eklentiye verilmez (Apple kimliği büyük harfle döner, eklenti birebir karşılaştırır)", async () => {
+  const src = (await import("node:fs")).readFileSync("web/src/mobile/store.ts", "utf8");
+  const ios = src.slice(src.indexOf("getUnfinishedTransactions"), src.indexOf("return n;", src.indexOf("getUnfinishedTransactions")));
+  assert.ok(ios.includes("onlyCurrentEntitlements: true") && !ios.includes("appAccountToken: workspace"));
 });
 
 test("ek paket, Elmas ve bozuk işlem numarası iPhone'dan alınamaz; anahtar yoksa 503", async () => {
