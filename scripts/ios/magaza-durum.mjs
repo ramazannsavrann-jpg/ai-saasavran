@@ -30,3 +30,9 @@ for (const g of (await asc("GET", `apps/${app.id}/subscriptionGroups`)).data) {
     p("  YAKIN", pts.sort((a, b) => Math.abs(a - want) - Math.abs(b - want)).slice(0, 4));
   }
 }
+// İnceleme bilgisi (şifre yazılmaz, yalnız dolu mu), derlemeler, görsel sayısı
+const rd = (await asc("GET", `appStoreVersions/${ver.id}/appStoreReviewDetail`, null, { soft: true }))?.data?.attributes;
+p("INCELEME", rd && { iletisim: { ad: !!rd.contactFirstName, soyad: !!rd.contactLastName, telefon: !!rd.contactPhone, eposta: !!rd.contactEmail }, hesap: !!rd.demoAccountName, sifre: !!rd.demoAccountPassword, notes: rd.notes });
+p("BAGLI DERLEME", (await asc("GET", `appStoreVersions/${ver.id}/build`, null, { soft: true }))?.data?.attributes ?? null);
+for (const b of (await asc("GET", `builds?filter[app]=${app.id}&limit=5&sort=-uploadedDate`)).data) p("DERLEME", { v: b.attributes.version, durum: b.attributes.processingState, sifreleme: b.attributes.usesNonExemptEncryption, ikon: !!b.attributes.iconAssetToken, tarih: b.attributes.uploadedDate });
+for (const l of (await asc("GET", `appStoreVersions/${ver.id}/appStoreVersionLocalizations`)).data) for (const s of (await asc("GET", `appStoreVersionLocalizations/${l.id}/appScreenshotSets?include=appScreenshots`)).data) p("GORSELLER " + l.attributes.locale, [s.attributes.screenshotDisplayType, s.relationships?.appScreenshots?.data?.length]);

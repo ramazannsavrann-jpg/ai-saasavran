@@ -36,7 +36,7 @@ const a = {}; for (const k of NONE) if (k in age.attributes) a[k] = "NONE"; for 
 a.ageRatingOverrideV2 = "EIGHTEEN_PLUS";
 if (!(await asc("PATCH", `ageRatingDeclarations/${age.id}`, res("ageRatingDeclarations", a, null, age.id), { soft: true }))) process.exitCode = 1; else ok("yaş anketi (18+)");
 
-// Uygulama ücretsiz; ilk yayın Türkiye
+// Uygulama ücretsiz; ülkeler magaza-ulke.mjs ile açılır
 const sched = await asc("GET", `apps/${app.id}/appPriceSchedule?include=manualPrices`, null, { soft: true });
 if (!(sched?.included ?? []).some((x) => x.type === "appPrices")) { // takvim boş gelebilir: fiyat yoksa yazılır
   const free = (await asc("GET", `apps/${app.id}/appPricePoints?filter[territory]=TUR&limit=50`)).data.find((x) => +x.attributes.customerPrice === 0);

@@ -5,11 +5,11 @@ name: iPhone (TestFlight)
 # Team ID gizli değil. Uygulamanın App Store Connect'te kayıtlı olması gerekir (Uygulamalar → Yeni Uygulama, paket kimliği
 # com.aisaasavran.app). Başlatma: web/ios/IOS_SURUM (sürüm numarası, ör. 1.0.0) değişip main'e gelince ya da elle.
 # İncelemeye göndermez; yalnız TestFlight'a yükler. Bildirim yok (VITE_PUSH açılmaz).
-# İlk yükleme 22 Aralık, sahip onayıyla. Bu dosya değişince de yeniden derlenir ve yüklenir.
+# İlk yükleme 22 Aralık, sahip onayıyla.
 on:
   push:
     branches: [main]
-    paths: ["web/ios/IOS_SURUM", ".github/workflows/mobil-ios.yml"]
+    paths: ["web/ios/IOS_SURUM"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,7 +20,8 @@ concurrency:
 jobs:
   ios:
     # Apple 28 Nisan 2026'dan beri yalnız Xcode 26+ / iOS 26 SDK ile derlenen yüklemeyi kabul ediyor (macos-15 varsayılanı 16.4)
-    runs-on: macos-26
+    # Apple çipli sunucularda yer olmadığında iş hiç başlamıyor (22 Aralık); Intel sunucu aynı Xcode sürümünü taşır
+    runs-on: macos-26-intel
     timeout-minutes: 60
     env:
       ASC_KEY_ID: DD87T77U63
@@ -54,16 +55,35 @@ jobs:
         run: |
           npm run build:mobile
           npx cap sync ios
-      - name: Arşivle (imzalı)
+      # Hesapta kayıtlı cihaz yok; Xcode arşivde geliştirme profili üretemez. Arşiv imzasız alınır, yetkiler (Apple ile giriş)
+      # geçici imzayla uygulamaya yazılır; mağaza imzasını dışa aktarma adımında Apple'ın bulut sertifikası atar.
+      - name: Arşivle
         working-directory: web/ios/App
         run: |
           V="$(tr -d '[:space:]' < ../IOS_SURUM)"
           xcodebuild -project App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/App.xcarchive" archive \
-            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic MARKETING_VERSION="$V" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
+            MARKETING_VERSION="$V" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" CODE_SIGNING_ALLOWED=NO \
+            | tail -40
+          test "${PIPESTATUS[0]}" -eq 0
+          APP="$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app"
+          cp App/App.entitlements "$RUNNER_TEMP/yetki.plist"
+          /usr/libexec/PlistBuddy -c "Add :application-identifier string $TEAM_ID.com.aisaasavran.app" -c "Add :com.apple.developer.team-identifier string $TEAM_ID" "$RUNNER_TEMP/yetki.plist"
+          find "$APP" -name '*.framework' -maxdepth 3 -print0 | xargs -0 -I{} codesign -f -s - "{}"
+          codesign -f -s - --entitlements "$RUNNER_TEMP/yetki.plist" --generate-entitlement-der "$APP"
+      - name: Mağaza imzası ve kontrol (Apple ile giriş yetkisi, ikon)
+        run: |
+          sed 's#<string>upload</string>#<string>export</string>#' .github/ios/ExportOptions.plist > "$RUNNER_TEMP/yerel.plist"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/yerel.plist" \
+            -exportPath "$RUNNER_TEMP/yerel" \
             -allowProvisioningUpdates -authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             | tail -60
           test "${PIPESTATUS[0]}" -eq 0
+          unzip -q "$RUNNER_TEMP"/yerel/*.ipa -d "$RUNNER_TEMP/ipa"
+          codesign -d --entitlements - --xml "$RUNNER_TEMP/ipa/Payload/App.app" > "$RUNNER_TEMP/son.plist"
+          plutil -p "$RUNNER_TEMP/son.plist"
+          grep -q "com.apple.developer.applesignin" "$RUNNER_TEMP/son.plist" || { echo "Apple ile giriş yetkisi eksik"; exit 1; }
+          ls "$RUNNER_TEMP/ipa/Payload/App.app" | grep -i AppIcon
       - name: TestFlight'a yükle
         run: |
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportOptionsPlist .github/ios/ExportOptions.plist \

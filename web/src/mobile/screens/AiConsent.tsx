@@ -34,7 +34,7 @@ export function AiConsentGate({ children }: { children: ReactNode }) {
         </ul>
         <p className="m0"><b>{L("Gönderilenler:", "What is sent:")}</b> {L("işletme ya da marka adı, web sitesi, şehir ve sektör, rakip adları ve ölçüm soruları. E-posta adresiniz ve şifreniz gönderilmez.", "business or brand name, website, city and sector, competitor names and the measurement questions. Your email address and password are not sent.")}</p>
         <p className="m0 muted small">{L("Bu hizmetlerin cevapları ölçüm sonucunuz olarak hesabınızda saklanır. Ayrıntılar Gizlilik Bildirimi'nde.", "Their answers are stored in your account as your measurement results. Details are in the Privacy Notice.")}{" "}
-          <a href={`${SITE_ORIGIN}/gizlilik`} target="_blank" rel="noreferrer">{L("Gizlilik Bildirimi", "Privacy Notice")}</a></p>
+          <a href={`${SITE_ORIGIN}${L("/gizlilik", "/privacy/")}`} target="_blank" rel="noreferrer">{L("Gizlilik Bildirimi", "Privacy Notice")}</a></p>
         <div className="sp" />
         <button className="btn btn-primary btn-lg" onClick={() => { try { localStorage.setItem(KEY, "1"); } catch { /* yok say */ } setOk(true); }}>
           {L("Onaylıyorum, devam et", "I agree, continue")}

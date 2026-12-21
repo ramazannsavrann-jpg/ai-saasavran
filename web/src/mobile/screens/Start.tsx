@@ -136,7 +136,7 @@ export function StartAccount() {
       <AppleButton />
       <GoogleButton />
       <Link className={`btn ${GOOGLE_AVAILABLE ? "btn-ghost" : "btn-primary btn-lg"}`} to="/kayit">{Icon.mail}{L("E-posta ile devam et", "Continue with email")}</Link>
-      {GOOGLE_AVAILABLE && <p className="muted small m0">{APPLE_AVAILABLE ? L("Apple ya da Google ile devam ederek ", "By continuing with Apple or Google you accept the ") : L("Google ile devam ederek ", "By continuing with Google you accept the ")}<a href={`${SITE_ORIGIN}/kosullar`} target="_blank" rel="noreferrer">{L("Kullanım Koşulları", "Terms")}</a>{L("'nı ve ", " and the ")}<a href={`${SITE_ORIGIN}/gizlilik`} target="_blank" rel="noreferrer">{L("Gizlilik Bildirimi", "Privacy Notice")}</a>{L("'ni kabul etmiş olursunuz.", ".")}</p>}
+      {GOOGLE_AVAILABLE && <p className="muted small m0">{APPLE_AVAILABLE ? L("Apple ya da Google ile devam ederek ", "By continuing with Apple or Google you accept the ") : L("Google ile devam ederek ", "By continuing with Google you accept the ")}<a href={`${SITE_ORIGIN}${L("/kosullar", "/terms/")}`} target="_blank" rel="noreferrer">{L("Kullanım Koşulları", "Terms")}</a>{L("'nı ve ", " and the ")}<a href={`${SITE_ORIGIN}${L("/gizlilik", "/privacy/")}`} target="_blank" rel="noreferrer">{L("Gizlilik Bildirimi", "Privacy Notice")}</a>{L("'ni kabul etmiş olursunuz.", ".")}</p>}
       <p className="muted small m0">{L("Hesap açmak için ödeme gerekmez. Ölçüm için sonra paket seçersiniz.", "You don't pay to create an account. You choose a plan later, to measure.")}</p>
       <Link to="/giris" style={{ fontWeight: 600, minHeight: 48, display: "grid", placeItems: "center" }}>{L("Hesabım var, giriş yap", "I have an account, sign in")}</Link>
     </div>

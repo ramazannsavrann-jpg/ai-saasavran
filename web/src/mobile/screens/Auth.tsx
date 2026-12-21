@@ -172,7 +172,7 @@ export function Signup() {
       <label className="field">{L("Şifre (en az 8 karakter)", "Password (8+ characters)")}<input name="password" type="password" autoComplete="new-password" /></label>
       <label style={{ display: "flex", gap: 12, alignItems: "flex-start", fontSize: 14, lineHeight: 1.45 }}>
         <input type="checkbox" name="kvkk" style={{ marginTop: 2, flexShrink: 0 }} />
-        <span>{L("Aydınlatma metnini okudum, kullanım koşullarını kabul ediyorum.", "I've read the privacy notice and accept the terms.")} <a href={`${SITE_ORIGIN}/gizlilik`} target="_blank" rel="noreferrer">{L("Gizlilik", "Privacy")}</a> · <a href={`${SITE_ORIGIN}/kosullar`} target="_blank" rel="noreferrer">{L("Koşullar", "Terms")}</a></span>
+        <span>{L("Aydınlatma metnini okudum, kullanım koşullarını kabul ediyorum.", "I've read the privacy notice and accept the terms.")} <a href={`${SITE_ORIGIN}${L("/gizlilik", "/privacy/")}`} target="_blank" rel="noreferrer">{L("Gizlilik", "Privacy")}</a> · <a href={`${SITE_ORIGIN}${L("/kosullar", "/terms/")}`} target="_blank" rel="noreferrer">{L("Koşullar", "Terms")}</a></span>
       </label>
       <Err msg={err} />
       <button className="btn btn-primary" disabled={busy}>{busy ? L("Hesap açılıyor…", "Creating account…") : L("Hesap aç", "Create account")}</button>
