@@ -1,6 +1,7 @@
 // Başarısız ölçüm telafisi (0044): işçi geçici hatayla sonuçsuz kalan müşteri ölçümlerini yeniden sıraya koyar,
 // telafi ölçümü başarıyla bitince müşteriye bir kez "sonuçlarınız hazır" e-postası gönderir.
 // E-postadaki sayılar yalnız kayıtlı gerçek sonuçlardan gelir; ek API çağrısı yok.
+import { allRows } from "./paging.ts";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { SITE } from "./email.ts";
 
@@ -46,10 +47,9 @@ export function buildRecoveryEmail(lang: "en" | "tr", brand: { id: string; name:
 
 /** Bir ölçümde hedef markanın motor bazında özeti (kayıtlı cevaplardan). */
 export async function runSummary(db: SupabaseClient, runId: string, brandId: string): Promise<EngineSummary[]> {
-  const { data, error } = await db.from("responses").select("provider, mentions!inner(brand_id, mentioned, recommended)").eq("run_id", runId).eq("mentions.brand_id", brandId);
-  if (error) throw new Error(error.message);
+  const data = await allRows<any>((a, z) => db.from("responses").select("provider, mentions!inner(brand_id, mentioned, recommended)", { count: "exact" }).eq("run_id", runId).eq("mentions.brand_id", brandId).order("id").range(a, z));
   const by = new Map<string, EngineSummary>();
-  for (const r of (data ?? []) as any[]) {
+  for (const r of data) {
     const s = by.get(r.provider) ?? { provider: r.provider, answers: 0, mentioned: 0, recommended: 0 };
     const m = Array.isArray(r.mentions) ? r.mentions[0] : r.mentions;
     s.answers++; if (m?.mentioned) s.mentioned++; if (m?.recommended) s.recommended++;

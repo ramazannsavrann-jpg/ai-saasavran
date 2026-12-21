@@ -191,7 +191,7 @@ test("Müşteri akışı: kayıt → marka → rakip → soru → ölçüm → r
   // 13 Aralık: alt menü uygulamayla aynı; ürün durumu "Diğer" sayfasında
   await page.getByRole("navigation", { name: "Alt menü" }).getByRole("link", { name: "Diğer" }).click();
   await page.getByRole("link", { name: /Ürün durumu/ }).click();
-  await expect(page.getByText("gerçek müşteri kullanımına hazır değildir")).toBeVisible();
+  await expect(page.getByText("Ücretli paketler satışta")).toBeVisible();
   await shot(page, "10-urun-durumu");
 });
 
