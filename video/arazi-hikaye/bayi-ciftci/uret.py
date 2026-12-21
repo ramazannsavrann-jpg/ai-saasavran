@@ -11,7 +11,9 @@ css=base[base.index('<style>'):base.index('</style>')]+'''
 </style>'''
 i=base.index('<div class=s data-a=0 '); logo=base[i:base.index('<div class=s data-a=3 ')]
 j=base.index('<div class=s data-a=34 '); end=base[j:base.index('<script>')]; js=base[base.index('<script>'):]
-js=js.replace("s.querySelectorAll('.pop')","s.querySelectorAll('.nab').forEach(m=>{const w=c((u-2)/.5);m.style.transform=`scale(${1+.16*Math.sin(w*Math.PI)})`});s.querySelectorAll('.alt').forEach(m=>{m.style.opacity=e((u-1.95)/.35)});s.querySelectorAll('.bil').forEach(m=>{const x=c((u-1)/.75),k=x-1,p=x<=0?0:1+2.1*k*k*k+1.1*k*k;m.style.transform=`translateY(${(1-p)*-330}px)`;m.style.visibility=u<1?'hidden':'visible';const w=c((u-1.15)/.45),sh=w>0&&w<1?Math.sin(w*40)*4*(1-w):0;m.parentElement.style.marginLeft=sh+'px'});\ns.querySelectorAll('.pop')")
+for A,Z in (('logo(t);S','logo(t*1.25);S'),('e(u/.4)','e(u/.28)'),('(+m.dataset.d||0))/.6)','(+m.dataset.d||0)*.4)/.38)'),('(u-.35)/.4','(u-.2)/.3'),('(u-1.1)/.45','(u-.5)/.35')):
+  assert A in js,A;js=js.replace(A,Z)
+js=js.replace("s.querySelectorAll('.pop')","s.querySelectorAll('.nab').forEach(m=>{const w=c((u-1.1)/.5);m.style.transform=`scale(${1+.16*Math.sin(w*Math.PI)})`});s.querySelectorAll('.alt').forEach(m=>{m.style.opacity=e((u-1.55)/.3)});s.querySelectorAll('.bil').forEach(m=>{const x=c((u-.3)/.55),k=x-1,p=x<=0?0:1+2.1*k*k*k+1.1*k*k;m.style.transform=`translateY(${(1-p)*-330}px)`;m.style.visibility=u<.3?'hidden':'visible';const w=c((u-.4)/.4),sh=w>0&&w<1?Math.sin(w*40)*4*(1-w):0;m.parentElement.style.marginLeft=sh+'px'});\ns.querySelectorAll('.pop')")
 def sub(t,y=470): return f'<div class=sub style="top:{y}px">{t}</div>' if t else ''
 def one(t,f,sb='',x=''):
   o=75 if sb else 0
@@ -27,14 +29,23 @@ def magaza():
 def crop(src,box,name):
   from PIL import Image
   k=3; im=Image.open(src+'.png').convert('RGB'); im.crop([int(v*k) for v in box]).save(name+'.png')
+
+SP={'bayi':[(.27,2.98),(3.66,5.53),(6.12,8.17),(8.68,10.95),(11.39,13.64),(14.05,16.06),(16.53,18.46),(19.04,24.7),(25.22,28.38),(28.81,31.34),(31.75,34.47),(34.93,37.67),(38.2,39.82),(40.21,43.01),(43.57,45.01)],
+'ciftci':[(.23,2.76),(3.28,5.19),(5.72,8.23),(8.71,11.46),(12.1,14.51),(15.06,17.48),(17.92,19.88),(20.44,22.94),(23.47,27.83),(28.26,29.93),(30.48,33.3),(33.77,35.25)]}
+def sure(n,i,N,bi):
+  x,y=SP[n][i];v=(y-x+.16)/1.24
+  if i==0: return round(max(2.6,.3+v+.15),2)
+  if i==N-1: return 2.6
+  return round(max(1.9,(.75 if i==bi else .15)+v+.12),2)
 def build(out,altyazi,sc,son=None):
   sc=sc+[(4,magaza())]
-  t=3;h=logo.rstrip();assert h.endswith('</div>');h=h[:-6]+f'<div class=alt style="left:0">{altyazi}</div></div>\n';B=[0,3]
-  for d,x in sc: h+=f'<div class=s data-a={t} data-b={t+d}>{x}</div>\n'; t+=d;B.append(t)
+  N=len(sc)+2;bi={'bayi':5,'ciftci':2}[out];assert N==len(SP[out]);sc=[(sure(out,i+1,N,bi),x) for i,(d,x) in enumerate(sc)]
+  t=sure(out,0,N,bi);h=logo.replace('data-b=3>',f'data-b={t}>').rstrip();assert h.endswith('</div>');h=h[:-6]+f'<div class=alt style="left:0">{altyazi}</div></div>\n';B=[0,t]
+  for d,x in sc: h+=f'<div class=s data-a={t} data-b={t+d}>{x}</div>\n'; t+=d;B.append(round(t,2))
   E2=end
   if son:
     for a,b in zip(('b4-harita','c2-plan','b1-planlar'),son): E2=E2.replace('src='+a+'.png','src='+b+'.png')
-  h+=re.sub(r'data-a=34 data-b=38.5',f'data-a={t} data-b={t+3.5}',E2);B.append(t+3.5)
+  h+=re.sub(r'data-a=34 data-b=38.5',f'data-a={t} data-b={t+2.6}',E2);B.append(t+2.6)
   open(out+'.html','w').write('<!doctype html><meta charset=utf-8>'+css+'<body>\n'+h+js);json.dump(B,open(out+'.json','w'));print(out,B)
 crop('b07-gonder',(18,506,372,572),'pop-gonder')
 pop=lambda f,y:f'<img class=pop src={f}.png style="top:{y}px">'
