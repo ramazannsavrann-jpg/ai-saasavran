@@ -232,7 +232,7 @@ export function Home() {
               ))}
             {engines.length > 1 && (
               <div className="chips">
-                {engines.map((e) => <span key={e.name} className="chip">{e.name} %{e.rate}</span>)}
+                {engines.map((e) => <span key={e.name} className="chip">{e.name} {L(`%${e.rate}`, `${e.rate}%`)}</span>)}
               </div>
             )}
             <button className="btn btn-primary btn-lg" onClick={() => nav("/rapor")}>{L("Raporu aç", "Open report")}</button>

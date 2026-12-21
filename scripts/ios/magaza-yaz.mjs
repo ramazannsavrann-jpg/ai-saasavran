@@ -1,6 +1,6 @@
 // App Store Connect mağaza sayfasını doldurur (sahip isteği 21 Aralık: "yükleme, ama sayfaları hazırla").
 // Derleme yüklemez, incelemeye göndermez. Onaydan sonra da kendiliğinden yayınlanmaz (releaseType MANUAL).
-// Abonelik adı ve fiyatlarına dokunmaz (hazır girilmiş); yalnız eksik dil, inceleme notu ve görsel eklenir.
+// Var olan aboneliğin fiyatına dokunmaz. metin.json "yeniAbonelikler"deki eksik aboneliği oluşturur (22 Aralık: Bronz).
 import { createHash } from "node:crypto";
 import { readFile, readdir } from "node:fs/promises";
 import { asc, res, appAndVersion } from "./asc.mjs";
@@ -80,6 +80,26 @@ for (const locale of Object.keys(T.diller)) {
 for (const g of (await asc("GET", `apps/${app.id}/subscriptionGroups`)).data) {
   for (const [locale, name] of Object.entries(T.abonelikGrubu)) await upsert(`subscriptionGroups/${g.id}/subscriptionGroupLocalizations`, "subscriptionGroupLocalizations", locale, { name }, { subscriptionGroup: ["subscriptionGroups", g.id] });
   ok("abonelik grubu adı");
+  const varOlan = (await asc("GET", `subscriptionGroups/${g.id}/subscriptions`)).data;
+  for (const [productId, y] of Object.entries(T.yeniAbonelikler ?? {})) {
+    let s = varOlan.find((x) => x.attributes.productId === productId);
+    if (!s) { s = (await asc("POST", "subscriptions", res("subscriptions", { name: y.referans, productId, subscriptionPeriod: "ONE_MONTH", familySharable: false, groupLevel: y.seviye }, { group: ["subscriptionGroups", g.id] }))).data; ok(`${productId} oluşturuldu`); }
+    if (!(await asc("GET", `subscriptions/${s.id}/subscriptionAvailability`, null, { soft: true }))?.data) {
+      const ts = (await asc("GET", "territories?limit=200")).data.map((x) => x.id);
+      await asc("POST", "subscriptionAvailabilities", res("subscriptionAvailabilities", { availableInNewTerritories: true }, { subscription: ["subscriptions", s.id], availableTerritories: ["territories", ts] })); ok(`${productId} ülkeler`);
+    }
+    // Fiyat: Türkiye elle, diğer ülkeler ABD fiyatının Apple karşılığı (uygulama yalnız Türkiye'de açık). Yarıda kalırsa eksik ülkeler tamamlanır.
+    const nokta = async (t, fiyat) => (await asc("GET", `subscriptions/${s.id}/pricePoints?filter[territory]=${t}&limit=8000`)).data.find((x) => +x.attributes.customerPrice === +fiyat) ?? (() => { throw new Error(`${productId}: ${t} için ${fiyat} fiyat basamağı yok`); })();
+    const tr = await nokta("TUR", y.try), us = await nokta("USA", y.usd);
+    const hazir = new Set((await asc("GET", `subscriptions/${s.id}/prices?include=territory&limit=200`)).data.map((p) => p.relationships?.territory?.data?.id));
+    const esit = (await asc("GET", `subscriptionPricePoints/${us.id}/equalizations?include=territory&limit=200`)).data.map((p) => [p.relationships.territory.data.id, p.id]);
+    let n = 0;
+    for (const [t, p] of [["TUR", tr.id], ["USA", us.id], ...esit.filter(([t]) => t !== "TUR" && t !== "USA")]) {
+      if (hazir.has(t)) continue;
+      await asc("POST", "subscriptionPrices", res("subscriptionPrices", { startDate: null }, { subscription: ["subscriptions", s.id], subscriptionPricePoint: ["subscriptionPricePoints", p] })); n++;
+    }
+    ok(`${productId} fiyat: ${n} ülke yazıldı (Türkiye ${tr.attributes.customerPrice} TL)`);
+  }
   for (const s of (await asc("GET", `subscriptionGroups/${g.id}/subscriptions`)).data) {
     const id = s.attributes.productId, have = (await asc("GET", `subscriptions/${s.id}/subscriptionLocalizations`)).data;
     for (const [locale, x] of Object.entries(T.abonelikler[id] ?? {})) {
@@ -87,10 +107,17 @@ for (const g of (await asc("GET", `apps/${app.id}/subscriptionGroups`)).data) {
       if (old) { if (old.attributes.name !== x.name || old.attributes.description !== x.description) { await asc("PATCH", `subscriptionLocalizations/${old.id}`, res("subscriptionLocalizations", x, null, old.id)); ok(`${id} ${locale} güncellendi`); } continue; }
       await asc("POST", "subscriptionLocalizations", res("subscriptionLocalizations", { locale, ...x }, { subscription: ["subscriptions", s.id] })); ok(`${id} ${locale} adı`); }
     await asc("PATCH", `subscriptions/${s.id}`, res("subscriptions", { reviewNote: T.abonelikNotu }, null, s.id));
-    if (!(await asc("GET", `subscriptions/${s.id}/appStoreReviewScreenshot`, null, { soft: true }))?.data) {
+    const eski = (await asc("GET", `subscriptions/${s.id}/appStoreReviewScreenshot`, null, { soft: true }))?.data;
+    const md5 = createHash("md5").update(await readFile("docs/store/apple/paket-ekrani.png")).digest("hex");
+    if (eski && eski.attributes.sourceFileChecksum !== md5) await asc("DELETE", `subscriptionAppStoreReviewScreenshots/${eski.id}`);
+    if (!eski || eski.attributes.sourceFileChecksum !== md5) {
       const sid = await upload("subscriptionAppStoreReviewScreenshots", "docs/store/apple/paket-ekrani.png", { subscription: ["subscriptions", s.id] });
       ok(`${id} inceleme görseli: ${await done("subscriptionAppStoreReviewScreenshots", sid)}`);
     }
     console.log(`  ${id}: ${(await asc("GET", `subscriptions/${s.id}`)).data.attributes.state}`);
   }
 }
+
+// İnceleme notu (giriş bilgisi ve şifreye dokunmaz; onları inceleme-hesabi.mjs yazar)
+const rd = (await asc("GET", `appStoreVersions/${ver.id}/appStoreReviewDetail`, null, { soft: true }))?.data;
+if (rd) { await asc("PATCH", `appStoreReviewDetails/${rd.id}`, res("appStoreReviewDetails", { notes: T.incelemeNotu }, null, rd.id)); ok("inceleme notu"); }

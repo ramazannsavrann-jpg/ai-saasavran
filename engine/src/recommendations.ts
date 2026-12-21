@@ -109,7 +109,7 @@ export function buildRecommendations(i: RecInput): Recommendation[] {
     const comps = [...new Set(absent.map((p) => p.top_competitor).filter(Boolean))] as string[];
     add({
       id: "absent_prompts", priority: absent.length >= measured.length / 2 ? "yüksek" : "orta",
-      title: en ? `Not mentioned at all in ${absent.length} questions` : `${absent.length} soruda hiç anılmıyorsunuz`,
+      title: en ? `Not mentioned at all in ${absent.length} question${absent.length === 1 ? "" : "s"}` : `${absent.length} soruda hiç anılmıyorsunuz`,
       why: en
         ? `You're missing from the answers to: ${absent.slice(0, 4).map((p) => `"${p.prompt_text}"`).join(", ")}${absent.length > 4 ? " and more" : ""}.${comps.length ? ` Leading in these: ${comps.slice(0, 3).join(", ")}.` : ""}`
         : `Şu sorularda cevapta yoksunuz: ${absent.slice(0, 4).map((p) => `"${p.prompt_text}"`).join(", ")}${absent.length > 4 ? " ve diğerleri" : ""}.${comps.length ? ` Bu sorularda öne çıkanlar: ${comps.slice(0, 3).join(", ")}.` : ""}`,
@@ -121,7 +121,7 @@ export function buildRecommendations(i: RecInput): Recommendation[] {
   if (mentionedOnly.length > 0) {
     add({
       id: "mentioned_not_recommended", priority: "orta",
-      title: en ? `Mentioned but not recommended in ${mentionedOnly.length} questions` : `${mentionedOnly.length} soruda anılıyor ama önerilmiyorsunuz`,
+      title: en ? `Mentioned but not recommended in ${mentionedOnly.length} question${mentionedOnly.length === 1 ? "" : "s"}` : `${mentionedOnly.length} soruda anılıyor ama önerilmiyorsunuz`,
       why: en ? `Example: "${mentionedOnly[0].prompt_text}". Your name appears, but not on the recommended list.` : `Örnek: "${mentionedOnly[0].prompt_text}". Adınız geçiyor ama öneri listesinde değilsiniz.`,
       action: en
         ? "State the concrete facts that set you apart (price range, specialties, service area, awards, number of customers) on your site and business profiles. AI recommendations rely on comparable information."

@@ -58,7 +58,7 @@ export function RivalsBody() {
               <span style={{ width: 22, fontWeight: 700, color: r.isTarget ? "var(--accent)" : "var(--muted)" }}>{i + 1}</span>
               <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 6 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 600, color: r.isTarget ? "var(--accent)" : undefined }}>
-                  <span>{r.name}{r.isTarget ? L(" (siz)", " (you)") : ""}</span><span>%{Math.round(r.recommend.value * 100)}</span>
+                  <span>{r.name}{r.isTarget ? L(" (siz)", " (you)") : ""}</span><span>{L(`%${Math.round(r.recommend.value * 100)}`, `${Math.round(r.recommend.value * 100)}%`)}</span>
                 </div>
                 <div className="meter"><i style={{ width: `${Math.round((r.recommend.value / max) * 100)}%`, background: r.isTarget ? "var(--accent)" : i === 0 ? "var(--warn)" : undefined }} /></div>
               </div>

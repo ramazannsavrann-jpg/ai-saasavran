@@ -26,7 +26,7 @@ for (const g of (await asc("GET", `apps/${app.id}/subscriptionGroups`)).data) {
     p("  ULKE", (await asc("GET", `subscriptions/${s.id}/subscriptionAvailability`, null, { soft: true }))?.data?.attributes);
     p("  GORSEL", (await asc("GET", `subscriptions/${s.id}/appStoreReviewScreenshot`, null, { soft: true }))?.data?.attributes?.fileName);
     const pts = (await asc("GET", `subscriptions/${s.id}/pricePoints?filter[territory]=TUR&limit=8000`)).data.map((x) => +x.attributes.customerPrice);
-    const want = { gumus: 6599, altin: 12599, platin: 20599 }[s.attributes.productId];
+    const want = { bronz: 2099.99, gumus: 6599, altin: 12599, platin: 20599 }[s.attributes.productId];
     p("  YAKIN", pts.sort((a, b) => Math.abs(a - want) - Math.abs(b - want)).slice(0, 4));
   }
 }

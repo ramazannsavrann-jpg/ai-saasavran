@@ -8,7 +8,7 @@ Kod tarafı: `web/src/mobile/store.ts` + `screens/Plans.tsx` (uygulama), `functi
 Abonelikler (her birinde tek temel plan, aylık, otomatik yenilenen):
 | Ürün kimliği | Temel plan | Fiyat (USD) | TL |
 |---|---|---|---|
-| `bronz` | `aylik` | 39.99 | (açılmadı; sahip onayı ve TL fiyatı bekliyor) |
+| `bronz` | `aylik` | 39.99 | 2.099,99 (App Store; Google Play'de henüz açılmadı) |
 | `gumus` | `aylik` | 129.99 | 6.599 |
 | `altin` | `aylik` | 249.99 | 12.599 |
 | `platin` | `aylik` | 399.99 | 20.599 |

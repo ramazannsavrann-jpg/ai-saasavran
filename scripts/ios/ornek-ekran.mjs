@@ -15,7 +15,7 @@ const V = {
   en: { ad: "Harbor Cafe", sehir: "Austin", ne: "coffee and breakfast", rakip: ["Cafe A", "Cafe B"],
     q: [["Where can I get good coffee in Austin?", 1], ["Best place for brunch in Austin?", 2], ["Quiet cafe to work from in Austin?", 1], ["Which Austin cafe has outdoor seating?", 0], ["Where to have breakfast on weekends in Austin?", 2], ["Who makes great filter coffee in Austin?", 3]],
     cevap: "A few places stand out for coffee and breakfast in Austin." } };
-const FIYAT = { gumus: "₺6.599,99", altin: "₺12.499,99", platin: "₺20.499,99" };
+const FIYAT = { bronz: "₺2.099,99", gumus: "₺6.599,99", altin: "₺12.499,99", platin: "₺20.499,99" };
 const br = await chromium.launch();
 const adm = createClient(st.url, st.serviceKey, { auth: { persistSession: false } });
 const must = ({ data, error }) => { if (error) throw new Error(error.message); return data; };
@@ -26,7 +26,7 @@ try {
     const me = createClient(st.url, st.anonKey, { auth: { persistSession: false } });
     const { session } = must(await me.auth.signInWithPassword({ email, password: pw }));
     const ws = must(await me.rpc("create_workspace", { p_name: v.ad, p_kind: "business" }));
-    st.sql(`update workspaces set plan='starter', subscription_status='active', billing_source='app_store', paid_live_allowed=true where id='${ws}'`);
+    st.sql(`update workspaces set plan='altin', subscription_status='active', billing_source='app_store', paid_live_allowed=true where id='${ws}'`);
     const b = must(await me.from("brands").insert({ workspace_id: ws, name: v.ad, city: v.sehir, country: lang === "tr" ? "TR" : "US", offering: v.ne, website: "https://ornek.test", aliases: [v.ad.replace(" ", "")] }).select().single());
     const rivals = [];
     for (const r of v.rakip) { const x = must(await adm.from("brands").insert({ workspace_id: ws, name: r, country: "TR", aliases: [], is_competitor: true, owner_brand_id: b.id }).select().single()); rivals.push(x.id); }
