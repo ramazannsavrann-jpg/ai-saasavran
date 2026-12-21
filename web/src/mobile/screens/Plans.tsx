@@ -153,8 +153,8 @@ export function Plans() {
       {msg && <p className="ok" role="status">{msg}</p>}
       {/* Abonelik bilgisi (Apple 3.1.2, Play): koşullar ve gizlilik satın alma ekranından açılabilir */}
       <p className="muted small" style={{ margin: 0, textAlign: "center" }}>
-        <a href={`${SITE_ORIGIN}/kosullar`} target="_blank" rel="noreferrer">{L("Kullanım Koşulları", "Terms of Use")}</a>{" · "}
-        <a href={`${SITE_ORIGIN}/gizlilik`} target="_blank" rel="noreferrer">{L("Gizlilik Bildirimi", "Privacy Notice")}</a>
+        <a href={`${SITE_ORIGIN}${L("/kosullar", "/terms/")}`} target="_blank" rel="noreferrer">{L("Kullanım Koşulları", "Terms of Use")}</a>{" · "}
+        <a href={`${SITE_ORIGIN}${L("/gizlilik", "/privacy/")}`} target="_blank" rel="noreferrer">{L("Gizlilik Bildirimi", "Privacy Notice")}</a>
       </p>
       {STORE_AVAILABLE && !onWeb && <button className="btn btn-text" disabled={!!busy} onClick={() => run("restore", async () => { const n = await restore(current.id); return n > 0 ? "restored" : "none"; })}>{L("Satın almaları geri yükle", "Restore purchases")}</button>}
     </div>
