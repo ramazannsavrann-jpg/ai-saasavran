@@ -8,32 +8,31 @@
   "auditPassed": 13,
   "auditTotal": 13,
   "indexnow": {
-    "sent": 0,
-    "status": 0,
-    "note": "değişen sayfa yok"
+    "sent": 2,
+    "status": 200,
+    "note": "kabul edildi"
   },
   "engines": {},
   "engineStatus": {},
   "competitorCount": 0,
   "topSources": [],
   "forClaude": [
-    "Sayfa /refund/: yapılandırılmış veri (JSON-LD) yok, az metin (~222 kelime)",
-    "Sayfa /iade/: yapılandırılmış veri (JSON-LD) yok, az metin (~167 kelime)"
+    "Sayfa /refund/: yapılandırılmış veri (JSON-LD) yok",
+    "Sayfa /iade/: yapılandırılmış veri (JSON-LD) yok, az metin (~221 kelime)"
   ],
   "forUser": [],
   "pageIssues": [
     {
       "url": "https://aisaasavran.com/refund/",
       "issues": [
-        "yapılandırılmış veri (JSON-LD) yok",
-        "az metin (~222 kelime)"
+        "yapılandırılmış veri (JSON-LD) yok"
       ]
     },
     {
       "url": "https://aisaasavran.com/iade/",
       "issues": [
         "yapılandırılmış veri (JSON-LD) yok",
-        "az metin (~167 kelime)"
+        "az metin (~221 kelime)"
       ]
     }
   ],
