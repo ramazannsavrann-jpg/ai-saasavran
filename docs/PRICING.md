@@ -1,5 +1,21 @@
 # Paket maliyet hesabı
 
+## Güncel paketler (22 Aralık 2026, migration 0088; tek kaynak `web/src/lib/plans.json`)
+
+| Paket | Fiyat | Yanıt/ay | Yapay zekâ | Haftalık örnek | Marka | Aylık harcama tavanı |
+|---|---|---|---|---|---|---|
+| Bronz | 40 $ | 175 | seçilen 2 | 20 soru | 1 | 8 $ |
+| Gümüş | 130 $ | 800 | seçilen 3 | 60 soru | 1 | 30 $ |
+| Altın | 250 $ | 1.600 | 4 | toplam 90 soru | 3 | 55 $ |
+| Platin | 400 $ | 2.800 | 4 | toplam 160 soru | 5 | 95 $ |
+| Elmas (yalnız site) | 1500 $ | 12.600 | 4 | toplam ~700 soru | 15 | 750 $ |
+
+1 yanıt = 1 sorunun 1 yapay zekâya 1 kez sorulması. Otomatik ve elle ölçümler aynı haktan düşer. Bronz'da TruthGuard, ürün doğruluğu ve Google Shopping yok.
+Yanıt başına gerçek maliyet (son 30 gün, ortalama): ChatGPT 0,0163 $, Gemini 0,0128 $, Claude 0,0123 $, Perplexity 0,0050 $. 22 Aralık canlı deneme: 1 soru × 4 motor = 0,0442 $, 9 sn.
+Mağaza %15 + vergi %20 kesintisinden ve bu maliyetlerden sonra, gelir vergisi öncesi kalan: Bronz 19,1 · Gümüş 67,1 · Altın 133,6 · Platin 211,6 $ (Google Shopping, reklam ve destek hariç).
+
+Aşağısı geçmiş kayıttır.
+
 Bu tablo `npm run pricing` ile fiyat kartlarından üretilir (fiyatlar 2026-11-07'de kontrol edildi; OpenAI değerleri gerçek ölçümden). Tablo 22 Kasım 2026’da güncel paketlerle (kalın satırlar) ve 18 Kasım 2026 denetiminde `npm run pricing` çıktısıyla yenilendi. Her CI çalışmasında yeniden hesaplanır.
 
 ## Sonuç

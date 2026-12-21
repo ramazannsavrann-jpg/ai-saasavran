@@ -38,7 +38,7 @@ export const METHOD_PAGES = [
 
 <h2>Live web search vs. model knowledge</h2>
 <p>An answer with live web search reflects pages on the web today and comes with the sources used. An answer from model knowledge reflects the model's training data and has no sources. Both are useful, but they answer different questions, so every result is labelled with its type and they are never mixed in one number.</p>
-<p>For live-search answers we also record the search phrases the AI used before answering. The pages that rank for those phrases are the ones the AI reads.</p>
+<p>Even with search on, an AI sometimes answers without looking at the web (mostly Gemini, on general questions); the report marks those answers. For live-search answers we also record the search phrases the AI used before answering. The pages that rank for those phrases are the ones the AI reads.</p>
 
 <h2>Metric definitions</h2>
 <table><thead><tr><th>Metric</th><th>Definition</th></tr></thead><tbody>
