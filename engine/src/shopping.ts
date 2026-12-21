@@ -4,7 +4,7 @@
 // SerpApi yalnız başarılı aramaları sayar; hesap bilgisi (kalan arama) sorgusu ücretsizdir ve kotadan düşmez.
 
 import type { FetchLike } from "./providers/types.ts";
-import { hasName, isTie, normalize } from "./metrics.ts";
+import { hasName, isTie, normalize, type QuestionStats } from "./metrics.ts";
 
 export interface ShoppingItem {
   position: number;
@@ -176,7 +176,7 @@ export async function shoppingSearchesLeft(apiKey: string, fetchFn?: FetchLike):
 }
 
 // ---------------- Yapay zekâ ↔ Google Shopping karşılaştırması ----------------
-export interface AiShopBrand { name: string; aliases: string[]; recommended: number; isTarget: boolean; /** Aynı ölçümdeki cevap sayısı ve soru×motor kümesi; verilirse "başa baş" kuralı uygulanır */ answers?: number; clusters?: number }
+export interface AiShopBrand { name: string; aliases: string[]; recommended: number; isTarget: boolean; /** Aynı ölçümdeki cevap sayısı ve soru×motor kümesi; verilirse "başa baş" kuralı uygulanır */ answers?: number; q?: QuestionStats | number | null }
 export interface AiShopCompare {
   /** Yapay zekânın en çok önerdiği marka (takip edilenler arasında) */
   aiTop: string | null;
@@ -197,7 +197,7 @@ export function aiVsShopping(brands: AiShopBrand[], items: { title: string; posi
   const ranked = [...brands].filter((b) => b.recommended > 0).sort((a, b) => b.recommended - a.recommended);
   // Lider ancak ikinciden açıkça öndeyse ilan edilir: fark ≥ 10 puan ve aralıklar çakışmıyor (18 Kasım ölçüm standardı)
   const lead = (a: AiShopBrand, b: AiShopBrand) => a.answers && b.answers
-    ? !isTie({ k: a.recommended, n: a.answers, clusters: a.clusters }, { k: b.recommended, n: b.answers, clusters: b.clusters }) && a.recommended / a.answers > b.recommended / b.answers
+    ? !isTie({ k: a.recommended, n: a.answers, q: a.q }, { k: b.recommended, n: b.answers, q: b.q }) && a.recommended / a.answers > b.recommended / b.answers
     : a.recommended > b.recommended;
   const aiTop = ranked[0] && (ranked.length === 1 || lead(ranked[0], ranked[1])) ? ranked[0].name : null;
   const ownIdx = ranked.findIndex((b) => b.isTarget);

@@ -1,11 +1,12 @@
 // Ham sayımlardan rapor metrikleri. Güven aralığı motorla aynı fonksiyondan gelir.
-import { clusteredWilson, isLowSample } from "../../../engine/src/metrics.ts";
+import { isLowSample, questionInterval, type QuestionStats } from "../../../engine/src/metrics.ts";
+import { visStats } from "../../../engine/src/insights.ts";
 import { L, isEn } from "./i18n";
 import type { VisRow } from "./data";
 
-/** clusters = farklı soru × motor sayısı; aralık tekrarların bağımlılığına göre genişletilir (engine/src/metrics.ts). */
-export interface Rate { value: number; low: number; high: number; k: number; n: number; clusters?: number }
-const rate = (k: number, n: number, clusters?: number): Rate => ({ value: n ? k / n : 0, ...clusteredWilson(k, n, clusters), k, n, clusters });
+/** clusters = soru × motor sayısı (küçük örneklem uyarısı); q = soru bazlı toplamlar (aralık; engine/src/metrics.ts questionInterval). */
+export interface Rate { value: number; low: number; high: number; k: number; n: number; clusters?: number; q?: QuestionStats | number }
+const rate = (k: number, n: number, clusters?: number, q?: QuestionStats | number): Rate => ({ value: n ? k / n : 0, ...questionInterval(k, n, q), k, n, clusters, q });
 /** Küçük örneklem uyarısı: 20 cevaptan ya da 10 farklı sorudan az. */
 export const lowSample = (r: Rate) => isLowSample(r.n, r.clusters);
 
@@ -29,9 +30,9 @@ export function series(rows: VisRow[]): RunPoint[] {
     const cl = target.every((r) => r.prompts != null) ? sum((r) => r.prompts ?? 0) : undefined;
     return {
       runId, at: rs[0].run_at, providers: [...new Set(rs.map((r) => r.provider))],
-      mention: rate(sum((r) => r.mentioned), n, cl),
-      recommend: rate(sum((r) => r.recommended), n, cl),
-      cite: rate(sum((r) => r.cited), n, cl),
+      mention: rate(sum((r) => r.mentioned), n, cl, visStats(target, "men")),
+      recommend: rate(sum((r) => r.recommended), n, cl, visStats(target, "rec")),
+      cite: rate(sum((r) => r.cited), n, cl, visStats(target, "cite")),
       share: allRecs ? sum((r) => r.recommended) / allRecs : 0,
     };
   }).sort((a, b) => a.at.localeCompare(b.at));
@@ -49,7 +50,7 @@ export function competitorsInRun(rows: VisRow[], runId: string): CompetitorStat[
     const cl = b.every((r) => r.prompts != null) ? b.reduce((a, r) => a + (r.prompts ?? 0), 0) : undefined;
     return {
       brandId, name: b[0].brand_name, isTarget: b[0].is_target,
-      recommend: rate(rec, n, cl), mention: rate(b.reduce((a, r) => a + r.mentioned, 0), n, cl),
+      recommend: rate(rec, n, cl, visStats(b, "rec")), mention: rate(b.reduce((a, r) => a + r.mentioned, 0), n, cl, visStats(b, "men")),
       share: allRecs ? rec / allRecs : 0,
     };
   }).sort((a, b) => b.recommend.value - a.recommend.value || (a.isTarget ? -1 : 1));

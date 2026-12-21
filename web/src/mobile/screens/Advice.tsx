@@ -123,7 +123,7 @@ function Done({ brandId, workspaceId }: { brandId: string; workspaceId: string }
   const queue = useRef<Record<string, Promise<void>>>({});
   const today = localDay();
   if (actions.loading && !actions.data) return <Spinner />;
-  const toPoints = (rows: typeof live.data) => series(rows ?? []).map((p) => ({ at: p.at, k: p.recommend.k, n: p.recommend.n }));
+  const toPoints = (rows: typeof live.data) => series(rows ?? []).map((p) => ({ at: p.at, k: p.recommend.k, n: p.recommend.n, q: p.recommend.q }));
   const engines = [
     ...[...new Set((live.data ?? []).map((r) => r.provider))].map((e) => ({ label: providerLabel(e), points: toPoints((live.data ?? []).filter((r) => r.provider === e)) })),
     { label: L("Gemini (aramasız)", "Gemini (no search)"), points: toPoints(know.data) },

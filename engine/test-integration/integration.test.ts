@@ -148,6 +148,12 @@ test("Aramasız ölçüm: kuyruk → işçi → ayrı veri türü olarak kayıt 
   assert.ok(resp.every((r) => r.measurement_type === "model_knowledge" && r.method === "api_no_search" && r.billing === "free" && Number(r.cost_usd) === 0));
 
   const series = ok(await A.c.rpc("brand_visibility", { p_brand: brandA, p_type: "model_knowledge" })) as any[];
+  for (const r of series) { // 0087: soru bazlı toplamlar satır sayılarıyla tutarlı
+    assert.equal(r.cl.e.n, r.n); assert.equal(r.cl.e.g, r.prompts); assert.ok(r.cl.r.n >= r.n && r.cl.r.g >= r.prompts);
+    assert.ok(r.cl.e.rec[1] >= r.recommended && r.cl.e.rec[0] <= r.cl.e.rec[1] && r.cl.e.nn >= r.n);
+    const all = series.filter((x: any) => x.run_id === r.run_id && x.brand_id === r.brand_id);
+    assert.equal(r.cl.r.n, all.reduce((a: number, x: any) => a + x.n, 0));
+  }
   const us = series.find((x) => x.is_target);
   assert.deepEqual([us.n, us.mentioned, us.recommended], [2, 2, 2]);
   const liveSeries = ok(await A.c.rpc("brand_visibility", { p_brand: brandA, p_type: "live_search" })) as any[];
@@ -414,7 +420,7 @@ test("Ücretli canlı ölçüm: müşteri alanında imkânsız, Growth Lab'de ç
   assert.equal(calls[0].body.max_tool_calls, 1);
   // Yöntem kaydı (0051)
   const meta = ok(await svc.from("runs").select("method_version,classifier_version,prompt_set_hash,engines").eq("id", runId).single()) as any;
-  assert.equal(meta.method_version, "2026-11-18"); assert.ok(meta.prompt_set_hash?.length === 16); assert.deepEqual(meta.engines, ["openai"]);
+  assert.equal(meta.method_version, "2026-12-21"); assert.ok(meta.prompt_set_hash?.length === 16); assert.deepEqual(meta.engines, ["openai"]);
   const resp = ok(await G.c.from("responses").select("provider,cited_urls,measurement_type,billing").eq("run_id", runId)) as any[];
   assert.ok(resp.length >= 1 && resp.every((x) => x.provider === "openai" && x.billing === "paid" && x.measurement_type === "live_search"));
   assert.equal(resp[0].cited_urls.length, 2);

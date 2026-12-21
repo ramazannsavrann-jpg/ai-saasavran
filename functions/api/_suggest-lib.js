@@ -1,4 +1,5 @@
 // Otomatik soru önerisi: istem ve cevabı ayıklama (test edilebilir, ağ yok).
+import { normalize } from "../../engine/src/metrics.ts";
 const INTENTS = new Set(["informational", "comparison", "purchase", "local", "post_purchase"]);
 
 export function buildSuggestPrompt(ctx) {
@@ -27,7 +28,8 @@ export function buildSuggestPrompt(ctx) {
   return lines.filter(Boolean).join("\n");
 }
 
-const norm = (s) => String(s).toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+// Motorla aynı normalizasyon: bütün alfabeler korunur (yoksa Latin dışı soruların hepsi boş metne dönüp "aynı soru" sayılırdı)
+const norm = (s) => normalize(String(s)).replace(/\./g, " ").replace(/\s+/g, " ").trim();
 
 /** Model cevabından soruları ayıklar; marka/rakip adı geçen, mevcut olan, çok kısa/uzun olanları atar. */
 export function parseSuggestions(text, ctx) {
