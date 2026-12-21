@@ -2,6 +2,7 @@
 // App Store Connect'teki inceleme bilgisine gider. Yeniden çalışırsa şifre yenilenir, alan ve ölçüm ikinci kez açılmaz.
 // Alan bilerek ücretsiz pakettedir: elle paket verilirse Paket ekranı abonelikleri gizler ve Apple satın almayı deneyemez.
 import { randomInt, createPrivateKey, sign } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 
 const EMAIL = "apple-inceleme@aisaasavran.com", BUNDLE = "com.aisaasavran.app";
@@ -66,13 +67,7 @@ if (!must(await sb.from("runs").select("id").eq("brand_id", brand).limit(1), "Ö
   console.log(`Ölçüm sıraya alındı (${k?.ok ? "işçi çağrıldı" : "saatlik sırada"}).`);
 }
 
-const notes = `The app measures how often a business is mentioned and recommended in AI assistants' answers.
-Sign in with the demo account (Sign in > email and password). It already contains real measurement results.
-- Third-party AI consent (5.1.2(i)): shown on first launch, before any data is entered.
-- Sign in with Apple: shown above Google on the sign-in screen.
-- Subscriptions: More > Plan (Diğer > Paket). Three monthly plans: Silver, Gold, Platinum. Restore Purchases is at the bottom.
-- Account deletion: More > My account > Account and data (Diğer > Hesabım > Hesap ve veriler).
-- Language can be switched to English in More > My account > Language.`;
+const notes = JSON.parse(readFileSync("docs/store/apple/metin.json", "utf8")).incelemeNotu;
 const attributes = { demoAccountName: EMAIL, demoAccountPassword: pw, demoAccountRequired: true, notes };
 const rd = await asc("GET", `appStoreVersions/${ver.id}/appStoreReviewDetail`);
 if (rd) await asc("PATCH", `appStoreReviewDetails/${rd.id}`, { data: { type: "appStoreReviewDetails", id: rd.id, attributes } });

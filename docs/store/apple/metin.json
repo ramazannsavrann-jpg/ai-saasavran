@@ -27,6 +27,16 @@
   "en-US": "SaaSavran Plans"
  },
  "abonelikler": {
+  "bronz": {
+   "tr": {
+    "name": "Bronz",
+    "description": "1 marka, seçtiğiniz 2 yapay zekâ, ayda 175 yanıt"
+   },
+   "en-US": {
+    "name": "Bronze",
+    "description": "1 brand, 2 AIs of your choice, 175 answers/month"
+   }
+  },
   "gumus": {
    "tr": {
     "name": "Gümüş",
@@ -58,5 +68,14 @@
    }
   }
  },
- "abonelikNotu": "Monthly auto-renewable plan. Find it in the app: More > Plan (Diğer > Paket). It unlocks measurements with live web search using the AIs included in the plan (ChatGPT, Gemini, Claude, Perplexity), a weekly automatic measurement and monthly answer credits for the workspace."
+ "abonelikNotu": "Monthly auto-renewable plan. Find it in the app: More > Plan (Diğer > Paket). It unlocks measurements with live web search using the AIs included in the plan (ChatGPT, Gemini, Claude, Perplexity), a weekly automatic measurement and monthly answer credits for the workspace.",
+ "yeniAbonelikler": {
+  "bronz": {
+   "referans": "Bronz Aylik",
+   "seviye": 4,
+   "usd": "39.99",
+   "try": "2099.99"
+  }
+ },
+ "incelemeNotu": "The app measures how often a business is mentioned and recommended in AI assistants' answers.\nSign in with the demo account (Sign in > email and password). It already contains real measurement results.\n- Creating an account and preparing questions needs no payment. New measurements need a subscription.\n- Third-party AI consent (5.1.2(i)): shown on first launch, before any data is entered.\n- Sign in with Apple: shown above Google on the sign-in screen.\n- Subscriptions: More > Plan (Diğer > Paket). Four monthly plans: Bronze, Silver, Gold, Platinum. Restore Purchases is at the bottom.\n- After subscribing: More > Plan lets you choose which AIs are measured; the Measure tab starts a measurement (it usually takes a few minutes).\n- Account deletion: More > My account > Account and data (Diğer > Hesabım > Hesap ve veriler).\n- Language can be switched to English in More > My account > Language."
 }

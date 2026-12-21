@@ -39,6 +39,7 @@ Gizlilik: https://aisaasavran.com/gizlilik
 ## Abonelikler (grup "AI SaaSavran")
 | Kimlik | Ad | Açıklama (en çok 55) |
 |---|---|---|
+| `bronz` | Bronz (2.099,99 TL) | 1 marka, seçtiğiniz 2 yapay zekâ, ayda 175 yanıt |
 | `gumus` | Gümüş | 1 marka, seçtiğiniz 3 yapay zekâ, ayda 800 yanıt |
 | `altin` | Altın | 3 marka, 4 yapay zekâ, ayda 1.600 yanıt |
 | `platin` | Platin | 5 marka, 4 yapay zekâ, ayda 2.800 yanıt |
@@ -54,7 +55,7 @@ The app measures how often a business is mentioned and recommended in AI assista
 Sign in with the demo account below (Sign-In → email and password). It already contains real measurement results.
 - Third-party AI consent (5.1.2(i)): shown on first launch before any data is entered.
 - Sign in with Apple: shown above Google on the sign-in screen.
-- Subscriptions: More → Plan (Diğer → Paket). Three monthly plans: Silver, Gold, Platinum. Restore Purchases is at the bottom.
+- Subscriptions: More → Plan (Diğer → Paket). Four monthly plans: Bronze, Silver, Gold, Platinum. Restore Purchases is at the bottom.
 - Account deletion: More → My account → Account and data (Diğer → Hesabım → Hesap ve veriler).
 - Language can be switched to English in More → My account → Language.
 ```

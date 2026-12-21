@@ -56,7 +56,7 @@ export function competitorsInRun(rows: VisRow[], runId: string): CompetitorStat[
   }).sort((a, b) => b.recommend.value - a.recommend.value || (a.isTarget ? -1 : 1));
 }
 
-export const pct = (v: number) => `%${Math.round(v * 100)}`;
+export const pct = (v: number) => L(`%${Math.round(v * 100)}`, `${Math.round(v * 100)}%`);
 export const rangeText = (r: Rate) => `${pct(r.low)}–${pct(r.high)}`;
 
 export function formatDate(iso: string) {
