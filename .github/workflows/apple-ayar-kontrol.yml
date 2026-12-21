@@ -1,0 +1,23 @@
+name: Apple ayar kontrolü (App Store Connect)
+# Yalnız okur, hiçbir şey değiştirmez; gizli değer yazdırmaz.
+on:
+  push:
+    paths: ["scripts/ios/apple-check.mjs", ".github/workflows/apple-ayar-kontrol.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/ios/apple-check.mjs
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: DD87T77U63
+          ASC_IAP_KEY_P8: ${{ secrets.ASC_IAP_KEY_P8 }}
+          ASC_IAP_KEY_ID: ${{ secrets.ASC_IAP_KEY_ID }}

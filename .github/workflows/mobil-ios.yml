@@ -19,7 +19,8 @@ concurrency:
 
 jobs:
   ios:
-    runs-on: macos-15
+    # Apple 28 Nisan 2026'dan beri yalnız Xcode 26+ / iOS 26 SDK ile derlenen yüklemeyi kabul ediyor (macos-15 varsayılanı 16.4)
+    runs-on: macos-26
     timeout-minutes: 60
     env:
       ASC_KEY_ID: DD87T77U63
@@ -43,6 +44,10 @@ jobs:
         run: |
           python3 -m pip install -q pyjwt cryptography requests
           python3 .github/ios/yetenekler.py
+      - name: Xcode sürümü (en az 26)
+        run: |
+          xcodebuild -version
+          test "$(xcodebuild -version | sed -n 's/^Xcode \([0-9]*\).*/\1/p')" -ge 26
       - run: npm ci --prefix web
       - name: Ekranları derle ve iOS projesine kopyala
         working-directory: web

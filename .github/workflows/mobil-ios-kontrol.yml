@@ -1,6 +1,6 @@
 name: Mobil uygulama derleme kontrolü (iOS)
 # Dalda yapılan değişiklikte iOS uygulamasının simülatör için derlenip derlenmediğine bakar. İmzasız; App Store'a yüklemez.
-# Apple geliştirici hesabı açılınca imzalı derleme ayrı iş akışıyla eklenecek.
+# İmzalı derleme: mobil-ios.yml.
 on:
   push:
     branches-ignore: [main]
@@ -14,13 +14,18 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-15
+    # Apple 28 Nisan 2026'dan beri yalnız Xcode 26+ / iOS 26 SDK ile derlenen yüklemeyi kabul ediyor (macos-15 varsayılanı 16.4)
+    runs-on: macos-26
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Xcode sürümü (en az 26)
+        run: |
+          xcodebuild -version
+          test "$(xcodebuild -version | sed -n 's/^Xcode \([0-9]*\).*/\1/p')" -ge 26
       - run: npm ci --prefix web
       - name: Ekranları derle ve iOS projesine kopyala
         working-directory: web
@@ -32,5 +37,20 @@ jobs:
         run: |
           xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO build | tail -40
+            -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build | tail -40
           test "${PIPESTATUS[0]}" -eq 0
+      - name: Simülatörde aç, ekran görüntüsü al (Apple eklentisi kayıtlı mı)
+        run: |
+          APP="$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app"
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'iPhone' in x['name'] and 'Pro Max' in x['name']][-1])")
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl launch --terminate-running-process --stdout="$RUNNER_TEMP/app.log" --stderr="$RUNNER_TEMP/app.log" "$UDID" com.aisaasavran.app
+          sleep 25
+          mkdir -p ekran; xcrun simctl io "$UDID" screenshot ekran/acilis.png
+          xcrun simctl spawn "$UDID" launchctl list | grep com.aisaasavran.app || { echo "Uygulama açılışta kapandı"; cat "$RUNNER_TEMP/app.log"; exit 1; }
+          cat "$RUNNER_TEMP/app.log" | tail -40
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-ekran
+          path: ekran
