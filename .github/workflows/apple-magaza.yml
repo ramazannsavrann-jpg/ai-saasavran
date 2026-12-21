@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   magaza:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
       ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}

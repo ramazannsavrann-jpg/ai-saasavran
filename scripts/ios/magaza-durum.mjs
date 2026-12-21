@@ -21,6 +21,8 @@ for (const g of (await asc("GET", `apps/${app.id}/subscriptionGroups`)).data) {
     for (const l of (await asc("GET", `subscriptions/${s.id}/subscriptionLocalizations`)).data) p("  LOC", l.attributes);
     const pr = await asc("GET", `subscriptions/${s.id}/prices?include=subscriptionPricePoint,territory&limit=200`, null, { soft: true });
     p("  FIYAT", { adet: pr?.data?.length, tr: pr?.included?.filter((x) => x.type === "subscriptionPricePoints").slice(0, 3).map((x) => x.attributes.customerPrice) });
+    const tr = await asc("GET", `subscriptions/${s.id}/prices?filter[territory]=TUR&include=subscriptionPricePoint`, null, { soft: true });
+    p("  TR FIYAT", tr?.included?.map((x) => x.attributes.customerPrice));
     p("  ULKE", (await asc("GET", `subscriptions/${s.id}/subscriptionAvailability`, null, { soft: true }))?.data?.attributes);
     p("  GORSEL", (await asc("GET", `subscriptions/${s.id}/appStoreReviewScreenshot`, null, { soft: true }))?.data?.attributes?.fileName);
     const pts = (await asc("GET", `subscriptions/${s.id}/pricePoints?filter[territory]=TUR&limit=8000`)).data.map((x) => +x.attributes.customerPrice);
