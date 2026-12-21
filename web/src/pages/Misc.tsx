@@ -139,16 +139,22 @@ function DeleteAccount() {
   const word = L("SİL", "DELETE");
   const [open, setOpen] = useState(false);
   const [typed, setTyped] = useState("");
+  const [storeAck, setStoreAck] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   useEffect(() => { if (location.hash === "#hesap-sil") { setOpen(true); document.getElementById("hesap-sil")?.scrollIntoView({ block: "center" }); } }, []);
   async function remove() {
     setBusy(true); setErr(null);
-    const { data, error } = await sb().rpc("delete_my_account");
+    const { data, error } = await sb().rpc("delete_my_account", { p_store_ack: storeAck });
     if (error) { setBusy(false); setErr(friendlyError(error)); return; }
     if (data === "active_subscription") {
       setBusy(false);
       setErr(L("Aktif bir aboneliğiniz var. Önce yukarıdaki Ödeme bölümünden aboneliği iptal edin, sonra hesabınızı silebilirsiniz.", "You have an active subscription. Cancel it first in the Billing section above, then you can delete your account."));
+      return;
+    }
+    if (data === "active_store_subscription") {
+      setBusy(false); setStoreAck(true);
+      setErr(L("Telefon mağazasından (App Store ya da Google Play) aldığınız abonelik yenileniyor. Hesabı silmek aboneliği iptal etmez; mağazada iptal edene kadar ücret alınmaya devam eder. Yine de silmek için düğmeye tekrar basın.", "Your subscription from the phone's store (App Store or Google Play) is renewing. Deleting the account doesn't cancel it; you keep being charged until you cancel in the store. To delete anyway, press the button again."));
       return;
     }
     if (data !== "deleted") { setBusy(false); setErr(L("Hesap silinemedi. Lütfen info@aisaasavran.com adresine yazın.", "The account could not be deleted. Please email info@aisaasavran.com.")); return; }
@@ -167,7 +173,7 @@ function DeleteAccount() {
           <Field label={L(`Onaylamak için ${word} yazın`, `Type ${word} to confirm`)} name="confirm-delete" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" />
           <ErrorBox message={err} />
           <Button variant="danger" busy={busy} disabled={typed.trim().toLocaleUpperCase(isEn() ? "en" : "tr") !== word} onClick={remove}>{L("Hesabımı kalıcı olarak sil", "Permanently delete my account")}</Button>
-          <Button variant="quiet" onClick={() => { setOpen(false); setTyped(""); setErr(null); }}>{L("Vazgeç", "Cancel")}</Button>
+          <Button variant="quiet" onClick={() => { setOpen(false); setTyped(""); setErr(null); setStoreAck(false); }}>{L("Vazgeç", "Cancel")}</Button>
         </div>
       )}
     </section>

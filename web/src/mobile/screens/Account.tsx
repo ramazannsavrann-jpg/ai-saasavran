@@ -1,12 +1,13 @@
 // Hesap: paket ve bu ayki kullanım, e-posta/uyarı tercihleri, çıkış, hesap silme.
 // Uygulamada Paddle yok (mağaza kuralı); ödeme Google Play / App Store ile (Paketler ekranı, store.ts).
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { useApp, useLoad } from "../../lib/app";
 import { api } from "../../lib/data";
 import { sb, friendlyError } from "../../lib/supabase";
 import { L, getLang, switchLang } from "../../lib/i18n";
 import { Err, Head, Icon, LoadError, Sheet, goBack } from "../ui";
+import { APPLE_AVAILABLE, appleRevoke, appleRevokeCode } from "../apple";
 import { disablePush, enablePush, pushState, type PushState } from "../push";
 import { DEVICE_STORE, manage, manageHint, myRenewingStore, storeIn, storeName, type StorePlatform } from "../store";
 
@@ -75,24 +76,40 @@ export function Account() {
     if (r.error) { setErr(friendlyError(r.error)); return; }
     nav("/", { replace: true });
   }
+  // Apple ile girişte silme sırasında alınan tek kullanımlık kod (5 dk geçerli; uyarıdan sonraki ikinci dokunuşta yeniden sorulmaz)
+  const appleCode = useRef<{ code: string; at: number } | null>(null);
+  const [appleManual, setAppleManual] = useState(false);
+  const closeDelete = () => { setDel(false); setPlayBlock(null); setErr(null); };
+  const leave = () => nav("/", { replace: true });
   async function remove() {
     setBusy(true); setErr(null);
-    const { data, error } = await sb().rpc("delete_my_account");
-    setBusy(false);
-    if (error) { setErr(friendlyError(error)); return; }
-    if (data === "active_store_subscription") {
-      // Abonelik iptal edilmeden hesap silinirse mağaza ücret almaya devam eder: önce aboneliğin alındığı yerde iptal
-      const on = (await myRenewingStore().catch(() => null)) ?? DEVICE_STORE ?? "google_play";
-      setErr(L(`Yenilenen bir ${storeName(on)} aboneliğiniz var. Hesap silinse de ${storeName(on)} ücret almaya devam eder; önce aboneliği ${storeIn(on)} iptal edin, sonra hesabınızı silebilirsiniz. İptal ettiğiniz abonelik silmeye engel olmaz.`, `You have a renewing ${storeName(on)} subscription. Deleting the account doesn't stop ${storeName(on)} billing; cancel it in ${storeName(on)} first, then delete your account. A cancelled subscription doesn't block deletion.`));
-      setPlayBlock(on); return;
-    }
-    if (data === "active_subscription") { setErr(L("Aktif bir aboneliğiniz var. Önce aboneliği iptal edin, sonra hesabınızı silebilirsiniz. İptal için info@aisaasavran.com adresine yazın.", "You have an active subscription. Cancel it first, then delete your account. To cancel, email info@aisaasavran.com.")); return; }
-    if (data !== "deleted") { setErr(L("Hesap silinemedi. Lütfen info@aisaasavran.com adresine yazın.", "Could not delete the account. Please email info@aisaasavran.com.")); return; }
-    await disablePush().catch(() => undefined);
-    await sb().auth.signOut().catch(() => undefined);
+    try {
+      const usesApple = APPLE_AVAILABLE && !!session?.user.identities?.some((x) => x.provider === "apple");
+      if (usesApple && (!appleCode.current || Date.now() - appleCode.current.at > 4 * 60_000)) {
+        const c = await appleRevokeCode();
+        if (c === "canceled") return; // Apple penceresinde vazgeçti: hesap silinmez
+        appleCode.current = c ? { code: c, at: Date.now() } : null;
+      }
+      const { data, error } = await sb().rpc("delete_my_account", { p_store_ack: !!playBlock });
+      if (error) { setErr(friendlyError(error)); return; }
+      if (data === "active_store_subscription") {
+        // Silmek serbest, ama mağaza ücret almayı sürdürür: önce uyarılır, ikinci dokunuşta silinir
+        setPlayBlock((await myRenewingStore().catch(() => null)) ?? DEVICE_STORE ?? "google_play"); return;
+      }
+      if (data === "active_subscription") { setErr(L("Aktif bir aboneliğiniz var. Önce aboneliği iptal edin, sonra hesabınızı silebilirsiniz. İptal için info@aisaasavran.com adresine yazın.", "You have an active subscription. Cancel it first, then delete your account. To cancel, email info@aisaasavran.com.")); return; }
+      if (data !== "deleted") { setErr(L("Hesap silinemedi. Lütfen info@aisaasavran.com adresine yazın.", "Could not delete the account. Please email info@aisaasavran.com.")); return; }
+      const revoked = !usesApple || (!!appleCode.current && await appleRevoke(appleCode.current.code));
+      await disablePush().catch(() => undefined);
+      // Apple izni kaldırılamadıysa oturum, kullanıcı elle kaldırma yolunu okuyana kadar kapatılmaz (ekran değişmesin)
+      if (!revoked) { setAppleManual(true); return; }
+      await finishDelete();
+    } finally { setBusy(false); }
+  }
+  async function finishDelete() {
+    await sb().auth.signOut({ scope: "local" }).catch(() => undefined);
     // Hesap verisi telefondan silinir; yapay zekâ onayı (hesaptan bağımsız, cihaz ayarı) kalır
     try { const yz = localStorage.getItem("yz-onay-v1"); localStorage.clear(); if (yz) localStorage.setItem("yz-onay-v1", yz); } catch { /* yok say */ }
-    nav("/", { replace: true });
+    leave();
   }
   const u = usage.data;
   return (
@@ -165,14 +182,22 @@ export function Account() {
       <Err msg={err} />
       <button className="btn btn-ghost" onClick={signOut} disabled={outBusy}>{outBusy ? L("Çıkış yapılıyor…", "Signing out…") : L("Çıkış yap", "Sign out")}</button>
       <button className="btn btn-text" style={{ alignSelf: "center", color: "var(--muted)" }} onClick={() => setDel(true)}>{L("Hesap ve veriler", "Account and data")}</button>
-      <Sheet open={del} onClose={() => setDel(false)} title={L("Hesabı silmek", "Deleting your account")}>
-        <p style={{ margin: 0 }}>{L("Hesabınız, tek başınıza sahip olduğunuz çalışma alanları ve bütün ölçümleri kalıcı olarak silinir. Ekipli alanda sahiplik en eski üyeye geçer. Geri alınamaz.", "Your account, the workspaces you own alone and all their measurements are permanently deleted. In a team workspace, ownership passes to the longest-standing member. This cannot be undone.")}</p>
-        <Err msg={err} />
-        {playBlock && (playBlock === DEVICE_STORE
-          ? <button className="btn btn-ghost" onClick={() => void manage().catch(() => undefined)}>{L(`${storeIn(playBlock)} aboneliği yönet`, `Manage subscription in ${storeName(playBlock)}`)}</button>
-          : <p className="muted small" style={{ margin: 0 }}>{manageHint(playBlock, L)}</p>)}
-        <button className="btn btn-danger-solid" disabled={busy} onClick={remove}>{L("Hesabımı kalıcı olarak sil", "Permanently delete my account")}</button>
-        <button className="btn btn-ghost" onClick={() => setDel(false)}>{L("Vazgeç", "Cancel")}</button>
+      <Sheet open={del} onClose={appleManual ? () => void finishDelete() : closeDelete} title={appleManual ? L("Hesabınız silindi", "Your account was deleted") : L("Hesabı silmek", "Deleting your account")}>
+        {appleManual ? <>
+          <p style={{ margin: 0 }}>{L("Apple ile giriş iznini de kaldırmak için iPhone'da Ayarlar → adınız → Apple ile Giriş bölümünden SaaSavran'ı silin.", "To remove the Sign in with Apple permission too, open Settings → your name → Sign in with Apple on your iPhone and delete SaaSavran.")}</p>
+          <button className="btn btn-primary" onClick={() => void finishDelete()}>{L("Tamam", "Done")}</button>
+        </> : <>
+          <p style={{ margin: 0 }}>{L("Hesabınız, tek başınıza sahip olduğunuz çalışma alanları ve bütün ölçümleri kalıcı olarak silinir. Ekipli alanda sahiplik en eski üyeye geçer. Geri alınamaz.", "Your account, the workspaces you own alone and all their measurements are permanently deleted. In a team workspace, ownership passes to the longest-standing member. This cannot be undone.")}</p>
+          <Err msg={err} />
+          {playBlock && <>
+            <p className="note-warn" role="alert" style={{ margin: 0 }}>{L(`Yenilenen bir ${storeName(playBlock)} aboneliğiniz var. Hesabı silmek aboneliği iptal etmez; ${storeIn(playBlock)} iptal edene kadar ücret alınmaya devam eder ve abonelik yeni bir hesaba taşınamaz.`, `You have a renewing ${storeName(playBlock)} subscription. Deleting the account doesn't cancel it; you keep being charged until you cancel in ${storeName(playBlock)}, and it can't be moved to a new account.`)}</p>
+            {playBlock === DEVICE_STORE
+              ? <button className="btn btn-primary" onClick={() => void manage().catch(() => undefined)}>{L("Önce aboneliği iptal et", "Cancel the subscription first")}</button>
+              : <p className="muted small" style={{ margin: 0 }}>{manageHint(playBlock, L)}</p>}
+          </>}
+          <button className="btn btn-danger-solid" disabled={busy} onClick={remove}>{playBlock ? L("Yine de hesabımı sil", "Delete my account anyway") : L("Hesabımı kalıcı olarak sil", "Permanently delete my account")}</button>
+          <button className="btn btn-ghost" onClick={closeDelete}>{L("Vazgeç", "Cancel")}</button>
+        </>}
       </Sheet>
     </div>
   );

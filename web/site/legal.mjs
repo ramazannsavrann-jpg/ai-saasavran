@@ -1,7 +1,7 @@
 // Statik yasal sayfalar (JavaScript'siz okunabilir; ödeme sağlayıcısı incelemesi için). Uygulamadaki Legal.tsx ile aynı içerik.
 const E = "info@aisaasavran.com";
 const mail = `<a href="mailto:${E}">${E}</a>`;
-const UPDATED_EN = "24 November 2026", UPDATED_TR = "24 Kasım 2026";
+const UPDATED_EN = "21 December 2026", UPDATED_TR = "21 Aralık 2026";
 const draftEn = `<p class="small"><b>Draft:</b> written by the founder and not yet reviewed by a lawyer. If anything is unclear, email us and we will answer.</p>`;
 const draftTr = `<p class="small"><b>Taslak:</b> kurucu tarafından yazıldı, henüz bir avukat tarafından incelenmedi. Anlaşılmayan bir yer olursa bize yazın, cevaplarız.</p>`;
 const wrap = (h1, updated, draft, body) => `<section class="article legal"><h1>${h1}</h1><p class="small">${updated}</p>${draft}${body}</section>`;
@@ -20,7 +20,8 @@ export const LEGAL = {
 <li>Don't overload the service with automated tools, try to bypass security, or access other users' data.</li>
 <li>Measurements stop automatically when plan quotas are reached. The free plan includes 1 measurement a month.</li></ul>
 <h2>Plans, payment and cancellation</h2>
-<p>Plans and prices are listed on our <a href="/#pricing">pricing section</a>: Free ($0), Silver ($130/month), Gold ($250/month), Platinum ($400/month), Diamond ($1500/month). Paid plans renew monthly until cancelled. Our order process is conducted by our online reseller Paddle.com, which is the merchant of record for all our orders and handles invoices, sales tax, billing enquiries and returns. You can cancel at any time; cancellation takes effect at the end of the period you've paid for. See our <a href="/refund/">refund policy</a>.</p>
+<p>Plans and prices are listed on our <a href="/#pricing">pricing section</a>: Free ($0), Silver ($130/month), Gold ($250/month), Platinum ($400/month), Diamond ($1500/month). Paid plans renew monthly until cancelled. Orders on our website are conducted by our online reseller Paddle.com, which is the merchant of record for all website orders and handles invoices, sales tax, billing enquiries and returns. You can cancel at any time; cancellation takes effect at the end of the period you've paid for. See our <a href="/refund/">refund policy</a>.</p>
+<p>Subscriptions bought in the iPhone app are charged and renewed monthly by Apple, and those bought in the Android app by Google Play; the store shows the price before you buy. Cancel in the subscriptions section of the store you bought from. Refund requests go to Apple (reportaproblem.apple.com) or Google Play, and the store decides.</p>
 <h2>Limitation of liability</h2>
 <p>The service is provided "as is". To the extent the law allows, we are not liable for indirect losses from business decisions based on measurement results.</p>
 <h2>Closing your account</h2>
@@ -60,7 +61,9 @@ export const LEGAL = {
 <h2>Children</h2><p>The service is not intended for anyone under 18.</p>`) },
 
   refund: { lang: "en", path: "/refund/", title: "Refund policy | AI SaaSavran", description: "Refund and cancellation policy for AI SaaSavran paid plans.", body: wrap("Refund policy", `Last updated: ${UPDATED_EN}`, "", `
-<p>We want you to be happy with AI SaaSavran. Our order process is conducted by our online reseller Paddle.com, the merchant of record for all our orders.</p>
+<p>We want you to be happy with AI SaaSavran. Orders on our website are conducted by our online reseller Paddle.com, the merchant of record for all website orders. This page covers plans bought on the website.</p>
+<h2>Bought in the mobile app</h2>
+<p>Subscriptions bought in the iPhone app are charged and renewed monthly by Apple, and those bought in the Android app by Google Play; the store shows the price before you buy. Cancel in the subscriptions section of the store you bought from. Refund requests go to Apple (reportaproblem.apple.com) or Google Play, and the store decides.</p>
 <h2>14-day money-back guarantee</h2>
 <p>If you're not satisfied, you can request a full refund within 14 days of your first payment for a paid plan. No questions asked.</p>
 <h2>Renewals</h2>
@@ -70,7 +73,9 @@ export const LEGAL = {
 <p>Your legal rights as a consumer in your country are not affected by this policy.</p>`) },
 
   iade: { lang: "tr", path: "/iade/", title: "İade politikası | AI SaaSavran", description: "AI SaaSavran ücretli paketleri için iade ve iptal kuralları.", body: wrap("İade politikası", `Son güncelleme: ${UPDATED_TR}`, "", `
-<p>Siparişler, tüm siparişlerimizde yetkili satıcı (merchant of record) olan çevrim içi satıcımız Paddle.com üzerinden alınır.</p>
+<p>Web sitesindeki siparişler, bu siparişlerin tümünde yetkili satıcı (merchant of record) olan çevrim içi satıcımız Paddle.com üzerinden alınır. Bu sayfa web sitesinden alınan paketler içindir.</p>
+<h2>Mobil uygulamadan aldıysanız</h2>
+<p>iPhone uygulamasında aldığınız abonelikte ödemeyi Apple, Android uygulamasında aldığınızda Google Play alır ve her ay yeniler; fiyatı satın almadan önce mağaza gösterir. İptal, aboneliği aldığınız mağazanın abonelikler bölümünden yapılır. İade isteği Apple'a (reportaproblem.apple.com) ya da Google Play'e yapılır; kararı mağaza verir.</p>
 <h2>14 gün koşulsuz iade</h2>
 <p>Memnun kalmazsanız ücretli paketteki ilk ödemenizden sonraki 14 gün içinde tam iade isteyebilirsiniz.</p>
 <h2>Yenilemeler</h2>

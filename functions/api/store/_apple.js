@@ -15,13 +15,16 @@ const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(
 const b64uStr = (s) => b64u(new TextEncoder().encode(s));
 
 /** App Store Server API için kısa ömürlü anahtar (ES256 JWT, 20 dakika). */
-export async function appleToken(env, now = Date.now()) {
-  const pem = String(env.ASC_IAP_KEY_P8).replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
+export const appleToken = (env, now) => es256({ key: env.ASC_IAP_KEY_P8, kid: env.ASC_IAP_KEY_ID, claims: { iss: env.ASC_ISSUER_ID || ISSUER_ID, aud: "appstoreconnect-v1", bid: BUNDLE_ID } }, now);
+
+/** Apple .p8 anahtarıyla ES256 JWT (20 dakika). */
+export async function es256({ key: p8, kid, claims }, now = Date.now()) {
+  const pem = String(p8).replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
   const der = Uint8Array.from(atob(pem), (c) => c.charCodeAt(0));
   const key = await crypto.subtle.importKey("pkcs8", der, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
   const iat = Math.floor(now / 1000);
-  const header = { alg: "ES256", kid: env.ASC_IAP_KEY_ID, typ: "JWT" };
-  const payload = { iss: env.ASC_ISSUER_ID || ISSUER_ID, iat, exp: iat + 1200, aud: "appstoreconnect-v1", bid: BUNDLE_ID };
+  const header = { alg: "ES256", kid, typ: "JWT" };
+  const payload = { ...claims, iat, exp: iat + 1200 };
   const unsigned = `${b64uStr(JSON.stringify(header))}.${b64uStr(JSON.stringify(payload))}`;
   const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, new TextEncoder().encode(unsigned));
   return `${unsigned}.${b64u(sig)}`; // WebCrypto ECDSA imzası zaten JWS'in istediği r||s biçiminde

@@ -96,3 +96,20 @@ test("işçi/bildirim: Apple'da bulunamayan abonelik süresi dolmuş sayılır, 
   const body = JSON.parse(rpc.slice(rpc.indexOf("{")));
   assert.deepEqual([body.p_state, body.p_product, body.p_user], ["SUBSCRIPTION_STATE_EXPIRED", "altin", null]);
 });
+
+// 21 Aralık: hesap silinince Apple ile giriş izni iptal edilir
+// @ts-ignore — düz JS modülü (Cloudflare Pages Functions)
+import { revokeAppleCode, TEAM_ID } from "../../functions/api/apple-revoke.js";
+test("Apple ile giriş iptali: kod yenileme anahtarına çevrilir ve iptal edilir", async () => {
+  const siwa = { SIWA_KEY_P8: env.ASC_IAP_KEY_P8, SIWA_KEY_ID: "SIWA1" };
+  const seen: { url: string; body: URLSearchParams }[] = [];
+  const ok = async (url: string, init: RequestInit) => { seen.push({ url, body: new URLSearchParams(String(init.body)) }); return new Response(url.endsWith("/token") ? JSON.stringify({ refresh_token: "r.1" }) : ""); };
+  assert.deepEqual(await revokeAppleCode({ env: siwa, code: "c1234567890.0.abc", fetchFn: ok as never }), { ok: true });
+  assert.deepEqual(seen.map((x) => x.url), ["https://appleid.apple.com/auth/token", "https://appleid.apple.com/auth/revoke"]);
+  assert.equal(seen[1].body.get("token"), "r.1");
+  const [h, p] = seen[0].body.get("client_secret")!.split(".").map((x, i) => (i < 2 ? JSON.parse(Buffer.from(x, "base64url").toString()) : null));
+  assert.equal(h.kid, "SIWA1"); assert.deepEqual([p.iss, p.sub, p.aud], [TEAM_ID, "com.aisaasavran.app", "https://appleid.apple.com"]);
+  assert.equal((await revokeAppleCode({ env: {}, code: "c1234567890.0.abc" })).status, 503, "anahtar yoksa Apple'a gidilmez");
+  assert.equal((await revokeAppleCode({ env: siwa, code: "x y" })).status, 400);
+  assert.equal((await revokeAppleCode({ env: siwa, code: "c1234567890.0.abc", fetchFn: (async () => new Response("{}", { status: 400 })) as never })).status, 400, "geçersiz kod");
+});
