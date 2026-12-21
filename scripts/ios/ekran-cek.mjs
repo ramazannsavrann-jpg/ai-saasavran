@@ -16,7 +16,7 @@ async function session(email) {
   return v.data.session;
 }
 const br = await chromium.launch({ args: ["--disable-web-security"] });
-const key = `sb-${new URL(U).hostname.split(".")[0]}-auth-token`;
+const key = "saasavran-auth";
 async function open(sess, extra = {}) {
   const c = await br.newContext({ viewport: { width: 440, height: 956 }, deviceScaleFactor: 3, locale: "tr-TR", timezoneId: "Europe/Istanbul", isMobile: true, hasTouch: true, bypassCSP: true });
   await c.addInitScript(({ key, sess, extra, fiyat }) => {
@@ -33,17 +33,21 @@ async function open(sess, extra = {}) {
 }
 const go = async (p, h) => { await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(4500); };
 const shot = async (p, n) => { await p.screenshot({ path: `${OUT}/${n}.png` }); console.log("çekildi", n); };
-{ // Üye olmadan başlangıç
-  const p = await open(null); await shot(p, "01-karsilama"); await go(p, "/giris"); await shot(p, "02-giris"); await p.context().close();
+for (const [lang, f] of [["tr", ["Devam et", "Deniz Kafe", "kahve ve kahvaltı", "Antalya"]], ["en", ["Continue", "Harbor Cafe", "coffee and breakfast", "Austin"]]]) { // Üye olmadan başlangıç (örnek işletme; sonuç göstermez)
+  const p = await open(null, { lang }); await shot(p, `${lang}-01-karsilama`);
+  await go(p, "/basla"); await p.fill("[name=name]", f[1]); await p.fill("[name=offering]", f[2]); await p.getByRole("button", { name: f[0] }).click(); await p.waitForTimeout(800);
+  await p.fill("[name=city]", f[3]); await p.getByRole("button", { name: f[0] }).click(); await p.waitForTimeout(1500); await p.evaluate(() => document.activeElement?.blur()); await shot(p, `${lang}-02-sorular`);
+  await p.context().close();
 }
-{
-  const p = await open(await session("inceleme@aisaasavran.com"), { "mobil-marka": "40cfb24b-9d4a-47de-b999-103699049ae7" });
-  for (const [n, h] of [["10-ana", "/ana"], ["11-rapor", "/rapor"], ["12-sorular", "/rapor?b=sorular"], ["13-yapilacak", "/oneriler"], ["14-olc", "/olc"], ["15-dogruluk", "/dogruluk"], ["16-kaynaklar", "/kaynaklar"], ["17-urunler", "/urunler"], ["18-diger", "/diger"]]) { await go(p, h); await shot(p, n); }
+const play = await session("inceleme@aisaasavran.com");
+for (const lang of ["tr", "en"]) {
+  const p = await open(play, { lang, "mobil-marka": "40cfb24b-9d4a-47de-b999-103699049ae7" });
+  for (const [n, h] of [["10-ana", "/ana"], ["11-rapor", "/rapor"], ["12-sorular", "/rapor?b=sorular"], ["13-yapilacak", "/oneriler"], ["14-olc", "/olc"], ["15-dogruluk", "/dogruluk"], ["16-kaynaklar", "/kaynaklar"]]) { if (lang === "en" && +n.slice(0, 2) > 13) continue; await go(p, h); await shot(p, `${lang}-${n}`); }
   await p.context().close();
 }
 {
-  const p = await open(await session("apple-inceleme@aisaasavran.com"));
-  for (const [n, h] of [["20-ana", "/ana"], ["21-sorular", "/rapor?b=sorular"], ["22-paket", "/paket"], ["23-yapilacak", "/oneriler"]]) { await go(p, h); await shot(p, n); }
+  const p = await open(await session("apple-inceleme@aisaasavran.com"), { lang: "tr" });
+  for (const [n, h] of [["20-ana", "/ana"], ["21-rapor", "/rapor"], ["22-paket", "/paket"]]) { await go(p, h); await shot(p, `tr-${n}`); }
   await p.context().close();
 }
 await br.close(); srv.close();

@@ -33,7 +33,7 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          FIYATLAR: '{"gumus":"₺6.599,99","altin":"₺12.599,99","platin":"₺20.599,99"}'
+          FIYATLAR: '{"gumus":"₺6.599,99","altin":"₺12.499,99","platin":"₺20.499,99"}'
         run: |
           npm ci && npm ci --prefix web && npm run build:mobile --prefix web
           npx playwright install --with-deps chromium > /dev/null
