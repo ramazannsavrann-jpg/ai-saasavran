@@ -49,7 +49,7 @@ const N=[['Mehmet abi<br>Sahil serası<br>18-18-18 → 2 kg<br><span style="colo
 ['Fatma Şahin<br>patlıcan',560,1570,400,7,`${kare},#fbfffc`,.8],
 ['Çarşamba:<br>Mavikent, 3 sera',330,1010,430,-12,'#FFE27A',1.15]];
 const E=N.map(([h,x,y,w,r,b],i)=>D(`<div class=n style="left:${x}px;top:${y}px;width:${w}px;background:${b};z-index:${i}">${h}</div>`,S.w));
-const h1=head(S,['Hangi seraya','ne yazdınız?'],'',-.5,.05),h2=head(S,['Kim gitti,','kim gitmedi?'],'',1.36,.06);
+const h1=head(S,['Kime ne','yazdınız?'],'',-.5,.05),h2=head(S,['Kim gitti,','kim gitmedi?'],'',1.36,.06);
 S.f.push(u=>{h1.out(u,1.2);const X=T[1]-.52;h2.out(u,X);E.forEach((e,i)=>{const [,x,y,w,r,,d]=N[i];const p=q(U(u,d-.1,.4)),s=io(U(u,X+i*.018,.42)),cx=x+w/2,cy=y+e.offsetHeight/2;
  const an=s*2.2,dx=(540-cx),dy=(1010-cy),k=s;const ex=dx*k+Math.sin(an)*160*(1-s)*s*4,ey=dy*k;
  e.style.opacity=p;e.style.transform=`translate(${ex}px,${ey}px) rotate(${r+(1-p)*-24+s*260+Math.sin(u*2+i)*.6}deg) scale(${L(1.7,1,p)*(1-s*.985)})`})});}

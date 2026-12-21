@@ -33,8 +33,10 @@ for i in range(9):S(11,.52+i*.045,pop(460+i*48,.1),.1)
 S(11,1.5,whoosh(.7,(900,400)),.1);S(12,1.25,tap(),.45);S(13,.08,pop(420,.2),.18)
 d,_=sf.read('ding.wav');add(T[4]+1.52,d if d.ndim==1 else d[:,0],.9)
 sf.write('fx.wav',fx[:int(sr*END)],sr)
-P=['-i','ses.wav','-stream_loop','-1','-i','/home/claude/ai-saasavran/video/music.wav','-i','fx.wav'];f=[]
+P=['-i','ses.wav','-stream_loop','-1','-i','/home/claude/ai-saasavran/video/music.wav','-i','fx.wav','-i','g.wav'];f=[]
 for i,(a,b) in enumerate(seg):
-  x=max(0,a-.05);f.append(f'[0:a]atrim={x}:{b+.1},asetpts=PTS-STARTPTS,atempo=1.24,afade=t=in:d=0.02,aresample=44100,adelay={int((V[i]-.04)*1000)}:all=1[a{i}]')
+  src=3 if i==0 else 0
+  if i==0:a,b,V[0]=.278,2.84,.3
+  x=max(0,a-.05);f.append(f'[{src}:a]atrim={x}:{b+.1},asetpts=PTS-STARTPTS,atempo=1.24,afade=t=in:d=0.02,aresample=44100,adelay={int((V[i]-.04)*1000)}:all=1[a{i}]')
 fc=';'.join(f)+';'+''.join(f'[a{i}]' for i in range(len(seg)))+f"amix={len(seg)}:normalize=0,volume=1.6,aformat=channel_layouts=stereo,apad=whole_dur={END},asplit=2[vo][sc];[1:a]aresample=44100,aformat=channel_layouts=stereo,volume=.38,atrim=0:{END},afade=t=out:st={END-1.6}:d=1.6[mu];[mu][sc]sidechaincompress=threshold=0.03:ratio=7:attack=20:release=280[dk];[2:a]volume=.8[f];[vo][dk][f]amix=3:duration=first:normalize=0,alimiter=limit=.85:level=0[o]"
 subprocess.run(['ffmpeg','-v','error','-y',*P,'-filter_complex',fc,'-map','[o]','-t',str(END),'miks.wav'],check=True)
