@@ -20,7 +20,8 @@ concurrency:
 jobs:
   ios:
     # Apple 28 Nisan 2026'dan beri yalnız Xcode 26+ / iOS 26 SDK ile derlenen yüklemeyi kabul ediyor (macos-15 varsayılanı 16.4)
-    runs-on: macos-26
+    # Apple çipli sunucularda yer olmadığında iş hiç başlamıyor (22 Aralık); Intel sunucu aynı Xcode sürümünü taşır
+    runs-on: macos-26-intel
     timeout-minutes: 60
     env:
       ASC_KEY_ID: DD87T77U63
