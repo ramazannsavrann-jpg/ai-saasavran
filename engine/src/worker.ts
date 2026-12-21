@@ -145,11 +145,10 @@ export async function processNextRun(deps: WorkerDeps): Promise<WorkerResult | n
     // Motor sırası: elle verilen LIVE_ENGINES > çalıştırmada kayıtlı engines (ör. yalnız ["gemini"]) > varsayılan.
     // 24 Kasım: push ile tetiklenen işçi, yalnız Gemini için açılmış çalıştırmayı varsayılan motorlarla almıştı.
     const runEngines = run.measurement_type === "live_search" && Array.isArray(run.engines) && run.engines.length ? run.engines.join(",") : undefined;
-    const liveEngines = env.LIVE_ENGINES || runEngines;
+    // Müşterinin seçtiği motorlar (0088) elle verilen LIVE_ENGINES'ten önce gelir; LIVE_ENGINES yalnız Growth Lab denemeleri içindir.
+    const liveEngines = ws.kind === "growth_lab" ? env.LIVE_ENGINES || runEngines : runEngines || env.LIVE_ENGINES;
     const all = chooseProviders(run.measurement_type, { ...env, LIVE_ENGINES: liveEngines, SEARCH_COUNTRY: target.country || env.SEARCH_COUNTRY }, brands.map((b) => b.name), `${run.id}`, deps.fetchFn);
-    // Canlı aramada tüm etkin motorlar (ChatGPT + Claude + Perplexity). Müşteri paketlerinde Claude ve Perplexity her soruyu 1 kez sorar
-    // (paket tavanları buna göre hesaplı: pricing.ts "+ Claude" satırları); Growth Lab'de her motor 2 tekrar.
-    // Haftalık hafif ölçüm (0072, soru hakkı düzeni): canlı aramada yalnız ChatGPT, her motor 1 kez
+    // light: yalnız 0088 öncesinde sıraya alınmış eski kısa ölçümler (ChatGPT, 1 kez)
     const light = run.light === true;
     const providers = run.measurement_type === "live_search"
       ? (light ? (all.filter((p) => p.config.provider === "openai").length ? all.filter((p) => p.config.provider === "openai") : all.slice(0, 1)) : all)
@@ -174,20 +173,24 @@ export async function processNextRun(deps: WorkerDeps): Promise<WorkerResult | n
     const guard = new BudgetGuard(Number(run.max_cost_usd));
     // "Önerildi mi" LLM kontrolü: ücretli canlı ölçümlerde, OpenAI anahtarıyla ve açıkça etkinleştirildiyse
     const classifyModel = env.OPENAI_MODEL || OPENAI_DEFAULT.model;
-    const repetitions = light || ws.plan === "free" || run.measurement_type === "simulated" ? 1 : 2;
+    // Müşteri paketlerinde her motor her soruyu 1 kez sorar (yanıt hakkı, 0088); Growth Lab'de 2 tekrar.
+    const repetitions = ws.kind === "growth_lab" && !light && run.measurement_type !== "simulated" ? 2 : 1;
     let failed = 0;
     let lastFailKind: ApiErrorClass | undefined;
     let ok = 0;
     const outs: { stop: StopReason; stopMessage?: string; errorClass?: ApiErrorClass; provider: string }[] = [];
     const cache = new ResponseCache<ProviderResult>(86_400_000);
-    for (const provider of providers) {
+    // Motorlar aynı anda çalışır: sırayla 4 motor soru başına ~35 sn sürüyordu, 100 soruluk ölçüm 45 dk iş sınırını aşardı (22 Aralık).
+    // Bütçe ve kota her çağrıdan önce veritabanında kilitle denetlenir; bir motor durunca diğerleri de kendi kontrolünde durur.
+    // allSettled: bir motorda kayıt hatası olursa ölçüm ancak diğer motorlar da durunca kapatılır (kapanan ölçüme cevap yazılmaz).
+    const settled = await Promise.allSettled(providers.map(async (provider) => {
       const llmClassify = env.LLM_CLASSIFY === "true" && provider.config.billing === "paid" && provider.config.useSearch && !!env.OPENAI_API_KEY;
       const outcome = await runPrompts({
         workspaceId: run.workspace_id, provider,
         // Growth Lab'de "bilgi" (informational) soruları ücretli motorlara sorulmaz: %30'unda hiç marka geçmiyor (18 Kasım veri denetimi)
         prompts: ws.kind === "growth_lab" && provider.config.billing === "paid" && run.measurement_type === "live_search"
           ? prompts.filter((p: any) => p.intent !== "informational") : prompts,
-        repetitions: (provider.config.provider === "claude" || provider.config.provider === "perplexity") && ws.kind !== "growth_lab" ? 1 : repetitions,
+        repetitions,
         guard, cache,
         gate, env, day, sleep: deps.sleep,
         onItem: async ({ result, repetition }) => {
@@ -228,11 +231,11 @@ export async function processNextRun(deps: WorkerDeps): Promise<WorkerResult | n
         },
         onFailedCall: async (_pid, kind) => { failed++; lastFailKind = kind; await gate.recordFailure(run.workspace_id, provider.config, kind); },
       });
-      ok += outcome.items.length;
-      outs.push({ stop: outcome.stop, stopMessage: outcome.stopMessage, errorClass: outcome.errorClass, provider: provider.config.provider });
-      // Bütçe/kota durması bütün ölçüm için geçerli: sonraki motora geçilmez
-      if (BUDGET_STOPS.has(outcome.stop)) break;
-    }
+      return { n: outcome.items.length, out: { stop: outcome.stop, stopMessage: outcome.stopMessage, errorClass: outcome.errorClass, provider: provider.config.provider } };
+    }));
+    const broken = settled.find((r): r is PromiseRejectedResult => r.status === "rejected");
+    if (broken) throw broken.reason;
+    for (const r of settled) if (r.status === "fulfilled") { ok += r.value.n; outs.push(r.value.out); }
 
     const c = combineStops(outs);
     const status = ok > 0 ? "done" : BUDGET_STOPS.has(c.stop) ? "budget_blocked" : "failed";

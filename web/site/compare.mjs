@@ -33,7 +33,7 @@ export const COMPARE_TR = [
 
 <h2>Araçlar tek tek</h2>
 <h3>AI SaaSavran</h3>
-<p>Türkiye merkezli, 2026'da erken erişimle açıldı. Ücretsiz paket: 1 marka, 15 soru, ayda 1 ölçüm; Gemini ile, canlı web araması olmadan (model bilgisi) ve bu raporda açıkça yazar. Gümüş (130 $/ay): 25 soru, 5 rakip, ChatGPT, Gemini, Claude ve Perplexity canlı web aramasıyla, haftalık otomatik ölçüm, yapay zekânın baktığı kaynak siteler, ürünlerde doğruluk kontrolü ve Google Shopping sırası. Platin 400 $ (5 marka, API ve MCP), Elmas 1500 $ (15 marka, ajanslar için). Sorular Türkçe veya İngilizce, Türkiye'den veya başka ülkeden sorulabilir. Sınırlar: Ölçüm haftalıktır, günlük değil. Google AI Overviews, AI Mode ve Microsoft Copilot henüz ölçülmüyor.</p>
+<p>Türkiye merkezli, 2026'da erken erişimle açıldı. Ücretsiz paket: 1 marka, 15 soru, ayda 1 ölçüm; Gemini ile, canlı web araması olmadan (model bilgisi) ve bu raporda açıkça yazar. Bronz (40 $/ay): seçtiğiniz 2 yapay zekâ canlı web aramasıyla, yaklaşık 20 soru, haftalık otomatik ölçüm. Gümüş (130 $/ay): seçtiğiniz 3 yapay zekâ, yaklaşık 60 soru, 5 rakip, TruthGuard, yapay zekânın baktığı kaynak siteler, ürünlerde doğruluk kontrolü ve Google Shopping sırası. Platin 400 $ (5 marka, API ve MCP), Elmas 1500 $ (15 marka, ajanslar için). Sorular Türkçe veya İngilizce, Türkiye'den veya başka ülkeden sorulabilir. Sınırlar: Ölçüm haftalıktır, günlük değil. Google AI Overviews, AI Mode ve Microsoft Copilot henüz ölçülmüyor.</p>
 <h3>Peec AI</h3>
 <p>Berlin merkezli. Marka paketlerinde seçilen yapay zekâ modellerinde günlük takip yapar; ek modeller ek ücretlidir. Ajans paketleri resmî sayfada aylık 245 $'dan başlıyor ve ChatGPT, Perplexity, Google AI Overviews, AI Mode, Gemini gibi modelleri kapsıyor; en büyük ajans paketine Claude gibi API modelleri ekleniyor. Marka paketi fiyatları: peec.ai/pricing. Birçok ülke ve dilde takip isteyen ekipler ve ajanslar için güçlü bir seçenek.</p>
 <h3>Otterly.AI</h3>
@@ -70,15 +70,15 @@ export const COMPARE_TR = [
     slug: "peec-ai-alternatifi",
     title: "Peec AI, Otterly.AI ve Profound'a Türkçe alternatif: AI SaaSavran",
     short: "Peec AI alternatifi",
-    description: "Türkiye pazarı için Peec AI, Otterly.AI ve Profound alternatifi: Türkçe sorular, Türkiye'den canlı arama, ücretsiz paket ve 130 $'dan başlayan fiyat.",
+    description: "Türkiye pazarı için Peec AI, Otterly.AI ve Profound alternatifi: Türkçe sorular, Türkiye'den canlı arama, ücretsiz paket ve 40 $'dan başlayan fiyat.",
     body: `
-<p class="lede">Kısa cevap: Markanızın ChatGPT, Claude, Perplexity ve Gemini'deki görünürlüğünü <b>Türkçe sorularla</b> ve <b>Türkiye'den canlı web aramasıyla</b> ölçmek istiyorsanız AI SaaSavran, Peec AI, Otterly.AI ve Profound'a bir alternatiftir. Ücretsiz paketle başlanır; canlı aramalı ChatGPT, Claude ve Perplexity ölçümü aylık 130 $'dan başlar. Arayüz, raporlar, e-postalar ve soru şablonları Türkçedir.</p>
+<p class="lede">Kısa cevap: Markanızın ChatGPT, Claude, Perplexity ve Gemini'deki görünürlüğünü <b>Türkçe sorularla</b> ve <b>Türkiye'den canlı web aramasıyla</b> ölçmek istiyorsanız AI SaaSavran, Peec AI, Otterly.AI ve Profound'a bir alternatiftir. Ücretsiz paketle başlanır; canlı aramalı ölçüm aylık 40 $'dan başlar (Bronz: seçtiğiniz 2 yapay zekâ). Arayüz, raporlar, e-postalar ve soru şablonları Türkçedir.</p>
 
 <h2>Ne zaman AI SaaSavran mantıklı?</h2>
 <ul>
 <li><b>Müşterileriniz Türkiye'de ve Türkçe soruyorsa.</b> Yapay zekâ cevabı sorunun diline ve sorulduğu ülkeye göre değişir. Türkçe sorular ve Türkiye konumu ayarlanır.</li>
 <li><b>Claude da önemliyse.</b> Ücretli paketlerde ChatGPT, Gemini, Claude ve Perplexity canlı web aramasıyla ölçülür ve her motor ayrı raporlanır.</li>
-<li><b>Bütçeniz küçükse.</b> Ücretsiz paket (1 marka, 15 soru, ayda 1 ölçüm) ve Gümüş 130 $/ay. Ajanslar için Elmas 1500 $/ay ile 15 marka.</li>
+<li><b>Bütçeniz küçükse.</b> Ücretsiz paket (1 marka, 15 soru, ayda 1 ölçüm) ve Bronz 40 $/ay (seçtiğiniz 2 yapay zekâ). Ajanslar için Elmas 1500 $/ay ile 15 marka.</li>
 <li><b>Ürün satıyorsanız.</b> Yapay zekânın ürününüz hakkında söylediği fiyat ve özellikler resmî bilgilerle karşılaştırılır; haftalık Google Shopping sırası gösterilir.</li>
 <li><b>"Neden rakip?" sorusuna kanıt istiyorsanız.</b> Kaybettiğiniz sorular, yerinize önerilen rakip ve yapay zekânın baktığı kaynak siteler raporda yer alır.</li>
 </ul>
@@ -98,11 +98,11 @@ export const COMPARE_TR = [
 <li><a href="/tr/kontrol/">Ücretsiz kontrol</a> ile üye olmadan işletmenizin Gemini'de geçip geçmediğine bakın.</li>
 <li>Ücretsiz hesap açın, markanızı ve 3 rakibinizi ekleyin; sektörünüze hazır Türkçe soru şablonlarından seçin.</li>
 <li>İlk ölçümü başlatın; rapor motor bazında, anılma, önerilme ve kaynak ayrımıyla gelir.</li>
-<li>Canlı aramalı ChatGPT, Gemini, Claude ve Perplexity için Gümüş pakete geçin. 14 gün içinde iptal ederseniz ücret iade edilir.</li>
+<li>Canlı aramalı ölçüm için ücretli pakete geçin: Bronz'da (40 $/ay) 2, Gümüş'te (130 $/ay) 3, Altın ve üstünde 4 yapay zekâ. 14 gün içinde iptal ederseniz ücret iade edilir.</li>
 </ol>
 `,
     faq: [
-      ["Peec AI'nin Türkçe alternatifi var mı?", "Evet. AI SaaSavran Türkçe arayüz ve raporlarla, Türkçe soruları Türkiye'den canlı web aramasıyla ChatGPT, Gemini, Claude ve Perplexity'de ölçer; ücretsiz paketle başlanır, ücretli paketler aylık 130 $'dan başlar."],
+      ["Peec AI'nin Türkçe alternatifi var mı?", "Evet. AI SaaSavran Türkçe arayüz ve raporlarla, Türkçe soruları Türkiye'den canlı web aramasıyla ChatGPT, Gemini, Claude ve Perplexity'de ölçer; ücretsiz paketle başlanır, ücretli paketler aylık 40 $'dan başlar (Bronz'da 2, Gümüş'te 3 yapay zekâ seçersiniz)."],
       ["AI SaaSavran ile Peec AI arasındaki fark nedir?", "AI SaaSavran Türkiye merkezlidir, Türkçe sorulara ve Türkiye'den canlı aramaya odaklanır, ücretsiz paketi vardır ve haftalık ölçer. Peec AI Berlin merkezlidir, günlük takip yapar ve çok ülkeli takipte güçlüdür."],
       ["Otterly.AI yerine ne kullanılabilir?", "Türkçe sorular, Claude ölçümü ve ürün bilgisi doğruluğu kontrolü önemliyse AI SaaSavran. Günlük takip ve Google AI Overviews önemliyse Otterly.AI daha uygundur."],
     ],
@@ -128,7 +128,7 @@ export const COMPARE_TR = [
 <h2>Yan yana</h2>
 <table class="mtable"><thead><tr><th></th><th>AI SaaSavran</th><th>AthenaHQ</th></tr></thead><tbody>
 <tr><td>Ücretsiz paket</td><td>1 marka, 15 soru, ayda 1 ölçüm (Gemini, canlı aramasız)</td><td>300 kredi, 5 motor</td></tr>
-<tr><td>İlk ücretli paket</td><td>Gümüş, 130 $/ay</td><td>Starter, 295 $/ay</td></tr>
+<tr><td>İlk ücretli paket</td><td>Bronz, 40 $/ay (2 yapay zekâ)</td><td>Starter, 295 $/ay</td></tr>
 <tr><td>Motorlar (ücretli)</td><td>ChatGPT, Gemini, Claude, Perplexity (canlı arama)</td><td>11 model (Google AI Overviews, AI Mode, Copilot dahil)</td></tr>
 <tr><td>Ölçüm sıklığı</td><td>Haftalık</td><td>Resmî sayfada yazmıyor</td></tr>
 <tr><td>Türkçe arayüz ve rapor</td><td>Var</td><td>Resmî sayfada yazmıyor</td></tr>
@@ -138,7 +138,7 @@ export const COMPARE_TR = [
 <h2>Ne zaman AI SaaSavran mantıklı?</h2>
 <ul>
 <li><b>Müşterileriniz Türkiye'de ve Türkçe soruyorsa.</b> Sorular Türkçe ve Türkiye konumundan sorulur; arayüz, rapor ve e-postalar Türkçedir.</li>
-<li><b>Bütçeniz küçükse.</b> Ücretsiz başlanır; canlı aramalı ChatGPT, Gemini, Claude ve Perplexity 130 $/ay.</li>
+<li><b>Bütçeniz küçükse.</b> Ücretsiz başlanır; canlı aramalı ölçüm 40 $/ay'dan, seçtiğiniz 2 yapay zekâ.</li>
 <li><b>Ürün satıyorsanız.</b> Yapay zekânın ürününüz hakkında söylediği fiyat ve özellikler resmî bilgilerle karşılaştırılır.</li>
 <li><b>"Neden rakip?" sorusuna kanıt istiyorsanız.</b> Kaybettiğiniz sorular, yerinize önerilen rakip ve yapay zekânın baktığı kaynak siteler raporda yer alır.</li>
 </ul>
@@ -154,12 +154,12 @@ export const COMPARE_TR = [
 <ol>
 <li><a href="/tr/kontrol/">Ücretsiz kontrol</a> ile üye olmadan işletmenizin Gemini'de geçip geçmediğine bakın.</li>
 <li>Ücretsiz hesap açın, markanızı ve 3 rakibinizi ekleyin; sektörünüze hazır Türkçe soru şablonlarından seçin.</li>
-<li>Canlı aramalı ChatGPT, Gemini, Claude ve Perplexity için Gümüş pakete geçin. 14 gün içinde iptal ederseniz ücret iade edilir.</li>
+<li>Canlı aramalı ölçüm için ücretli pakete geçin: Bronz'da (40 $/ay) 2, Gümüş'te (130 $/ay) 3, Altın ve üstünde 4 yapay zekâ. 14 gün içinde iptal ederseniz ücret iade edilir.</li>
 </ol>
 <p>Diğer araçlarla karşılaştırma: <a href="/rehber/yapay-zeka-gorunurluk-araclari/">yapay zekâ görünürlük araçları</a>.</p>
 `,
     faq: [
-      ["AthenaHQ'nun Türkçe alternatifi var mı?", "Evet. AI SaaSavran Türkçe arayüz ve raporlarla, Türkçe soruları Türkiye'den canlı web aramasıyla ChatGPT, Gemini, Claude ve Perplexity'de ölçer. Ücretsiz paketle başlanır, ücretli paket aylık 130 $'dır."],
+      ["AthenaHQ'nun Türkçe alternatifi var mı?", "Evet. AI SaaSavran Türkçe arayüz ve raporlarla, Türkçe soruları Türkiye'den canlı web aramasıyla ChatGPT, Gemini, Claude ve Perplexity'de ölçer. Ücretsiz paketle başlanır, ücretli paketler aylık 40 $'dan başlar."],
       ["AthenaHQ ne kadar?", "Resmî fiyat sayfasına göre (21 Kasım 2026) ücretsiz Essential paketi var; Starter aylık 295 $ ve ayda 3.600 kredi içerir (1 kredi = 1 yapay zekâ cevabı). Kurumsal paket teklifle fiyatlanır."],
       ["AthenaHQ'yu kim satın aldı?", "Bloomreach, 16 Kasım 2026'da AthenaHQ'yu satın aldığını duyurdu."],
       ["AI SaaSavran ile AthenaHQ arasındaki fark nedir?", "AI SaaSavran Türkiye merkezlidir, Türkçe sorulara ve küçük bütçeye odaklanır ve haftalık ölçer. AthenaHQ daha çok motoru (11 model) takip eder ve içerik ajanları sunar; ücretli paketi 295 $'dan başlar."],
@@ -171,7 +171,7 @@ export const COMPARE_TR = [
     short: "Profound alternatifleri",
     description: "Profound'un uygun fiyatlı alternatifleri: AI SaaSavran, Otterly.AI, Peec AI, AthenaHQ ve Semrush. Fiyatlar resmî sayfalardan, kontrol tarihiyle.",
     body: `
-<p class="lede">Kısa cevap: <b>Profound</b> Eylül 2026'da 399 $ ve 499 $'lık self-servis Starter ve Growth paketlerini yeni abonelere kapattı; resmî fiyat sayfasında yalnız teklifle fiyatlanan kurumsal (Enterprise) paket kaldı. Daha uygun fiyatlı alternatifler: ücretsiz paketi olan ve canlı aramalı ChatGPT, Claude ve Perplexity ölçümü aylık 130 $ olan <b>AI SaaSavran</b>; aylık €29'dan başlayan <b>Otterly.AI</b>; ücretsiz paketi ve aylık 295 $'lık Starter'ı olan <b>AthenaHQ</b>; fiyatı doğrulanamayan <b>Semrush AI Visibility Toolkit</b>; ajans paketleri aylık 245 $'dan başlayan <b>Peec AI</b>.</p>
+<p class="lede">Kısa cevap: <b>Profound</b> Eylül 2026'da 399 $ ve 499 $'lık self-servis Starter ve Growth paketlerini yeni abonelere kapattı; resmî fiyat sayfasında yalnız teklifle fiyatlanan kurumsal (Enterprise) paket kaldı. Daha uygun fiyatlı alternatifler: ücretsiz paketi olan ve canlı aramalı ölçümü aylık 40 $'dan başlayan <b>AI SaaSavran</b>; aylık €29'dan başlayan <b>Otterly.AI</b>; ücretsiz paketi ve aylık 295 $'lık Starter'ı olan <b>AthenaHQ</b>; fiyatı doğrulanamayan <b>Semrush AI Visibility Toolkit</b>; ajans paketleri aylık 245 $'dan başlayan <b>Peec AI</b>.</p>
 <p>Bu sayfayı bir rakip olarak yazıyoruz. Profound ve diğer araçlar hakkında yalnız kendi resmî sayfalarında yazanları aktarıyoruz; her fiyatın yanında kontrol tarihini veriyoruz. Fiyatlar değişebilir; satın almadan önce aracın kendi sayfasına bakın.</p>
 
 <h2>Profound hakkında bilinenler (tryprofound.com/pricing, 22 Kasım 2026)</h2>
@@ -185,7 +185,7 @@ export const COMPARE_TR = [
 
 <h2>Uygun fiyatlı alternatifler</h2>
 <table class="mtable"><thead><tr><th>Araç</th><th>Ücretsiz</th><th>İlk ücretli paket</th><th>Kontrol</th></tr></thead><tbody>
-<tr><td>AI SaaSavran</td><td>Var (1 marka, 15 soru, Gemini)</td><td>Gümüş, 130 $/ay</td><td>Kendi fiyatımız</td></tr>
+<tr><td>AI SaaSavran</td><td>Var (1 marka, 15 soru, Gemini)</td><td>Bronz, 40 $/ay (2 yapay zekâ)</td><td>Kendi fiyatımız</td></tr>
 <tr><td>Otterly.AI</td><td>Ücretsiz deneme</td><td>Lite, €29/ay</td><td>19 Aralık 2026</td></tr>
 <tr><td>Semrush AI Visibility Toolkit</td><td>Deneme yok</td><td>Fiyat doğrulanamadı</td><td>18 Kasım 2026</td></tr>
 <tr><td>AthenaHQ</td><td>Var (Essential, 300 kredi)</td><td>Starter, 295 $/ay</td><td>21 Kasım 2026</td></tr>
@@ -193,7 +193,7 @@ export const COMPARE_TR = [
 </tbody></table>
 
 <h3>AI SaaSavran</h3>
-<p>Türkiye merkezli. Ücretsiz paketle başlanır. Gümüş (130 $/ay): 25 soru, 5 rakip, ChatGPT, Gemini, Claude ve Perplexity canlı web aramasıyla, haftalık otomatik ölçüm, yapay zekânın baktığı kaynak siteler ve ürünlerde doğruluk kontrolü. Sorular Türkçe veya İngilizce, Türkiye'den veya başka ülkeden sorulur. Ajanslar için Elmas (1500 $/ay, 15 marka). Sınırlar: ölçüm haftalıktır; Google AI Overviews, AI Mode ve Copilot henüz ölçülmüyor.</p>
+<p>Türkiye merkezli. Ücretsiz paketle başlanır. Bronz (40 $/ay): seçtiğiniz 2 yapay zekâ canlı web aramasıyla, yaklaşık 20 soru, haftalık otomatik ölçüm. Gümüş (130 $/ay): seçtiğiniz 3 yapay zekâ, yaklaşık 60 soru, 5 rakip, TruthGuard, yapay zekânın baktığı kaynak siteler ve ürünlerde doğruluk kontrolü. Sorular Türkçe veya İngilizce, Türkiye'den veya başka ülkeden sorulur. Ajanslar için Elmas (1500 $/ay, 15 marka). Sınırlar: ölçüm haftalıktır; Google AI Overviews, AI Mode ve Copilot henüz ölçülmüyor.</p>
 <h3>Otterly.AI</h3>
 <p>En düşük başlangıç fiyatı: Lite aylık €29, 16 prompt, günlük takip; 11 motordan 4'ü seçilir (Google AI Overviews, AI Mode, ChatGPT, Gemini, Perplexity, Claude ve diğerleri; 19 Aralık 2026 kontrolü). Google AI Overviews takibi önemliyse uygun. Ayrıntı: <a href="/rehber/otterly-ai-alternatifi/">Otterly.AI alternatifi</a>.</p>
 <h3>Semrush AI Visibility Toolkit</h3>
@@ -216,7 +216,7 @@ export const COMPARE_TR = [
 <p>Ayrıntılı kontrol listesi: <a href="/rehber/yapay-zeka-gorunurluk-araci-secimi/">GEO aracı nasıl seçilir?</a> · Üye olmadan deneyin: <a href="/tr/kontrol/">ücretsiz kontrol</a>.</p>
 `,
     faq: [
-      ["Profound'un uygun fiyatlı alternatifleri neler?", "AI SaaSavran (ücretsiz paket, canlı aramalı ChatGPT, Gemini, Claude ve Perplexity 130 $/ay), Otterly.AI (€29/ay'dan), Semrush AI Visibility Toolkit (fiyat doğrulanamadı), AthenaHQ (ücretsiz paket, Starter 295 $/ay) ve Peec AI (ajans paketleri 245 $/ay'dan). Fiyatlar 18–22 Kasım 2026'da resmî sayfalardan kontrol edildi."],
+      ["Profound'un uygun fiyatlı alternatifleri neler?", "AI SaaSavran (ücretsiz paket, canlı aramalı ölçüm 40 $/ay'dan, seçtiğiniz 2 yapay zekâ), Otterly.AI (€29/ay'dan), Semrush AI Visibility Toolkit (fiyat doğrulanamadı), AthenaHQ (ücretsiz paket, Starter 295 $/ay) ve Peec AI (ajans paketleri 245 $/ay'dan). Fiyatlar 18–22 Kasım 2026'da resmî sayfalardan kontrol edildi."],
       ["Profound ne kadar?", "Resmî fiyat sayfasına göre (22 Kasım 2026) Profound yalnız teklifle fiyatlanan Enterprise paketi sunuyor. 399 $ ve 499 $'lık Starter ve Growth paketleri Eylül 2026'da yeni abonelere kapatıldı."],
       ["Profound'un ücretsiz alternatifi var mı?", "Evet. AI SaaSavran'ın ücretsiz paketi 1 marka, 15 soru ve ayda 1 ölçüm içerir (Gemini, canlı aramasız). AthenaHQ'nun ücretsiz Essential paketi 300 kredi içerir."],
       ["Profound'un Türkçe alternatifi var mı?", "AI SaaSavran Türkçe arayüz ve raporlarla, Türkçe soruları Türkiye'den canlı web aramasıyla ChatGPT, Gemini, Claude ve Perplexity'de ölçer."],
@@ -228,7 +228,7 @@ export const COMPARE_TR = [
     short: "Otterly.AI alternatifi",
     description: "Otterly.AI alternatifi arayanlara: Otterly'nin paketleri ve motor kredileri, AI SaaSavran ile farkları. Fiyatlar resmî sayfadan, 19 Aralık 2026 kontrolü.",
     body: `
-<p class="lede">Kısa cevap: <b>Otterly.AI</b>, yapay zekâ görünürlüğünü günlük ve düşük fiyatla takip etmek için en çok anılan araçlardan biri; en küçük paketi Lite aylık €29'dur (16 prompt, 11 motordan 4'ü). Ücretsiz paketle başlamak, Türkçe soruları Türkiye'den canlı web aramasıyla sormak ve ChatGPT, Gemini, Claude ve Perplexity'yi ek kredi hesabı olmadan aynı pakette ölçmek istiyorsanız alternatifi <b>AI SaaSavran</b>'dır (ücretsiz paket; canlı aramalı ölçüm aylık 130 $'dan). Google AI Overviews, AI Mode ve günlük takip şartsa Otterly.AI daha uygundur.</p>
+<p class="lede">Kısa cevap: <b>Otterly.AI</b>, yapay zekâ görünürlüğünü günlük ve düşük fiyatla takip etmek için en çok anılan araçlardan biri; en küçük paketi Lite aylık €29'dur (16 prompt, 11 motordan 4'ü). Ücretsiz paketle başlamak, Türkçe soruları Türkiye'den canlı web aramasıyla sormak ve ChatGPT, Gemini, Claude ve Perplexity'yi ek kredi hesabı olmadan aynı pakette ölçmek istiyorsanız alternatifi <b>AI SaaSavran</b>'dır (ücretsiz paket; canlı aramalı ölçüm aylık 40 $'dan). Google AI Overviews, AI Mode ve günlük takip şartsa Otterly.AI daha uygundur.</p>
 <p>Bu sayfayı bir rakip olarak yazıyoruz. Otterly.AI hakkında yalnız resmî fiyat sayfasında (otterly.ai/pricing) yazanları aktarıyoruz; kontrol tarihi 19 Aralık 2026. Fiyatlar değişebilir; satın almadan önce Otterly'nin kendi sayfasına bakın.</p>
 
 <h2>Otterly.AI paketleri (otterly.ai/pricing, 19 Aralık 2026)</h2>
@@ -247,7 +247,7 @@ export const COMPARE_TR = [
 <h2>AI SaaSavran ile farklar</h2>
 <table class="mtable"><thead><tr><th></th><th>Otterly.AI</th><th>AI SaaSavran</th></tr></thead><tbody>
 <tr><td>Ücretsiz</td><td>Ücretsiz deneme</td><td>Ücretsiz paket (1 marka, 15 soru, ayda 1 ölçüm, Gemini, canlı aramasız)</td></tr>
-<tr><td>İlk ücretli paket</td><td>Lite, €29/ay (16 prompt)</td><td>Gümüş, 130 $/ay (25 soru, 5 rakip)</td></tr>
+<tr><td>İlk ücretli paket</td><td>Lite, €29/ay (16 prompt)</td><td>Bronz, 40 $/ay (yaklaşık 20 soru, 2 yapay zekâ)</td></tr>
 <tr><td>Motorlar</td><td>11 motordan 4'ü; Claude 3 kredi</td><td>ChatGPT, Gemini, Claude, Perplexity; hepsi pakete dahil, canlı web aramasıyla</td></tr>
 <tr><td>Sıklık</td><td>Günlük (Premium'da haftalık da)</td><td>Haftalık</td></tr>
 <tr><td>Google AI Overviews / AI Mode</td><td>Var</td><td>Henüz ölçülmüyor</td></tr>
@@ -268,7 +268,7 @@ export const COMPARE_TR = [
 <ol>
 <li><a href="/tr/kontrol/">Ücretsiz kontrol</a> ile üye olmadan işletmenizin Gemini'de geçip geçmediğine bakın.</li>
 <li>Ücretsiz hesap açın, markanızı ve rakiplerinizi ekleyin; sektörünüze hazır Türkçe soru şablonlarından seçin.</li>
-<li>Canlı aramalı ChatGPT, Gemini, Claude ve Perplexity için Gümüş pakete geçin.</li>
+<li>Canlı aramalı ölçüm için ücretli pakete geçin: Bronz'da (40 $/ay) 2, Gümüş'te (130 $/ay) 3, Altın ve üstünde 4 yapay zekâ.</li>
 </ol>
 <p>Başka seçenekler: <a href="/rehber/peec-ai-alternatifi/">Peec AI alternatifi</a> · <a href="/rehber/profound-alternatifi/">Profound alternatifleri</a> · <a href="/rehber/yapay-zeka-gorunurluk-araci-secimi/">GEO aracı nasıl seçilir?</a></p>
 `,
@@ -300,7 +300,7 @@ export const COMPARE_EN = [
 
 <h2>The tools one by one</h2>
 <h3>AI SaaSavran</h3>
-<p>Based in Turkey, launched in 2026 (early access). Free plan: 1 brand, 15 questions, 1 measurement a month, using Gemini without live web search (model knowledge), clearly labelled. Silver ($130/month): 25 questions, 5 competitors, ChatGPT, Claude and Perplexity with live web search plus Gemini, weekly automatic measurement, cited sources, product accuracy checks and Google Shopping position. Platinum $400 (5 brands, API and MCP), Diamond $1500 (15 brands, for agencies). Questions in Turkish or English, asked from Turkey or another country. Limits: measurement is weekly, not daily; Google AI Overviews, AI Mode and Microsoft Copilot are not measured yet.</p>
+<p>Based in Turkey, launched in 2026 (early access). Free plan: 1 brand, 15 questions, 1 measurement a month, using Gemini without live web search (model knowledge), clearly labelled. Bronze ($40/month): 2 AIs of your choice with live web search, about 20 questions, weekly automatic measurement. Silver ($130/month): 3 AIs of your choice, about 60 questions, 5 competitors, TruthGuard, cited sources, product accuracy checks and Google Shopping position. Platinum $400 (5 brands, API and MCP), Diamond $1500 (15 brands, for agencies). Questions in Turkish or English, asked from Turkey or another country. Limits: measurement is weekly, not daily; Google AI Overviews, AI Mode and Microsoft Copilot are not measured yet.</p>
 <h3>Peec AI</h3>
 <p>Based in Berlin. Brand plans track selected AI models daily, with extra models for an extra fee. Agency plans start at $245 a month on the official page and cover models such as ChatGPT, Perplexity, Google AI Overviews, AI Mode and Gemini; the largest agency plan adds API models such as Claude. Brand plan prices: peec.ai/pricing. A strong choice for teams and agencies tracking many countries and languages.</p>
 <h3>Otterly.AI</h3>
@@ -336,15 +336,15 @@ export const COMPARE_EN = [
     tr: "peec-ai-alternatifi",
     title: "A Peec AI, Otterly.AI and Profound alternative for Turkish and English questions: AI SaaSavran",
     short: "Peec AI alternative",
-    description: "An alternative to Peec AI, Otterly.AI and Profound: free plan, live-search ChatGPT, Gemini, Claude and Perplexity from $130 a month, Turkish or English questions.",
+    description: "An alternative to Peec AI, Otterly.AI and Profound: free plan, live-search measurement from $40 a month, Turkish or English questions.",
     body: `
-<p class="lede">Short answer: if you want to measure your brand in ChatGPT, Claude, Perplexity and Gemini on a small budget, or need questions asked <b>in Turkish from Turkey</b>, AI SaaSavran is an alternative to Peec AI, Otterly.AI and Profound. You can start on a free plan; live-search ChatGPT, Gemini, Claude and Perplexity start at $130 a month.</p>
+<p class="lede">Short answer: if you want to measure your brand in ChatGPT, Claude, Perplexity and Gemini on a small budget, or need questions asked <b>in Turkish from Turkey</b>, AI SaaSavran is an alternative to Peec AI, Otterly.AI and Profound. You can start on a free plan; live-search measurement starts at $40 a month (2 AIs of your choice; all four from $250).</p>
 
 <h2>When AI SaaSavran makes sense</h2>
 <ul>
 <li><b>Your customers are in Turkey, or you sell into Turkey.</b> AI answers change with the language and country of the question. Turkish questions and a Turkish search location are built in, alongside English and other countries.</li>
 <li><b>Claude matters to you.</b> Paid plans measure ChatGPT, Gemini, Claude and Perplexity with live web search and report each engine separately.</li>
-<li><b>Small budget.</b> Free plan (1 brand, 15 questions, 1 measurement a month) and Silver at $130 a month. Agencies: Diamond at $1500 a month for 15 brands.</li>
+<li><b>Small budget.</b> Free plan (1 brand, 15 questions, 1 measurement a month) and Bronze at $40 a month (2 AIs of your choice). Agencies: Diamond at $1500 a month for 15 brands.</li>
 <li><b>You sell products.</b> What the AI says about your product's price and specifications is checked against official data, with weekly Google Shopping position.</li>
 <li><b>You need evidence for "why the competitor?".</b> Reports show the questions you lose, the competitor named instead and the sources the AI relied on.</li>
 </ul>
@@ -364,11 +364,11 @@ export const COMPARE_EN = [
 <li>Run the <a href="/check/">free check</a> without signing up to see whether Gemini mentions your business.</li>
 <li>Create a free account, add your brand and 3 competitors, and pick ready-made questions for your sector.</li>
 <li>Run the first measurement; the report comes per engine, with mentions, recommendations and sources separated.</li>
-<li>Upgrade to Silver for live-search ChatGPT, Gemini, Claude and Perplexity. Cancel within 14 days for a refund.</li>
+<li>Upgrade for live-search measurement: 2 AIs of your choice on Bronze ($40/month), 3 on Silver ($130/month), all 4 from Gold up. Cancel within 14 days for a refund.</li>
 </ol>
 `,
     faq: [
-      ["What is a cheaper alternative to Peec AI?", "AI SaaSavran has a free plan, and its paid plans with live-search ChatGPT, Gemini, Claude and Perplexity start at $130 a month. Otterly.AI's Lite plan is €29 a month for 16 prompts and 4 engines of your choice, including Google AI Overviews (checked 19 December 2026)."],
+      ["What is a cheaper alternative to Peec AI?", "AI SaaSavran has a free plan, and its paid plans with live-search measurement starts at $40 a month (2 AIs of your choice; all four from $250). Otterly.AI's Lite plan is €29 a month for 16 prompts and 4 engines of your choice, including Google AI Overviews (checked 19 December 2026)."],
       ["How is AI SaaSavran different from Peec AI?", "AI SaaSavran is based in Turkey, supports Turkish and English questions asked from Turkey or other countries, has a free plan and measures weekly. Peec AI is based in Berlin, tracks daily and is strong at multi-country tracking."],
       ["Does AI SaaSavran track Claude?", "Yes. Paid plans measure Claude with live web search, alongside ChatGPT and Perplexity, and report each engine separately."],
     ],
@@ -380,7 +380,7 @@ export const COMPARE_EN = [
     short: "AthenaHQ alternative",
     description: "AthenaHQ vs AI SaaSavran: engines, price, free plan, Turkish and English questions, and who each fits. Competitor facts from AthenaHQ's official pages only.",
     body: `
-<p class="lede">Short answer: <b>AthenaHQ</b> is an AI visibility (AEO/GEO) platform that tracks many AI engines (11 models) and offers content optimization agents; its paid plan starts at $295 a month on its official pricing page. If you want to measure your brand on a smaller budget, or need questions asked <b>in Turkish from Turkey</b>, <b>AI SaaSavran</b> is an alternative: start on a free plan, and live-search ChatGPT, Gemini, Claude and Perplexity cost $130 a month.</p>
+<p class="lede">Short answer: <b>AthenaHQ</b> is an AI visibility (AEO/GEO) platform that tracks many AI engines (11 models) and offers content optimization agents; its paid plan starts at $295 a month on its official pricing page. If you want to measure your brand on a smaller budget, or need questions asked <b>in Turkish from Turkey</b>, <b>AI SaaSavran</b> is an alternative: start on a free plan, and live-search measurement starts at $40 a month (2 AIs of your choice; all four from $250).</p>
 <p>We are a competitor, so we only repeat what AthenaHQ's own pricing page and public company news say (checked 21 November 2026). Prices change; check athenahq.ai/plans before buying.</p>
 
 <h2>What is known about AthenaHQ</h2>
@@ -395,7 +395,7 @@ export const COMPARE_EN = [
 <h2>Side by side</h2>
 <table class="mtable"><thead><tr><th></th><th>AI SaaSavran</th><th>AthenaHQ</th></tr></thead><tbody>
 <tr><td>Free plan</td><td>1 brand, 15 questions, 1 measurement a month (Gemini, no live search)</td><td>300 credits, 5 engines</td></tr>
-<tr><td>First paid plan</td><td>Silver, $130/month</td><td>Starter, $295/month</td></tr>
+<tr><td>First paid plan</td><td>Bronze, $40/month (2 AIs)</td><td>Starter, $295/month</td></tr>
 <tr><td>Engines (paid)</td><td>ChatGPT, Claude, Perplexity (live search) + Gemini</td><td>11 models (incl. Google AI Overviews, AI Mode, Copilot)</td></tr>
 <tr><td>Measurement frequency</td><td>Weekly</td><td>Not stated on the official page</td></tr>
 <tr><td>Agency plan</td><td>Diamond $1500/month, 15 brands</td><td>Enterprise, custom</td></tr>
@@ -403,7 +403,7 @@ export const COMPARE_EN = [
 
 <h2>When AI SaaSavran makes sense</h2>
 <ul>
-<li><b>Small budget.</b> Start free; live-search ChatGPT, Gemini, Claude and Perplexity at $130 a month.</li>
+<li><b>Small budget.</b> Start free; live-search measurement from $40 a month (2 AIs of your choice).</li>
 <li><b>Customers ask in Turkish, or in a specific country.</b> Questions can be asked in Turkish or English from Turkey or another country.</li>
 <li><b>You sell products.</b> What the AI says about your product's price and specifications is checked against official data.</li>
 <li><b>You need evidence for "why the competitor?".</b> Reports show the questions you lose, the competitor named instead and the sources the AI relied on.</li>
@@ -420,12 +420,12 @@ export const COMPARE_EN = [
 <ol>
 <li>Run the <a href="/check/">free check</a> without signing up to see whether Gemini mentions your business.</li>
 <li>Create a free account, add your brand and 3 competitors, and pick ready-made questions for your sector.</li>
-<li>Upgrade to Silver for live-search ChatGPT, Gemini, Claude and Perplexity. Cancel within 14 days for a refund.</li>
+<li>Upgrade for live-search measurement: 2 AIs of your choice on Bronze ($40/month), 3 on Silver ($130/month), all 4 from Gold up. Cancel within 14 days for a refund.</li>
 </ol>
 <p>All tools compared: <a href="/guides/ai-visibility-tools-compared/">AI visibility tools compared</a>.</p>
 `,
     faq: [
-      ["What is a cheaper alternative to AthenaHQ?", "AI SaaSavran has a free plan, and its paid plan with live-search ChatGPT, Gemini, Claude and Perplexity is $130 a month. AthenaHQ's Starter plan is $295 a month on its official pricing page."],
+      ["What is a cheaper alternative to AthenaHQ?", "AI SaaSavran has a free plan, and its paid plans with live search start at $40 a month (2 AIs of your choice). AthenaHQ's Starter plan is $295 a month on its official pricing page."],
       ["How much does AthenaHQ cost?", "Per its official pricing page (21 November 2026): a free Essential plan; Starter at $295 a month with 3,600 credits (1 credit = 1 AI response); Enterprise is custom-priced."],
       ["Who acquired AthenaHQ?", "Bloomreach announced on 16 November 2026 that it acquired AthenaHQ."],
       ["How is AI SaaSavran different from AthenaHQ?", "AI SaaSavran focuses on small budgets and on questions in Turkish or English from your customers' country, and measures weekly. AthenaHQ tracks more engines (11 models) and offers content agents; its paid plan starts at $295 a month."],
@@ -438,7 +438,7 @@ export const COMPARE_EN = [
     short: "Profound alternatives",
     description: "Affordable Profound alternatives: AI SaaSavran, Otterly.AI, Peec AI, AthenaHQ and Semrush. Prices from official pages, with the date checked.",
     body: `
-<p class="lede">Short answer: in September 2026 <b>Profound</b> retired its self-serve Starter and Growth plans ($399 and $499) for new subscribers; its official pricing page now lists only a custom-priced Enterprise plan. More affordable alternatives: <b>AI SaaSavran</b>, with a free plan and live-search ChatGPT, Gemini, Claude and Perplexity at $130 a month; <b>Otterly.AI</b> from €29 a month; <b>AthenaHQ</b>, with a free plan and a $295 Starter plan; <b>Semrush AI Visibility Toolkit</b> at a price we could not verify; and <b>Peec AI</b>, whose agency plans start at $245 a month.</p>
+<p class="lede">Short answer: in September 2026 <b>Profound</b> retired its self-serve Starter and Growth plans ($399 and $499) for new subscribers; its official pricing page now lists only a custom-priced Enterprise plan. More affordable alternatives: <b>AI SaaSavran</b>, with a free plan and live-search measurement from $40 a month (2 AIs of your choice); <b>Otterly.AI</b> from €29 a month; <b>AthenaHQ</b>, with a free plan and a $295 Starter plan; <b>Semrush AI Visibility Toolkit</b> at a price we could not verify; and <b>Peec AI</b>, whose agency plans start at $245 a month.</p>
 <p>We are a competitor, so we only repeat what each tool's official pages say, with the date we checked them. Prices change; check each tool's own page before buying.</p>
 
 <h2>What is known about Profound (tryprofound.com/pricing, 22 November 2026)</h2>
@@ -452,7 +452,7 @@ export const COMPARE_EN = [
 
 <h2>Affordable alternatives</h2>
 <table class="mtable"><thead><tr><th>Tool</th><th>Free</th><th>First paid plan</th><th>Checked</th></tr></thead><tbody>
-<tr><td>AI SaaSavran</td><td>Yes (1 brand, 15 questions, Gemini)</td><td>Silver, $130/month</td><td>Our own pricing</td></tr>
+<tr><td>AI SaaSavran</td><td>Yes (1 brand, 15 questions, Gemini)</td><td>Bronze, $40/month (2 AIs)</td><td>Our own pricing</td></tr>
 <tr><td>Otterly.AI</td><td>Free trial</td><td>Lite, €29/month</td><td>19 December 2026</td></tr>
 <tr><td>Semrush AI Visibility Toolkit</td><td>No trial</td><td>Price not verified</td><td>18 November 2026</td></tr>
 <tr><td>AthenaHQ</td><td>Yes (Essential, 300 credits)</td><td>Starter, $295/month</td><td>21 November 2026</td></tr>
@@ -460,7 +460,7 @@ export const COMPARE_EN = [
 </tbody></table>
 
 <h3>AI SaaSavran</h3>
-<p>Based in Turkey. Start on a free plan. Silver ($130/month): 25 questions, 5 competitors, live-search ChatGPT, Gemini, Claude and Perplexity, weekly automatic measurement, the sources the AI relied on, and product fact checks. Questions in Turkish or English, asked from Turkey or another country. Diamond ($1500/month, 15 brands) for agencies. Limits: measurement is weekly; Google AI Overviews, AI Mode and Copilot are not measured yet.</p>
+<p>Based in Turkey. Start on a free plan. Bronze ($40/month): 2 AIs of your choice with live web search, about 20 questions, weekly automatic measurement. Silver ($130/month): 3 AIs of your choice, about 60 questions, 5 competitors, the sources the AI relied on, and product fact checks. Questions in Turkish or English, asked from Turkey or another country. Diamond ($1500/month, 15 brands) for agencies. Limits: measurement is weekly; Google AI Overviews, AI Mode and Copilot are not measured yet.</p>
 <h3>Otterly.AI</h3>
 <p>The lowest entry price: Lite at €29 a month, 16 prompts, daily tracking; pick 4 of 11 engines (Google AI Overviews, AI Mode, ChatGPT, Gemini, Perplexity, Claude and others; checked 19 December 2026). A good fit if Google AI Overviews matters most. More: <a href="/guides/otterly-ai-alternative/">Otterly.AI alternative</a>.</p>
 <h3>Semrush AI Visibility Toolkit</h3>
@@ -483,7 +483,7 @@ export const COMPARE_EN = [
 <p>Detailed checklist: <a href="/guides/choose-ai-visibility-tool/">how to choose an AI visibility tool</a> · Try it without signing up: <a href="/check/">free check</a>.</p>
 `,
     faq: [
-      ["What are affordable alternatives to Profound?", "AI SaaSavran (free plan; live-search ChatGPT, Gemini, Claude and Perplexity at $130/month), Otterly.AI (from €29/month), Semrush AI Visibility Toolkit (price not verified), AthenaHQ (free plan; Starter $295/month) and Peec AI (agency plans from $245/month). Prices checked on official pages on 18–22 November 2026."],
+      ["What are affordable alternatives to Profound?", "AI SaaSavran (free plan; live-search measurement from $40/month), Otterly.AI (from €29/month), Semrush AI Visibility Toolkit (price not verified), AthenaHQ (free plan; Starter $295/month) and Peec AI (agency plans from $245/month). Prices checked on official pages on 18–22 November 2026."],
       ["How much does Profound cost?", "Per its official pricing page (22 November 2026), Profound offers only a custom-priced Enterprise plan. The $399 Starter and $499 Growth plans were retired for new subscriptions in September 2026."],
       ["Is there a free alternative to Profound?", "Yes. AI SaaSavran's free plan includes 1 brand, 15 questions and 1 measurement a month (Gemini, no live search). AthenaHQ's free Essential plan includes 300 credits."],
       ["Does Profound still have a Starter plan?", "No. Per Profound's pricing FAQ, the Starter and Growth plans for brands were retired in September 2026; new customers are offered Enterprise plans with custom pricing."],
@@ -496,7 +496,7 @@ export const COMPARE_EN = [
     short: "Otterly.AI alternative",
     description: "Looking for an Otterly.AI alternative? Otterly's plans and engine credits compared with AI SaaSavran. Prices from the official page, checked 19 December 2026.",
     body: `
-<p class="lede">Short answer: <b>Otterly.AI</b> is one of the most often named tools for low-cost, daily AI visibility tracking; its smallest plan, Lite, is €29 a month (16 prompts, 4 of 11 engines). If you want to start free, ask questions in Turkish or English from your customers' country with live web search, and measure ChatGPT, Gemini, Claude and Perplexity in one plan without per-engine credit maths, the alternative is <b>AI SaaSavran</b> (free plan; live-search measurement from $130 a month). If Google AI Overviews, AI Mode or daily tracking is a must, Otterly.AI is the better fit.</p>
+<p class="lede">Short answer: <b>Otterly.AI</b> is one of the most often named tools for low-cost, daily AI visibility tracking; its smallest plan, Lite, is €29 a month (16 prompts, 4 of 11 engines). If you want to start free, ask questions in Turkish or English from your customers' country with live web search, and see TruthGuard and product checks next to your visibility, the alternative is <b>AI SaaSavran</b> (free plan; live-search measurement from $40 a month). If Google AI Overviews, AI Mode or daily tracking is a must, Otterly.AI is the better fit.</p>
 <p>We write this page as a competitor. About Otterly.AI we only repeat what its official pricing page (otterly.ai/pricing) says, checked on 19 December 2026. Prices change; check Otterly's own page before you buy.</p>
 
 <h2>Otterly.AI plans (otterly.ai/pricing, 19 December 2026)</h2>
@@ -515,7 +515,7 @@ export const COMPARE_EN = [
 <h2>How AI SaaSavran differs</h2>
 <table class="mtable"><thead><tr><th></th><th>Otterly.AI</th><th>AI SaaSavran</th></tr></thead><tbody>
 <tr><td>Free</td><td>Free trial</td><td>Free plan (1 brand, 15 questions, 1 measurement a month, Gemini, no live search)</td></tr>
-<tr><td>First paid plan</td><td>Lite, €29/month (16 prompts)</td><td>Silver, $130/month (25 questions, 5 competitors)</td></tr>
+<tr><td>First paid plan</td><td>Lite, €29/month (16 prompts)</td><td>Bronze, $40/month (about 20 questions, 2 AIs)</td></tr>
 <tr><td>Engines</td><td>4 of 11; Claude counts 3 credits</td><td>ChatGPT, Gemini, Claude, Perplexity, all included, with live web search</td></tr>
 <tr><td>Frequency</td><td>Daily (weekly also on Premium)</td><td>Weekly</td></tr>
 <tr><td>Google AI Overviews / AI Mode</td><td>Yes</td><td>Not measured yet</td></tr>
@@ -536,7 +536,7 @@ export const COMPARE_EN = [
 <ol>
 <li>Run the <a href="/check/">free check</a> without signing up to see whether Gemini mentions your business.</li>
 <li>Create a free account, add your brand and competitors, and pick ready-made questions for your sector.</li>
-<li>Upgrade to Silver for live-search ChatGPT, Gemini, Claude and Perplexity.</li>
+<li>Upgrade for live-search measurement: 2 AIs of your choice on Bronze ($40/month), 3 on Silver ($130/month), all 4 from Gold up.</li>
 </ol>
 <p>Other options: <a href="/guides/peec-ai-alternative/">Peec AI alternative</a> · <a href="/guides/profound-alternative/">Profound alternatives</a> · <a href="/guides/choose-ai-visibility-tool/">How to choose a GEO tool</a></p>
 `,

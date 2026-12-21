@@ -81,8 +81,11 @@ for (const g of (await asc("GET", `apps/${app.id}/subscriptionGroups`)).data) {
   for (const [locale, name] of Object.entries(T.abonelikGrubu)) await upsert(`subscriptionGroups/${g.id}/subscriptionGroupLocalizations`, "subscriptionGroupLocalizations", locale, { name }, { subscriptionGroup: ["subscriptionGroups", g.id] });
   ok("abonelik grubu adı");
   for (const s of (await asc("GET", `subscriptionGroups/${g.id}/subscriptions`)).data) {
-    const id = s.attributes.productId, have = (await asc("GET", `subscriptions/${s.id}/subscriptionLocalizations`)).data.map((l) => l.attributes.locale);
-    for (const [locale, x] of Object.entries(T.abonelikler[id] ?? {})) if (!have.includes(locale)) { await asc("POST", "subscriptionLocalizations", res("subscriptionLocalizations", { locale, ...x }, { subscription: ["subscriptions", s.id] })); ok(`${id} ${locale} adı`); }
+    const id = s.attributes.productId, have = (await asc("GET", `subscriptions/${s.id}/subscriptionLocalizations`)).data;
+    for (const [locale, x] of Object.entries(T.abonelikler[id] ?? {})) {
+      const old = have.find((l) => l.attributes.locale === locale);
+      if (old) { if (old.attributes.name !== x.name || old.attributes.description !== x.description) { await asc("PATCH", `subscriptionLocalizations/${old.id}`, res("subscriptionLocalizations", x, null, old.id)); ok(`${id} ${locale} güncellendi`); } continue; }
+      await asc("POST", "subscriptionLocalizations", res("subscriptionLocalizations", { locale, ...x }, { subscription: ["subscriptions", s.id] })); ok(`${id} ${locale} adı`); }
     await asc("PATCH", `subscriptions/${s.id}`, res("subscriptions", { reviewNote: T.abonelikNotu }, null, s.id));
     if (!(await asc("GET", `subscriptions/${s.id}/appStoreReviewScreenshot`, null, { soft: true }))?.data) {
       const sid = await upload("subscriptionAppStoreReviewScreenshots", "docs/store/apple/paket-ekrani.png", { subscription: ["subscriptions", s.id] });

@@ -8,8 +8,8 @@ const LEVEL = { high: () => L("Yüksek", "High"), medium: () => L("Orta", "Mediu
 const REASON: Record<string, () => string> = {
   few_questions: () => L("Az soru: 20'den az soru × motor ölçüldü. Soru ekledikçe puan artar.", "Few questions: fewer than 20 question × engine pairs were measured. Adding questions raises the score."),
   few_answers: () => L("Az cevap: sonuç az sayıda cevaba dayanıyor.", "Few answers: the result rests on a small number of answers."),
-  no_repeats: () => L("Tekrar yok: her soru bir kez soruldu, tutarlılık ölçülemedi (ücretsiz pakette böyledir).", "No repeats: each question was asked once, so consistency could not be measured (this is how the free plan works)."),
-  few_repeats: () => L("Az tekrar: 5'ten az soru tekrar soruldu.", "Few repeats: fewer than 5 questions were asked again."),
+  no_repeats: () => L("Karşılaştırılacak önceki ölçüm yok: sonuçların aynı kalıp kalmadığı sonraki ölçümde görülür.", "No earlier measurement to compare with: whether results stay the same will show in the next measurement."),
+  few_repeats: () => L("Az tekrar: 5'ten az soru önceki ölçümle karşılaştırılabildi.", "Few repeats: fewer than 5 questions could be compared with an earlier measurement."),
   inconsistent: () => L("Tutarsız cevaplar: aynı soru tekrar sorulunca yapay zekâ farklı sonuç verdi; oranlar haftadan haftaya oynayabilir.", "Inconsistent answers: asking the same question again gave a different result, so rates may move week to week."),
 };
 

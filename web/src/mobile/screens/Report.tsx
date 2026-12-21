@@ -408,7 +408,7 @@ function Runs({ list }: { list: { id: string; status: string; created_at: string
   const st = (s: string) => s === "done" ? L("Tamamlandı", "Done") : s === "failed" ? L("Tamamlanamadı", "Failed") : s === "running" ? L("Çalışıyor", "Running") : s === "queued" ? L("Sırada", "Queued") : L("Durduruldu", "Stopped");
   // 1 Aralık: tamamlanamayan ölçümün nedeni sade dille
   const why = (r: { status: string }) => r.status === "budget_blocked"
-    ? L("Bu ayki soru hakkı ya da kullanım sınırı yetmedi.", "This month's credits or usage limit ran out.")
+    ? L("Bu ayki yanıt hakkı ya da kullanım sınırı yetmedi.", "This month's credits or usage limit ran out.")
     : r.status === "failed" ? L("Yapay zekâ servislerine ulaşılamadı. Ana sayfadan tekrar deneyebilirsiniz.", "Couldn't reach the AI services. You can try again from Home.") : null;
   const kind = (t: string) => t === "live_search" ? L("canlı aramalı", "live search") : t === "simulated" ? L("simülasyon", "simulation") : L("aramasız", "without search");
   return (

@@ -171,7 +171,8 @@ export function Head({ title, back, right }: { title: string; back?: () => void;
 
 export const greeting = () => {
   const h = new Date().getHours();
-  return h < 12 ? L("Günaydın", "Good morning") : h < 18 ? L("İyi günler", "Good afternoon") : L("İyi akşamlar", "Good evening");
+  // Gece yarısından 05:00'e kadar da "İyi akşamlar" (22 Aralık: 00:32'de "Günaydın" diyordu)
+  return h >= 5 && h < 12 ? L("Günaydın", "Good morning") : h >= 12 && h < 18 ? L("İyi günler", "Good afternoon") : L("İyi akşamlar", "Good evening");
 };
 
 // Türkçe sayı ekleri (sayının okunuşunun son kelimesine göre): %40'tan, %32'ye

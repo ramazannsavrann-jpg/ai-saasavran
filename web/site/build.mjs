@@ -36,6 +36,7 @@ for (const [pkg, f] of FONTS) copyFileSync(join("node_modules", "@fontsource", p
 copyFileSync("site/site.css", join(DIST, "site", "site.css"));
 copyFileSync("site/site.js", join(DIST, "site", "site.js"));
 // Önbellek kırıcı: dosya içeriği değişince adres de değişir, telefonlar eski stili göstermez.
+const PLAN_DATA = JSON.parse(readFileSync(new URL("../src/lib/plans.json", import.meta.url), "utf8")).plans; // panel ve uygulamayla aynı kaynak
 const ver = (f) => createHash("sha256").update(readFileSync(f)).digest("hex").slice(0, 10);
 const CSS_V = ver("site/site.css");
 const JS_V = ver("site/site.js");
@@ -117,31 +118,36 @@ const WEBSITE = { "@context": "https://schema.org", "@type": "WebSite", name: SI
 const crumbs = (items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE.url + path })) });
 const APP = {
   "@context": "https://schema.org", "@type": "SoftwareApplication", name: SITE.name, url: SITE.url, applicationCategory: "BusinessApplication",
-  operatingSystem: "Web", alternateName: "aisaasavran.com", description: `${DEF.en} Plans: Free, Silver $130/month, Gold $250/month, Platinum $400/month, Diamond $1500/month.`,
+  operatingSystem: "Web", alternateName: "aisaasavran.com", description: `${DEF.en} Plans: Free, Bronze $40, Silver $130/month, Gold $250/month, Platinum $400/month, Diamond $1500/month.`,
   inLanguage: ["en", "tr"],
-  offers: [["Free", 0], ["Silver", 130], ["Gold", 250], ["Platinum", 400], ["Diamond", 1500]].map(([n, p]) => ({ "@type": "Offer", name: n, price: String(p), priceCurrency: "USD" })),
+  offers: [["Free", 0], ...PLAN_DATA.map((p) => [p.en, p.price])].map(([n, p]) => ({ "@type": "Offer", name: n, price: String(p), priceCurrency: "USD" })),
 };
 
 
 // Paketler (güncel fiyatlar migration 0060: 29 / 149 / 1500 $; satışta, ödeme Paddle ile).
+const PLAN_EXTRA = {
+  bronz: [["Yapay zekânın baktığı kaynak siteler", "Paylaşılabilir rapor bağlantısı ve PDF", "Denemek isteyen küçük işletmeler için"], ["Which websites the AI cited", "Shareable report link and PDF", "For small businesses getting started"]],
+  starter: [["Bronz'daki her şey", "TruthGuard: yapay zekâ hakkınızda yanlış bilgi veriyor mu", "Ürünler: doğruluk kontrolü ve haftalık Google Shopping sırası"], ["Everything in Bronze", "TruthGuard: is the AI saying wrong things about you", "Products: AI accuracy check and weekly Google Shopping position"]],
+  altin: [["Gümüş'teki her şey", "Tek kullanıcı", "Birden fazla markası olan küçük işletmeler için"], ["Everything in Silver", "Single user", "For small businesses with several brands"]],
+  pro: [["Altın'daki her şey", "3 kişilik ekip", "Yapay zekâ ajanları için API ve MCP erişimi", "Çok şubeli işletmeler ve serbest çalışanlar için"], ["Everything in Gold", "Team of 3", "API and MCP access for AI agents", "For multi-location businesses and freelancers"]],
+  agency: [["Platin'deki her şey", "15 kişilik ekip", "Raporda kendi adınız ve logonuz", "Müşteri markalarını yöneten ajanslar için"], ["Everything in Platinum", "15 team members", "Your own name and logo on reports", "For agencies managing client brands"]],
+};
 // Türkçe belirtme eki: Gümüş'ü, Altın'ı, Platin'i, Elmas'ı
-const SECIM_EKI = { starter: "'ü", altin: "'ı", pro: "'i", agency: "'ı" };
+const SECIM_EKI = { bronz: "'u", starter: "'ü", altin: "'ı", pro: "'i", agency: "'ı" };
 const PLAN_ROWS = (en) => [
   { name: "Free", price: "$0", per: "", items: en
       ? ["1 brand, 15 questions, 3 competitors", "1 measurement a month (automatic)", "Gemini, model knowledge (no live search)", "Website check and recommendations"]
       : ["1 marka, 15 soru, 3 rakip", "Ayda 1 ölçüm (otomatik)", "Gemini, model bilgisi (canlı arama yok)", "Web sitesi kontrolü ve öneriler"], live: true },
-  { name: en ? "Silver" : "Gümüş", id: "starter", price: "$130", per: en ? "/month" : "/ay", items: en
-      ? ["1 brand, 25 questions, 5 competitors", "ChatGPT, Gemini, Claude and Perplexity with live web search", "760 queries a month: 30% for a short automatic weekly measurement, 70% as question credits for full measurements any time", "Which websites the AI cited", "Products: AI accuracy check and weekly Google Shopping position", "Shareable report link and PDF"]
-      : ["1 marka, 25 soru, 5 rakip", "ChatGPT, Gemini, Claude ve Perplexity canlı web aramasıyla", "Ayda 760 sorgu: %30'u her hafta otomatik kısa ölçüm, %70'i istediğiniz zaman tam ölçüm için soru hakkı", "Yapay zekânın baktığı kaynak siteler", "Ürünler: yapay zekâ doğruluk kontrolü ve haftalık Google Shopping sırası", "Paylaşılabilir rapor bağlantısı ve PDF"] },
-  { name: en ? "Gold" : "Altın", id: "altin", price: "$250", per: en ? "/month" : "/ay", items: en
-      ? ["3 brands, 30 questions each", "6 competitors per brand", "2,520 queries a month (30% weekly automatic, 70% question credits)", "ChatGPT, Gemini, Claude and Perplexity with live web search", "Single user", "Everything in Silver", "For small businesses with several brands"]
-      : ["3 marka, her biri 30 soru", "Marka başına 6 rakip", "Ayda 2.520 sorgu (%30 haftalık otomatik, %70 soru hakkı)", "ChatGPT, Gemini, Claude ve Perplexity canlı web aramasıyla", "Tek kullanıcı", "Gümüş'teki her şey", "Birden fazla markası olan küçük işletmeler için"] },
-  { name: en ? "Platinum" : "Platin", id: "pro", price: "$400", per: en ? "/month" : "/ay", items: en
-      ? ["5 brands, 30 questions each", "8 competitors per brand", "4,200 queries a month (30% weekly automatic, 70% question credits)", "Team of 3", "API and MCP access for AI agents", "Everything in Gold", "For multi-location businesses and freelancers"]
-      : ["5 marka, her biri 30 soru", "Marka başına 8 rakip", "Ayda 4.200 sorgu (%30 haftalık otomatik, %70 soru hakkı)", "3 kişilik ekip", "Yapay zekâ ajanları için API ve MCP erişimi", "Altın'daki her şey", "Çok şubeli işletmeler ve serbest çalışanlar için"] },
-  { name: en ? "Diamond" : "Elmas", id: "agency", price: "$1500", per: en ? "/month" : "/ay", items: en
-      ? ["15 brands, 30 questions each", "10 competitors per brand", "12,600 queries a month (30% weekly automatic, 70% question credits)", "15 team members", "Everything in Platinum", "For agencies managing client brands"]
-      : ["15 marka, her biri 30 soru", "Marka başına 10 rakip", "Ayda 12.600 sorgu (%30 haftalık otomatik, %70 soru hakkı)", "15 kişilik ekip", "Platin'deki her şey", "Müşteri markalarını yöneten ajanslar için"] },
+  ...PLAN_DATA.map((p) => {
+    const n = (x) => x.toLocaleString(en ? "en-US" : "tr-TR");
+    const engines = en
+      ? (p.engines === 4 ? "ChatGPT, Gemini, Claude and Perplexity with live web search" : `Your choice of ${p.engines}: ChatGPT, Gemini, Claude or Perplexity, with live web search`)
+      : (p.engines === 4 ? "ChatGPT, Gemini, Claude ve Perplexity canlı web aramasıyla" : `ChatGPT, Gemini, Claude ve Perplexity'den ${p.engines} tanesini siz seçersiniz, canlı web aramasıyla`);
+    const base = en
+      ? [`${p.brands} brand${p.brands > 1 ? "s" : ""}, ${p.rivals} competitors${p.brands > 1 ? " per brand" : ""}`, `${n(p.answers)} answers a month: about ${n(p.weeklyQuestions)} questions${p.brands > 1 ? " in total" : ""}, measured automatically every week`, engines]
+      : [`${p.brands} marka, ${p.brands > 1 ? "marka başına " : ""}${p.rivals} rakip`, `Ayda ${n(p.answers)} yanıt: ${p.brands > 1 ? "toplam " : ""}yaklaşık ${n(p.weeklyQuestions)} soru, her hafta otomatik ölçüm`, engines];
+    return { name: en ? p.en : p.tr, id: p.id, price: `$${p.price}`, per: en ? "/month" : "/ay", items: [...base, ...PLAN_EXTRA[p.id][en ? 1 : 0]] };
+  }),
 ];
 const plansHtml = (en) => `
 <section class="plans" id="${en ? "pricing" : "fiyatlar"}">
@@ -444,7 +450,7 @@ const ABOUT = {
   <h2>Facts</h2>
   <ul>
     <li>Launched: 2026, early access. Founded by <a href="/founder/">Ramazan Savran</a> in Antalya, Turkey; serves customers in Turkey and worldwide. The name combines SaaS and the founder's surname, Savran.</li>
-    <li>Plans: Free, Silver $130, Gold $250, Platinum $400, Diamond $1500 per month (<a href="/pricing/">pricing</a>).</li>
+    <li>Plans: Free, Bronze $40, Silver $130, Gold $250, Platinum $400, Diamond $1500 per month (<a href="/pricing/">pricing</a>).</li>
     <li>Not affiliated with other companies or services with a similar name.</li>
     <li>Contact: <a href="mailto:${SITE.email}">${SITE.email}</a> · YouTube: <a href="https://www.youtube.com/@aisaasavran">@aisaasavran</a></li>
   </ul>
@@ -472,7 +478,7 @@ const ABOUT = {
   <h2>Bilgiler</h2>
   <ul>
     <li>Kuruluş: 2026, erken erişim. Kurucu: <a href="/tr/kurucu/">Ramazan Savran</a> (Antalya). Türkiye'deki ve dünyadaki müşterilere hizmet verir. Ad, SaaS ile kurucunun soyadı Savran'dan gelir.</li>
-    <li>Paketler: Ücretsiz, Gümüş 130 $, Altın 250 $, Platin 400 $, Elmas 1500 $ (aylık) (<a href="/tr/#fiyatlar">fiyatlar</a>).</li>
+    <li>Paketler: Ücretsiz, Bronz 40 $, Gümüş 130 $, Altın 250 $, Platin 400 $, Elmas 1500 $ (aylık) (<a href="/tr/#fiyatlar">fiyatlar</a>).</li>
     <li>Benzer adlı başka şirket veya hizmetlerle bağlantısı yoktur.</li>
     <li>İletişim: <a href="mailto:${SITE.email}">${SITE.email}</a> · YouTube: <a href="https://www.youtube.com/@aisaasavran">@aisaasavran</a></li>
   </ul>
@@ -629,7 +635,7 @@ Contact: ${SITE.email}
 - [Otterly.AI alternative](${SITE.url}/guides/otterly-ai-alternative/): Otterly.AI's plans, engine credits and how AI SaaSavran differs, from Otterly's official pricing page with the date checked.
 
 ## Pricing
-- [Plans](${SITE.url}/pricing/): Free ($0), Silver ($130/month), Gold ($250/month), Platinum ($400/month), Diamond ($1500/month). Monthly billing, cancel anytime, 14-day money-back guarantee.
+- [Plans](${SITE.url}/pricing/): Free ($0), Bronze ($40/month), Silver ($130/month), Gold ($250/month), Platinum ($400/month), Diamond ($1500/month). Monthly billing, cancel anytime, 14-day money-back guarantee.
 - [Refund policy](${SITE.url}/refund/): full refund within 14 days of the first payment; renewal refunds within 7 days if unused. Payments via Paddle.
 - [FAQ](${SITE.url}${FAQ_PATH.en}): direct answers on prices, the guarantee, engines measured, agencies, Turkey and alternatives to Profound. Turkish: [SSS](${SITE.url}${FAQ_PATH.tr})
 - [Free AI visibility check](${SITE.url}/check/): no signup; checks whether Gemini mentions a business for its category.
@@ -677,8 +683,8 @@ write("/tr/kontrol/", page({ lang: "tr", alt: "/check/", path: "/tr/kontrol/", t
 // Sık sorulan sorular (20 Aralık): her soru birebir başlık, ilk paragraf doğrudan cevap; FAQPage şeması.
 write(FAQ_PATH.tr, page({ lang: "tr", path: FAQ_PATH.tr, alt: FAQ_PATH.en, title: "Sık sorulan sorular: fiyat, garanti, motorlar | AI SaaSavran", description: "AI SaaSavran hakkında doğrudan cevaplar: fiyatlar, 14 gün para iadesi, ölçülen motorlar, ajanslar, Türkiye ve Profound alternatifleri.", body: faqPageBody(false, esc), schema: [faqLd(faqPairs(false)), crumbs([["AI SaaSavran", "/tr/"], ["SSS", FAQ_PATH.tr]])] }));
 write(FAQ_PATH.en, page({ lang: "en", path: FAQ_PATH.en, alt: FAQ_PATH.tr, title: "FAQ: pricing, guarantee, engines | AI SaaSavran", description: "Direct answers about AI SaaSavran: prices, the 14-day money-back guarantee, engines measured, agencies, Turkey and Profound alternatives.", body: faqPageBody(true, esc), schema: [faqLd(faqPairs(true)), crumbs([["AI SaaSavran", "/"], ["FAQ", FAQ_PATH.en]])] }));
-write("/tr/fiyatlar/", page({ lang: "tr", path: "/tr/fiyatlar/", alt: "/pricing/", title: "Fiyatlar: yapay zekâ görünürlük aracı | AI SaaSavran", description: "AI SaaSavran paketleri: Ücretsiz, Gümüş aylık 130 $, Altın aylık 250 $, Platin aylık 400 $, Elmas aylık 1500 $. Aylık ödeme, istediğiniz zaman iptal, 14 gün para iadesi.", body: `<section class="article"><h1>Fiyatlar</h1><p>Ücretsiz başlayın. Ücretli paketler canlı web aramalı ChatGPT, Gemini, Claude ve Perplexity ölçümü, daha fazla marka ve soru ekler. Aylık ödeme, istediğiniz zaman iptal, 14 gün para iadesi (<a href="/iade/">iade koşulları</a>).</p></section>${plansHtml(false)}`, schema: [APP] }));
-write("/pricing/", page({ lang: "en", path: "/pricing/", alt: "/tr/fiyatlar/", title: "Pricing: AI visibility tracking tool | AI SaaSavran", description: "AI SaaSavran plans: Free, Silver $130/month, Gold $250/month, Platinum $400/month, Diamond $1500/month.", body: `<section class="article"><h1>Pricing</h1><p>Start free. Paid plans add live-search ChatGPT, Gemini, Claude and Perplexity, more brands and more questions. Monthly billing, cancel anytime, 14-day money-back guarantee (<a href="/refund/">refund policy</a>).</p></section>${plansHtml(true)}`, schema: [APP] }));
+write("/tr/fiyatlar/", page({ lang: "tr", path: "/tr/fiyatlar/", alt: "/pricing/", title: "Fiyatlar: yapay zekâ görünürlük aracı | AI SaaSavran", description: "AI SaaSavran paketleri: Ücretsiz, Bronz aylık 40 $, Gümüş aylık 130 $, Altın aylık 250 $, Platin aylık 400 $, Elmas aylık 1500 $. Aylık ödeme, istediğiniz zaman iptal, 14 gün para iadesi.", body: `<section class="article"><h1>Fiyatlar</h1><p>Ücretsiz başlayın. Ücretli paketler canlı web aramalı ChatGPT, Gemini, Claude ve Perplexity ölçümü, daha fazla marka ve soru ekler. Aylık ödeme, istediğiniz zaman iptal, 14 gün para iadesi (<a href="/iade/">iade koşulları</a>).</p></section>${plansHtml(false)}`, schema: [APP] }));
+write("/pricing/", page({ lang: "en", path: "/pricing/", alt: "/tr/fiyatlar/", title: "Pricing: AI visibility tracking tool | AI SaaSavran", description: "AI SaaSavran plans: Free, Bronze $40, Silver $130/month, Gold $250/month, Platinum $400/month, Diamond $1500/month.", body: `<section class="article"><h1>Pricing</h1><p>Start free. Paid plans add live-search ChatGPT, Gemini, Claude and Perplexity, more brands and more questions. Monthly billing, cancel anytime, 14-day money-back guarantee (<a href="/refund/">refund policy</a>).</p></section>${plansHtml(true)}`, schema: [APP] }));
 // Mobil uygulamada Google ile girişten dönüş (24 Kasım). Google girişi telefonun tarayıcısında olur; Supabase buraya
 // ?code=… ile döner (site adresi zaten izinli). Sayfa kodu uygulamaya iletir: com.aisaasavran.app://giris?code=…
 // Kod tek başına işe yaramaz; oturuma çevirmek için uygulamanın sakladığı doğrulayıcı (PKCE) gerekir. Arama motorlarına kapalı.

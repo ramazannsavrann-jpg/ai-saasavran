@@ -25,7 +25,7 @@ Neler yaparsınız
 • Size özel önerileri adım adım uygulayın; yaptıklarınızın sonucunu önce/sonra ölçümüyle görün.
 • Ölçüm bitince bildirim alın.
 
-Ücretsiz pakette Gemini ile ayda 1 ölçüm yapılır. Ücretli paketlerde ChatGPT, Gemini, Claude ve Perplexity canlı web aramasıyla cevap verir; her hafta otomatik ölçüm yapılır, soru hakkınızla istediğiniz zaman tam ölçüm başlatırsınız.
+Ücretsiz pakette Gemini ile ayda 1 ölçüm yapılır. ChatGPT, Gemini, Claude ve Perplexity'den paketinizin izin verdiği kadarını seçersiniz; canlı web aramasıyla cevap verirler. Her hafta otomatik ölçüm yapılır, yanıt hakkınız varsa istediğiniz zaman siz de başlatırsınız.
 
 Sonuçlar yapay zekâların geliştirici servislerinden alınır ve aynı sağlayıcının uygulamasında gördüğünüz cevaptan farklı olabilir. Yapay zekâ cevapları her soruşta değişebilir; her sonucu bir güven puanıyla birlikte gösteririz.
 
@@ -56,7 +56,7 @@ What you can do
 • Follow suggestions step by step and see the before/after result of what you did.
 • Get a notification when a measurement is done.
 
-The free plan measures with Gemini once a month. On paid plans ChatGPT, Gemini, Claude and Perplexity answer with live web search; a measurement runs automatically every week and you can start a full measurement any time with your question credits.
+The free plan measures with Gemini once a month. On paid plans you choose from ChatGPT, Gemini, Claude and Perplexity, as many as your plan includes; they answer with live web search. A measurement runs automatically every week, and you can start one any time while you have answer credits.
 
 Results come from the AI providers' developer services and may differ from what you see in the provider's own app. AI answers vary between requests; we show every result with a confidence score.
 

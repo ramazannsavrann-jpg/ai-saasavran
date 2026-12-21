@@ -11,7 +11,7 @@ export function Shell() {
   const nav = useNavigate();
   const customer = workspaces.filter((w) => w.kind !== "demo_lab");
   const inDemo = current?.kind === "demo_lab";
-  const paid = !!current && ["starter", "altin", "pro", "agency"].includes(current.plan) && (current.kind === "business" || current.kind === "agency");
+  const paid = !!current && ["bronz", "starter", "altin", "pro", "agency"].includes(current.plan) && (current.kind === "business" || current.kind === "agency");
   // 13 Aralık tasarım yenilemesi: alt menü uygulamayla aynı (Ana sayfa, Rapor, Ölç, Yapılacak, Diğer).
   // Rapor/Ölç/Yapılacak son açılan markaya gider; yoksa çalışma alanının ilk kendi markasına, o da yoksa panele.
   const loc = useLocation();

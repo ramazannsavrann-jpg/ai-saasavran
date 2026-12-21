@@ -5,15 +5,12 @@ import { api } from "../lib/data";
 import { Button, ErrorBox } from "./ui";
 import { L, isEn } from "../lib/i18n";
 import { sb } from "../lib/supabase";
+import { PLANS, planText } from "../lib/plans";
+import { EnginePicker } from "./EnginePicker";
 import { STORE_SUB_COLUMNS, storeName, summarizeStoreSubs, type StoreSubRow, type StoreSubState } from "../lib/store-subs";
 import { PLAN_INFO, billingSummary, openCheckout, openPortal, paymentsEnabled, planName, purchasablePlans, PLAN_DATIVE, RECOMMENDED_PLAN, type BillingSummary, type PaidPlan } from "../lib/billing";
 
-const FEATURES: Record<PaidPlan, () => string> = {
-  starter: () => L("1 marka, 25 soru, 5 rakip. ChatGPT, Gemini, Claude ve Perplexity canlı web aramasıyla. Ayda 760 sorgu: %30 haftalık otomatik ölçüm, %70 istediğiniz zaman soru hakkı.", "1 brand, 25 questions, 5 competitors. ChatGPT, Gemini, Claude and Perplexity with live web search. 760 queries a month: 30% weekly automatic, 70% question credits any time."),
-  altin: () => L("3 marka, her biri 30 soru, marka başına 6 rakip. ChatGPT, Gemini, Claude ve Perplexity canlı web aramasıyla. Ayda 2.520 sorgu: %30 haftalık otomatik, %70 soru hakkı. Önerilen paket.", "3 brands, 30 questions each, 6 competitors per brand. ChatGPT, Gemini, Claude and Perplexity with live web search. 2,520 queries a month: 30% weekly automatic, 70% question credits. Recommended plan."),
-  pro: () => L("5 marka, her biri 30 soru, marka başına 8 rakip.", "5 brands, 30 questions each, 8 competitors per brand."),
-  agency: () => L("15 marka, her biri 30 soru, marka başına 10 rakip. Ajanslar için.", "15 brands, 30 questions each, 10 competitors per brand. For agencies."),
-};
+const FEATURES = Object.fromEntries(PLANS.map((p) => [p.id, () => planText(p)])) as Record<PaidPlan, () => string>;
 const ACTIVE = ["active", "trialing", "past_due"];
 // Mağazadaki abonelik sayfaları (sitede Paddle dışı aboneliği yönetmek için)
 const STORE_SUBS_URL = { google_play: "https://play.google.com/store/account/subscriptions?package=com.aisaasavran.app", app_store: "https://apps.apple.com/account/subscriptions" } as const;
@@ -120,6 +117,7 @@ export function BillingPanel() {
       </p>
       {notice && <p className="success-box">{notice}</p>}
       <ErrorBox message={err} />
+      {subscribed && <><h3>{L("Ölçülecek yapay zekâlar", "AIs to measure")}</h3><EnginePicker workspaceId={current.id} /></>}
       {subscribed && onStore ? (
         <div className="stack">
           <p className="muted">{onStore === "app_store"

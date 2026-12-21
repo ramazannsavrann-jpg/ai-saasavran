@@ -1,5 +1,6 @@
 // Ürünler: ürün görünürlüğü ve önerilme oranı, rakip ürün karşılaştırması, ürün bilgi doğruluğu, Google Shopping, nereden satın alınır.
 // Hesaplamalar sitedekiyle aynı motor fonksiyonları (engine/src/insights.ts, shopping.ts); ek ücretli çağrı yapılmaz.
+import { hasExtras } from "../../lib/plans";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useApp, useLoad } from "../../lib/app";
@@ -114,7 +115,7 @@ function ProductBody({ brand }: { brand: Brand }) {
   const nav = useNavigate();
   const { id } = useParams();
   const { current } = useApp();
-  const paidLive = !!current?.paid_live_allowed;
+  const paidLive = !!current?.paid_live_allowed && hasExtras(current);
   const d = useProductData(brand);
   const [err, setErr] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
@@ -237,13 +238,13 @@ function ProductBody({ brand }: { brand: Brand }) {
             ))}
             <button className="btn btn-text" style={{ alignSelf: "flex-start", padding: 0 }} onClick={() => setShowAnswer(true)}>{L("Cevabın tamamını gör", "See the full answer")}</button>
           </article>
-        ) : <Note>{paidLive ? L("Henüz kontrol edilmedi.", "Not checked yet.") : L("Kontrol, canlı aramalı ücretli paketlerde çalışır.", "Checks run on paid plans with live search.")}</Note>}
+        ) : <Note>{paidLive ? L("Henüz kontrol edilmedi.", "Not checked yet.") : L("Kontrol, Gümüş ve üstü paketlerde çalışır.", "Checks run on Silver and above.")}</Note>}
         {paidLive && (pending ? <p className="ok" role="status">{L("Kontrol sırada.", "Check queued.")}</p> : <button className="btn btn-ghost" disabled={busy} onClick={check}>{L("Bilgileri kontrol et", "Check the facts")}</button>)}
         <Note>{L("Sizin yazdığınız bilgiler: ", "Your facts: ")}{p.facts}</Note>
       </Section>
 
       <Section title="Google Shopping">
-        {!shopLast ? <Note>{paidLive ? L("Ücretli paketlerde ürününüz haftada bir Google Shopping'de aranır. İlk sonuç bir sonraki haftalık kontrolde gelir.", "On paid plans your product is searched on Google Shopping weekly. The first result comes with the next weekly check.") : L("Ücretli paketlerde ürününüz haftada bir Google Shopping'de aranır: sıranız, fiyatınız ve rakip ürünler.", "On paid plans your product is searched on Google Shopping weekly: your position, price and competitor products.")}</Note> : (
+        {!shopLast ? <Note>{paidLive ? L("Gümüş ve üstü paketlerde ürününüz haftada bir Google Shopping'de aranır. İlk sonuç bir sonraki haftalık kontrolde gelir.", "On Silver and above your product is searched on Google Shopping weekly. The first result comes with the next weekly check.") : L("Gümüş ve üstü paketlerde ürününüz haftada bir Google Shopping'de aranır: sıranız, fiyatınız ve rakip ürünler.", "On Silver and above your product is searched on Google Shopping weekly: your position, price and competitor products.")}</Note> : (
           <article className="card" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             <b>{shopLast.own_position ? L(`${shopLast.items.length} ilan içinde ${shopLast.own_position}. sıradasınız`, `#${shopLast.own_position} of ${shopLast.items.length} listings`) : L(`İlk ${shopLast.items.length} ilan arasında yoksunuz`, `Not in the first ${shopLast.items.length} listings`)}</b>
             {shopLast.own_price && <span className="small">{shopLast.own_price}{shopLast.own_seller ? ` · ${shopLast.own_seller}` : ""}</span>}

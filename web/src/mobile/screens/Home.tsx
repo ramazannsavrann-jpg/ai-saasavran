@@ -162,7 +162,7 @@ export function Home() {
 
   const pts = series(vis.data ?? []);
   const last = pts[pts.length - 1];
-  // 1 Aralık: önceki nokta yalnız aynı yapay zekâ setiyle yapılmış ölçümden seçilir (kısa haftalık ölçüm 2, tam ölçüm 4 motor);
+  // 1 Aralık: önceki nokta yalnız aynı yapay zekâ setiyle yapılmış ölçümden seçilir (motor seçimi değişebilir);
   // fark gürültü içindeyse (10 puandan az ya da güven aralıkları çakışıyor) "düştü/arttı" denmez
   const key = (ps: string[]) => [...ps].sort().join(",");
   const prev = last ? [...pts.slice(0, -1)].reverse().find((p) => key(p.providers) === key(last.providers)) : undefined;
@@ -246,7 +246,7 @@ export function Home() {
         <div className="card" role="status" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           <b>{L("Son ölçüm tamamlanamadı", "The last measurement didn't finish")}</b>
           <span className="small">{lastFailed.status === "budget_blocked"
-            ? L("Bu ayki soru hakkınız ya da kullanım sınırınız yetmedi.", "This month's credits or usage limit ran out.")
+            ? L("Bu ayki yanıt hakkınız ya da kullanım sınırınız yetmedi.", "This month's credits or usage limit ran out.")
             : L("Yapay zekâ servislerine şu an ulaşılamadı. Birkaç dakika sonra Ölç bölümünden tekrar deneyebilirsiniz.", "The AI services couldn't be reached. You can try again from Measure in a few minutes.")}</span>
         </div>
       )}

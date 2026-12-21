@@ -7,6 +7,7 @@ import { PAUSE_TEXT } from "../lib/messages";
 import { downloadCsv } from "../lib/csv";
 import { portfolioRows, type PortfolioStatus } from "../../../engine/src/portfolio.ts";
 import { confidenceScore, type Confidence } from "../../../engine/src/metrics.ts";
+import { CREDIT_TEXT } from "../lib/plans";
 import { formatDateTime, lowSample, numLoc, rangeText, series, pct, usd } from "../lib/report";
 import { SECTORS, starterQuestions } from "../lib/sectors";
 import { L, isEn } from "../lib/i18n";
@@ -107,13 +108,12 @@ function WorkspaceView() {
           <h2>{L("Bu ayki kullanım", "This month's usage")}</h2>
           {q?.hybrid ? (
             <>
-              <Meter label={L("Soru hakkı (istediğiniz zaman)", "Question credits (any time)")} used={q.manual_used} limit={q.manual_cap} />
-              <Meter label={L("Haftalık otomatik ölçüm", "Weekly automatic measurement")} used={q.weekly_used} limit={q.weekly_cap} warn={false} />
-              <p className="src-sup muted">{L(`Paketinizdeki ${q.total.toLocaleString("tr-TR")} aylık sorgunun %30'u her hafta kendiliğinden yapılan kısa ölçüme, %70'i sizin "Şimdi ölç" ile istediğiniz zaman başlattığınız tam ölçümlere ayrılır. 1 soru hakkı, bir sorunun bir yapay zekâya bir kez sorulmasıdır. Haklar her ay başında yenilenir.`, `Of your plan's ${q.total.toLocaleString("en-US")} monthly queries, 30% go to a short automatic measurement every week and 70% to full measurements you start any time with "Measure now". One credit is one question asked to one AI once. Credits renew at the start of each month.`)}</p>
+              <Meter label={L("Yanıt hakkı", "Answer credits")} used={q.manual_used} limit={q.manual_cap} />
+              <p className="src-sup muted">{CREDIT_TEXT()} <Link to="/hesap#paket">{L("Yapay zekâları seç", "Choose AIs")}</Link></p>
               {q.manual_left < q.manual_cap * 0.2 && (
                 <p className="caution">{q.manual_left === 0
-                  ? L("Bu ayki soru hakkınız bitti. Haftalık otomatik ölçüm sürer; hakkınız ay başında yenilenir. ", "This month's question credits are used up. Weekly automatic measurement continues; credits renew next month. ")
-                  : L(`Bu ay ${q.manual_left} soru hakkınız kaldı. `, `${q.manual_left} question credits left this month. `)}
+                  ? L("Bu ayki yanıt hakkınız bitti. Ölçümler ay başında kendiliğinden yeniden başlar. ", "This month's answer credits are used up. Measurements resume automatically next month. ")
+                  : L(`Bu ay ${q.manual_left} yanıt hakkınız kaldı. `, `${q.manual_left} answer credits left this month. `)}
                   <Link to="/hesap#paket">{L("Paketleri gör", "See plans")}</Link>
                 </p>
               )}
@@ -140,7 +140,7 @@ function WorkspaceView() {
                 ? <>{L("ChatGPT, Gemini, Claude, Perplexity (canlı web aramasıyla)", "ChatGPT, Gemini, Claude, Perplexity (with live web search)")} <Term k="canli" /></>
                 : <>{L("Gemini (aramasız). ChatGPT, Claude ve Perplexity ücretli paketlerde.", "Gemini (no search). ChatGPT, Claude and Perplexity on paid plans.")} <Term k="aramasiz" /></>}</dd></div>
               <div><dt>{L("Otomatik ölçüm", "Automatic measurement")}</dt><dd>{ws.paid_live_allowed
-                ? L("Her hafta (kısa ölçüm) + istediğiniz zaman soru hakkıyla tam ölçüm", "Weekly (short) + a full measurement whenever you want, with question credits")
+                ? L("Her hafta otomatik; yanıt hakkınız varsa istediğiniz zaman da başlatabilirsiniz", "Automatic every week; you can also start one any time while you have answer credits")
                 : L("Ayda 1 ölçüm", "1 measurement a month")}</dd></div>
             </dl>
           )}

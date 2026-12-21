@@ -31,7 +31,7 @@ const STATUS: { area: string; items: [Level, string, string][] }[] = [
     area: L("Ölçüm", "Measurement"),
     items: [
       ["works", L("Gemini aramasız ölçüm (model bilgisi)", "Gemini without search (model knowledge)"), L("Ücretsiz katmanda çalışıyor; ayrı veri türü olarak gösterilir.", "Runs on the free tier; shown as its own data type.")],
-      ["works", L("ChatGPT, Gemini, Claude ve Perplexity ile canlı web aramalı ölçüm", "ChatGPT, Gemini, Claude and Perplexity live web-search measurement"), L("Ücretli paketlerde (Gümüş, Altın, Platin, Elmas), paket başına aylık harcama tavanıyla.", "On paid plans (Silver, Gold, Platinum, Diamond), with a monthly spending cap per plan.")],
+      ["works", L("ChatGPT, Gemini, Claude ve Perplexity ile canlı web aramalı ölçüm", "ChatGPT, Gemini, Claude and Perplexity live web-search measurement"), L("Ücretli paketlerde (Bronz, Gümüş, Altın, Platin, Elmas), paket başına aylık harcama tavanıyla.", "On paid plans (Bronze, Silver, Gold, Platinum, Diamond), with a monthly spending cap per plan.")],
       ["works", L("Ajans paneli: müşteriye göre gruplama", "Agency panel: grouping by client"), L("Ajans alanında markalara müşteri adı verilir; liste ve genel bakış müşteriye göre süzülür, CSV'ye müşteri sütunu eklenir. Müşteri erişimi: salt okunur rapor bağlantısı.", "In agency workspaces brands get a client name; the list and overview filter by client and the CSV gets a client column. Client access: read-only report link.")],
       ["works", L("Güven puanı", "Confidence score"), L("Her raporda 0–100: örneklem büyüklüğü ve tekrar sorulan sorularda sonucun aynı kalma oranı; puanı düşüren nedenler yazılır.", "In every report, 0–100: sample size and how often the result stays the same when a question is asked again; reasons that lower it are listed.")],
       ["works", L("Ülke karşılaştırması ve ölçüm sıklığı", "Country comparison and measurement frequency"), L("Aynı sorular farklı ülkelerde; marka başına ölçüm aralığı ayarlanabilir.", "The same questions across countries; measurement interval per brand.")],
@@ -64,7 +64,7 @@ export function ProductStatus() {
     <div className="stack">
       <header className="page-head">
         <h1>{L("Ürünün şu anki durumu", "Product status")}</h1>
-        <p className="lead">{L("Erken erişim aşamasındayız. Ücretsiz ölçümler internete bakmadan (model bilgisiyle) yapılır ve raporda bu açıkça yazar.", "We are in early access. Free measurements use model knowledge without web search, and reports say so clearly.")} {L("Ücretli paketler satışta: ChatGPT, Gemini, Claude ve Perplexity canlı web aramasıyla ölçülür. Aşağıda neyin çalıştığı, neyin kısmen çalıştığı tek tek yazıyor.", "Paid plans are on sale and measure ChatGPT, Gemini, Claude and Perplexity with live web search. The list below shows what works and what only partly works.")}</p>
+        <p className="lead">{L("Erken erişim aşamasındayız. Ücretsiz ölçümler internete bakmadan (model bilgisiyle) yapılır ve raporda bu açıkça yazar.", "We are in early access. Free measurements use model knowledge without web search, and reports say so clearly.")} {L("Ücretli paketler satışta: ChatGPT, Gemini, Claude ve Perplexity canlı web aramasıyla ölçülür (Bronz'da 2, Gümüş'te 3 yapay zekâ seçersiniz). Aşağıda neyin çalıştığı, neyin kısmen çalıştığı tek tek yazıyor.", "Paid plans are on sale and measure ChatGPT, Gemini, Claude and Perplexity with live web search (you pick 2 on Bronze, 3 on Silver). The list below shows what works and what only partly works.")}</p>
         {env && env !== "production" && <p className="muted">{L("Ortam:", "Environment:")} {env === "test" ? L("test (yerel)", "test (local)") : env}</p>}
       </header>
       {STATUS.map((g) => (
@@ -203,7 +203,7 @@ export function DemoLab() {
   );
 }
 
-const PLAN_NAMES: Record<string, string> = { free: "Free", starter: "Gümüş", altin: "Altın", pro: "Platin", agency: "Elmas" };
+const PLAN_NAMES: Record<string, string> = { free: "Free", bronz: "Bronz", starter: "Gümüş", altin: "Altın", pro: "Platin", agency: "Elmas" };
 
 /** Yönetici: müşteri çalışma alanları ve ücretsiz paket verme. */
 export function AdminCustomers() {

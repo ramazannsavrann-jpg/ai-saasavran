@@ -7,6 +7,7 @@
 import { Capacitor, CapacitorHttp } from "@capacitor/core";
 import { NativePurchases, PURCHASE_TYPE, type Product } from "@capgo/native-purchases";
 import { API_BASE } from "../lib/env";
+import { PLANS } from "../lib/plans";
 import { sb } from "../lib/supabase";
 import { HOLD, STORE_SUB_COLUMNS, summarizeStoreSubs, storeName, type StorePlatform, type StoreSubRow, type StoreSubState } from "../lib/store-subs";
 export { manageHint, storeIn, storeName, summarizeStoreSubs, type StorePlatform, type StoreSubRow, type StoreSubState } from "../lib/store-subs";
@@ -16,11 +17,8 @@ export const DEVICE_STORE: StorePlatform | null = Capacitor.getPlatform() === "a
 export const STORE_AVAILABLE = DEVICE_STORE !== null;
 /** Ek soru paketi yalnız Google Play'de. */
 export const PACKS_AVAILABLE = DEVICE_STORE === "google_play";
-export const SUBS = [
-  { id: "gumus", plan: "starter", tr: "Gümüş", en: "Silver", brands: 1, prompts: 25, calls: 760 },
-  { id: "altin", plan: "altin", tr: "Altın", en: "Gold", brands: 3, prompts: 30, calls: 2520 },
-  { id: "platin", plan: "pro", tr: "Platin", en: "Platinum", brands: 5, prompts: 30, calls: 4200 },
-] as const;
+/** Mağazada satılan paketler (rakamlar lib/plans.json). Mağazada henüz açılmamış paket fiyatı gelmediği için ekranda gösterilmez. */
+export const SUBS = PLANS.filter((p) => p.store).map((p) => ({ ...p, id: p.store as string, plan: p.id }));
 export const PACKS = [{ id: "ek_250", credits: 250 }, { id: "ek_500", credits: 500 }, { id: "ek_1000", credits: 1000 }] as const;
 
 export interface StorePrices { subs: Record<string, Product>; packs: Record<string, Product> }
@@ -191,13 +189,13 @@ export function resultText(code: string, L: (tr: string, en: string) => string, 
   const name = storeName(store);
   const m: Record<string, [string, string]> = {
     ok: ["Aboneliğiniz açıldı.", "Your subscription is active."],
-    pack_ok: ["Ek soru hakkınız eklendi.", "Your extra credits were added."],
-    already_granted: ["Ek soru hakkınız eklendi.", "Your extra credits were added."],
+    pack_ok: ["Ek yanıt hakkınız eklendi.", "Your extra credits were added."],
+    already_granted: ["Ek yanıt hakkınız eklendi.", "Your extra credits were added."],
     restored: ["Satın almalarınız geri yüklendi.", "Your purchases were restored."],
     pending: ["Ödemeniz bekleniyor. Ödeme tamamlanınca paketiniz kendiliğinden açılır.", "Your payment is pending. Your plan opens automatically once the payment completes."],
     already_subscribed_web: [`Bu hesabın başka bir platformda etkin aboneliği var. ${refund[0]}`, `This account already has an active subscription on another platform. ${refund[1]}`],
     already_subscribed_store: [`Bu hesabın yenilenen ya da ödemesi bekleyen bir aboneliği var. Paket değiştirmek için önce mevcut aboneliği aldığınız yerde iptal edin. ${refund[0]}`, `This account already has a subscription that renews or is waiting for payment. To switch plans, cancel the current one where you bought it first. ${refund[1]}`],
-    quota_not_exhausted: [`Ek paket, soru hakkınız bitince alınabilir. ${refund[0]}`, `Extra packs can be bought once your credits run out. ${refund[1]}`],
+    quota_not_exhausted: [`Ek paket, yanıt hakkınız bitince alınabilir. ${refund[0]}`, `Extra packs can be bought once your credits run out. ${refund[1]}`],
     not_subscriber: [`Ek paket yalnız abonelere açık. ${refund[0]}`, `Extra packs are for subscribers only. ${refund[1]}`],
     not_member: ["Bu hesapta ödeme yapma yetkiniz yok.", "You don't have permission to pay for this account."],
     none: ["Geri yüklenecek satın alma bulunamadı.", "No purchases to restore."],

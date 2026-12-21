@@ -129,16 +129,17 @@ export const PLANS: PlanSpec[] = [
   { name: "Plus 60 $ (ChatGPT + Claude + Perplexity + Gemini)", priceUsd: 60, brands: 1, promptsPerBrand: 25, repetitions: 2, runsPerMonth: WEEKS_PER_MONTH, engines: ["gemini", "openai", "claude", "perplexity"], engineReps: { claude: 1, perplexity: 1 } },
   { name: "Pro 300 $ (ChatGPT + Claude + Perplexity + Gemini)", priceUsd: 300, brands: 5, promptsPerBrand: 30, repetitions: 2, runsPerMonth: WEEKS_PER_MONTH, engines: ["gemini", "openai", "claude", "perplexity"], engineReps: { claude: 1, perplexity: 1 } },
   { name: "Business 876 $ (ChatGPT + Claude + Perplexity + Gemini)", priceUsd: 876, brands: 15, promptsPerBrand: 30, repetitions: 2, runsPerMonth: WEEKS_PER_MONTH, engines: ["gemini", "openai", "claude", "perplexity"], engineReps: { claude: 1, perplexity: 1 } },
-  // ---- 22 Kasım 2026 fiyatları (0062–0065): Gümüş 130, Altın 250, Platin 400, Elmas 1500 $ ----
-  { name: "Gümüş 130 $ (1 marka, 25 soru, 4 motor)", priceUsd: 130, brands: 1, promptsPerBrand: 25, repetitions: 2, runsPerMonth: WEEKS_PER_MONTH, engines: ["gemini", "openai", "claude", "perplexity"], engineReps: { claude: 1, perplexity: 1 } },
-  { name: "Altın 250 $ (3 marka, 30 soru, 4 motor)", priceUsd: 250, brands: 3, promptsPerBrand: 30, repetitions: 2, runsPerMonth: WEEKS_PER_MONTH, engines: ["gemini", "openai", "claude", "perplexity"], engineReps: { claude: 1, perplexity: 1 } },
-  { name: "Platin 400 $ (5 marka, 30 soru, 4 motor)", priceUsd: 400, brands: 5, promptsPerBrand: 30, repetitions: 2, runsPerMonth: WEEKS_PER_MONTH, engines: ["gemini", "openai", "claude", "perplexity"], engineReps: { claude: 1, perplexity: 1 } },
-  { name: "Elmas 1500 $ (15 marka, 30 soru, 4 motor)", priceUsd: 1500, brands: 15, promptsPerBrand: 30, repetitions: 2, runsPerMonth: WEEKS_PER_MONTH, engines: ["gemini", "openai", "claude", "perplexity"], engineReps: { claude: 1, perplexity: 1 } },
+  // ---- 22 Aralık 2026 paketleri (0088, web/src/lib/plans.json): aylık yanıt hakkı; her soru seçilen motora 1 kez; en pahalı motor seçimi varsayılır ----
+  { name: "Bronz 40 $ (1 marka, 20 soru, 2 motor)", priceUsd: 40, brands: 1, promptsPerBrand: 20, repetitions: 1, runsPerMonth: WEEKS_PER_MONTH, engines: ["openai", "gemini"] },
+  { name: "Gümüş 130 $ (1 marka, 60 soru, 3 motor)", priceUsd: 130, brands: 1, promptsPerBrand: 60, repetitions: 1, runsPerMonth: WEEKS_PER_MONTH, engines: ["openai", "gemini", "claude"] },
+  { name: "Altın 250 $ (3 marka, toplam 90 soru, 4 motor)", priceUsd: 250, brands: 3, promptsPerBrand: 30, repetitions: 1, runsPerMonth: WEEKS_PER_MONTH, engines: ["gemini", "openai", "claude", "perplexity"] },
+  { name: "Platin 400 $ (5 marka, toplam 160 soru, 4 motor)", priceUsd: 400, brands: 5, promptsPerBrand: 32, repetitions: 1, runsPerMonth: WEEKS_PER_MONTH, engines: ["gemini", "openai", "claude", "perplexity"] },
+  { name: "Elmas 1500 $ (15 marka, toplam ~700 soru, 4 motor)", priceUsd: 1500, brands: 15, promptsPerBrand: 46, repetitions: 1, runsPerMonth: WEEKS_PER_MONTH, engines: ["gemini", "openai", "claude", "perplexity"] },
   // ---- 11 Kasım 2026: Claude müşteri paketlerinde (ChatGPT 2 tekrar, Claude 1 tekrar) — işçi ve migration 0017 ile aynı ----
   { name: "Plus + Claude (1 marka, 25 soru)", priceUsd: 20, brands: 1, promptsPerBrand: 25, repetitions: 2, runsPerMonth: WEEKS_PER_MONTH, engines: ["gemini", "openai", "claude"], engineReps: { claude: 1 } },
   { name: "Pro + Claude (5 marka, 30 soru)", priceUsd: 99, brands: 5, promptsPerBrand: 30, repetitions: 2, runsPerMonth: WEEKS_PER_MONTH, engines: ["gemini", "openai", "claude"], engineReps: { claude: 1 } },
   { name: "Business + Claude (15 marka, 30 soru)", priceUsd: 249, brands: 15, promptsPerBrand: 30, repetitions: 2, runsPerMonth: WEEKS_PER_MONTH, engines: ["gemini", "openai", "claude"], engineReps: { claude: 1 } },
 ];
 
-/** Güncel paketlerin aylık ücretli harcama tavanı (migration 0063, 22 Kasım 2026). Tavan + ödeme komisyonu < fiyat olmalı. */
-export const PAID_CAPS: Record<string, number> = { "Gümüş": 45, "Altın": 100, "Platin": 250, "Elmas": 750 };
+/** Güncel paketlerin aylık ücretli harcama tavanı (migration 0088, 22 Aralık 2026). Tavan + ödeme komisyonu < fiyat olmalı. */
+export const PAID_CAPS: Record<string, number> = { "Bronz": 8, "Gümüş": 30, "Altın": 55, "Platin": 95, "Elmas": 750 };

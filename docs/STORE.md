@@ -8,11 +8,12 @@ Kod tarafı: `web/src/mobile/store.ts` + `screens/Plans.tsx` (uygulama), `functi
 Abonelikler (her birinde tek temel plan, aylık, otomatik yenilenen):
 | Ürün kimliği | Temel plan | Fiyat (USD) | TL |
 |---|---|---|---|
+| `bronz` | `aylik` | 39.99 | (açılmadı; sahip onayı ve TL fiyatı bekliyor) |
 | `gumus` | `aylik` | 129.99 | 6.599 |
 | `altin` | `aylik` | 249.99 | 12.599 |
 | `platin` | `aylik` | 399.99 | 20.599 |
 
-Tek seferlik (tüketilen) ürünler — ek soru paketi, yalnız hakkını bitiren abonelere, ay sonunda biter:
+Tek seferlik (tüketilen) ürünler — ek yanıt paketi, yalnız hakkını bitiren abonelere, ay sonunda biter:
 | Ürün kimliği | Hak | Fiyat (USD) |
 |---|---|---|
 | `ek_250` | 250 | 39.99 |

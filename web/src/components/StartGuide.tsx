@@ -1,5 +1,6 @@
 // İlk 5 dakika rehberi: yeni müşteriyi marka → sorular → rakip → ilk ölçüm → rapor sırasıyla yürütür.
 // Her adımın durumu gerçek veriden okunur (soru, rakip ve ölçüm sayısı); hiçbir şey varsayılmaz.
+import { engineList } from "./EnginePicker";
 import { useEffect, useState, type ReactNode } from "react";
 import { api, CHANGED, type Brand, type Run } from "../lib/data";
 import { useApp, useLoad } from "../lib/app";
@@ -18,6 +19,8 @@ export function StartGuide({ brand, runs, onRunsChange, goTab }: { brand: Brand;
   // 1 Aralık: ücretli abonenin ilk ölçümü de 4 yapay zekâyla canlı aramalı olsun (önce herkese aramasız Gemini başlıyordu)
   const { current } = useApp();
   const live = !!current?.paid_live_allowed && brand.data_origin !== "simulated";
+  const eng = useLoad(() => (live && current ? api.engines(current.id) : Promise.resolve(null)), [live, current?.id]);
+  const engines = eng.data?.engines ?? [];
   const rivals = useLoad(() => api.competitors(brand.id), [brand.id]);
   const [off, setOff] = useState(() => isOff(brand.id));
   const [busy, setBusy] = useState<"q" | "run" | null>(null);
@@ -112,7 +115,7 @@ export function StartGuide({ brand, runs, onRunsChange, goTab }: { brand: Brand;
           <p>{failedOnly
             ? L("Önceki ölçüm tamamlanamadı. Yeniden başlatabilirsiniz; nedeni Rapor > Ölçümler bölümünde yazar.", "The previous measurement didn't finish. You can start again; the reason is in Report > Measurements.")
             : live
-              ? L(`Sorularınızı ChatGPT, Gemini, Claude ve Perplexity'ye canlı web aramasıyla sorarız. Bu ölçüm yaklaşık ${active * 6} soru hakkı kullanır.`, `We ask your questions to ChatGPT, Gemini, Claude and Perplexity with live web search. This uses about ${active * 6} question credits.`)
+              ? L(`Sorularınızı seçtiğiniz yapay zekâlara (${engineList(engines)}) canlı web aramasıyla sorarız. Bu ölçüm ${active * engines.length} yanıt hakkı kullanır.`, `We ask your questions to the AIs you chose (${engineList(engines)}) with live web search. This uses ${active * engines.length} answer credits.`)
               : L("Sorularınızı Gemini'ye sorar, cevapları sayarız. Ücretsiz pakette ayda 1 ölçüm hakkınız var; başlatmadan önce sorularınızı tamamlayın.", "We ask your questions to Gemini and count the answers. The free plan includes 1 measurement a month; finish your questions before you start.")}</p>
           <div className="guide-actions"><Button busy={busy === "run"} onClick={start}>{L("İlk ölçümü başlat", "Start first measurement")}</Button></div>
         </>)}
@@ -124,7 +127,7 @@ export function StartGuide({ brand, runs, onRunsChange, goTab }: { brand: Brand;
           <div className="guide-actions"><button className="btn btn-primary" onClick={() => goTab("rapor")}>{L("Raporu aç", "Open the report")}</button></div>
         </>)}
         {row(6, "bilgi", L("Doğru bilgi kartını doldurun", "Fill in your fact card"), <>
-          <p>{L("Yapay zekâ markanız hakkında yanlış bilgi veriyor mu? Kuruluş yılı, adres, çalışma saatleri, hizmetler gibi doğru bilgileri yazın; cevaplar bunlarla karşılaştırılır (TruthGuard, ücretli paketlerde).", "Is the AI saying wrong things about your brand? Write the correct facts (founding year, address, hours, services); answers are checked against them (TruthGuard, paid plans).")}</p>
+          <p>{L("Yapay zekâ markanız hakkında yanlış bilgi veriyor mu? Kuruluş yılı, adres, çalışma saatleri, hizmetler gibi doğru bilgileri yazın; cevaplar bunlarla karşılaştırılır (TruthGuard, Gümüş ve üstü paketlerde).", "Is the AI saying wrong things about your brand? Write the correct facts (founding year, address, hours, services); answers are checked against them (TruthGuard, on Silver and above).")}</p>
           <FactCardInline brand={brand} />
         </>)}
       </ol>

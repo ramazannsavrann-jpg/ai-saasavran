@@ -1,7 +1,7 @@
 // Ölçüm başlatma mantığı tek yerde (13 Aralık tasarım yenilemesi): ana sayfadaki ilk ölçüm düğmesi ve alt menüdeki
 // "Ölç" ekranı aynı kuralları kullanır. Kurallar eski ana sayfadakiyle aynıdır, yalnız taşındı:
 // - Canlı (ücretli) ölçüm yalnız izin ve bütçe varsa; yoksa aramasız ölçüm (sitedeki kural)
-// - Soru hakkı (0072): "Ölç" yaklaşık soru × motor × tekrar hak kullanır (sunucudaki run_call_estimate ile aynı)
+// - Yanıt hakkı (0088): "Ölç" soru × seçili yapay zekâ kadar hak kullanır (sunucudaki request_run ile aynı)
 // - Ücretsiz paket ayda 1 ölçüm (0062): hak kullanıldıysa düğme yerine sıradaki tarih
 import { useEffect, useState } from "react";
 import { useApp, useLoad } from "../lib/app";
@@ -22,6 +22,7 @@ export function useMeasure(b: Brand | null) {
   const canLive = !!current?.paid_live_allowed && !sim;
   const quota = useLoad(() => (current ? api.quota(current.id) : Promise.resolve(null)), [current?.id], { skip: !runsReady });
   const budget = useLoad(() => (canLive && current ? api.paidBudget(current.id) : Promise.resolve(null)), [canLive, current?.id], { skip: !runsReady });
+  const eng = useLoad(() => (canLive && current ? api.engines(current.id) : Promise.resolve(null)), [canLive, current?.id], { skip: !runsReady });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
@@ -42,7 +43,8 @@ export function useMeasure(b: Brand | null) {
   const budgetLeft = budget.data ? Number(budget.data.cap_usd) - Number(budget.data.spent_usd) : 0;
   const willLive = canLive && budgetLeft >= 0.05;
   const activePrompts = (prompts.data ?? []).filter((p) => p.active);
-  const need = activePrompts.length * (willLive ? 6 : 2); // canlı: ChatGPT 2 + Gemini 2 + Claude 1 + Perplexity 1 (0077)
+  const engines = eng.data?.engines ?? [];
+  const need = activePrompts.length * engines.length; // abone: soru × seçili yapay zekâ (0088)
   const monthStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
   // Sınır veritabanından (plans.monthly_runs); sunucudaki runs_this_month gibi bu ayki tüm ölçümler sayılır
   const runsThisMonth = runList.filter((r) => r.status !== "failed" && r.status !== "budget_blocked" && !["seed", "recovery"].includes(r.trigger) && new Date(r.created_at) >= monthStart).length;
@@ -55,7 +57,7 @@ export function useMeasure(b: Brand | null) {
     setBusy(true); setErr(null); haptic.tap();
     if (q?.hybrid && need > q.manual_left) {
       setBusy(false);
-      setErr(L(`Soru hakkınız yetmiyor: bu ölçüm ${need} hak kullanır, bu ay ${q.manual_left} hakkınız kaldı. Hakkınız yeni ay başında yenilenir; haftalık otomatik ölçüm sürer.`, `Not enough question credits: this measurement uses ${need}, you have ${q.manual_left} left this month. Credits renew next month; the weekly automatic measurement continues.`));
+      setErr(L(`Yanıt hakkınız yetmiyor: bu ölçüm ${need} hak kullanır, bu ay ${q.manual_left} hakkınız kaldı. Hakkınız yeni ay başında yenilenir.`, `Not enough answer credits: this measurement uses ${need}, you have ${q.manual_left} left this month. Credits renew next month.`));
       return false;
     }
     try { await api.requestRun(b.id, willLive); runs.reload(); usage.reload(); quota.reload(); return true; }
@@ -65,7 +67,7 @@ export function useMeasure(b: Brand | null) {
 
   /** Kullanım satırı: hak sistemi (0072) varsa kalan hak, yoksa bu ayki cevap sayısı. */
   const usageLine = q?.hybrid
-    ? L(`Bu ay ${q.manual_left.toLocaleString("tr-TR")} soru hakkınız kaldı.`, `${q.manual_left.toLocaleString("en-US")} question credits left this month.`) + (!sim && activePrompts.length > 0 ? L(` Bir ölçüm yaklaşık ${need} hak kullanır.`, ` One measurement uses about ${need}.`) : "")
+    ? L(`Bu ay ${q.manual_left.toLocaleString("tr-TR")} yanıt hakkınız kaldı.`, `${q.manual_left.toLocaleString("en-US")} answer credits left this month.`) + (!sim && need > 0 ? L(` Bir ölçüm ${need} hak kullanır.`, ` One measurement uses ${need}.`) : "")
     : u ? L(`Bu ay ${u.engine_calls.toLocaleString("tr-TR")} / ${u.engine_call_limit.toLocaleString("tr-TR")} yapay zekâ cevabı kullanıldı.`, `${u.engine_calls.toLocaleString("en-US")} / ${u.engine_call_limit.toLocaleString("en-US")} AI answers used this month.`) : null;
 
   return { runs, runsReady, runList, pending, lastFailed, prompts, activePrompts, quota, budget, usage, free, freeUsed, nextMonth, monthly: monthly.data, sim, start, busy, err, setErr, usageLine };
