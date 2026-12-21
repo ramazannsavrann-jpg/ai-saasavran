@@ -1,6 +1,6 @@
 name: Apple mağaza sayfası
 # App Store Connect sayfalarını hazırlar. Derleme yüklemez, incelemeye göndermez, yayınlamaz.
-# Hangi adımın çalışacağı scripts/ios/MAGAZA_ADIM dosyasında: durum (yalnız okur), yaz, ulke.
+# Hangi adımın çalışacağı scripts/ios/MAGAZA_ADIM dosyasında: durum (yalnız okur), yaz, ulke, satis.
 on:
   push:
     paths: ["scripts/ios/MAGAZA_ADIM"]
@@ -28,5 +28,7 @@ jobs:
         run: node scripts/ios/magaza-yaz.mjs
       - if: contains(steps.adim.outputs.a, 'ulke')
         run: node scripts/ios/magaza-ulke.mjs
+      - if: contains(steps.adim.outputs.a, 'satis')
+        run: node scripts/ios/magaza-satis.mjs
       - if: contains(steps.adim.outputs.a, 'durum')
         run: node scripts/ios/magaza-durum.mjs
