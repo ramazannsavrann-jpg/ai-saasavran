@@ -724,14 +724,6 @@ function nextWeekly(runs: Run[]): string | null {
   return d < new Date() ? L("bir saat içinde", "within an hour") : d.toLocaleDateString(isEn() ? "en-US" : "tr-TR", { day: "numeric", month: "long", weekday: "long" });
 }
 
-/** Ücretsiz paket: bu ay ölçüm yapıldıysa sıradaki ay başı, yapılmadıysa bir saat içinde. */
-function nextMonthly(runs: Run[]): string | null {
-  const now = new Date();
-  const thisMonth = runs.some((r) => r.status === "done" && new Date(r.created_at) >= new Date(now.getFullYear(), now.getMonth(), 1));
-  if (!thisMonth) return runs.length ? L("bir saat içinde", "within an hour") : L("ilk ölçümden sonra", "after the first measurement");
-  return new Date(now.getFullYear(), now.getMonth() + 1, 1).toLocaleDateString(isEn() ? "en-US" : "tr-TR", { day: "numeric", month: "long" });
-}
-
 function RunControl({ brand, runs, onChange, paidAllowed, workspaceId }: { brand: Brand; runs: Run[]; onChange: () => void; paidAllowed: boolean; workspaceId: string }) {
   const [busy, setBusy] = useState<"free" | "live" | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -739,6 +731,8 @@ function RunControl({ brand, runs, onChange, paidAllowed, workspaceId }: { brand
   const quota = useLoad(() => api.quota(workspaceId), [workspaceId, runs.length]);
   const eng = useLoad(() => (paidAllowed ? api.engines(workspaceId) : Promise.resolve(null)), [paidAllowed, workspaceId]);
   const qs = useLoad(() => api.prompts(brand.id), [brand.id, runs.length]);
+  const monthly = useLoad(() => (paidAllowed ? Promise.resolve(null) : api.monthlyRuns("free")), [paidAllowed]);
+  const needsPlan = !paidAllowed && brand.data_origin !== "simulated" && monthly.data === 0; // 0089: ölçüm paketle
   const engines = eng.data?.engines ?? [];
   const need = (qs.data ?? []).filter((p) => p.active).length * engines.length;
   const pending = runs.find((r) => r.status === "queued" || r.status === "running");
@@ -771,14 +765,12 @@ function RunControl({ brand, runs, onChange, paidAllowed, workspaceId }: { brand
             : <>Ücretli deneme bütçesi: {usd(Number(b.spent_usd))} / {usd(Number(b.cap_usd))} kullanıldı. Bir ölçüm yaklaşık {usd(0.019 * 2 * Math.max(runs[0]?.prompts_total ?? 10, 1))} tutar. Tavana gelince kendiliğinden durur.</>}</p>}
           {quota.data?.hybrid && <p className="muted paid-note">{L(`Bu ay ${quota.data.manual_left} yanıt hakkınız kaldı.`, `${quota.data.manual_left} answer credits left this month.`)}{need > quota.data.manual_left && need > 0 ? L(` Bir ölçüm ${need} hak kullanır; ölçümler ay başında yeniden başlar.`, ` One measurement uses ${need}; measurements resume next month.`) : need * 5 > quota.data.total ? L(` Bu soru sayısıyla hakkınız ayda yaklaşık ${Math.floor(quota.data.total / need)} ölçüme yeter.`, ` With this many questions your credits cover about ${Math.floor(quota.data.total / need)} measurements a month.`) : ""} <Link to="/hesap#paket">{L("Yapay zekâları seç", "Choose AIs")}</Link></p>}
         </div>
-      ) : (
-        <Button busy={busy === "free"} onClick={() => start(false)}>{L("Ölçüm başlat", "Start measurement")}</Button>
-      )}
+      ) : needsPlan ? <><Link className="btn btn-primary" to="/hesap#paket">{L("Paketleri gör", "See plans")}</Link><p className="muted paid-note">{L("Ölçüm için bir paket gerekir. Sorularınız hazır; paketinizi seçince ölçümü başlatabilirsiniz.", "Measuring needs a plan. Your questions are ready; choose a plan and start.")}</p></>
+          : <Button busy={busy === "free"} onClick={() => start(false)}>{L("Ölçüm başlat", "Start measurement")}</Button>}
       {brand.data_origin !== "simulated" && (
         <p className="muted weekly-note">
           {!paidAllowed
-            // 1 Aralık: ücretsiz pakette ayda 1 ölçüm; "haftalık, sıradaki: …" sözü tutulmuyordu
-            ? (brand.auto_weekly ? <>{L("Aylık otomatik ölçüm açık (ücretsiz pakette ayda 1 ölçüm)", "Monthly automatic measurement on (1 a month on the free plan)")}{nextMonthly(runs) && <>{L(", sıradaki: ", ", next: ")}{nextMonthly(runs)}</>}.</> : L("Otomatik ölçüm kapalı.", "Automatic measurement off."))
+            ? L("Paket seçince ölçüm her hafta kendiliğinden yapılır.", "With a plan, measurement runs automatically every week.")
             : brand.auto_weekly ? <>{L("Haftalık otomatik ölçüm açık", "Weekly automatic measurement on")}{nextWeekly(runs) && <>{L(", sıradaki: ", ", next: ")}{nextWeekly(runs)}</>}.</> : L("Haftalık otomatik ölçüm kapalı.", "Weekly automatic measurement off.")}
         </p>
       )}
@@ -1278,7 +1270,7 @@ function GoogleQuestions({ brand, existing, canAdd, onAdd, busy }: { brand: Bran
     <section className="panel no-print" id="gercek-sorular">
       <h2>{L("Gerçek sorular (Google)", "Real questions (Google)")}</h2>
       <p className="muted">{L("İnsanların Google'da sektörünüzle ilgili sorduğu sorular (\"Diğer kişiler şunları da sordu\" ve ilgili aramalar). Yapay zekâya sorulan soruların sayısını hiçbir şirket yayımlamıyor; bu, gerçek talebe en yakın veri.", "Questions people ask Google about your sector (\"People also ask\" and related searches). No company publishes how often things are asked to AI assistants; this is the closest real demand data.")}</p>
-      {!paid && <p className="muted">{freeUsed ? L("Ücretsiz pakette 1 keşif yapılabilir; daha fazlası ücretli paketlerde.", "The free plan includes 1 discovery; more on paid plans.") : L("Ücretsiz pakette 1 keşif hakkınız var.", "The free plan includes 1 discovery.")} <Link to="/hesap#paket">{L("Paketler", "Plans")}</Link></p>}
+      {!paid && <p className="muted">{freeUsed ? L("Paketsiz hesapta 1 keşif yapılabilir; daha fazlası paketlerde.", "Accounts without a plan get 1 discovery; more with a plan.") : L("1 keşif hakkınız var.", "You have 1 discovery.")} <Link to="/hesap#paket">{L("Paketler", "Plans")}</Link></p>}
       {(
         <>
           {!brand.sector && <p className="caution">{L("Keşif için önce markanın sektörünü yazın (Düzenle).", "Set the brand's sector first (Edit).")}</p>}

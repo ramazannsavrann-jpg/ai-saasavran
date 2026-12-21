@@ -127,7 +127,7 @@ export function buildWelcome(lang: "en" | "tr"): { subject: string; html: string
     steps: [
       "Markanızı ekleyin: sektörünüzü ve şehrinizi seçin.",
       "Rakiplerinizi ve müşterilerinizin soracağı soruları ekleyin. Hazır soruları kullanabilir ya da \"Bana soru öner\" ile yapay zekâya taslak hazırlatabilirsiniz.",
-      "İlk ölçümü başlatın. Sonrası kendiliğinden: ücretsiz pakette ayda bir, ücretli paketlerde her hafta.",
+      "Paketinizi seçip ilk ölçümü başlatın. Sonra her hafta kendiliğinden ölçülür.",
     ],
     canTitle: "Raporda neler var",
     can: [
@@ -151,7 +151,7 @@ export function buildWelcome(lang: "en" | "tr"): { subject: string; html: string
     steps: [
       "Add your brand: choose your industry and city.",
       "Add your competitors and the questions your customers would ask. Use the suggested questions or let the AI draft some with \"Suggest questions\".",
-      "Start your first measurement. After that it runs automatically: once a month on the free plan, every week on paid plans.",
+      "Choose a plan and start your first measurement. After that it runs automatically every week.",
     ],
     canTitle: "What the report shows",
     can: [

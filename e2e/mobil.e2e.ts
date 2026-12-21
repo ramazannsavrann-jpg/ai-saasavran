@@ -36,7 +36,7 @@ test("Mobil: kayıt → işletme kurulumu → ölçüm → rakip → bildirimler
   await expect(page.getByRole("heading", { name: "Yapay zekâ işletmenizi öneriyor mu?" })).toBeVisible();
   await noOverflow(page); await shot(page, "01-karsilama");
   // Üye olmadan dene: 3 adım, üyelik en sonda (13 Aralık)
-  await page.getByRole("link", { name: "Ücretsiz dene" }).click();
+  await page.getByRole("link", { name: "Başla" }).click();
   await expect(page.getByText("Adım 1 / 3")).toBeVisible();
   await page.getByRole("button", { name: "Devam et" }).click();
   await expect(page.getByText("İşletmenizin adını yazın.")).toBeVisible();
@@ -56,11 +56,11 @@ test("Mobil: kayıt → işletme kurulumu → ölçüm → rakip → bildirimler
   await page.getByRole("button", { name: "Kaydet" }).click();
   await expect(page.getByText("Antalya'da paket servis döner nereden söylenir?")).toBeVisible();
   await noOverflow(page); await shot(page, "02c-adim-3-sorular");
-  await page.getByRole("button", { name: "Ölçümü başlat" }).click();
-  await expect(page.getByRole("heading", { name: "Sonucu size nasıl ulaştıralım?" })).toBeVisible();
+  await page.getByRole("button", { name: "Devam et" }).click();
+  await expect(page.getByRole("heading", { name: "Hesabınızı açalım" })).toBeVisible();
   await noOverflow(page); await shot(page, "02d-hesap");
   await page.getByRole("link", { name: "E-posta ile devam et" }).click();
-  await expect(page.getByText("Hesabınız açılınca Mobil Döner için ölçüm başlar.", { exact: false })).toBeVisible();
+  await expect(page.getByText("Hesabınız açılınca Mobil Döner için sorularınız kaydedilir.", { exact: false })).toBeVisible();
   await page.getByLabel("E-posta").fill("mobil@ornek.test");
   await page.getByLabel("Şifre (en az 8 karakter)").fill("Guclu-Sifre-2026");
   await page.getByRole("checkbox").check();
@@ -287,6 +287,36 @@ test("Mobil: kayıt → işletme kurulumu → ölçüm → rakip → bildirimler
   await shot(page, "07-hesap");
   await page.getByRole("button", { name: "Hesap ve veriler" }).click();
   await page.getByRole("button", { name: "Hesabımı kalıcı olarak sil" }).click();
-  await expect(page.getByRole("link", { name: "Ücretsiz dene" })).toBeVisible(); // silinen hesap hatırlanmaz
+  await expect(page.getByRole("link", { name: "Başla" })).toBeVisible(); // silinen hesap hatırlanmaz
   expect(stack.sql(`select count(*) from auth.users where email = 'mobil@ornek.test'`).trim()).toBe("0");
+});
+
+test("Mobil: gerçek düzen (0089): hesap açan kişi ücretsiz ölçemez, soruları hazır olarak paketlere gider", async ({ page }) => {
+  stack.sql("update plans set monthly_runs = 0 where id = 'free';");
+  try {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Onaylıyorum, devam et" }).click();
+    await page.getByRole("link", { name: "Başla" }).click();
+    await page.getByLabel("İşletmenizin adı").fill("Paketsiz Diş");
+    await page.getByLabel("Ne satıyorsunuz?").fill("diş hekimi");
+    await page.getByRole("button", { name: "Devam et" }).click();
+    await page.getByLabel("Şehir").fill("İzmir");
+    await page.getByRole("button", { name: "Devam et" }).click();
+    await expect(page.getByText("İzmir'de iyi bir diş hekimi önerir misin?")).toBeVisible();
+    await expect(page.getByText("Siz paket seçmeden ödeme alınmaz.", { exact: false })).toBeVisible();
+    await page.getByRole("button", { name: "Devam et" }).click();
+    await page.getByRole("link", { name: "E-posta ile devam et" }).click();
+    await page.getByLabel("E-posta").fill("paketsiz@ornek.test");
+    await page.getByLabel("Şifre (en az 8 karakter)").fill("Guclu-Sifre-2026");
+    await page.getByRole("checkbox").check();
+    await page.getByRole("button", { name: "Hesap aç" }).click();
+    await expect(page.getByRole("heading", { name: "Paket", exact: true })).toBeVisible({ timeout: 30_000 });
+    expect(stack.sql("select count(*) from runs r join brands b on b.id=r.brand_id where b.name='Paketsiz Diş'")).toBe("0");
+    expect(stack.sql("select count(*) from prompts p join brands b on b.id=p.brand_id where b.name='Paketsiz Diş'")).toBe("5");
+    await page.evaluate(() => { location.hash = "/olc"; });
+    await expect(page.getByText("Ölçüm için bir paket gerekir.", { exact: false })).toBeVisible();
+    await noOverflow(page); await shot(page, "20-paketsiz-olc");
+    await page.getByRole("button", { name: "Paketleri gör" }).click();
+    await expect(page.getByRole("heading", { name: "Paket", exact: true })).toBeVisible();
+  } finally { stack.sql("update plans set monthly_runs = 4 where id = 'free';"); }
 });

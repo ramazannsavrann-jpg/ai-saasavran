@@ -24,14 +24,13 @@ export const METHOD_PAGES = [
 <h2>Question set</h2>
 <ul>
 <li>Questions are the ones your customers would ask: you write them or pick from suggestions. Each brand has its own set in Turkish or English, for a chosen country.</li>
-<li>Number of questions: 15 on the free plan. On paid plans it follows from the monthly answer credits: about 20 on Bronze, 60 on Silver, 90 on Gold, 160 on Platinum and 700 on Diamond in total, when measured every week with all the AIs in the plan. Up to 40 questions per brand on Bronze, 100 on the others.</li>
+<li>Number of questions: it follows from the monthly answer credits: about 20 on Bronze, 60 on Silver, 90 on Gold, 160 on Platinum and 700 on Diamond in total, when measured every week with all the AIs in the plan. Up to 40 questions per brand on Bronze, 100 on the others.</li>
 <li>The set stays fixed between runs so results are comparable week to week. If you change questions, the trend restarts from that point.</li>
 </ul>
 
 <h2>Run model</h2>
 <ul>
 <li>Measurements run automatically once a week. On paid plans you can also start a full measurement any time with "Measure now".</li>
-<li>Free plan: Gemini, each question once, without live web search (4 runs a month).</li>
 <li>Paid plans have a monthly number of answer credits. One credit is one question asked to one AI once. In each measurement every question is asked once to each AI you selected (2 on Bronze, 3 on Silver, up to 4 on the others), with live web search. Measurements run automatically every week; you can start extra ones while you have credits. The AI selection can change once a month, so weeks stay comparable.</li>
 <li>Answers are requested through the official APIs, without a logged-in user, so there is no personal history or personalisation.</li>
 </ul>
@@ -80,8 +79,8 @@ export const METHOD_PAGES = [
 `,
     faq: [
       ["How does AI SaaSavran calculate recommendation rate?", "Recommendation rate is the share of answers that recommend the brand: it appears in a list without negative wording, or next to a recommendation phrase. Ambiguous plain-text mentions are checked by a small AI classifier."],
-      ["Does AI SaaSavran use live web search?", "Yes on paid plans: ChatGPT, Gemini, Claude and Perplexity answer with live web search and their sources are recorded. The free plan uses Gemini without live search, labelled as model knowledge."],
-      ["How many times is each question asked?", "On paid plans, every measurement asks each question once to each AI you selected, with live web search. Measurements run automatically every week, and you can start extra ones while you have answer credits. On the free plan there is one measurement a month and Gemini asks each question once."],
+      ["Does AI SaaSavran use live web search?", "Yes on paid plans: ChatGPT, Gemini, Claude and Perplexity answer with live web search and their sources are recorded."],
+      ["How many times is each question asked?", "On paid plans, every measurement asks each question once to each AI you selected, with live web search. Measurements run automatically every week, and you can start extra ones while you have answer credits."],
     ],
   },
   {
@@ -98,14 +97,13 @@ export const METHOD_PAGES = [
 <h2>Soru seti</h2>
 <ul>
 <li>Sorular, müşterilerinizin soracağı sorulardır: siz yazarsınız ya da önerilerden seçersiniz. Her markanın seçilen ülke için Türkçe veya İngilizce kendi soru seti vardır.</li>
-<li>Soru sayısı: ücretsiz pakette 15. Ücretli paketlerde aylık yanıt hakkına göre belirlenir: paketteki bütün yapay zekâlarla her hafta ölçülünce toplam yaklaşık Bronz 20, Gümüş 60, Altın 90, Platin 160, Elmas 700. Marka başına en çok Bronz'da 40, diğerlerinde 100 soru.</li>
+<li>Soru sayısı: aylık yanıt hakkına göre belirlenir: paketteki bütün yapay zekâlarla her hafta ölçülünce toplam yaklaşık Bronz 20, Gümüş 60, Altın 90, Platin 160, Elmas 700. Marka başına en çok Bronz'da 40, diğerlerinde 100 soru.</li>
 <li>Sonuçlar haftadan haftaya karşılaştırılabilsin diye soru seti ölçümler arasında sabit kalır. Soruları değiştirirseniz eğilim o noktadan yeniden başlar.</li>
 </ul>
 
 <h2>Çalıştırma modeli</h2>
 <ul>
 <li>Ölçümler haftada bir otomatik çalışır. Ücretli paketlerde ayrıca istediğiniz zaman "Şimdi ölç" ile tam ölçüm başlatabilirsiniz.</li>
-<li>Ücretsiz paket: Gemini, her soru bir kez, canlı web araması olmadan (ayda 1 ölçüm).</li>
 <li>Ücretli paketlerde aylık yanıt hakkı vardır. 1 yanıt hakkı, bir sorunun bir yapay zekâya bir kez sorulmasıdır. Her ölçümde her soru, seçtiğiniz yapay zekâların her birine (Bronz'da 2, Gümüş'te 3, diğerlerinde 4'e kadar) canlı web aramasıyla bir kez sorulur. Ölçüm her hafta kendiliğinden yapılır; hakkınız varsa istediğiniz zaman ek ölçüm başlatabilirsiniz. Yapay zekâ seçimi ayda 1 kez değiştirilebilir; böylece haftalar karşılaştırılabilir kalır.</li>
 <li>Cevaplar resmî API'ler üzerinden, oturum açmış bir kullanıcı olmadan alınır; kişisel geçmiş veya kişiselleştirme yoktur.</li>
 </ul>
@@ -154,8 +152,8 @@ export const METHOD_PAGES = [
 `,
     faq: [
       ["AI SaaSavran önerilme oranını nasıl hesaplar?", "Önerilme oranı, markayı öneren cevapların oranıdır: marka olumsuz ifade olmadan bir listede veya bir öneri ifadesinin yanında geçer. Belirsiz düz metin anılmaları küçük bir yapay zekâ sınıflandırıcısıyla kontrol edilir."],
-      ["AI SaaSavran canlı web araması kullanıyor mu?", "Ücretli paketlerde evet: ChatGPT, Gemini, Claude ve Perplexity canlı web aramasıyla cevap verir ve kaynakları kaydedilir. Ücretsiz paket Gemini'yi canlı arama olmadan kullanır ve bu model bilgisi olarak etiketlenir."],
-      ["Her soru kaç kez soruluyor?", "Ücretli paketlerde her ölçümde her soru, seçtiğiniz yapay zekâların her birine canlı web aramasıyla bir kez sorulur. Ölçüm her hafta kendiliğinden yapılır; yanıt hakkınız varsa istediğiniz zaman ek ölçüm başlatırsınız. Ücretsiz pakette ayda bir ölçüm yapılır ve Gemini her soruyu bir kez sorar."],
+      ["AI SaaSavran canlı web araması kullanıyor mu?", "Ücretli paketlerde evet: ChatGPT, Gemini, Claude ve Perplexity canlı web aramasıyla cevap verir ve kaynakları kaydedilir."],
+      ["Her soru kaç kez soruluyor?", "Ücretli paketlerde her ölçümde her soru, seçtiğiniz yapay zekâların her birine canlı web aramasıyla bir kez sorulur. Ölçüm her hafta kendiliğinden yapılır; yanıt hakkınız varsa istediğiniz zaman ek ölçüm başlatırsınız."],
     ],
   },
   {

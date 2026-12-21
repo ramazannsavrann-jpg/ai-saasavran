@@ -18,9 +18,9 @@ export const LEGAL = {
 <ul><li>You are responsible for keeping your account secure.</li>
 <li>Don't put other people's personal data, illegal content or infringing content in your questions.</li>
 <li>Don't overload the service with automated tools, try to bypass security, or access other users' data.</li>
-<li>Measurements stop automatically when plan quotas are reached. The free plan includes 1 measurement a month.</li></ul>
+<li>Measurements stop automatically when plan quotas are reached.</li></ul>
 <h2>Plans, payment and cancellation</h2>
-<p>Plans and prices are listed on our <a href="/#pricing">pricing section</a>: Free ($0), Bronze ($40/month), Silver ($130/month), Gold ($250/month), Platinum ($400/month), Diamond ($1500/month). Paid plans renew monthly until cancelled. Orders on our website are conducted by our online reseller Paddle.com, which is the merchant of record for all website orders and handles invoices, sales tax, billing enquiries and returns. You can cancel at any time; cancellation takes effect at the end of the period you've paid for. See our <a href="/refund/">refund policy</a>.</p>
+<p>Plans and prices are listed on our <a href="/#pricing">pricing section</a>: Bronze ($40/month), Silver ($130/month), Gold ($250/month), Platinum ($400/month), Diamond ($1500/month). Paid plans renew monthly until cancelled. Orders on our website are conducted by our online reseller Paddle.com, which is the merchant of record for all website orders and handles invoices, sales tax, billing enquiries and returns. You can cancel at any time; cancellation takes effect at the end of the period you've paid for. See our <a href="/refund/">refund policy</a>.</p>
 <p>Subscriptions bought in the iPhone app are charged and renewed monthly by Apple, and those bought in the Android app by Google Play; the store shows the price before you buy. Cancel in the subscriptions section of the store you bought from. Refund requests go to Apple (reportaproblem.apple.com) or Google Play, and the store decides.</p>
 <h2>Limitation of liability</h2>
 <p>The service is provided "as is". To the extent the law allows, we are not liable for indirect losses from business decisions based on measurement results.</p>
@@ -37,7 +37,7 @@ export const LEGAL = {
 <li><b>Workspace content:</b> brand and competitor names, websites, sector, city and the questions you write.</li>
 <li><b>Measurement results:</b> answers returned by AI services to your questions, and the rates calculated from them.</li>
 <li><b>Usage records:</b> number of measurements, error logs and cost records (for quotas and security).</li>
-<li><b>Free check (no sign-up):</b> the business name, category and city you enter, the result counts, the visitor's country, a guess of the visitor type from the browser's user agent and a one-way hash of the IP address (to enforce 2 checks a month); the plain IP address is not stored.</li>
+<li><b>Check without sign-up (offered until 22 December 2026):</b> the business name, category and city that were entered, the result counts, the visitor's country, a guess of the visitor type from the browser's user agent and a one-way hash of the IP address (to enforce 2 checks a month); the plain IP address is not stored.</li>
 <li><b>Payments:</b> handled by Paddle as merchant of record. We don't see or store your card details.</li></ul>
 <p>We don't use advertising or tracking cookies. Cloudflare Web Analytics counts page views without cookies.</p>
 <h2>Why</h2>
@@ -45,7 +45,7 @@ export const LEGAL = {
 <h2>Who we share it with</h2>
 <ul><li><b>Supabase</b>: database and sign-in (Frankfurt, Germany).</li>
 <li><b>Cloudflare</b>: hosting, domain, cookieless visit counting.</li>
-<li><b>Google</b>: Gemini AI and Google sign-in. Because we use Gemini's free tier for free-plan measurements and the free check, Google may use this content to improve its products. Live-search Gemini measurements on paid plans use Gemini's paid API under Google's paid-service terms. Don't put personal data in your questions.</li>
+<li><b>Google</b>: Gemini AI and Google sign-in. Because question suggestions use Gemini's unpaid tier, Google may use this content to improve its products. Live-search Gemini measurements on paid plans use Gemini's paid API under Google's paid-service terms. Don't put personal data in your questions.</li>
 <li><b>OpenAI</b>: ChatGPT live web-search measurement.</li>
 <li><b>Anthropic</b>: Claude live web-search measurement on paid plans.</li>
 <li><b>Perplexity</b>: Perplexity live web-search measurement on paid plans.</li>

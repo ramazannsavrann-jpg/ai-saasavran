@@ -2,12 +2,12 @@
 // "Ölç" ekranı aynı kuralları kullanır. Kurallar eski ana sayfadakiyle aynıdır, yalnız taşındı:
 // - Canlı (ücretli) ölçüm yalnız izin ve bütçe varsa; yoksa aramasız ölçüm (sitedeki kural)
 // - Yanıt hakkı (0088): "Ölç" soru × seçili yapay zekâ kadar hak kullanır (sunucudaki request_run ile aynı)
-// - Ücretsiz paket ayda 1 ölçüm (0062): hak kullanıldıysa düğme yerine sıradaki tarih
+// - Paketsiz hesapta ölçüm yok (0089): düğme yerine paketlere yönlendirme
 import { useEffect, useState } from "react";
 import { useApp, useLoad } from "../lib/app";
 import { api, type Brand } from "../lib/data";
 import { friendlyError } from "../lib/supabase";
-import { L, isEn } from "../lib/i18n";
+import { L } from "../lib/i18n";
 import { haptic } from "./ui";
 
 export function useMeasure(b: Brand | null) {
@@ -49,8 +49,7 @@ export function useMeasure(b: Brand | null) {
   // Sınır veritabanından (plans.monthly_runs); sunucudaki runs_this_month gibi bu ayki tüm ölçümler sayılır
   const runsThisMonth = runList.filter((r) => r.status !== "failed" && r.status !== "budget_blocked" && !["seed", "recovery"].includes(r.trigger) && new Date(r.created_at) >= monthStart).length;
   const free = u?.plan_id === "free";
-  const freeUsed = free && monthly.data != null && runsThisMonth >= monthly.data;
-  const nextMonth = new Date(monthStart.getFullYear(), monthStart.getMonth() + 1, 1).toLocaleDateString(isEn() ? "en-US" : "tr-TR", { day: "numeric", month: "long" });
+  const needsPlan = free && monthly.data != null && runsThisMonth >= monthly.data;
 
   async function start(): Promise<boolean> {
     if (!b) return false;
@@ -70,5 +69,5 @@ export function useMeasure(b: Brand | null) {
     ? L(`Bu ay ${q.manual_left.toLocaleString("tr-TR")} yanıt hakkınız kaldı.`, `${q.manual_left.toLocaleString("en-US")} answer credits left this month.`) + (!sim && need > 0 ? L(` Bir ölçüm ${need} hak kullanır.`, ` One measurement uses ${need}.`) : "")
     : u ? L(`Bu ay ${u.engine_calls.toLocaleString("tr-TR")} / ${u.engine_call_limit.toLocaleString("tr-TR")} yapay zekâ cevabı kullanıldı.`, `${u.engine_calls.toLocaleString("en-US")} / ${u.engine_call_limit.toLocaleString("en-US")} AI answers used this month.`) : null;
 
-  return { runs, runsReady, runList, pending, lastFailed, prompts, activePrompts, quota, budget, usage, free, freeUsed, nextMonth, monthly: monthly.data, sim, start, busy, err, setErr, usageLine };
+  return { runs, runsReady, runList, pending, lastFailed, prompts, activePrompts, quota, budget, usage, free, needsPlan, sim, start, busy, err, setErr, usageLine };
 }

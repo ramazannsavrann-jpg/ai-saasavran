@@ -81,8 +81,8 @@ export function measurementBody(m, esc) {
   const near = all.map((x, j) => [x, Math.abs(j - i) + (sec !== "other" && sectorOf(x.question) === sec ? 0 : 10000)]).filter(([x]) => x !== m && x.lang === m.lang).sort((p, q) => p[1] - q[1]).slice(0, 4).map(([x]) => x);
   const related = near.length ? `<h2>${tr ? "Benzer ölçümler" : "Related measurements"}</h2><ul>${near.map((x) => `<li><a href="${mPath(x)}">${esc(x.question)}</a></li>`).join("")}</ul>` : "";
   const cta = tr
-    ? `<p class="actions"><a class="btn" href="/tr/kontrol/">Kendi markanızı ücretsiz kontrol edin</a></p>`
-    : `<p class="actions"><a class="btn" href="/check/">Check your own brand for free</a></p>`;
+    ? `<p class="actions"><a class="btn" href="/kayit">Kendi markanızı ölçün</a></p>`
+    : `<p class="actions"><a class="btn" href="/kayit">Measure your own brand</a></p>`;
   return `<section class="article"><p class="eyebrow">${tr ? "Yapay zekâ ne öneriyor?" : "What does AI recommend?"}</p><h1>${esc(m.question)}</h1><p class="lead">${leadSentence(m, esc)}</p>
 ${tables}
 ${how}

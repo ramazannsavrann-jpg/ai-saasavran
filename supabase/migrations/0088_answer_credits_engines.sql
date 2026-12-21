@@ -251,6 +251,7 @@ begin
     raise exception 'Bu marka için zaten bekleyen bir ölçüm var';
   end if;
   select monthly_runs into mr from plans where id = w.plan;
+  if mr = 0 and w.kind in ('business', 'agency') then raise exception 'Ölçüm için bir paket gerekir. Paketinizi seçince ölçümü başlatabilirsiniz.'; end if;
   if mr is not null and runs_this_month(b.workspace_id) >= mr then
     raise exception 'Bu ayki ölçüm hakkınız doldu (% / ay). Yeni ay başında yenilenir.', mr;
   end if;

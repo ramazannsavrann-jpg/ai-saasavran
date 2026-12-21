@@ -53,6 +53,6 @@ export function demoHtml(en) {
       <p class="small">${t.note}</p></li>
     <li><h3>${t.s4}</h3><ul class="demo-recs">${t.recs.map((r) => `<li>${r}</li>`).join("")}</ul></li>
   </ol>
-  <p class="actions"><a class="btn" href="${en ? "/check/" : "/tr/kontrol/"}">${en ? "Free check, no signup" : "Üye olmadan ücretsiz kontrol"}</a><a class="btn ghost" href="/kayit">${t.cta}</a></p>
+  <p class="actions"><a class="btn" href="${en ? "/pricing/" : "/tr/fiyatlar/"}">${en ? "See plans" : "Paketleri gör"}</a><a class="btn ghost" href="/kayit">${t.cta}</a></p>
 </section>`;
 }

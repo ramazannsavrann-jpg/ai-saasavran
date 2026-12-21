@@ -166,8 +166,8 @@ export function indexReportBody(lang, idx, esc, mPath, updated) {
 <p>Citing: the data on this page is free under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; please credit "AI SaaSavran AI Visibility Index" with a link to this page. Raw table: <a href="${idxCsvPath}">download CSV</a>. Full method: <a href="/methodology/">methodology</a> · Individual questions: <a href="/measurements/">all measurements</a>.</p>`;
 
   const cta = tr
-    ? `<p class="actions"><a class="btn" href="/tr/kontrol/">Kendi markanızı ücretsiz kontrol edin</a></p>`
-    : `<p class="actions"><a class="btn" href="/check/">Check your own brand for free</a></p>`;
+    ? `<p class="actions"><a class="btn" href="/kayit">Kendi markanızı ölçün</a></p>`
+    : `<p class="actions"><a class="btn" href="/kayit">Measure your own brand</a></p>`;
 
   return `<section class="article"><p class="eyebrow">${tr ? "Gerçek ölçümlerden, haftalık" : "From real measurements, weekly"}</p>
 <h1>${tr ? "Yapay Zekâ Görünürlük Endeksi" : "AI Visibility Index"}</h1>

@@ -5,6 +5,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { api, CHANGED, type Brand, type Run } from "../lib/data";
 import { useApp, useLoad } from "../lib/app";
 import { offeringTemplates, questionTemplates } from "../lib/sectors";
+import { Link } from "react-router-dom";
 import { friendlyError } from "../lib/supabase";
 import { L, isEn } from "../lib/i18n";
 import { Button } from "./ui";
@@ -21,6 +22,7 @@ export function StartGuide({ brand, runs, onRunsChange, goTab }: { brand: Brand;
   const live = !!current?.paid_live_allowed && brand.data_origin !== "simulated";
   const eng = useLoad(() => (live && current ? api.engines(current.id) : Promise.resolve(null)), [live, current?.id]);
   const engines = eng.data?.engines ?? [];
+  const monthly = useLoad(() => (live ? Promise.resolve(null) : api.monthlyRuns("free")), [live]);
   const rivals = useLoad(() => api.competitors(brand.id), [brand.id]);
   const [off, setOff] = useState(() => isOff(brand.id));
   const [busy, setBusy] = useState<"q" | "run" | null>(null);
@@ -116,8 +118,8 @@ export function StartGuide({ brand, runs, onRunsChange, goTab }: { brand: Brand;
             ? L("Önceki ölçüm tamamlanamadı. Yeniden başlatabilirsiniz; nedeni Rapor > Ölçümler bölümünde yazar.", "The previous measurement didn't finish. You can start again; the reason is in Report > Measurements.")
             : live
               ? L(`Sorularınızı seçtiğiniz yapay zekâlara (${engineList(engines)}) canlı web aramasıyla sorarız. Bu ölçüm ${active * engines.length} yanıt hakkı kullanır.`, `We ask your questions to the AIs you chose (${engineList(engines)}) with live web search. This uses ${active * engines.length} answer credits.`)
-              : L("Sorularınızı Gemini'ye sorar, cevapları sayarız. Ücretsiz pakette ayda 1 ölçüm hakkınız var; başlatmadan önce sorularınızı tamamlayın.", "We ask your questions to Gemini and count the answers. The free plan includes 1 measurement a month; finish your questions before you start.")}</p>
-          <div className="guide-actions"><Button busy={busy === "run"} onClick={start}>{L("İlk ölçümü başlat", "Start first measurement")}</Button></div>
+              : L("Ölçüm için bir paket gerekir. Sorularınız hazır; paketinizi seçince ölçümü başlatabilirsiniz.", "Measuring needs a plan. Your questions are ready; choose a plan and start.")}</p>
+          <div className="guide-actions">{!live && monthly.data === 0 ? <Link className="btn btn-primary" to="/hesap#paket">{L("Paketleri gör", "See plans")}</Link> : <Button busy={busy === "run"} onClick={start}>{L("İlk ölçümü başlat", "Start first measurement")}</Button>}</div>
         </>)}
         {row(5, "rapor", L("Raporu okuyun", "Read your report"), <>
           <p>{fast

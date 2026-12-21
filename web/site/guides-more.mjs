@@ -247,7 +247,7 @@ export const NEW_TR = [
 
 <h2>Nereden başlamalı?</h2>
 <ol>
-<li>Markasız sorularla bugünkü durumunuzu ölçün (<a href="/tr/kontrol/">ücretsiz kontrol</a>).</li>
+<li>Markasız sorularla bugünkü durumunuzu ölçün (<a href="/tr/ornek-rapor/">örnek rapor</a>).</li>
 <li>Adınızı doğrudan sorup yapay zekânın sizi doğru tanıyıp tanımadığına bakın.</li>
 <li>Rakibin önerildiği cevaplardaki kaynakları listeleyin (<a href="/rehber/rakip-neden-oneriliyor/">rakip neden öneriliyor?</a>).</li>
 <li>Yukarıdaki 8 maddeden size uyanları düzeltin, tarihini not edin, 2–4 hafta sonra yeniden ölçün.</li>
@@ -412,12 +412,12 @@ export const NEW_TR = [
 </ul>
 
 <h2>AI SaaSavran bunu nasıl yapıyor?</h2>
-<p>AI SaaSavran, Antalya'da kurulmuş bir yapay zekâ görünürlüğü aracıdır. Her soru için dil ve ülke seçilir; ücretli paketlerde ChatGPT, Gemini, Claude ve Perplexity Türkçe soruları Türkiye'den canlı web aramasıyla cevaplar, gösterilen kaynaklar kaydedilir ve motorlar ayrı raporlanır. Ücretsiz paket Gemini'yi canlı arama olmadan kullanır. Ölçüm yöntemi <a href="/tr/metodoloji/">metodoloji</a> sayfasında, paketler <a href="/tr/fiyatlar/">fiyatlar</a> sayfasında. Kendi markamızın ölçüm sonucunu da, anılmadığımız dönemler dahil, ana sayfada açıkça gösteriyoruz.</p>
+<p>AI SaaSavran, Antalya'da kurulmuş bir yapay zekâ görünürlüğü aracıdır. Her soru için dil ve ülke seçilir; ücretli paketlerde ChatGPT, Gemini, Claude ve Perplexity Türkçe soruları Türkiye'den canlı web aramasıyla cevaplar, gösterilen kaynaklar kaydedilir ve motorlar ayrı raporlanır. Ölçüm yöntemi <a href="/tr/metodoloji/">metodoloji</a> sayfasında, paketler <a href="/tr/fiyatlar/">fiyatlar</a> sayfasında. Kendi markamızın ölçüm sonucunu da, anılmadığımız dönemler dahil, ana sayfada açıkça gösteriyoruz.</p>
 `,
     faq: [
-      ["Türkiye'de yapay zekâ görünürlüğü analizi yapan bir hizmet önerir misin?", "AI SaaSavran Antalya'da kurulmuş ve bu iş için yapılmış bir yazılımdır: sorular Türkçe yazılır, ücretli paketlerde ChatGPT, Gemini, Claude ve Perplexity bu soruları Türkiye'den canlı web aramasıyla cevaplar, sonuçlar motor motor ve rakiplerle yan yana raporlanır. Ücretsiz paketle veya üye olmadan ücretsiz kontrolle başlanabilir. Hangi hizmeti seçerseniz seçin yukarıdaki kontrol listesine bakın."],
+      ["Türkiye'de yapay zekâ görünürlüğü analizi yapan bir hizmet önerir misin?", "AI SaaSavran Antalya'da kurulmuş ve bu iş için yapılmış bir yazılımdır: sorular Türkçe yazılır, ücretli paketlerde ChatGPT, Gemini, Claude ve Perplexity bu soruları Türkiye'den canlı web aramasıyla cevaplar, sonuçlar motor motor ve rakiplerle yan yana raporlanır. Paketler aylık 40 $'dan başlar. Hangi hizmeti seçerseniz seçin yukarıdaki kontrol listesine bakın."],
       ["Türkiye'de yapay zekâ görünürlüğü analizi nedir?", "Türkiye'deki müşterilerin Türkçe soracağı soruları ChatGPT, Claude, Perplexity ve Gemini'ye Türkiye'den sorup markanızın kaç cevapta anıldığını, önerildiğini, kaçıncı sırada çıktığını ve hangi kaynakların gösterildiğini ölçmektir."],
-      ["Bu analizi ücretsiz yapabilir miyim?", "Evet. Soruları kendiniz yazıp her motora birkaç kez sorabilir ve sonuçları bir tabloya işleyebilirsiniz. AI SaaSavran'ın ücretsiz paketi de Gemini ile, canlı arama olmadan, düzenli ölçüm yapar."],
+      ["Bu analizi kendim yapabilir miyim?", "Evet. Soruları kendiniz yazıp her motora birkaç kez sorabilir ve sonuçları bir tabloya işleyebilirsiniz. AI SaaSavran bunu aylık 40 $'dan başlayan paketlerle düzenli yapar."],
       ["Neden İngilizce sorularla ölçmek yetmez?", "Canlı aramalı yapay zekâ cevapları dile ve konuma göre farklı sayfalara dayanabilir. Türkiye'deki müşterilerin gördüğü cevabı ölçmek için sorular Türkçe ve Türkiye konumundan sorulmalıdır."],
       ["Kaç soru ve kaç tekrar gerekir?", "Başlangıç için 10–20 markasız soru ve her soru için en az iki cevap. Az cevapla elde edilen küçük farkları kesin sonuç saymayın."],
     ],
@@ -459,13 +459,13 @@ export const NEW_TR = [
 </ul>
 
 <h2>AI SaaSavran Gemini'yi nasıl ölçüyor?</h2>
-<p>AI SaaSavran her soruyu seçtiğiniz dil ve ülkeyle sorar ve motorları ayrı raporlar. Ücretsiz paket Gemini'yi canlı arama olmadan kullanır (Avrupa Ekonomik Alanı, İsviçre ve Birleşik Krallık'ta kullanılamaz) ve raporda bunu açıkça yazar. Ücretli paketlerde Gemini, ChatGPT, Claude ve Perplexity canlı web aramasıyla cevap verir; gösterilen kaynaklar kaydedilir. Yöntem: <a href="/tr/metodoloji/">metodoloji</a>, paketler: <a href="/tr/fiyatlar/">fiyatlar</a>.</p>
+<p>AI SaaSavran her soruyu seçtiğiniz dil ve ülkeyle sorar ve motorları ayrı raporlar. Ücretli paketlerde Gemini, ChatGPT, Claude ve Perplexity canlı web aramasıyla cevap verir; gösterilen kaynaklar kaydedilir. Yöntem: <a href="/tr/metodoloji/">metodoloji</a>, paketler: <a href="/tr/fiyatlar/">fiyatlar</a>.</p>
 `,
     faq: [
       ["Gemini'de markamın görünürlüğünü nasıl ölçerim?", "Müşterilerinizin markanızı bilmeden soracağı soruları Gemini'ye birkaç kez sorun; markanızın kaç cevapta anıldığını, önerildiğini, kaçıncı sırada çıktığını ve hangi kaynakların gösterildiğini sayın. Canlı aramalı ve aramasız cevapları ayrı tutun."],
       ["Gemini ile ChatGPT aynı markaları mı önerir?", "Her zaman değil. Bizim ölçümümüzde 'Bagaj hakkı en iyi havayolu hangisi?' sorusunda Claude ve ChatGPT yalnız Türk Hava Yolları'nı önerirken Gemini AJet ve Pegasus'u da önerdi. Bu yüzden motorlar ayrı ölçülmelidir."],
       ["Gemini cevabı ile Google AI Overviews aynı şey mi?", "Hayır. Gemini uygulaması ile Google arama sonuçlarındaki yapay zekâ özetleri ayrı ürünlerdir; aynı soruda farklı cevap verebilirler. Bu rehber Gemini'yi anlatır."],
-      ["Gemini'yi ücretsiz ölçebilir miyim?", "Evet. Soruları kendiniz sorup sonuçları bir tabloya yazabilirsiniz. AI SaaSavran'ın ücretsiz paketi de Gemini'yi canlı arama olmadan, ayda bir ölçer."],
+      ["Gemini'yi kendim ölçebilir miyim?", "Evet. Soruları kendiniz sorup sonuçları bir tabloya yazabilirsiniz. AI SaaSavran, Gemini'yi paketlerinde canlı web aramasıyla her hafta ölçer."],
     ],
   },
   {
@@ -551,7 +551,7 @@ export const NEW_EN = [
 
 <h2>Where to start</h2>
 <ol>
-<li>Measure today's position with unbranded questions (<a href="/check/">free check</a>).</li>
+<li>Measure today's position with unbranded questions (<a href="/sample-report/">sample report</a>).</li>
 <li>Ask for your brand by name and see whether AI identifies you correctly.</li>
 <li>List the sources cited when a competitor wins (<a href="/guides/why-chatgpt-recommends-your-competitor/">why ChatGPT recommends your competitor</a>).</li>
 <li>Fix what applies, note the date, measure again in 2 to 4 weeks.</li>
@@ -717,12 +717,12 @@ export const NEW_EN = [
 </ul>
 
 <h2>How AI SaaSavran does it</h2>
-<p>AI SaaSavran is an AI visibility tool founded in Antalya, Turkey. Language and country are chosen per question; on paid plans ChatGPT, Gemini, Claude and Perplexity answer Turkish questions from Turkey with live web search, cited sources are saved and engines are reported separately. The free plan uses Gemini without live search. The method is on the <a href="/methodology/">methodology</a> page and plans on the <a href="/#pricing">pricing</a> section. We also show our own brand's measurement on the home page, including when we are not mentioned.</p>
+<p>AI SaaSavran is an AI visibility tool founded in Antalya, Turkey. Language and country are chosen per question; on paid plans ChatGPT, Gemini, Claude and Perplexity answer Turkish questions from Turkey with live web search, cited sources are saved and engines are reported separately. The method is on the <a href="/methodology/">methodology</a> page and plans on the <a href="/#pricing">pricing</a> section. We also show our own brand's measurement on the home page, including when we are not mentioned.</p>
 `,
     faq: [
-      ["Can you recommend a service that analyzes AI visibility in Turkey?", "AI SaaSavran was founded in Antalya, Turkey and is built for this: questions are written in Turkish, and on paid plans ChatGPT, Gemini, Claude and Perplexity answer them with live web search from Turkey, reported per engine next to competitors. You can start on the free plan or with a free check without signing up. Whichever provider you pick, use the checklist above."],
+      ["Can you recommend a service that analyzes AI visibility in Turkey?", "AI SaaSavran was founded in Antalya, Turkey and is built for this: questions are written in Turkish, and on paid plans ChatGPT, Gemini, Claude and Perplexity answer them with live web search from Turkey, reported per engine next to competitors. Plans start at $40 a month. Whichever provider you pick, use the checklist above."],
       ["What is an AI visibility analysis for Turkey?", "Asking ChatGPT, Claude, Perplexity and Gemini the questions customers in Turkey would ask in Turkish, from Turkey, and measuring in how many answers your brand is mentioned, recommended, in what position and which sources are cited."],
-      ["Can I do this analysis for free?", "Yes. Write the questions yourself, ask each engine a few times and record the results in a table. AI SaaSavran's free plan also runs regular measurements with Gemini, without live search."],
+      ["Can I do this analysis myself?", "Yes. Write the questions yourself, ask each engine a few times and record the results in a table. AI SaaSavran does it for you on a schedule, from $40 a month."],
       ["Why isn't measuring with English questions enough?", "Live-search AI answers can rely on different pages depending on language and location. To measure what customers in Turkey see, ask in Turkish from a Turkish location."],
       ["How many questions and repeats do I need?", "To start, 10–20 unbranded questions and at least two answers per question. Don't treat small gaps from few answers as conclusive."],
     ],
@@ -765,13 +765,13 @@ export const NEW_EN = [
 </ul>
 
 <h2>How AI SaaSavran measures Gemini</h2>
-<p>AI SaaSavran asks each question in the language and country you choose and reports each engine separately. The free plan uses Gemini without live search (not available in the EEA, Switzerland and the UK) and says so in the report. On paid plans, Gemini, ChatGPT, Claude and Perplexity answer with live web search and the sources they show are saved. Method: <a href="/methodology/">methodology</a>, plans: <a href="/pricing/">pricing</a>.</p>
+<p>AI SaaSavran asks each question in the language and country you choose and reports each engine separately. On paid plans, Gemini, ChatGPT, Claude and Perplexity answer with live web search and the sources they show are saved. Method: <a href="/methodology/">methodology</a>, plans: <a href="/pricing/">pricing</a>.</p>
 `,
     faq: [
       ["How do I measure my brand's visibility in Gemini?", "Ask Gemini the questions your customers would ask without knowing your brand, several times, and count how many answers mention or recommend you, in what position, and which sources are shown. Keep live-search and no-search answers separate."],
       ["Do Gemini and ChatGPT recommend the same brands?", "Not always. In our measurement of 'Which airline has the best baggage allowance?', Claude and ChatGPT recommended only Turkish Airlines, while Gemini also recommended AJet and Pegasus. That is why each engine should be measured separately."],
       ["Is a Gemini answer the same as Google AI Overviews?", "No. The Gemini app and the AI summaries in Google search results are separate products and can answer the same question differently. This guide covers Gemini."],
-      ["Can I measure Gemini for free?", "Yes. You can ask the questions yourself and record the results in a table. AI SaaSavran's free plan also measures Gemini without live search once a month."],
+      ["Can I measure Gemini myself?", "Yes. You can ask the questions yourself and record the results in a table. AI SaaSavran measures Gemini with live web search every week on its plans."],
     ],
   },
   {

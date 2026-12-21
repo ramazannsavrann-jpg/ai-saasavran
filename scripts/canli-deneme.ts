@@ -1,27 +1,13 @@
 // Canlı deneme (22 Aralık, sahibin isteği): 1 soruyu 4 gerçek yapay zekâya sorar; bütün zincir (paket → hak → işçi → cevap → rapor)
 // geçici bir veritabanında çalışır, canlı veritabanına dokunmaz. Maliyet yaklaşık 0,05 $; en çok 1 ölçüm. Yalnız CANLI_DENEME dosyası değişince çalışır.
-import { readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 import { startStack } from "./stack/stack.mjs";
 import { processNextRun } from "../engine/src/worker.ts";
-const mode = readFileSync("scripts/CANLI_DENEME", "utf8").trim().split(/\s+/)[0]; // "motor" ya da "ucretsiz"
 const st = await startStack({ quiet: true });
 const o = { auth: { persistSession: false, autoRefreshToken: false } };
 const ok = <T>(r: { data: T; error: any }) => { if (r.error) throw new Error(r.error.message); return r.data; };
 let bad = 0;
 try {
-  if (mode === "ucretsiz") { // sitedeki "Ücretsiz kontrol" kodu, gerçek ücretsiz Gemini ile (para maliyeti 0)
-    const { onRequestPost } = await import("../functions/api/check.js" as string);
-    const env = { GEMINI_API_KEY: process.env.GEMINI_API_KEY, SUPABASE_URL: st.url, SUPABASE_SERVICE_ROLE_KEY: st.serviceKey };
-    for (const body of [{ lang: "tr", brand: "Migros", category: "süpermarket", city: "Antalya" }, { lang: "tr", brand: "Zorblax Kafe Deneme", category: "kafe", city: "Antalya" }, { lang: "tr", brand: "Migros", category: "süpermarket", city: "" }]) {
-      const res = await onRequestPost({ request: new Request("https://x.test/api/check", { method: "POST", headers: { "content-type": "application/json", "CF-Connecting-IP": "203.0.113.7", "x-aisv-test": "1" }, body: JSON.stringify(body) }), env });
-      const j = await res.json() as any;
-      console.log("UCRETSIZ", body.brand, res.status, JSON.stringify({ hata: j.error, toplam: j.total, gecti: j.mentioned, onerildi: j.recommended, digerleri: j.others }));
-      for (const q of j.questions ?? []) console.log("   ", q.recommended ? "ÖNERİLDİ" : q.mentioned ? "geçti" : "yok", "|", q.q);
-    }
-    console.log("KAYIT", st.sql("select string_agg(brand||':'||coalesce(total::text,'-'), ', ') from free_checks"));
-    await st.stop(); process.exit(0);
-  }
   const svc = createClient(st.url, st.serviceKey, o), me = createClient(st.url, st.anonKey, o);
   ok(await me.auth.signUp({ email: "canli@deneme.test", password: "Guclu-Sifre-123" }));
   const ws = ok(await me.rpc("create_workspace", { p_name: "Canlı deneme", p_kind: "business" })) as string;

@@ -210,10 +210,10 @@ export function Home() {
           <>
             <p className="m0">{L("Müşterilerinizin soracağı soruları yapay zekâya sorup sizi önerip önermediğine bakacağız.", "We'll ask the AIs the questions your customers would ask and check whether they recommend you.")}</p>
             {pending ? <p className="ok" role="status">{pendingText}</p>
-              : m.freeUsed ? (
+              : m.needsPlan ? (
                 <>
-                  <p className="m0">{L(`Bu ayki ücretsiz ölçümünüzü kullandınız. Sonraki ölçüm: ${m.nextMonth}.`, `You've used this month's free measurement. Next one: ${m.nextMonth}.`)}</p>
-                  <button className="btn btn-ghost" onClick={() => nav("/paket")}>{L("Paketleri gör", "See plans")}</button>
+                  <p className="m0">{L("Ölçüm için bir paket gerekir. Sorularınız hazır; paketinizi seçince ölçümü başlatabilirsiniz.", "Measuring needs a plan. Your questions are ready; choose a plan and start.")}</p>
+                  <button className="btn btn-primary btn-lg" onClick={() => nav("/paket")}>{L("Paketleri gör", "See plans")}</button>
                 </>
               ) : !sim && <button className="btn btn-primary btn-lg" onClick={() => void m.start()} disabled={m.busy}>{Icon.play}{m.busy ? L("Başlatılıyor…", "Starting…") : L("İlk ölçümü başlat", "Start the first measurement")}</button>}
           </>

@@ -52,15 +52,8 @@ await step("Ödeme", "Paddle bildirimi sahte imzayı reddediyor", async () => { 
 await step("Ödeme", "Abonelik portalı girişsiz reddediliyor", async () => { const r = await get("/api/paddle/portal", { method: "POST", body: "{}" }); return { ok: r.status === 401, note: `HTTP ${r.status}` }; });
 await step("E-posta", "Abonelikten çıkma geçersiz bağlantıyı reddediyor", async () => { const r = await get("/api/unsubscribe?t=gecersiz"); return { ok: r.status === 400, note: `HTTP ${r.status}` }; });
 
-// 4) Ücretsiz kontrol: gerçek Gemini ile uçtan uca (5 ücretsiz sorgu)
-await step("Ücretsiz kontrol", "Gerçek Gemini ile kontrol çalışıyor", async () => {
-  const r = await get("/api/check", { method: "POST", headers: { "content-type": "application/json", "x-aisv-test": "live-audit" }, body: JSON.stringify({ lang: "tr", brand: "AI SaaSavran", category: "yapay zekâ görünürlük ölçüm aracı", city: "", website: "aisaasavran.com" }) });
-  if (r.status === 429) return { ok: null, note: `sınır: ${r.json?.error} (kişi başı 30 günde 2 kontrol ya da günlük tavan)` };
-  if (r.status === 403 && r.json?.error === "bot") return { ok: null, note: "bot koruması açık: otomatik istek reddedildi (beklenen)" };
-  if (r.status === 451) return { ok: null, note: "test makinesinin ülkesinde ücretsiz Gemini kapalı" };
-  const x = r.json ?? {};
-  return { ok: r.status === 200 && x.total > 0, note: r.status === 200 ? `${x.total} cevap, ${x.mentioned} anılma, ${x.recommended} öneri; diğer adlar: ${(x.others ?? []).length}` : `HTTP ${r.status} ${r.json?.error ?? ""}` };
-});
+// 4) Ücretsiz kontrol kapalı (0089), eski adres örnek rapora gider
+await step("Ücretsiz kontrol", "Kapalı", async () => { const r = await get("/api/check", { method: "POST", body: "{}" }); return { ok: r.status === 410, note: `HTTP ${r.status}` }; });
 
 // 5) Giriş ayarları (Supabase Auth, herkese açık ayar uç noktası)
 await step("Giriş", "Google ile giriş açık, e-posta doğrulaması zorunlu", async () => {

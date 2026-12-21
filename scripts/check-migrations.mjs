@@ -146,16 +146,6 @@ await assert.rejects(db.exec(`insert into workspaces (name,kind,plan) values ('x
 console.log("ok tanımsız paket atanamıyor");
 
 {
-  const r = async (ip) => (await db.query(`select reserve_free_check($1, 'en', 'Acme', 'dentist', 'Austin', 5, 450) r`, [ip])).rows[0].r;
-  assert.match(await r("ip-a"), /^ok:/);
-  assert.match(await r("ip-a"), /^ok:/);
-  assert.equal(await r("ip-a"), "person_limit", "kişi başına 30 günde 2 kontrol");
-  assert.match(await r("ip-b"), /^ok:/);
-  await db.exec(`update provider_daily_usage set calls = 448 where provider='gemini' and day=current_date`);
-  assert.equal(await r("ip-c"), "daily_limit", "ortak Gemini günlük tavanı korunur");
-  console.log("ok ücretsiz kontrol: kişi başına 2 hak, ortak günlük tavan korunuyor");
-}
-{
   // 0012: yarıda kalan ölçüm kurtarılır; önceki ayda durdurulan alan yeni ayda açılır
   const br = (await db.query(`select id from brands where workspace_id=$1 and not is_competitor limit 1`, [A])).rows[0];
   if (br) {
@@ -795,22 +785,24 @@ console.log("ok tanımsız paket atanamıyor");
   await db.query(`delete from workspaces where id=$1`, [W]);
   console.log("ok 0083: yeniden açılan soru paket sınırına takılır; başarısız içerik planı yeniden istenebilir");
 }
-// 0082: cevap alınamayan ücretsiz kontrol hakkı yakmaz; sonuçlanan ya da son 10 dakikada başlayan sayılır
+// 0089: ücretsiz ölçüm yok: paketsiz alanda ölçüm başlamaz, otomatik sıraya da girmez; üye olmadan kontrol kapalı
 {
-  const ip = "ip-0082";
-  const res = async () => (await db.query(`select reserve_free_check($1,'tr','Marka','kafe','',5,100000) r`, [ip])).rows[0].r;
-  const a1 = await res(); const a2 = await res();
-  assert.ok(a1.startsWith("ok:") && a2.startsWith("ok:"));
-  assert.equal(await res(), "person_limit", "devam eden iki kontrol varken üçüncüsü başlamaz");
-  await db.query(`update free_checks set created_at = now() - interval '1 hour' where ip_hash=$1`, [ip]); // ikisi de cevapsız bitti
-  const a3 = await res();
-  assert.ok(a3.startsWith("ok:"), "cevapsız kontroller hak yakmaz");
-  await db.query(`update free_checks set total=5 where id=$1`, [a3.slice(3)]);
-  await db.query(`update free_checks set created_at = now() - interval '1 hour' where ip_hash=$1`, [ip]);
-  assert.ok((await res()).startsWith("ok:"));
-  await db.query(`update free_checks set total=5, created_at = now() - interval '1 hour' where ip_hash=$1`, [ip]);
-  assert.equal(await res(), "person_limit");
-  await db.query(`delete from free_checks where ip_hash=$1`, [ip]);
-  console.log("ok 0082: cevap alınamayan ücretsiz kontrol hak yakmaz");
+  const own = (await db.query(`select id from brands where workspace_id=$1 and not is_competitor order by created_at limit 1`, [A])).rows[0].id;
+  const w = (await db.query(`select kind, plan, subscription_status, paid_live_allowed, status from workspaces where id=$1`, [A])).rows[0];
+  await db.query(`update workspaces set kind='business', plan='free', subscription_status=null, paid_live_allowed=false, status='active' where id=$1`, [A]);
+  await db.query(`delete from runs where workspace_id=$1`, [A]);
+  await db.query(`update brands set auto_weekly=true where id=$1`, [own]);
+  if (!(await db.query(`select 1 from prompts where brand_id=$1 and active`, [own])).rows.length) await db.query(`insert into prompts (workspace_id, brand_id, text, intent) values ($1,$2,'paketsiz deneme sorusu','purchase')`, [A, own]);
+  const real = (await db.query(`select monthly_runs from plans where id='free'`)).rows[0].monthly_runs;
+  await db.query(`update plans set monthly_runs=0 where id='free'`);
+  await assert.rejects(as(U1, `select request_run('${own}', false)`), /Ölçüm için bir paket gerekir/);
+  await db.query(`select schedule_weekly_runs(50)`);
+  assert.equal((await db.query(`select count(*)::int n from runs where workspace_id=$1`, [A])).rows[0].n, 0, "paketsiz alan otomatik ölçülmez");
+  await assert.rejects(db.query(`insert into runs (workspace_id, brand_id, status, data_origin, measurement_type, max_cost_usd) values ($1,$2,'queued','live_api','model_knowledge',1)`, [A, own]), /paket gerekir/);
+  assert.equal((await db.query(`select reserve_free_check('x','tr','Marka','kafe','',5,100) r`)).rows[0].r, "closed");
+  await db.query(`update plans set monthly_runs=$1 where id='free'`, [real]);
+  await db.query(`update workspaces set kind=$2, plan=$3, subscription_status=$4, paid_live_allowed=$5, status=$6 where id=$1`, [A, w.kind, w.plan, w.subscription_status, w.paid_live_allowed, w.status]);
+  assert.equal(real, 0, "0089: Free ayda 0 ölçüm");
+  console.log("ok 0089: ücretsiz ölçüm ve üye olmadan kontrol kapalı");
 }
 console.log("TÜM DB TESTLERİ GEÇTİ");

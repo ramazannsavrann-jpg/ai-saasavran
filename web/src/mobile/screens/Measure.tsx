@@ -77,17 +77,16 @@ export function Measure() {
               : L("Son ölçüm tamamlanamadı: yapay zekâ servislerine ulaşılamadı. Tekrar deneyebilirsiniz.", "The last measurement didn't finish: the AI services couldn't be reached. You can try again.")}</p>
           )}
           {m.sim ? <p className="muted small m0">{L("Bu bir demo marka; gerçek ölçüm yapılmaz.", "This is a demo brand; no real measurement is made.")}</p>
-            : m.freeUsed ? (
+            : m.needsPlan ? (
               <div className="card" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                <span>{L(`Bu ayki ücretsiz ölçümünüzü kullandınız. Sonraki ölçüm: ${m.nextMonth}.`, `You've used this month's free measurement. Next one: ${m.nextMonth}.`)}</span>
-                <button className="btn btn-ghost" onClick={() => nav("/paket")}>{L("Daha sık ölçüm için paketleri gör", "See plans for more frequent measurement")}</button>
+                <span>{L("Ölçüm için bir paket gerekir. Sorularınız hazır; paketinizi seçince ölçümü başlatabilirsiniz.", "Measuring needs a plan. Your questions are ready; choose a plan and start.")}</span>
+                <button className="btn btn-primary btn-lg" onClick={() => nav("/paket")}>{L("Paketleri gör", "See plans")}</button>
               </div>
             ) : (
               <button className="btn btn-primary btn-lg" onClick={() => void m.start()} disabled={m.busy || !qs.length}>{Icon.play}{m.busy ? L("Başlatılıyor…", "Starting…") : L("Ölçümü başlat", "Start measuring")}</button>
             )}
           <Err msg={m.err} />
           <p className="muted small m0 center-t">
-            {m.free && m.monthly != null && L(`Ücretsiz pakette ayda ${m.monthly} ölçüm hakkı. `, `Free plan: ${m.monthly} measurement a month. `)}
             {!m.free && m.usageLine}
           </p>
         </>

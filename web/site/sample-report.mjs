@@ -125,6 +125,6 @@ export function sampleReportBody(lang, esc) {
   <p class="small">${en
     ? `Rates count live-web-search answers only; Gemini is measured without web search and shown separately in the app. With a single measurement there is no trend line yet: in the app it appears after the next measurement. <a href="/methodology/">Methodology</a>`
     : `Oranlar yalnız canlı web aramalı cevaplardan; Gemini web araması olmadan ölçüldüğü için uygulamada ayrı gösterilir. Tek ölçümde zaman çizgisi olmaz, uygulamada bir sonraki ölçümden sonra çıkar. <a href="/tr/metodoloji/">Yöntem</a>`}</p>
-  <p class="actions"><a class="btn bright" href="${en ? "/check/" : "/tr/kontrol/"}">${en ? "Check your brand for free" : "Markanı ücretsiz kontrol et"}</a><a class="btn ghost" data-cta href="/kayit">${en ? "Create account" : "Hesap aç"}</a></p>
+  <p class="actions"><a class="btn bright" href="${en ? "/pricing/" : "/tr/fiyatlar/"}">${en ? "Measure your brand" : "Markanı ölç"}</a><a class="btn ghost" data-cta href="/kayit">${en ? "Create account" : "Hesap aç"}</a></p>
 </section>`;
 }
