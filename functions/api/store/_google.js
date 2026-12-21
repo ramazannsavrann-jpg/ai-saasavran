@@ -1,7 +1,7 @@
 // Google Play satın alma doğrulaması (mobil uygulama, 24 Kasım). Satın alma her zaman Google'a sorulur;
 // uygulamanın gönderdiği bilgiye güvenilmez. Hizmet hesabı yalnız Cloudflare ortam değişkeninde: GOOGLE_PLAY_SERVICE_ACCOUNT (JSON).
 export const PACKAGE = "com.aisaasavran.app";
-export const SUB_PRODUCTS = ["gumus", "altin", "platin"];
+export const SUB_PRODUCTS = ["bronz", "gumus", "altin", "platin"];
 export const PACK_PRODUCTS = ["ek_250", "ek_500", "ek_1000"];
 export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });

@@ -25,7 +25,7 @@ function Group({ title, rows }: { title: string; rows: Row[] }) {
 export function More() {
   const { current, isAdmin } = useApp();
   const b = usePanelBrand();
-  const paid = !!current && ["starter", "altin", "pro", "agency"].includes(current.plan) && (current.kind === "business" || current.kind === "agency");
+  const paid = !!current && ["bronz", "starter", "altin", "pro", "agency"].includes(current.plan) && (current.kind === "business" || current.kind === "agency");
   const bp = b ? `/marka/${b.id}` : null;
   return (
     <div className="stack">

@@ -51,7 +51,7 @@ export const POSTS = [
 <p>Yapay zekânın en çok kaynak gösterdiği siteler (32 cevapta): techradar.com (6), tomsguide.com (5), apple.com (4), cep.org.tr (4), telefontavsiye.com (4). Sorular Türkçe olduğu hâlde ilk ikisi yabancı inceleme siteleri. Türkçe içerik üreten markalar ve inceleme siteleri için bu boşluk bir fırsat.</p>
 
 <h2>Markanız için ne anlama geliyor?</h2>
-<p>Yapay zekâ bir markayı önerirken reklamınıza değil, internette markanız hakkında yazılanlara bakıyor: inceleme siteleri, karşılaştırma yazıları, forumlar. Hangi sorularda kaybettiğinizi ve yapay zekânın hangi siteye baktığını bilmeden bunu düzeltmek zor. <a href="/tr/kontrol/">Ücretsiz kontrol</a> ile işletmenizin Gemini'de geçip geçmediğine bakabilir, <a href="/kayit">ücretsiz pakette</a> kendi sorularınızı ölçebilirsiniz.</p>`,
+<p>Yapay zekâ bir markayı önerirken reklamınıza değil, internette markanız hakkında yazılanlara bakıyor: inceleme siteleri, karşılaştırma yazıları, forumlar. Hangi sorularda kaybettiğinizi ve yapay zekânın hangi siteye baktığını bilmeden bunu düzeltmek zor. Sonucun nasıl göründüğünü <a href="/tr/ornek-rapor/">örnek raporda</a> görebilir, <a href="/tr/fiyatlar/">paketlerle</a> kendi sorularınızı ölçebilirsiniz.</p>`,
     faq: [
       ["Yapay zekâ en çok hangi telefon markasını öneriyor?", "13 Kasım 2026 ölçümümüzde bir marka ChatGPT ve Claude'un 32 cevabının 26'sında önerildi. Sonuçlar soruya ve motora göre değişiyor; ölçülen markalar yazının sonunda listeleniyor."],
       ["ChatGPT ve Claude aynı telefonları mı öneriyor?", "Hayır. Bir marka Claude'da 16 cevabın 14'ünde, ChatGPT'de 8'inde önerildi; başka bir markayı ChatGPT hiç önermedi."],
@@ -101,7 +101,7 @@ export const POSTS = [
 <p>Sites the AI cited most (of 32 answers): tomsguide.com (13), techradar.com (5), techadvisor.com (4), guidespot.com (4), stuff.tv (3). A single review site appeared in 13 of 32 answers. If that site doesn't cover your product well, AI assistants probably won't either.</p>
 
 <h2>What it means for your brand</h2>
-<p>AI assistants don't read your ads. They read what the web says about you: review sites, comparison articles, forums. You can't fix your visibility without knowing which questions you lose and which sites the AI trusts. Try the <a href="/check/">free check</a> or measure your own questions on the <a href="/kayit">free plan</a>.</p>`,
+<p>AI assistants don't read your ads. They read what the web says about you: review sites, comparison articles, forums. You can't fix your visibility without knowing which questions you lose and which sites the AI trusts. See what the result looks like in the <a href="/sample-report/">sample report</a>, or measure your own questions with a <a href="/pricing/">plan</a>.</p>`,
     faq: [
       ["Which phone brand does AI recommend most?", "In our 13 November 2026 measurement, two brands were recommended in 26 and 25 of 32 ChatGPT and Claude answers. Results vary by question and engine; the brands measured are listed at the end of the post."],
       ["Do ChatGPT and Claude recommend the same phones?", "No. One brand was recommended in 10 of 16 Claude answers and in none of ChatGPT's 16."],
@@ -209,7 +209,7 @@ export const POSTS = [
 <p>Bir hastane için önemli olan genel sıra değil, kendi hastalarının sorduğu soru. Sorulara tek tek bakmak için <a href="/tr/olcumler/">ölçümler</a> sayfasına, örneğin <a href="/tr/olcumler/antalyada-hangi-ozel-hastaneyi-onerirsin/">Antalya sorusu</a> ve <a href="/tr/olcumler/kalp-ameliyati-icin-en-iyi-ozel-hastane-hangisi/">kalp ameliyatı sorusu</a> sayfalarına bakabilirsiniz. Sektörlerin genel tablosu <a href="/tr/yapay-zeka-gorunurluk-endeksi/">Görünürlük Endeksi</a>'nde.</p>
 
 <h2>Hastane ve klinikler için ne anlama geliyor?</h2>
-<p>Bu ölçüm, yapay zekânın neden bir hastaneyi seçtiğini söylemiyor; yalnız o gün ne cevap verdiğini gösteriyor. Ama bir şey açık: aynı soruda Claude'un önerdiği bir hastane ChatGPT'de hiç geçmeyebiliyor. Bir sağlık kuruluşu için ilk adım, hastalarının sorduğu soruları (şehir, bölüm, yabancı hasta, fiyat) yazıp her motorda nerede anıldığını görmek. Kendi kurumunuzun durumunu <a href="/tr/kontrol/">ücretsiz kontrol</a> ile birkaç dakikada görebilirsiniz; düzenli takip ve motor karşılaştırması için ücretli paketler var.</p>
+<p>Bu ölçüm, yapay zekânın neden bir hastaneyi seçtiğini söylemiyor; yalnız o gün ne cevap verdiğini gösteriyor. Ama bir şey açık: aynı soruda Claude'un önerdiği bir hastane ChatGPT'de hiç geçmeyebiliyor. Bir sağlık kuruluşu için ilk adım, hastalarının sorduğu soruları (şehir, bölüm, yabancı hasta, fiyat) yazıp her motorda nerede anıldığını görmek. Raporun nasıl göründüğüne <a href="/tr/ornek-rapor/">örnek raporda</a> bakabilir, kendi kurumunuzu <a href="/tr/fiyatlar/">paketlerle</a> düzenli ölçebilirsiniz.</p>
 <p><b>Önemli:</b> Bu yazı tıbbi tavsiye değildir ve hastanelerin kalitesini ölçmez. Yalnız yapay zekâ cevaplarında kimin önerildiğini sayar. Tedavi ve hastane kararı için doktorunuza danışın.</p>`,
     faq: [
       ["Yapay zekâ Türkiye'de en çok hangi özel hastaneyi öneriyor?", "14 Kasım 2026 ölçümünde ChatGPT ve Claude'un canlı aramalı 30 cevabının 22'sinde Acıbadem önerildi. Onu Memorial (17) ve Medical Park (14) izledi. Sonuç soruya ve motora göre değişiyor."],
@@ -258,7 +258,7 @@ export const POSTS = [
 <p>For a hospital, what matters is not the overall order but the question its own patients ask. You can browse every question on our <a href="/measurements/">measurements</a> page, including the <a href="/tr/olcumler/antalyada-hangi-ozel-hastaneyi-onerirsin/">Antalya question</a> (in Turkish). The cross-sector picture is in the <a href="/ai-visibility-index/">AI Visibility Index</a>.</p>
 
 <h2>What it means for hospitals and clinics</h2>
-<p>This measurement does not tell us why an assistant picks a hospital; it only shows what it answered that day. One thing is clear, though: a hospital Claude recommends may not appear in ChatGPT at all for the same question. For a healthcare provider, the first step is to write down the questions patients actually ask (city, department, international patients, price) and see where it appears in each engine. You can see where your own organisation stands in a few minutes with the <a href="/check/">free check</a>; paid plans add regular tracking and engine comparison.</p>
+<p>This measurement does not tell us why an assistant picks a hospital; it only shows what it answered that day. One thing is clear, though: a hospital Claude recommends may not appear in ChatGPT at all for the same question. For a healthcare provider, the first step is to write down the questions patients actually ask (city, department, international patients, price) and see where it appears in each engine. See what the report looks like in the <a href="/sample-report/">sample report</a>; <a href="/pricing/">plans</a> measure your own organisation regularly, engine by engine.</p>
 <p><b>Important:</b> this post is not medical advice and does not measure hospital quality. It only counts who is recommended in AI answers. Talk to your doctor before choosing a treatment or hospital.</p>`,
     faq: [
       ["Which private hospital in Turkey does AI recommend most?", "In our 14 November 2026 measurement, Acıbadem was recommended in 22 of 30 live-search answers from ChatGPT and Claude, followed by Memorial (17) and Medical Park (14). Results vary by question and engine."],
@@ -308,7 +308,7 @@ export const POSTS = [
 
 <h2>Online mağazalar için ne anlama geliyor?</h2>
 <p>Bu ölçüm, yapay zekânın bir siteyi neden seçtiğini söylemiyor; yalnız o gün ne cevap verdiğini gösteriyor. Yine de iki ders çıkıyor. Birincisi, büyük pazaryerleri bile her motorda aynı görünmüyor; ChatGPT'de Trendyol ve Hepsiburada, Claude'dakinin yaklaşık yarısı kadar önerildi. İkincisi, kazanılan ya da kaybedilen yer çoğu zaman genel soruda değil, "iade", "kargo", "elektronik" gibi somut sorularda.</p>
-<p>Kendi mağazanız ya da markanız için somut bir sonraki adım: müşterilerinizin sorduğu 5–10 soruyu yazın (ürün grubu, kargo, iade, fiyat, güven) ve her motorda nerede anıldığınıza bakın. Bunu <a href="/tr/kontrol/">ücretsiz kontrol</a> ile birkaç dakikada başlatabilirsiniz; düzenli takip ve motor karşılaştırması ücretli paketlerde.</p>
+<p>Kendi mağazanız ya da markanız için somut bir sonraki adım: müşterilerinizin sorduğu 5–10 soruyu yazın (ürün grubu, kargo, iade, fiyat, güven) ve her motorda nerede anıldığınıza bakın. Düzenli takip ve motor karşılaştırması <a href="/tr/fiyatlar/">paketlerimizde</a>; sonucun nasıl göründüğü <a href="/tr/ornek-rapor/">örnek raporda</a>.</p>
 <p><b>Not:</b> Bu yazı alışveriş tavsiyesi değildir ve sitelerin hizmet kalitesini ölçmez. Yalnız yapay zekâ cevaplarında kimin önerildiğini sayar; 4 soru ve 24 cevaplık küçük bir örneklemdir, tüm pazarı temsil etmez.</p>`,
     faq: [
       ["Yapay zekâ Türkiye'de en çok hangi alışveriş sitesini öneriyor?", "12 Kasım 2026 ölçümünde ChatGPT ve Claude'un canlı aramalı 16 cevabının 15'inde Amazon önerildi. Onu Trendyol (11), Hepsiburada (9) ve n11 (2) izledi."],
@@ -358,7 +358,7 @@ export const POSTS = [
 
 <h2>What it means for online stores</h2>
 <p>This measurement does not tell us why an assistant picks a site; it only shows what it answered that day. Two lessons still stand out. First, even the biggest marketplaces do not look the same in every engine: in ChatGPT, Trendyol and Hepsiburada were recommended about half as often as in Claude. Second, positions are usually won or lost not on the general question but on specific ones such as returns, delivery or electronics.</p>
-<p>A concrete next step for your own store or brand: write down 5–10 questions your customers actually ask (product category, delivery, returns, price, trust) and see where you appear in each engine. You can start in a few minutes with the <a href="/check/">free check</a>; paid plans add regular tracking and engine comparison.</p>
+<p>A concrete next step for your own store or brand: write down 5–10 questions your customers actually ask (product category, delivery, returns, price, trust) and see where you appear in each engine. Regular tracking and engine comparison are in our <a href="/pricing/">plans</a>; the <a href="/sample-report/">sample report</a> shows what you get.</p>
 <p><b>Note:</b> this post is not shopping advice and does not measure the quality of these sites. It only counts who is recommended in AI answers; it is a small sample of 4 questions and 24 answers and does not represent the whole market.</p>`,
     faq: [
       ["Which online shopping site does AI recommend most in Turkey?", "In our 12 November 2026 measurement, Amazon was recommended in 15 of 16 live-search answers from ChatGPT and Claude, followed by Trendyol (11), Hepsiburada (9) and n11 (2)."],
@@ -412,7 +412,7 @@ export const POSTS = [
 
 <h2>Bankalar ve finans markaları için ne anlama geliyor?</h2>
 <p>Bu ölçüm yapay zekânın bir bankayı neden seçtiğini söylemiyor; yalnız o gün ne cevap verdiğini gösteriyor. Yine de iki ders var. Birincisi, büyük bir banka olmak her motorda görünür olmayı garanti etmiyor; Ziraat Bankası adı geçtiği cevapların yarısında önerilmedi. İkincisi, yer çoğu zaman genel soruda değil, "kredi kartı", "uygulama", "müşteri hizmetleri" gibi somut sorularda kazanılıyor ya da kaybediliyor.</p>
-<p>Kendi markanız için somut bir sonraki adım: müşterilerinizin gerçekten sorduğu 5–10 soruyu yazın (ürün, ücret, uygulama, destek, güven) ve her motorda nerede anıldığınıza, kaçında önerildiğinize bakın. Bunu <a href="/tr/kontrol/">ücretsiz kontrol</a> ile birkaç dakikada başlatabilirsiniz; düzenli takip ve motor karşılaştırması ücretli paketlerde.</p>
+<p>Kendi markanız için somut bir sonraki adım: müşterilerinizin gerçekten sorduğu 5–10 soruyu yazın (ürün, ücret, uygulama, destek, güven) ve her motorda nerede anıldığınıza, kaçında önerildiğinize bakın. Düzenli takip ve motor karşılaştırması <a href="/tr/fiyatlar/">paketlerimizde</a>; sonucun nasıl göründüğü <a href="/tr/ornek-rapor/">örnek raporda</a>.</p>
 <p><b>Not:</b> Bu yazı finansal tavsiye değildir ve bankaların hizmet kalitesini ölçmez. Yalnız yapay zekâ cevaplarında kimin önerildiğini sayar; 4 soru ve 36 cevaplık küçük bir örneklemdir, tüm pazarı temsil etmez.</p>`,
     faq: [
       ["Yapay zekâ Türkiye'de en çok hangi bankayı öneriyor?", "6 Aralık 2026 ölçümünde ChatGPT, Claude, Gemini ve Perplexity'nin canlı aramalı 28 cevabında Enpara.com 21, Garanti BBVA 20, İş Bankası 19 cevapta önerildi; ilk üç başa baş. Akbank 16, Yapı Kredi 9, Ziraat Bankası 4 cevapta önerildi."],
@@ -466,7 +466,7 @@ export const POSTS = [
 
 <h2>What it means for banks and financial brands</h2>
 <p>This measurement does not tell us why an assistant picks a bank; it only shows what it answered that day. Two lessons still stand out. First, size does not guarantee visibility in every engine: Ziraat Bankası was not recommended in half of the answers that named it. Second, positions are usually won or lost not on the general question but on specific ones such as credit cards, apps or customer service.</p>
-<p>A concrete next step for your own brand: write down 5–10 questions your customers actually ask (product, fees, app, support, trust) and see where you are named, and where you are recommended, in each engine. You can start in a few minutes with the <a href="/check/">free check</a>; paid plans add regular tracking and engine comparison.</p>
+<p>A concrete next step for your own brand: write down 5–10 questions your customers actually ask (product, fees, app, support, trust) and see where you are named, and where you are recommended, in each engine. Regular tracking and engine comparison are in our <a href="/pricing/">plans</a>; the <a href="/sample-report/">sample report</a> shows what you get.</p>
 <p><b>Note:</b> this post is not financial advice and does not measure the quality of these banks. It only counts who is recommended in AI answers; it is a small sample of 4 questions and 36 answers and does not represent the whole market.</p>`,
     faq: [
       ["Which bank does AI recommend most in Turkey?", "In our 6 December 2026 measurement, across 28 live-search answers from ChatGPT, Claude, Gemini and Perplexity, Enpara.com was recommended in 21, Garanti BBVA in 20 and İş Bankası in 19, a tie at the top. Akbank followed with 16, Yapı Kredi 9 and Ziraat Bankası 4."],
@@ -525,7 +525,7 @@ export const POSTS = [
 <li><b>Cevabın hangi kaynağa dayandığına bakın.</b> Rötar sorusunda bütün cevaplar aynı sıralamaya dayandı; o kaynakta nasıl göründüğünüz cevabı etkileyebilir.</li>
 <li><b>Soruyu müşteri gibi sorun.</b> Ülke adı geçmeyen bir soru, Türkçe sorulsa bile dünya listesiyle cevaplanabiliyor.</li>
 </ul>
-<p>Bugün yapabileceğiniz somut adım: müşterinizin soracağı beş soruyu yazın; biri fiyat, biri güven, biri hizmet hakkında olsun. Her birinde önerilip önerilmediğinizi ve cevabın hangi siteye dayandığını not edin. İlk bakış için <a href="/tr/kontrol/">ücretsiz kontrolü</a> kullanabilirsiniz.</p>
+<p>Bugün yapabileceğiniz somut adım: müşterinizin soracağı beş soruyu yazın; biri fiyat, biri güven, biri hizmet hakkında olsun. Her birinde önerilip önerilmediğinizi ve cevabın hangi siteye dayandığını not edin. Sonucun nasıl raporlandığını <a href="/tr/ornek-rapor/">örnek raporda</a> görebilirsiniz.</p>
 <p>Soruların ayrıntısı ölçüm sayfalarında: <a href="/tr/olcumler/yurt-ici-ucuslarda-en-iyi-havayolu-hangisi/">yurt içi uçuşlar</a>, <a href="/tr/olcumler/ucuz-ucak-bileti-icin-hangi-havayolunu-onerirsin/">ucuz bilet</a> ve <a href="/tr/olcumler/bagaj-hakki-en-iyi-havayolu-hangisi/">bagaj hakkı</a>. Diğer sektörler <a href="/tr/olcumler/">ölçümler</a> sayfasında.</p>
 <p><b>Not:</b> Her soruda motor başına en fazla 2 cevap var; bu küçük bir örneklemdir, başka bir gün sonuç değişebilir ve tüm pazarı temsil etmez. Bilet almadan önce fiyatı, bagaj kuralını ve uçuş saatini havayolunun kendi sitesinden kontrol edin.</p>`,
     faq: [
@@ -585,7 +585,7 @@ export const POSTS = [
 <li><b>Look at the source behind the answer.</b> Every answer on delays relied on the same ranking, so how you appear in that source can affect what AI says.</li>
 <li><b>Ask the way a customer would.</b> A question that names no country can get a global list, even when it is asked in Turkish.</li>
 </ul>
-<p>One concrete step for today: write down five questions your customers would ask, including one on price, one on trust and one on service. For each, note whether you are recommended and which site the answer relies on. The <a href="/check/">free check</a> gives you a first look.</p>
+<p>One concrete step for today: write down five questions your customers would ask, including one on price, one on trust and one on service. For each, note whether you are recommended and which site the answer relies on. The <a href="/sample-report/">sample report</a> shows how we report the result.</p>
 <p>The question pages have the details (in Turkish): <a href="/tr/olcumler/yurt-ici-ucuslarda-en-iyi-havayolu-hangisi/">domestic flights</a>, <a href="/tr/olcumler/ucuz-ucak-bileti-icin-hangi-havayolunu-onerirsin/">cheap tickets</a> and <a href="/tr/olcumler/bagaj-hakki-en-iyi-havayolu-hangisi/">baggage allowance</a>. Other sectors are on the <a href="/measurements/">measurements</a> page.</p>
 <p><b>Note:</b> there are at most 2 answers per engine for each question. This is a small sample, results could differ on another day, and it does not represent the whole market. Check fares, baggage rules and flight times on the airline's own site before you book.</p>`,
     faq: [

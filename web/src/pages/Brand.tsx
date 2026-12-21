@@ -7,6 +7,8 @@ import { api, FACT_CARD_MAX, INTENT_LABEL, type Brand, type BrandAction, type Pr
 import { friendlyError, sb } from "../lib/supabase";
 import { L, isEn } from "../lib/i18n";
 import { ERROR_CLASS_TEXT, STOP_TEXT, runStatusText } from "../lib/messages";
+import { hasExtras } from "../lib/plans";
+import { engineList } from "../components/EnginePicker";
 import { actionImpact, visStats, compareProducts, engineComparison, engineScoreChanges, perceptionSummary, rivalTraits, scoreChange, visibilityScore, type ScoreInput, type ScorePartKey, ownedSourceShare, ownCitedRivals, visibilityForecast, sourcesByEngine, rivalReasons, conditionMap, lossCards, productVisibility, promptKind, shoppingSources, sourceDominance, splitByKind, winRates, fanoutQueries, weeklyTodo, type EngineCompareRow, type LossCard, type SourceRow } from "../../../engine/src/insights.ts";
 import { competitorsInRun, formatDate, formatDateTime, lowSample, MIN_SAMPLE, numLoc, pct, providerLabel, rangeText, series, shareSummary, sourceOpportunities, topDomains, usd } from "../lib/report";
 import { Button, Confirm, DataNotice, Empty, ErrorBox, Field, Loading, Select, TypeBadge } from "../components/ui";
@@ -85,7 +87,9 @@ export function BrandPage() {
   const hasLive = runList.some((r) => r.measurement_type === "live_search" && r.status === "done");
   // Canlı ölçüm varsa rapor canlı görünümle açılır; "aramasiz" seçilirse model bilgisi (18 Kasım denetimi)
   const view = hasLive && params.get("tur") !== "aramasiz" ? "live_search" : null;
-  const type: MeasurementType = current?.kind === "demo_lab" ? "simulated" : view ?? "model_knowledge";
+  // Aboneye, hiç ölçümü yokken "aramasız Gemini" uyarıları gösterilmez: ilk ölçümü zaten canlı aramalıdır (0088)
+  const firstLive = !!current?.paid_live_allowed && !runs.loading && !runList.some((r) => r.status === "done");
+  const type: MeasurementType = current?.kind === "demo_lab" ? "simulated" : view ?? (firstLive ? "live_search" : "model_knowledge");
   const setView = (v: "canli" | "aramasiz") => { const n = new URLSearchParams(params); n.set("tur", v); setParams(n, { replace: true }); };
 
   return (
@@ -138,7 +142,7 @@ export function BrandPage() {
       {tab === "oneriler" && <Advice brand={b} type={type} runs={runs.data ?? []} onBrandChange={brand.reload} />}
       {tab === "rakipler" && <Competitors brand={b} />}
       {tab === "sorular" && <Questions brand={b} />}
-      {tab === "urunler" && <Products brand={b} paidAllowed={!!current?.paid_live_allowed} manualShopping={current?.kind === "growth_lab"} />}
+      {tab === "urunler" && <Products brand={b} paidAllowed={!!current?.paid_live_allowed && hasExtras(current)} manualShopping={current?.kind === "growth_lab"} />}
       {tab === "olcumler" && <RunHistory runs={runs.data ?? []} loading={runs.loading && !runs.data} />}
     </div>
   );
@@ -393,8 +397,8 @@ function ShoppingView({ product, rivals, checks, paidAllowed, manualShopping, ai
     <div className="prod-vis">
       <p className="src-sup"><strong>Google Shopping</strong></p>
       {!last && <p className="src-sup muted">{paidAllowed
-        ? (pending ? L("Kontrol sırada.", "Check queued.") : L("Henüz kontrol edilmedi. Ücretli paketlerde ürünleriniz haftada bir otomatik olarak Google Shopping'de aranır.", "Not checked yet. On paid plans your products are searched on Google Shopping automatically once a week."))
-        : L("Ücretli paketlerde ürünleriniz haftada bir otomatik olarak Google Shopping'de aranır: sıranız, fiyatınız, satıcılar ve rakip ürünler.", "On paid plans your products are searched on Google Shopping once a week: your position, price, sellers and competitor products.")}</p>}
+        ? (pending ? L("Kontrol sırada.", "Check queued.") : L("Henüz kontrol edilmedi. Gümüş ve üstü paketlerde ürünleriniz haftada bir otomatik olarak Google Shopping'de aranır.", "Not checked yet. On Silver and above your products are searched on Google Shopping automatically once a week."))
+        : L("Gümüş ve üstü paketlerde ürünleriniz haftada bir otomatik olarak Google Shopping'de aranır: sıranız, fiyatınız, satıcılar ve rakip ürünler.", "On Silver and above your products are searched on Google Shopping once a week: your position, price, sellers and competitor products.")}</p>}
       {last && <>
         <p className="src-sup">{formatDateTime(last.created_at)} · {L("Arama", "Search")}: <em>{last.query}</em></p>
         <p className="src-sup">{last.own_position
@@ -494,7 +498,7 @@ function Products({ brand, paidAllowed, manualShopping }: { brand: Brand; paidAl
       <section className="panel stack">
         <h2>{L("Ürün görünürlüğü ve doğruluğu (deneme)", "Product visibility and accuracy (pilot)")}</h2>
         <p className="muted">{L("Ürününüzün doğru bilgilerini yazın. ChatGPT'ye (canlı web aramasıyla) ürünü sorarız ve cevabındaki iddiaları sizin yazdıklarınızla karşılaştırırız. Karşılaştırmayı bir yapay zekâ adımı yapar ve yanılabilir: \"Yanlış\" işaretli satırları cevabın kendisinden kontrol edin. Tek bir cevaba dayanır; cevaplar sorudan soruya değişir.", "Enter the correct facts about your product. We ask ChatGPT (with live web search) about it and compare the claims in its answer with what you wrote. The comparison is done by an AI step and can be wrong: verify rows marked \"Wrong\" against the answer itself. It is based on a single answer; answers vary between requests.")}</p>
-        {!paidAllowed && <p className="caution">{L("Kontrol, ChatGPT canlı aramalı ücretli paketlerde çalışır. Ürünlerinizi şimdiden ekleyebilirsiniz. ", "Checks run on paid plans with ChatGPT live search. You can add your products now. ")}<Link to="/hesap#paket">{L("Paketleri gör", "See plans")}</Link></p>}
+        {!paidAllowed && <p className="caution">{L("Kontrol, Gümüş ve üstü paketlerde çalışır (ChatGPT, canlı aramayla). Ürünlerinizi şimdiden ekleyebilirsiniz. ", "Checks run on Silver and above (ChatGPT with live search). You can add your products now. ")}<Link to="/hesap#paket">{L("Paketleri gör", "See plans")}</Link></p>}
         {msg && <p className="success-box">{msg}</p>}
         <ErrorBox message={err} />
         {products.loading ? <Loading /> : (products.data ?? []).length === 0 ? <p className="muted">{L("Henüz ürün eklenmedi.", "No products yet.")}</p> : (
@@ -627,7 +631,7 @@ function BrandEditForm({ brand, onDone }: { brand: Brand; onDone: (changed: bool
           <span className="field-label">{L("Doğru bilgi kartı (TruthGuard)", "Fact card (TruthGuard)")} <Term k="truthguard" /></span>
           <textarea id="fact_card" name="fact_card" rows={5} maxLength={FACT_CARD_MAX} defaultValue={brand.fact_card ?? ""}
             placeholder={L("Örn. Kuruluş: 2009. Merkez: Kadıköy, İstanbul. Şubeler: Kadıköy, Moda. Hafta içi 08:00–22:00. Filtre kahve 85 TL. Paket servis var, rezervasyon yok.", "e.g. Founded 2009. HQ: Austin, TX. Locations: Austin, Dallas. Mon–Fri 8am–10pm. Drip coffee $4. Delivery yes, no reservations.")} />
-          <span className="field-hint">{L("Yapay zekânın markanız hakkında söyledikleri bu bilgilerle karşılaştırılır (ücretli paketler). Kısa ve kesin cümleler yazın; yazmadığınız konular \"doğrulanamadı\" sayılır.", "What the AI says about your brand is checked against these facts (paid plans). Write short, exact sentences; anything you leave out counts as \"can't verify\".")}</span>
+          <span className="field-hint">{L("Yapay zekânın markanız hakkında söyledikleri bu bilgilerle karşılaştırılır (Gümüş ve üstü paketler). Kısa ve kesin cümleler yazın; yazmadığınız konular \"doğrulanamadı\" sayılır.", "What the AI says about your brand is checked against these facts (paid plans). Write short, exact sentences; anything you leave out counts as \"can't verify\".")}</span>
         </label>
       )}
       <p className="muted">{L("Ad veya yazılışlar değişirse yeni ölçümler yeni adla yapılır; eski ölçümler olduğu gibi kalır.", "If the name or spellings change, past measurements are recalculated for free with the new details.")}</p>
@@ -720,19 +724,17 @@ function nextWeekly(runs: Run[]): string | null {
   return d < new Date() ? L("bir saat içinde", "within an hour") : d.toLocaleDateString(isEn() ? "en-US" : "tr-TR", { day: "numeric", month: "long", weekday: "long" });
 }
 
-/** Ücretsiz paket: bu ay ölçüm yapıldıysa sıradaki ay başı, yapılmadıysa bir saat içinde. */
-function nextMonthly(runs: Run[]): string | null {
-  const now = new Date();
-  const thisMonth = runs.some((r) => r.status === "done" && new Date(r.created_at) >= new Date(now.getFullYear(), now.getMonth(), 1));
-  if (!thisMonth) return runs.length ? L("bir saat içinde", "within an hour") : L("ilk ölçümden sonra", "after the first measurement");
-  return new Date(now.getFullYear(), now.getMonth() + 1, 1).toLocaleDateString(isEn() ? "en-US" : "tr-TR", { day: "numeric", month: "long" });
-}
-
 function RunControl({ brand, runs, onChange, paidAllowed, workspaceId }: { brand: Brand; runs: Run[]; onChange: () => void; paidAllowed: boolean; workspaceId: string }) {
   const [busy, setBusy] = useState<"free" | "live" | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const budget = useLoad(() => (paidAllowed ? api.paidBudget(workspaceId) : Promise.resolve(null)), [paidAllowed, workspaceId, runs.length]);
   const quota = useLoad(() => api.quota(workspaceId), [workspaceId, runs.length]);
+  const eng = useLoad(() => (paidAllowed ? api.engines(workspaceId) : Promise.resolve(null)), [paidAllowed, workspaceId]);
+  const qs = useLoad(() => api.prompts(brand.id), [brand.id, runs.length]);
+  const monthly = useLoad(() => (paidAllowed ? Promise.resolve(null) : api.monthlyRuns("free")), [paidAllowed]);
+  const needsPlan = !paidAllowed && brand.data_origin !== "simulated" && monthly.data === 0; // 0089: ölçüm paketle
+  const engines = eng.data?.engines ?? [];
+  const need = (qs.data ?? []).filter((p) => p.active).length * engines.length;
   const pending = runs.find((r) => r.status === "queued" || r.status === "running");
   async function start(live: boolean) {
     setBusy(live ? "live" : "free"); setErr(null);
@@ -752,12 +754,8 @@ function RunControl({ brand, runs, onChange, paidAllowed, workspaceId }: { brand
       ) : paidAllowed && brand.data_origin !== "simulated" ? (
         <div className="run-buttons">
           {quota.data?.hybrid ? (() => {
-            // 1 Aralık: abonede iki ölçüm de paketin içinde; "ücretsiz/ücretli" etiketi ve $ bütçe satırı yanıltıcıydı
-            const np = Math.max(runs.find((r) => r.trigger !== "weekly")?.prompts_total ?? runs[0]?.prompts_total ?? 10, 1);
-            return <>
-              <Button busy={busy === "live"} disabled={!!busy || left < 0.05} onClick={() => start(true)}>{L(`Tam ölçüm (4 yapay zekâ, canlı arama · ~${np * 6} hak)`, `Full measurement (4 AIs, live search · ~${np * 6} credits)`)}</Button>
-              <Button variant="quiet" busy={busy === "free"} disabled={!!busy} onClick={() => start(false)}>{L(`Hızlı ölçüm (Gemini, aramasız · ${np * 2} hak)`, `Quick measurement (Gemini, no search · ${np * 2} credits)`)}</Button>
-            </>;
+            const none = need === 0 || need > quota.data.manual_left;
+            return <Button busy={busy === "live"} disabled={!!busy || left < 0.05 || none} onClick={() => start(true)}>{L(`Şimdi ölç (${engineList(engines)} · ${need} yanıt)`, `Measure now (${engineList(engines)} · ${need} answers)`)}</Button>;
           })() : <>
             <Button busy={busy === "free"} disabled={!!busy} onClick={() => start(false)}>{L("Ölçüm başlat (aramasız, ücretsiz)", "Start measurement (no search, free)")}</Button>
             <Button variant="quiet" busy={busy === "live"} disabled={!!busy || left < 0.05} onClick={() => start(true)}>{L("Canlı aramalı ölçüm (ücretli)", "Live-search measurement (paid)")}</Button>
@@ -765,19 +763,14 @@ function RunControl({ brand, runs, onChange, paidAllowed, workspaceId }: { brand
           {b && !quota.data?.hybrid && <p className="muted paid-note">{isEn()
             ? <>Paid trial budget: {usd(Number(b.spent_usd))} of {usd(Number(b.cap_usd))} used. One measurement costs about {usd(0.019 * 2 * Math.max(runs[0]?.prompts_total ?? 10, 1))}. It stops automatically at the cap.</>
             : <>Ücretli deneme bütçesi: {usd(Number(b.spent_usd))} / {usd(Number(b.cap_usd))} kullanıldı. Bir ölçüm yaklaşık {usd(0.019 * 2 * Math.max(runs[0]?.prompts_total ?? 10, 1))} tutar. Tavana gelince kendiliğinden durur.</>}</p>}
-          {quota.data?.hybrid && <p className="muted paid-note">{(() => {
-            const np = Math.max(runs.find((r) => r.trigger !== "weekly")?.prompts_total ?? runs[0]?.prompts_total ?? 10, 1);
-            return L(`Bu ay ${quota.data.manual_left} soru hakkınız kaldı.${quota.data.manual_left < np * 6 ? ` Tam ölçüm için yaklaşık ${np * 6} hak gerekir.` : ""}`, `${quota.data.manual_left} question credits left this month.${quota.data.manual_left < np * 6 ? ` A full measurement needs about ${np * 6}.` : ""}`);
-          })()}</p>}
+          {quota.data?.hybrid && <p className="muted paid-note">{L(`Bu ay ${quota.data.manual_left} yanıt hakkınız kaldı.`, `${quota.data.manual_left} answer credits left this month.`)}{need > quota.data.manual_left && need > 0 ? L(` Bir ölçüm ${need} hak kullanır; ölçümler ay başında yeniden başlar.`, ` One measurement uses ${need}; measurements resume next month.`) : need * 5 > quota.data.total ? L(` Bu soru sayısıyla hakkınız ayda yaklaşık ${Math.floor(quota.data.total / need)} ölçüme yeter.`, ` With this many questions your credits cover about ${Math.floor(quota.data.total / need)} measurements a month.`) : ""} <Link to="/hesap#paket">{L("Yapay zekâları seç", "Choose AIs")}</Link></p>}
         </div>
-      ) : (
-        <Button busy={busy === "free"} onClick={() => start(false)}>{L("Ölçüm başlat", "Start measurement")}</Button>
-      )}
+      ) : needsPlan ? <><Link className="btn btn-primary" to="/hesap#paket">{L("Paketleri gör", "See plans")}</Link><p className="muted paid-note">{L("Ölçüm için bir paket gerekir. Sorularınız hazır; paketinizi seçince ölçümü başlatabilirsiniz.", "Measuring needs a plan. Your questions are ready; choose a plan and start.")}</p></>
+          : <Button busy={busy === "free"} onClick={() => start(false)}>{L("Ölçüm başlat", "Start measurement")}</Button>}
       {brand.data_origin !== "simulated" && (
         <p className="muted weekly-note">
           {!paidAllowed
-            // 1 Aralık: ücretsiz pakette ayda 1 ölçüm; "haftalık, sıradaki: …" sözü tutulmuyordu
-            ? (brand.auto_weekly ? <>{L("Aylık otomatik ölçüm açık (ücretsiz pakette ayda 1 ölçüm)", "Monthly automatic measurement on (1 a month on the free plan)")}{nextMonthly(runs) && <>{L(", sıradaki: ", ", next: ")}{nextMonthly(runs)}</>}.</> : L("Otomatik ölçüm kapalı.", "Automatic measurement off."))
+            ? L("Paket seçince ölçüm her hafta kendiliğinden yapılır.", "With a plan, measurement runs automatically every week.")
             : brand.auto_weekly ? <>{L("Haftalık otomatik ölçüm açık", "Weekly automatic measurement on")}{nextWeekly(runs) && <>{L(", sıradaki: ", ", next: ")}{nextWeekly(runs)}</>}.</> : L("Haftalık otomatik ölçüm kapalı.", "Weekly automatic measurement off.")}
         </p>
       )}
@@ -834,6 +827,8 @@ function WeeklyTodo({ brand, type, runs }: { brand: Brand; type: MeasurementType
 }
 
 function Report({ brand, type, onBrandChange, paid = false, runs = [] }: { brand: Brand; type: MeasurementType; onBrandChange: () => void; paid?: boolean; runs?: Run[] }) {
+  const { current } = useApp();
+  const extras = paid && hasExtras(current); // TruthGuard: Gümüş ve üstü
   const vis = useLoad(() => api.visibility(brand.id, type), [brand.id, type]);
   const [metric, setMetric] = useState<"recommend" | "mention">("recommend");
   // Canlı aramada birden çok motor olabilir (ChatGPT, Claude): oranlar motor bazında ayrı gösterilir, karıştırılmaz
@@ -1034,7 +1029,7 @@ function Report({ brand, type, onBrandChange, paid = false, runs = [] }: { brand
             )}
           </section>
 
-          {type !== "simulated" && <TruthGuardPanel brand={brand} paid={paid} mix={live && insightsReady ? sourceMix(answers.data!, ments.data!, insightBrands) : null}
+          {type !== "simulated" && <TruthGuardPanel brand={brand} paid={extras} mix={live && insightsReady ? sourceMix(answers.data!, ments.data!, insightBrands) : null}
             stats={answers.data ? statSummary(answers.data, [brand.name, ...brand.aliases]) : null} />}
           {live && insightsReady && <PerceptionPanel summary={perceptionSummary(answers.data!, ments.data!, brand.id)} brand={brand.name} />}
           {live && insightsReady && <RivalTraitsPanel rows={rivalTraits(answers.data!, ments.data!, brand.id, insightBrands.filter((b) => !b.isTarget).map((b) => b.id))}
@@ -1192,8 +1187,8 @@ function Report({ brand, type, onBrandChange, paid = false, runs = [] }: { brand
                     {open === p.prompt_id && (
                       <div className="answers">
                         {(answers.data ?? []).filter((a) => a.prompt_id === p.prompt_id).map((a) => (
-                          <blockquote key={a.repetition} className="answer">
-                            <p className="answer-meta">{type === "simulated" ? L("Simülasyon cevabı", "Simulated answer") : live ? L(`${providerLabel(a.provider)} cevabı (${a.model}, canlı arama)`, `${providerLabel(a.provider)} answer (${a.model}, live search)`) : L(`${providerLabel(a.provider)} cevabı (${a.model}, aramasız)`, `${providerLabel(a.provider)} answer (${a.model}, no search)`)}{(answers.data ?? []).filter((x) => x.prompt_id === p.prompt_id).length > 1 && L(`, tekrar ${a.repetition}`, `, repeat ${a.repetition}`)}</p>
+                          <blockquote key={a.id} className="answer">
+                            <p className="answer-meta">{type === "simulated" ? L("Simülasyon cevabı", "Simulated answer") : live && a.search_queries?.length === 0 && !(a.cited_urls ?? []).length ? L(`${providerLabel(a.provider)} cevabı (${a.model}, bu soruda internete bakmadı)`, `${providerLabel(a.provider)} answer (${a.model}, didn't search the web for this one)`) : live ? L(`${providerLabel(a.provider)} cevabı (${a.model}, canlı arama)`, `${providerLabel(a.provider)} answer (${a.model}, live search)`) : L(`${providerLabel(a.provider)} cevabı (${a.model}, aramasız)`, `${providerLabel(a.provider)} answer (${a.model}, no search)`)}{(answers.data ?? []).filter((x) => x.prompt_id === p.prompt_id && x.provider === a.provider).length > 1 && L(`, tekrar ${a.repetition}`, `, repeat ${a.repetition}`)}</p>
                             <Highlighted text={a.answer_text} names={[brand.name, ...brand.aliases, ...(brand.name.split(/\s+/).length > 1 && brand.name.split(/\s+/)[0].length >= 4 ? [brand.name.split(/\s+/)[0]] : [])]} />
                             {live && (a.cited_urls ?? []).length > 0 && (
                               <ul className="answer-sources">{a.cited_urls.map((u) => <li key={u}><a href={u} target="_blank" rel="noopener noreferrer nofollow">{(() => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } })()}</a></li>)}</ul>
@@ -1275,7 +1270,7 @@ function GoogleQuestions({ brand, existing, canAdd, onAdd, busy }: { brand: Bran
     <section className="panel no-print" id="gercek-sorular">
       <h2>{L("Gerçek sorular (Google)", "Real questions (Google)")}</h2>
       <p className="muted">{L("İnsanların Google'da sektörünüzle ilgili sorduğu sorular (\"Diğer kişiler şunları da sordu\" ve ilgili aramalar). Yapay zekâya sorulan soruların sayısını hiçbir şirket yayımlamıyor; bu, gerçek talebe en yakın veri.", "Questions people ask Google about your sector (\"People also ask\" and related searches). No company publishes how often things are asked to AI assistants; this is the closest real demand data.")}</p>
-      {!paid && <p className="muted">{freeUsed ? L("Ücretsiz pakette 1 keşif yapılabilir; daha fazlası ücretli paketlerde.", "The free plan includes 1 discovery; more on paid plans.") : L("Ücretsiz pakette 1 keşif hakkınız var.", "The free plan includes 1 discovery.")} <Link to="/hesap#paket">{L("Paketler", "Plans")}</Link></p>}
+      {!paid && <p className="muted">{freeUsed ? L("Paketsiz hesapta 1 keşif yapılabilir; daha fazlası paketlerde.", "Accounts without a plan get 1 discovery; more with a plan.") : L("1 keşif hakkınız var.", "You have 1 discovery.")} <Link to="/hesap#paket">{L("Paketler", "Plans")}</Link></p>}
       {(
         <>
           {!brand.sector && <p className="caution">{L("Keşif için önce markanın sektörünü yazın (Düzenle).", "Set the brand's sector first (Edit).")}</p>}

@@ -22,11 +22,9 @@ Neler yaparsınız
 • Yapay zekâların işletmeniz hakkında yanlış söylediklerini (adres, saat, fiyat) yakalayın.
 • Size özel önerileri adım adım uygulayın; sonucu önce/sonra ölçümüyle görün.
 
-Ücretsiz paket
-Gemini ile ayda 1 ölçüm yapılır.
-
-Ücretli paketler (aylık abonelik)
-Gümüş, Altın ve Platin paketlerde ChatGPT, Gemini, Claude ve Perplexity canlı web aramasıyla cevap verir; her hafta otomatik ölçüm yapılır, soru hakkınızla istediğiniz zaman ölçüm başlatırsınız. Ürünler, dört yapay zekâyla ölçüm ve haftalık ölçüm abonelik gerektirir. Ödeme Apple hesabınızdan alınır, dönem bitmeden en az 24 saat önce kapatılmazsa her ay yenilenir. Ayarlar → adınız → Abonelikler'den yönetebilirsiniz.
+Paketler (aylık abonelik)
+Hesap açıp sorularınızı hazırlamak için ödeme gerekmez; ölçüm için paket gerekir.
+ChatGPT, Gemini, Claude ve Perplexity'den paketinizin izin verdiği kadarını seçersiniz; canlı web aramasıyla cevap verirler. Her hafta otomatik ölçüm yapılır, yanıt hakkınız varsa istediğiniz zaman siz de başlatırsınız. Haftalık ölçüm, canlı web araması ve ürün kontrolü abonelik gerektirir. Ödeme Apple hesabınızdan alınır, dönem bitmeden en az 24 saat önce kapatılmazsa her ay yenilenir. Ayarlar → adınız → Abonelikler'den yönetebilirsiniz.
 
 Sonuçlar yapay zekâların geliştirici servislerinden alınır ve aynı sağlayıcının uygulamasında gördüğünüz cevaptan farklı olabilir. Yapay zekâ cevapları her soruşta değişebilir; her sonucu bir güven puanıyla gösteririz.
 
@@ -41,9 +39,9 @@ Gizlilik: https://aisaasavran.com/gizlilik
 ## Abonelikler (grup "AI SaaSavran")
 | Kimlik | Ad | Açıklama (en çok 55) |
 |---|---|---|
-| `gumus` | Gümüş | 1 marka, 25 soru, ayda 760 sorgu |
-| `altin` | Altın | 3 marka, marka başına 30 soru, ayda 2.520 sorgu |
-| `platin` | Platin | 5 marka, marka başına 30 soru, ayda 4.200 sorgu |
+| `gumus` | Gümüş | 1 marka, seçtiğiniz 3 yapay zekâ, ayda 800 yanıt |
+| `altin` | Altın | 3 marka, 4 yapay zekâ, ayda 1.600 yanıt |
+| `platin` | Platin | 5 marka, 4 yapay zekâ, ayda 2.800 yanıt |
 Her biri için gerekli: Türkçe ad + açıklama, fiyat, ülke, Paketler ekranının görüntüsü. İlk abonelikler uygulama sürümüyle birlikte incelemeye eklenir.
 
 ## App Privacy (hepsi hesaba bağlı, izleme yok, amaç: uygulama işlevi)

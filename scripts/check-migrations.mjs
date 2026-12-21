@@ -106,9 +106,9 @@ console.log("ok müşteri alanında ücretli çağrı reddedildi (paid_not_allow
   console.log("ok abonelik: aktifken ücretli ölçüm açık, eski aboneliğin iptali yok sayıldı, iptalde Free'ye döndü");
 }
 
-// Ücretli tavan (Gümüş 45 $, 22 Kasım 2026 onayı) — izinli alan (growth_lab) üzerinde, toplam tavan geniş tutularak
+// Ücretli tavan (Gümüş 30 $, 0088) — izinli alan (growth_lab) üzerinde, toplam tavan geniş tutularak
 await db.exec(`update workspaces set kind='growth_lab', paid_live_allowed=true where id='${C}'; update app_settings set paid_total_cap_usd = 1000;`);
-await record("paid", 44.5, 44.5);
+await record("paid", 29.5, 29.5);
 assert.equal(await reserve("paid", 1.0), "monthly_cost_cap");
 const ws = (await db.query(`select status, paused_reason from workspaces where id=$1`, [C])).rows[0];
 assert.deepEqual(ws, { status: "paused", paused_reason: "monthly_cost_cap" });
@@ -145,16 +145,6 @@ console.log("ok istemci kota fonksiyonlarını çağıramıyor; başka müşteri
 await assert.rejects(db.exec(`insert into workspaces (name,kind,plan) values ('x','business','yok')`));
 console.log("ok tanımsız paket atanamıyor");
 
-{
-  const r = async (ip) => (await db.query(`select reserve_free_check($1, 'en', 'Acme', 'dentist', 'Austin', 5, 450) r`, [ip])).rows[0].r;
-  assert.match(await r("ip-a"), /^ok:/);
-  assert.match(await r("ip-a"), /^ok:/);
-  assert.equal(await r("ip-a"), "person_limit", "kişi başına 30 günde 2 kontrol");
-  assert.match(await r("ip-b"), /^ok:/);
-  await db.exec(`update provider_daily_usage set calls = 448 where provider='gemini' and day=current_date`);
-  assert.equal(await r("ip-c"), "daily_limit", "ortak Gemini günlük tavanı korunur");
-  console.log("ok ücretsiz kontrol: kişi başına 2 hak, ortak günlük tavan korunuyor");
-}
 {
   // 0012: yarıda kalan ölçüm kurtarılır; önceki ayda durdurulan alan yeni ayda açılır
   const br = (await db.query(`select id from brands where workspace_id=$1 and not is_competitor limit 1`, [A])).rows[0];
@@ -350,7 +340,15 @@ console.log("ok tanımsız paket atanamıyor");
       { provider: "openai", answers: 5, prompts: 3, repeat_groups: 2, consistent_groups: 1 },
     ]);
     assert.equal((await as(U2, `select count(*)::int n from run_confidence('${run}')`)).rows[0].n, 0, "başka alanın kullanıcısı göremez");
-    await db.query(`delete from runs where id=$1`, [run]);
+    // 0088: ölçüm içinde tekrar yoksa önceki ölçümle karşılaştırılır (soru1 evet→evet tutarlı, soru3 hayır→evet tutarsız)
+    await db.query(`update runs set created_at = now() - interval '7 days' where id=$1`, [run]);
+    const run2 = (await db.query(`insert into runs (workspace_id, brand_id, status, data_origin, measurement_type, max_cost_usd) values ($1, $2, 'done', 'live_api', 'live_search', 1) returning id`, [A, br.id])).rows[0].id;
+    for (const pid of [p[0], p[2]]) {
+      const rid = (await db.query(`insert into responses (workspace_id, run_id, prompt_id, provider, model, method, repetition, answer_text, data_origin, measurement_type) values ($1, $2, $3, 'openai', 'm', 'api_with_search', 1, 'cevap', 'live_api', 'live_search') returning id`, [A, run2, pid])).rows[0].id;
+      await db.query(`insert into mentions (response_id, workspace_id, brand_id, mentioned, recommended, cited, classifier) values ($1, $2, $3, true, true, false, 'rules_v1')`, [rid, A, br.id]);
+    }
+    assert.deepEqual((await db.query(`select * from run_confidence($1)`, [run2])).rows, [{ provider: "openai", answers: 2, prompts: 2, repeat_groups: 2, consistent_groups: 1 }]);
+    await db.query(`delete from runs where id = any($1)`, [[run, run2]]);
     await db.query(`delete from prompts where id = any($1)`, [p]);
   }
   console.log("ok 0066: güven puanı girdileri doğru; RLS korunuyor" + (br ? "" : " (marka yok, atlandı)"));
@@ -425,56 +423,107 @@ console.log("ok tanımsız paket atanamıyor");
   assert.equal((await db.query(`select count(*)::int n from push_devices where token=$1`, [tok])).rows[0].n, 0, "kapatınca silinir");
   console.log("ok 0071: bildirim cihazları yalnız sahibine, ölçüm bildirimi bir kez");
 }
-// 0072: soru hakkı (karma ölçüm): abonede kota %30 haftalık hafif ölçüm + %70 istek üzerine
+// 0088: yanıt hakkı (tek havuz), motor seçimi, Bronz, ek özellik kapısı
 {
   const own = (await db.query(`select id from brands where workspace_id=$1 and not is_competitor order by created_at limit 1`, [A])).rows[0];
-  if (own) {
-    const prev = (await db.query(`select kind, plan, subscription_status, paid_live_allowed, status from workspaces where id=$1`, [A])).rows[0];
-    const prevAuto = (await db.query(`select auto_weekly, country from brands where id=$1`, [own.id])).rows[0];
-    await db.query(`update workspaces set kind='business', plan='starter', subscription_status='active', paid_live_allowed=true, status='active' where id=$1`, [A]);
-    await db.query(`update brands set auto_weekly=true, country='TR' where id=$1`, [own.id]);
-    await db.query(`delete from runs where workspace_id=$1`, [A]);
-    await db.query(`delete from cost_ledger where workspace_id=$1`, [A]);
-    await db.query(`update prompts set active=false where brand_id=$1`, [own.id]);
-    for (let i = 0; i < 10; i++) await db.query(`insert into prompts (workspace_id, brand_id, text, intent, active) values ($1, $2, $3, 'purchase', true)`, [A, own.id, `soru hakkı testi ${i}`]);
-    let q = (await as(U1, `select * from my_quota('${A}')`)).rows[0];
-    assert.deepEqual([q.hybrid, q.total, q.weekly_cap, q.manual_cap, q.manual_left], [true, 760, 228, 532, 532], "Gümüş: 760 = 228 haftalık + 532 soru hakkı");
-    assert.equal((await as(U2, `select count(*)::int n from my_quota('${A}')`)).rows[0].n, 0, "üye olmayan göremez");
-    // Haftalık: hafif ölçüm (her soru Gemini 1 + ChatGPT 1 = 20 hak)
-    await db.query(`select schedule_weekly_runs(50)`);
-    const wk = (await db.query(`select measurement_type, light, trigger, prompts_total from runs where brand_id=$1 order by measurement_type`, [own.id])).rows;
-    assert.deepEqual(wk.map((r) => [r.measurement_type, r.light, r.trigger, r.prompts_total]), [["live_search", true, "weekly", 10], ["model_knowledge", true, "weekly", 10]], "haftalık hafif ölçüm, tüm sorular");
-    const wkRun = (await db.query(`select id from runs where brand_id=$1 limit 1`, [own.id])).rows[0].id;
-    // Haftalık harcama soru hakkından düşmez
-    await db.query(`insert into cost_ledger (workspace_id, run_id, task, provider, model, cost_usd, billing) select $1, $2, 'query_engine', 'openai', 'm', 0, 'paid' from generate_series(1, 220)`, [A, wkRun]);
-    q = (await as(U1, `select * from my_quota('${A}')`)).rows[0];
-    assert.deepEqual([q.weekly_used, q.manual_left], [220, 532]);
-    // Haftalık pay doldu: yeni haftalık ölçüm açılmaz (220 + 20 > 228)
-    await db.query(`update runs set status='done', created_at = now() - interval '8 days' where brand_id=$1`, [own.id]);
-    await db.query(`select schedule_weekly_runs(50)`);
-    assert.equal((await db.query(`select count(*)::int n from runs where brand_id=$1 and status='queued'`, [own.id])).rows[0].n, 0, "haftalık pay dolunca durur");
-    // İstek üzerine canlı ölçüm: 10 soru × 6 = 60 hak (0077: 4 motor canlı); hak yetmezse başlamaz
-    const r = (await as(U1, `select request_run('${own.id}', true) id`)).rows[0].id;
-    assert.ok(r);
-    const mRun = r;
-    await db.query(`update runs set status='done' where id=$1`, [mRun]);
-    await db.query(`insert into cost_ledger (workspace_id, run_id, task, provider, model, cost_usd, billing) select $1, $2, 'query_engine', 'openai', 'm', 0, 'paid' from generate_series(1, 500)`, [A, mRun]);
-    q = (await as(U1, `select * from my_quota('${A}')`)).rows[0];
-    assert.equal(q.manual_left, 32);
-    await assert.rejects(as(U1, `select request_run('${own.id}', true)`), /Soru hakkınız yetmiyor: bu ölçüm 60 soru hakkı kullanır, bu ay 32/);
-    // Ücretsiz pakette karma düzen yok
-    await db.query(`update workspaces set plan='free', subscription_status=null, paid_live_allowed=false where id=$1`, [A]);
-    q = (await as(U1, `select * from my_quota('${A}')`)).rows[0];
-    assert.equal(q.hybrid, false);
-    // geri al
-    await db.query(`delete from cost_ledger where workspace_id=$1`, [A]);
-    await db.query(`delete from runs where workspace_id=$1`, [A]);
-    await db.query(`delete from prompts where brand_id=$1 and text like 'soru hakkı testi %'`, [own.id]);
-    await db.query(`update prompts set active=true where brand_id=$1`, [own.id]);
-    await db.query(`update brands set auto_weekly=$2, country=$3 where id=$1`, [own.id, prevAuto.auto_weekly, prevAuto.country]);
-    await db.query(`update workspaces set kind=$2, plan=$3, subscription_status=$4, paid_live_allowed=$5, status=$6 where id=$1`, [A, prev.kind, prev.plan, prev.subscription_status, prev.paid_live_allowed, prev.status]);
-    console.log("ok 0072: soru hakkı: %30 haftalık hafif ölçüm, %70 istek üzerine, hak yetmezse ölçüm başlamaz");
+  assert.ok(own, "0088 testi için marka gerekli");
+  const { plans } = JSON.parse(await (await import("node:fs/promises")).readFile(new URL("../web/src/lib/plans.json", import.meta.url), "utf8"));
+  const cols = (await db.query(`select column_name from information_schema.columns where table_name='plans'`)).rows.map((r) => r.column_name);
+  for (const p of plans) {
+    const row = (await db.query(`select * from plans where id=$1`, [p.id])).rows[0];
+    assert.ok(row, p.id);
+    assert.deepEqual([row.max_engines, row.extras], [p.engines, p.extras], `${p.id}: plans.json ile aynı (${cols.length} sütun)`);
+    assert.ok(Object.values(row).map(Number).includes(p.answers), `${p.id}: aylık ${p.answers} yanıt veritabanında`);
   }
+  const prev = (await db.query(`select kind, plan, subscription_status, paid_live_allowed, status from workspaces where id=$1`, [A])).rows[0];
+  const prevAuto = (await db.query(`select auto_weekly, country from brands where id=$1`, [own.id])).rows[0];
+  const setPlan = (plan) => db.query(`update workspaces set kind='business', plan=$2, subscription_status='active', paid_live_allowed=true, status='active', engines=null, engines_changed_at=null where id=$1`, [A, plan]);
+  const engines = async () => (await as(U1, `select * from my_engines('${A}')`)).rows[0];
+  const pick = (list, u = U1) => as(u, `select set_workspace_engines('${A}', array[${list.map((x) => `'${x}'`).join(",")}]::text[])`);
+  const quota = async () => (await as(U1, `select * from my_quota('${A}')`)).rows[0];
+  const spend = (run, n) => db.query(`insert into cost_ledger (workspace_id, run_id, task, provider, model, cost_usd, billing) select $1, $2, 'query_engine', 'openai', 'm', 0, 'paid' from generate_series(1, ${n})`, [A, run]);
+  await db.query(`update brands set auto_weekly=true, country='TR' where id=$1`, [own.id]);
+  await db.query(`delete from runs where workspace_id=$1`, [A]);
+  await db.query(`delete from cost_ledger where workspace_id=$1`, [A]);
+  await db.query(`update prompts set active=false where workspace_id=$1`, [A]);
+  for (let i = 0; i < 10; i++) await db.query(`insert into prompts (workspace_id, brand_id, text, intent, active) values ($1, $2, $3, 'purchase', true)`, [A, own.id, `yanıt hakkı testi ${i}`]);
+  // Bronz: 2 motor, 175 yanıt, ek özellik yok
+  await setPlan("bronz");
+  let e = await engines();
+  assert.deepEqual([e.engines.length, e.max_engines, e.can_change], [2, 2, true]);
+  assert.equal((await as(U2, `select count(*)::int n from my_engines('${A}')`)).rows[0].n, 0, "üye olmayan göremez");
+  await assert.rejects(pick(["claude", "perplexity"], U2), "üye olmayan değiştiremez");
+  await assert.rejects(pick(["openai", "gemini", "claude"]), /en fazla 2 yapay zekâ/);
+  await assert.rejects(pick([]), /En az bir/);
+  await pick(["claude", "perplexity"]);
+  e = await engines();
+  assert.deepEqual([[...e.engines].sort(), e.can_change], [["claude", "perplexity"], false]);
+  await assert.rejects(pick(["openai", "gemini"]), /ayda 1 kez/);
+  assert.equal((await db.query(`select has_extras($1) x`, [A])).rows[0].x, false, "Bronz: TruthGuard ve ürün kontrolü yok");
+  let q = await quota();
+  assert.deepEqual([q.hybrid, q.total, q.manual_left], [true, 175, 175]);
+  // Haftalık: tek canlı ölçüm, seçili motorlarla
+  await db.query(`select schedule_weekly_runs(50)`);
+  const wk = (await db.query(`select id, measurement_type, trigger, prompts_total, engines from runs where workspace_id=$1`, [A])).rows;
+  assert.deepEqual(wk.map((r) => [r.measurement_type, r.trigger, r.prompts_total, [...r.engines].sort()]), [["live_search", "weekly", 10, ["claude", "perplexity"]]]);
+  await spend(wk[0].id, 20);
+  q = await quota();
+  assert.deepEqual([q.manual_left, q.weekly_used], [155, 20], "otomatik ölçüm aynı haktan düşer");
+  // İstek üzerine: 10 soru × 2 motor = 20
+  await db.query(`update runs set status='done', created_at = now() - interval '8 days' where workspace_id=$1`, [A]);
+  const m = (await as(U1, `select request_run('${own.id}', true) id`)).rows[0].id;
+  assert.deepEqual([...(await db.query(`select engines from runs where id=$1`, [m])).rows[0].engines].sort(), ["claude", "perplexity"]);
+  await db.query(`update runs set status='done', created_at = now() - interval '8 days' where id=$1`, [m]);
+  await spend(m, 140); // 160/175 kullanıldı
+  await assert.rejects(as(U1, `select request_run('${own.id}', true)`), /Yanıt hakkınız yetmiyor: bu ölçüm 20 yanıt hakkı kullanır, bu ay 15/);
+  await db.query(`select schedule_weekly_runs(50)`);
+  assert.equal((await db.query(`select count(*)::int n from runs where workspace_id=$1 and status='queued'`, [A])).rows[0].n, 0, "hak yetmezse yarım haftalık ölçüm açılmaz");
+  // Ek paket motor çağrısında da geçerli (eski hata: satın alınan hak kullanılamıyordu)
+  await spend(m, 15); // 175/175
+  const reserveA = async () => (await db.query(`select reserve_engine_call($1,'openai','paid',0.01,null) r`, [A])).rows[0].r;
+  assert.notEqual(await reserveA(), "ok", "hak bitince motor çağrısı reddedilir");
+  const durum = async () => (await db.query(`select status from workspaces where id=$1`, [A])).rows[0].status;
+  assert.equal(await durum(), "paused");
+  await db.query(`insert into quota_extras (workspace_id, source, purchase_token, product_id, credits, expires_at) values ($1, 'google_play', 'pk-test-88', 'ek_250', 250, now() + interval '5 days')`, [A]);
+  assert.equal(await durum(), "active", "ek paket alınca duraklatılan alan hemen açılır");
+  assert.equal((await quota()).manual_left, 250);
+  assert.equal(await reserveA(), "ok", "ek paket motor çağrısında geçerli");
+  await db.query(`delete from quota_extras where workspace_id=$1`, [A]);
+  await db.query(`delete from cost_ledger where workspace_id=$1`, [A]);
+  await db.query(`update workspaces set status='paused', paused_reason='monthly_call_quota', paused_at=now() where id=$1`, [A]);
+  await db.query(`update workspaces set plan='starter' where id=$1`, [A]);
+  assert.equal(await durum(), "active", "paket yükselince duraklatılan alan hemen açılır");
+  // Gümüş 3, Altın 4 motor; paket yükselince eklemek ay içinde serbest
+  await setPlan("starter");
+  assert.deepEqual([(await engines()).engines.length, (await quota()).total, (await db.query(`select has_extras($1) x`, [A])).rows[0].x], [3, 800, true]);
+  await setPlan("bronz"); await pick(["claude", "perplexity"]);
+  await db.query(`update workspaces set plan='starter' where id=$1`, [A]);
+  await pick(["claude", "perplexity", "openai"]);
+  // Paket düşünce seçim paket sınırına iner
+  await db.query(`update workspaces set plan='bronz' where id=$1`, [A]);
+  assert.equal((await engines()).engines.length, 2, "paket düşünce en fazla 2 motor");
+  // Çok markalı alan: her marka haftalık sırasını alır
+  await setPlan("altin");
+  assert.equal((await engines()).engines.length, 4);
+  const b2 = (await db.query(`insert into brands (workspace_id, name, auto_weekly, country, is_competitor) values ($1, 'Test İkinci Marka', true, 'TR', false) returning id`, [A])).rows[0].id;
+  for (let i = 0; i < 3; i++) await db.query(`insert into prompts (workspace_id, brand_id, text, intent, active) values ($1, $2, $3, 'purchase', true)`, [A, b2, `yanıt hakkı testi b${i}`]);
+  await db.query(`delete from runs where workspace_id=$1`, [A]);
+  await db.query(`select schedule_weekly_runs(50)`); await db.query(`select schedule_weekly_runs(50)`);
+  assert.equal((await db.query(`select count(distinct brand_id)::int n from runs where workspace_id=$1 and trigger='weekly'`, [A])).rows[0].n, 2, "iki marka da ölçülür");
+  assert.equal((await db.query(`select count(*)::int n from runs where workspace_id=$1`, [A])).rows[0].n, 2, "aynı hafta ikinci kez açılmaz");
+  // Ücretsiz: motor seçimi ve yanıt havuzu yok
+  await db.query(`update workspaces set plan='free', subscription_status=null, paid_live_allowed=false where id=$1`, [A]);
+  assert.equal((await quota()).hybrid, false);
+  await assert.rejects(pick(["claude"]), /ücretli paketlerde/);
+  // geri al
+  await db.query(`delete from cost_ledger where workspace_id=$1`, [A]);
+  await db.query(`delete from runs where workspace_id=$1`, [A]);
+  await db.query(`delete from prompts where workspace_id=$1 and text like 'yanıt hakkı testi %'`, [A]);
+  await db.query(`delete from brands where id=$1`, [b2]);
+  await db.query(`update prompts set active=true where workspace_id=$1`, [A]);
+  await db.query(`update brands set auto_weekly=$2, country=$3 where id=$1`, [own.id, prevAuto.auto_weekly, prevAuto.country]);
+  await db.query(`update workspaces set kind=$2, plan=$3, subscription_status=$4, paid_live_allowed=$5, status=$6, engines=null, engines_changed_at=null where id=$1`, [A, prev.kind, prev.plan, prev.subscription_status, prev.paid_live_allowed, prev.status]);
+  console.log("ok 0088: yanıt hakkı tek havuz, motor seçimi ayda 1, Bronz 2 motor, ek paket motor çağrısında geçerli");
 }
 // 0074: mağaza ödemesi: abonelik paketi açar, iptal dönem sonuna kadar sürer, ek paket yalnız hakkı biten aboneye
 {
@@ -497,12 +546,12 @@ console.log("ok tanımsız paket atanamıyor");
   assert.equal(await pack("pk-1", "ek_250"), "quota_not_exhausted");
   assert.equal((await as(U1, `select can_buy_quota_pack('${A}') b`)).rows[0].b, false);
   const run = (await db.query(`insert into runs (workspace_id,brand_id,data_origin,max_cost_usd,status,measurement_type,trigger) select $1, id, 'live_api', 1, 'done', 'live_search', 'manual' from brands where workspace_id=$1 and not is_competitor limit 1 returning id`, [A])).rows[0].id;
-  await db.query(`insert into cost_ledger (workspace_id, run_id, task, provider, model, cost_usd, billing) select $1, $2, 'query_engine', 'openai', 'm', 0, 'paid' from generate_series(1, 532)`, [A, run]);
+  await db.query(`insert into cost_ledger (workspace_id, run_id, task, provider, model, cost_usd, billing) select $1, $2, 'query_engine', 'openai', 'm', 0, 'paid' from generate_series(1, 800)`, [A, run]);
   assert.equal((await as(U1, `select can_buy_quota_pack('${A}') b`)).rows[0].b, true, "hak bitince ek paket alınabilir");
   assert.equal(await pack("pk-1", "ek_250"), "ok");
   assert.equal(await pack("pk-1", "ek_250"), "already_granted", "aynı satın alma iki kez işlenmez");
   const q = (await as(U1, `select * from my_quota('${A}')`)).rows[0];
-  assert.deepEqual([q.manual_cap, q.manual_left], [782, 250], "ek paket soru hakkına eklenir");
+  assert.deepEqual([q.manual_cap, q.manual_left], [1050, 250], "ek paket soru hakkına eklenir");
   // Süre doldu: paket düşer
   assert.equal(await call(["google_play", "tok-1", A, null, "gumus", "SUBSCRIPTION_STATE_EXPIRED", exp, false, null, null]), "ok");
   w = (await db.query(`select plan, subscription_status, paid_live_allowed from workspaces where id=$1`, [A])).rows[0];
@@ -736,22 +785,24 @@ console.log("ok tanımsız paket atanamıyor");
   await db.query(`delete from workspaces where id=$1`, [W]);
   console.log("ok 0083: yeniden açılan soru paket sınırına takılır; başarısız içerik planı yeniden istenebilir");
 }
-// 0082: cevap alınamayan ücretsiz kontrol hakkı yakmaz; sonuçlanan ya da son 10 dakikada başlayan sayılır
+// 0089: ücretsiz ölçüm yok: paketsiz alanda ölçüm başlamaz, otomatik sıraya da girmez; üye olmadan kontrol kapalı
 {
-  const ip = "ip-0082";
-  const res = async () => (await db.query(`select reserve_free_check($1,'tr','Marka','kafe','',5,100000) r`, [ip])).rows[0].r;
-  const a1 = await res(); const a2 = await res();
-  assert.ok(a1.startsWith("ok:") && a2.startsWith("ok:"));
-  assert.equal(await res(), "person_limit", "devam eden iki kontrol varken üçüncüsü başlamaz");
-  await db.query(`update free_checks set created_at = now() - interval '1 hour' where ip_hash=$1`, [ip]); // ikisi de cevapsız bitti
-  const a3 = await res();
-  assert.ok(a3.startsWith("ok:"), "cevapsız kontroller hak yakmaz");
-  await db.query(`update free_checks set total=5 where id=$1`, [a3.slice(3)]);
-  await db.query(`update free_checks set created_at = now() - interval '1 hour' where ip_hash=$1`, [ip]);
-  assert.ok((await res()).startsWith("ok:"));
-  await db.query(`update free_checks set total=5, created_at = now() - interval '1 hour' where ip_hash=$1`, [ip]);
-  assert.equal(await res(), "person_limit");
-  await db.query(`delete from free_checks where ip_hash=$1`, [ip]);
-  console.log("ok 0082: cevap alınamayan ücretsiz kontrol hak yakmaz");
+  const own = (await db.query(`select id from brands where workspace_id=$1 and not is_competitor order by created_at limit 1`, [A])).rows[0].id;
+  const w = (await db.query(`select kind, plan, subscription_status, paid_live_allowed, status from workspaces where id=$1`, [A])).rows[0];
+  await db.query(`update workspaces set kind='business', plan='free', subscription_status=null, paid_live_allowed=false, status='active' where id=$1`, [A]);
+  await db.query(`delete from runs where workspace_id=$1`, [A]);
+  await db.query(`update brands set auto_weekly=true where id=$1`, [own]);
+  if (!(await db.query(`select 1 from prompts where brand_id=$1 and active`, [own])).rows.length) await db.query(`insert into prompts (workspace_id, brand_id, text, intent) values ($1,$2,'paketsiz deneme sorusu','purchase')`, [A, own]);
+  const real = (await db.query(`select monthly_runs from plans where id='free'`)).rows[0].monthly_runs;
+  await db.query(`update plans set monthly_runs=0 where id='free'`);
+  await assert.rejects(as(U1, `select request_run('${own}', false)`), /Ölçüm için bir paket gerekir/);
+  await db.query(`select schedule_weekly_runs(50)`);
+  assert.equal((await db.query(`select count(*)::int n from runs where workspace_id=$1`, [A])).rows[0].n, 0, "paketsiz alan otomatik ölçülmez");
+  await assert.rejects(db.query(`insert into runs (workspace_id, brand_id, status, data_origin, measurement_type, max_cost_usd) values ($1,$2,'queued','live_api','model_knowledge',1)`, [A, own]), /paket gerekir/);
+  assert.equal((await db.query(`select reserve_free_check('x','tr','Marka','kafe','',5,100) r`)).rows[0].r, "closed");
+  await db.query(`update plans set monthly_runs=$1 where id='free'`, [real]);
+  await db.query(`update workspaces set kind=$2, plan=$3, subscription_status=$4, paid_live_allowed=$5, status=$6 where id=$1`, [A, w.kind, w.plan, w.subscription_status, w.paid_live_allowed, w.status]);
+  assert.equal(real, 0, "0089: Free ayda 0 ölçüm");
+  console.log("ok 0089: ücretsiz ölçüm ve üye olmadan kontrol kapalı");
 }
 console.log("TÜM DB TESTLERİ GEÇTİ");

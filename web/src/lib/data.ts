@@ -114,6 +114,12 @@ export const api = {
   async billingState(ws: string): Promise<{ subscription_status: string | null; billing_source: string; current_period_end: string | null; plan: string }> {
     return must(await sb().from("workspaces").select("subscription_status,billing_source,current_period_end,plan").eq("id", ws).single());
   },
+  /** Alanda ölçülen yapay zekâlar ve seçim hakkı; abone değilse null (0088). */
+  async engines(ws: string): Promise<{ engines: string[]; max_engines: number; can_change: boolean; next_change: string } | null> {
+    const rows = must(await sb().rpc("my_engines", { p_workspace: ws })) as { engines: string[]; max_engines: number; can_change: boolean; next_change: string }[];
+    return rows[0] ?? null;
+  },
+  async setEngines(ws: string, engines: string[]) { must(await sb().rpc("set_workspace_engines", { p_workspace: ws, p_engines: engines })); changed(); },
   async canBuyQuotaPack(ws: string): Promise<boolean> {
     return !!must(await sb().rpc("can_buy_quota_pack", { p_workspace: ws }));
   },

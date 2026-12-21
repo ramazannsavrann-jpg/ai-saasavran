@@ -8,6 +8,8 @@ import { useApp, useLoad } from "../../lib/app";
 import { api } from "../../lib/data";
 import { L } from "../../lib/i18n";
 import { Err, Head, LoadError, Spinner, goBack, haptic } from "../ui";
+import { planText } from "../../lib/plans";
+import { EnginePicker } from "../../components/EnginePicker";
 import { SITE_ORIGIN } from "../../lib/env";
 import { DEVICE_STORE, PACKS, PACKS_AVAILABLE, STORE_AVAILABLE, SUBS, manageHint, storeIn, storeName, type StorePlatform, buyPack, buySubscription, loadPrices, manage, refreshStoreSubs, restore, resultText, storeSubState, type StorePrices } from "../store";
 
@@ -102,17 +104,24 @@ export function Plans() {
         </div>
       ) : null}
 
+      {active && (
+        <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <h2 className="label">{L("Ölçülecek yapay zekâlar", "AIs to measure")}</h2>
+          <EnginePicker workspaceId={current.id} mobile onSaved={quota.reload} />
+        </section>
+      )}
+
       {PACKS_AVAILABLE && quota.data?.hybrid && (canPack.data ? (
         <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          <h2 className="label">{L("Ek soru hakkı", "Extra question credits")}</h2>
-          <p className="muted small" style={{ margin: 0 }}>{L(`Bu ayki soru hakkınız bitmek üzere (kalan: ${quota.data.manual_left}). Ek paket bu ayın sonuna kadar geçerlidir.`, `This month's credits are almost used up (${quota.data.manual_left} left). An extra pack is valid until the end of this month.`)}</p>
+          <h2 className="label">{L("Ek yanıt hakkı", "Extra answer credits")}</h2>
+          <p className="muted small" style={{ margin: 0 }}>{L(`Bu ayki yanıt hakkınız bitmek üzere (kalan: ${quota.data.manual_left}). Ek paket bu ayın sonuna kadar geçerlidir.`, `This month's credits are almost used up (${quota.data.manual_left} left). An extra pack is valid until the end of this month.`)}</p>
           {PACKS.map((p) => { const pr = prices?.packs[p.id]; return (
             <button key={p.id} className="row card" disabled={!pr || !!busy} onClick={() => pr && run(p.id, async () => { const r = await buyPack(pr, current.id); return r === "ok" ? "pack_ok" : r; })} style={{ justifyContent: "space-between" }}>
-              <span style={{ fontWeight: 600 }}>{L(`${p.credits} soru hakkı`, `${p.credits} credits`)}</span>
+              <span style={{ fontWeight: 600 }}>{L(`${p.credits} yanıt hakkı`, `${p.credits} credits`)}</span>
               <span>{busy === p.id ? L("Bekleyin…", "Wait…") : pr?.priceString ?? "–"}</span>
             </button>); })}
         </section>
-      ) : <p className="muted small" style={{ margin: 0 }}>{L(`Bu ay ${quota.data.manual_left} soru hakkınız kaldı. Ek paket, hakkınızın %10'undan azı kalınca alınabilir.`, `${quota.data.manual_left} credits left this month. Extra packs can be bought when less than 10% is left.`)}</p>)}
+      ) : <p className="muted small" style={{ margin: 0 }}>{L(`Bu ay ${quota.data.manual_left} yanıt hakkınız kaldı. Ek paket, hakkınızın %10'undan azı kalınca alınabilir.`, `${quota.data.manual_left} credits left this month. Extra packs can be bought when less than 10% is left.`)}</p>)}
 
       {!onWeb && (
         <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -123,12 +132,12 @@ export function Plans() {
               <span>{L("Paketler şu an yüklenemedi. Biraz sonra tekrar deneyin.", "Plans couldn't be loaded right now. Please try again later.")}</span>
               {STORE_AVAILABLE && <button className="btn btn-ghost" onClick={fetchPrices}>{L("Tekrar dene", "Try again")}</button>}
             </div>
-          ) : prices === undefined ? <Spinner /> : SUBS.map((s) => {
+          ) : prices === undefined ? <Spinner /> : SUBS.filter((s) => prices.subs[s.id] || (onStore && b.plan === s.plan)).map((s) => {
             const pr = prices.subs[s.id], mine = onStore && b.plan === s.plan;
             return (
               <article key={s.id} className="card" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                 <span style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><b style={{ fontSize: 18 }}>{L(s.tr, s.en)}</b><b>{pr ? `${pr.priceString} ${L("/ ay", "/ mo")}` : "–"}</b></span>
-                <span className="muted small">{L(`${s.brands} marka, marka başına ${s.prompts} soru. ChatGPT, Gemini, Claude ve Perplexity, canlı web aramasıyla. Ayda ${s.calls.toLocaleString("tr-TR")} sorgu: %30 haftalık otomatik ölçüm, %70 soru hakkı.`, `${s.brands} brand(s), ${s.prompts} questions each. ChatGPT, Gemini, Claude and Perplexity, with live web search. ${s.calls.toLocaleString("en-US")} queries a month: 30% weekly automatic, 70% question credits.`)}</span>
+                <span className="muted small">{planText(s)}</span>
                 {mine ? <span className="badge b-rec" style={{ alignSelf: "flex-start" }}>{L("Şu anki paketiniz", "Your current plan")}</span>
                   : lockedByStore ? null
                   : <button className="btn btn-primary" disabled={!pr || !!busy} onClick={() => pr && run(s.id, () => buySubscription(pr, current.id))}>{busy === s.id ? L("Bekleyin…", "Wait…") : L("Abone ol", "Subscribe")}</button>}

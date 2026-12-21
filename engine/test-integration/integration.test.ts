@@ -943,3 +943,27 @@ test("Paddle v2 (0052): yeni abonelik yalnız alan üyesine bağlanır; eski ola
   assert.equal(ok(await svc.rpc("apply_subscription_v2", { ...base, p_subscription: "sub_ok", p_user: null, p_occurred: "2026-11-18T11:00:00Z" })), "stale_event");
   assert.equal(stack.sql(`select plan from workspaces where id='${ws.id}'`), "free");
 });
+
+test("Bronz (0088): ölçüm yalnız müşterinin seçtiği 2 yapay zekâya, her soruyu 1 kez sorar; hak tam düşer", async () => {
+  stack.sql(`update runs set status='failed' where status in ('queued','running')`);
+  const B = await user("bronz@test.local");
+  const ws = ok(await B.c.rpc("create_workspace", { p_name: "Bronz Test", p_kind: "business" })) as string;
+  stack.sql(`update workspaces set plan='bronz', subscription_status='active', paid_live_allowed=true where id='${ws}'`);
+  const b = ok(await B.c.from("brands").insert({ workspace_id: ws, name: "Garanti BBVA", website: "garantibbva.com.tr" }).select("id").single()) as any;
+  ok(await B.c.from("prompts").insert(["Hangi bankayı önerirsin?", "Kredi için hangi banka?", "En iyi mobil banka hangisi?"].map((text) => ({ workspace_id: ws, brand_id: b.id, text, intent: "purchase" }))));
+  ok(await B.c.rpc("set_workspace_engines", { p_workspace: ws, p_engines: ["openai", "claude"] }));
+  const runId = ok(await B.c.rpc("request_run", { p_brand: b.id, p_live: true })) as string;
+  const urls: string[] = [];
+  const fetchFn = async (url: string, init?: RequestInit) => {
+    urls.push(url);
+    if (url.includes("anthropic")) return new Response(JSON.stringify({ content: [{ type: "text", text: "1. Akbank\n2. Garanti BBVA" }], usage: { input_tokens: 6000, output_tokens: 300, server_tool_use: { web_search_requests: 1 } } }), { status: 200 });
+    return fakeOpenAI("1. Garanti BBVA", ["https://www.garantibbva.com.tr/kart"])(url, init);
+  };
+  const env = { ...ENV, OPENAI_API_KEY: "sk-test", ANTHROPIC_API_KEY: "sk-ant-test", PERPLEXITY_API_KEY: "pplx-test", GEMINI_CANLI_API_KEY: "g-test", LIVE_ENGINES: "openai,claude,perplexity,gemini", ALLOW_PAID_API: "true" };
+  const r = await processNextRun({ db: svc, env, sleep: noSleep, fetchFn: fetchFn as any });
+  assert.equal(r?.runId, runId); assert.equal(r?.status, "done", JSON.stringify(r));
+  assert.ok(urls.every((u) => u.includes("openai") || u.includes("anthropic")), urls.join(" "));
+  assert.equal(stack.sql(`select string_agg(provider||':'||n, ',' order by provider) from (select provider, count(*) n from responses where run_id='${runId}' group by 1) q`), "claude:3,openai:3");
+  const q = (ok(await B.c.rpc("my_quota", { p_workspace: ws })) as any[])[0];
+  assert.equal(q.manual_left, 175 - 6);
+});

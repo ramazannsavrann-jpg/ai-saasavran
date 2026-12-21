@@ -88,9 +88,9 @@ export function Welcome() {
             <li><span>3</span>{L("Tek dokunuşla ölçün", "Measure with one tap")}</li>
           </ol>
           <div style={{ marginTop: "auto", width: "100%", display: "flex", flexDirection: "column", gap: 12 }}>
-            <Link className="btn btn-primary btn-lg" to="/basla">{L("Ücretsiz dene", "Try it free")}</Link>
+            <Link className="btn btn-primary btn-lg" to="/basla">{L("Başla", "Get started")}</Link>
             <Link className="btn btn-ghost" to="/giris">{L("Hesabım var, giriş yap", "I have an account, sign in")}</Link>
-            <p className="muted small" style={{ margin: 0 }}>{L("Üye olmadan başlayın. Ücretsiz pakette Gemini ile ayda 1 ölçüm.", "Start without an account. Free plan: 1 measurement a month with Gemini.")}</p>
+            <p className="muted small" style={{ margin: 0 }}>{L("Sorularınızı üye olmadan hazırlayın. Ölçüm için aylık paket gerekir.", "Prepare your questions without an account. Measuring needs a monthly plan.")}</p>
           </div>
         </>
       )}
@@ -127,7 +127,7 @@ export function Login() {
       <Link to="/sifre" style={{ textAlign: "center", fontWeight: 600 }}>{L("Şifremi unuttum", "Forgot password")}</Link>
       <AppleButton />
       <GoogleButton />
-      <p className="muted" style={{ textAlign: "center", margin: "auto 0 0" }}>{L("Hesabınız yok mu?", "No account?")} <Link to="/kayit">{L("Ücretsiz hesap açın", "Create a free account")}</Link></p>
+      <p className="muted" style={{ textAlign: "center", margin: "auto 0 0" }}>{L("Hesabınız yok mu?", "No account?")} <Link to="/kayit">{L("Hesap açın", "Create an account")}</Link></p>
     </form>
   );
 }
@@ -166,8 +166,8 @@ export function Signup() {
   return (
     <form className="screen" onSubmit={submit} noValidate>
       <button type="button" className="iconbtn" aria-label={L("Geri", "Back")} onClick={() => nav(draft ? "/basla/hesap" : "/")}>{Icon.back}</button>
-      <h1 style={{ fontSize: 28 }}>{L("Ücretsiz hesap açın", "Create a free account")}</h1>
-      <p className="muted" style={{ margin: 0 }}>{draft ? L(`Hesabınız açılınca ${draft.name} için ölçüm başlar. Kart bilgisi istenmez.`, `Once your account is created, measuring starts for ${draft.name}. No card required.`) : L("Kart bilgisi istenmez.", "No card required.")}</p>
+      <h1 style={{ fontSize: 28 }}>{L("Hesap açın", "Create an account")}</h1>
+      <p className="muted" style={{ margin: 0 }}>{draft ? L(`Hesabınız açılınca ${draft.name} için sorularınız kaydedilir. Kart bilgisi istenmez.`, `Once your account is created, your questions for ${draft.name} are saved. No card required.`) : L("Kart bilgisi istenmez.", "No card required.")}</p>
       <label className="field">{L("E-posta", "Email")}<input name="email" type="email" autoComplete="email" inputMode="email" /></label>
       <label className="field">{L("Şifre (en az 8 karakter)", "Password (8+ characters)")}<input name="password" type="password" autoComplete="new-password" /></label>
       <label style={{ display: "flex", gap: 12, alignItems: "flex-start", fontSize: 14, lineHeight: 1.45 }}>

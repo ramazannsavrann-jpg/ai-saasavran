@@ -34,7 +34,7 @@ export const GUIDES = [
   <li><b>Satın alma:</b> "Kredi kartı almak için hangi bankayı önerirsin?"</li>
   <li><b>Bilgi arama:</b> "Yapay zekâ cevaplarında marka görünürlüğü nasıl ölçülür?"</li>
 </ul>
-<p>Soruların çoğu markasız olsun. Sektörünüze göre hazır soru şablonları <a href="/kayit">AI SaaSavran'da</a> ücretsiz pakette bile var.</p>
+<p>Soruların çoğu markasız olsun. Sektörünüze göre hazır soru şablonları <a href="/kayit">AI SaaSavran'da</a> var.</p>
 
 <h2>2. Her soruyu birden fazla kez sorun</h2>
 <p>Büyük dil modelleri olasılıksal çalışır: aynı soruya bir seferinde sizi, bir sonrakinde rakibinizi önerebilir. Bu yüzden her soruyu en az 2 kez sormak ve sonucu oran olarak okumak gerekir. 20 cevabın 8'inde önerilmek, tek cevapta önerilmekten çok daha güvenilir bir bilgidir.</p>
@@ -69,7 +69,7 @@ export const GUIDES = [
 <p>Yeni bir marka olarak sıfırdan başlıyoruz. Bu rehberi yazmamızın sebebi de bu: öne çıkan markalar, kendi sitelerindeki rehber ve yardım sayfalarıyla kaynak gösteriliyor.</p>
 `,
     faq: [
-      ["ChatGPT'de markamın görünürlüğünü ücretsiz ölçebilir miyim?", "Evet. Soruları elle ChatGPT'ye sorup sonuçları bir tabloya yazabilirsiniz. AI SaaSavran'ın ücretsiz paketi bu işi Gemini ile (aramasız) otomatik yapar."],
+      ["ChatGPT'de markamın görünürlüğünü kendim ölçebilir miyim?", "Evet. Soruları elle ChatGPT'ye sorup sonuçları bir tabloya yazabilirsiniz. AI SaaSavran bu işi paketlerinde her hafta otomatik yapar."],
       ["Kaç soru yeterli?", "Başlangıç için 10 markasız soru ve her soru için en az 2 cevap. 20 cevabın altındaki sonuçları kesin kabul etmeyin."],
       ["Yapay zekâ neden her seferinde farklı cevap veriyor?", "Dil modelleri olasılıksal çalışır ve canlı arama yapıldığında bulunan sayfalar da değişir. Bu yüzden ölçüm tek cevapla değil, oranla yapılır."],
     ],
@@ -140,7 +140,7 @@ export const GUIDES = [
 `,
     faq: [
       ["Küçük bir işletme için yapay zekâ görünürlüğü önemli mi?", "Evet. Yapay zekâ asistanları çoğu soruda yalnızca birkaç işletme önerir; listede olmamak, o müşteriyi hiç görmemek demektir."],
-      ["Reklam vererek yapay zekâda çıkabilir miyim?", "Cevabın kendisinde, hayır. ChatGPT reklam satışını Türkiye dahil birçok ülkeye genişletiyor; ancak OpenAI'ye göre reklamlar cevabın altında, ayrı ve \"reklam\" etiketiyle gösterilir ve ChatGPT'nin önerdiği markaları etkilemez. Cevaptaki öneriler internetteki bilgilere ve modelin bildiklerine dayanır, bu yüzden doğru ve tutarlı bilgi en önemli etkendir. AI SaaSavran reklamları değil, cevaptaki ücretsiz (organik) önerileri ölçer."],
+      ["Reklam vererek yapay zekâda çıkabilir miyim?", "Cevabın kendisinde, hayır. ChatGPT reklam satışını Türkiye dahil birçok ülkeye genişletiyor; ancak OpenAI'ye göre reklamlar cevabın altında, ayrı ve \"reklam\" etiketiyle gösterilir ve ChatGPT'nin önerdiği markaları etkilemez. Cevaptaki öneriler internetteki bilgilere ve modelin bildiklerine dayanır, bu yüzden doğru ve tutarlı bilgi en önemli etkendir. AI SaaSavran reklamları değil, cevaptaki organik önerileri ölçer."],
     ],
   },
   {
@@ -242,14 +242,14 @@ export const GUIDES = [
 <p>Ürün satan markalarda yapay zekâ yanlış fiyat veya özellik söyleyebilir. İddiaları resmî bilgilerle karşılaştırmak ve alışveriş sonuçlarıyla kıyaslamak, marka düzeyindeki sayımların kaçırdığı sorunları yakalar.</p>
 
 <h2>9. Maliyet şeffaf mı?</h2>
-<p>Canlı aramalı sorgular her araç için maliyetlidir. Ücretsiz paketin gerçekte neyi kapsadığına, kaç soru ve ölçüm hakkı verildiğine, ajansların birden fazla markayı yönetip yönetemediğine ve sürpriz maliyetten önce durduran limitler olup olmadığına bakın.</p>
+<p>Canlı aramalı sorgular her araç için maliyetlidir. Paketin gerçekte neyi kapsadığına, kaç soru ve ölçüm hakkı verildiğine, ajansların birden fazla markayı yönetip yönetemediğine ve sürpriz maliyetten önce durduran limitler olup olmadığına bakın.</p>
 
 <h2>AI SaaSavran bu listede nerede?</h2>
-<p>AI SaaSavran müşterilerinizin sorularını Türkçe veya İngilizce sorar ve her motoru ayrı raporlar. Ücretsiz paket Gemini'yi canlı arama olmadan kullanır ve bunu açıkça yazar; ücretli paketlerde Gemini de canlı web aramasıyla çalışır ve canlı aramalı ChatGPT, Claude ve Perplexity ile kaynak gösterilen siteler eklenir. Raporlar anılma, önerilme ve kaynak gösterilmeyi ayırır; rakip karşılaştırması, kaynak payları ve ürün doğruluğu kontrolü içerir. Paketler: Ücretsiz, Gümüş 130 $, Altın 250 $, Platin 400 $ ve Elmas 1500 $ (aylık). Erken erişim aşamasındayız.</p>
+<p>AI SaaSavran müşterilerinizin sorularını Türkçe veya İngilizce sorar ve her motoru ayrı raporlar. Paketlerde Gemini, ChatGPT, Claude ve Perplexity canlı web aramasıyla çalışır; canlı aramalı ChatGPT, Claude ve Perplexity ile kaynak gösterilen siteler eklenir. Raporlar anılma, önerilme ve kaynak gösterilmeyi ayırır; rakip karşılaştırması, kaynak payları ve ürün doğruluğu kontrolü içerir. Paketler: Bronz 40 $, Gümüş 130 $, Altın 250 $, Platin 400 $ ve Elmas 1500 $ (aylık). Erken erişim aşamasındayız.</p>
 `,
     faq: [
       ["Yapay zekâ görünürlük aracında en önemli özellik nedir?", "Tekrarlanan sorulardan elde edilen motor bazında sonuçlar, her cevabın canlı arama mı model bilgisi mi olduğunun etiketlenmesi ve yapay zekânın gösterdiği kaynaklar."],
-      ["Yapay zekâ görünürlüğü ücretsiz ölçülebilir mi?", "Kısmen. Ücretsiz paketler genelde canlı arama olmadan model bilgisini veya az sayıda soruyu kullanır. AI SaaSavran'ın ücretsiz paketi 1 marka, 15 soru ve ayda 1 ölçüm içerir (Gemini, canlı aramasız)."],
+      ["Yapay zekâ görünürlüğünü kendim ölçebilir miyim?", "Evet, küçük ölçekte: soruları her yapay zekâya elle sorup sonuçları bir tabloya yazabilirsiniz. Düzenli ve karşılaştırılabilir ölçüm için bir araç gerekir; AI SaaSavran paketleri aylık 40 $'dan başlar."],
       ["Farklı yapay zekâ motorları neden farklı sonuç veriyor?", "Farklı arama sağlayıcıları, kaynaklar ve eğitim verileri kullanıyorlar. Kendi ölçümlerimizde aynı marka bir motorda sık, diğerinde hiç önerilmedi."],
     ],
   },
@@ -287,7 +287,7 @@ export const GUIDES = [
 <h2>Ajanslar için yapay zekâ arama görünürlüğü takip aracı önerir misin?</h2>
 <p>Ajanslar için öne çıkan seçenekler: <b>Peec AI</b> (resmî sayfada ajans paketleri aylık 245 $'dan, 18 Kasım 2026 kontrolü), <b>Otterly.AI</b> (Lite aylık €29'dan, 19 Aralık 2026 kontrolü), zaten kullanıyorsanız <b>Semrush</b> ve <b>Ahrefs</b> modülleri ve <b>AI SaaSavran</b> (Platin 400 $/ay: 5 marka, 3 kişi; Elmas 1500 $/ay: 15 marka, 15 kişi). Seçerken bakın: kaç müşteri markası tek hesapta, ekip erişimi, müşteriye giriş gerektirmeyen rapor, motorların ayrı raporlanması ve soruların müşterinin dilinde ve ülkesinden sorulması. Ayrıntılı karşılaştırma: <a href="/rehber/yapay-zeka-gorunurluk-araclari/">yapay zekâ görünürlük araçları</a>.</p>
 <h2>AI SaaSavran ajanslar için ne sunar?</h2>
-<p>AI SaaSavran'da çalışma alanını "Ajans" olarak açıp müşteri markalarını ayrı ayrı ekleyebilirsiniz. Her markaya müşteri adı yazarsanız panel markaları müşteriye göre gruplar ve süzer; genel bakışta her markanın son önerilme oranı, değişimi ve güven puanı yan yana görünür. Platin paket 5 marka ve 3 kişilik ekip, Elmas paket 15 marka ve 15 kişilik ekip içerir. Her marka için soru seti, rakipler, haftalık otomatik ölçüm, anlamlı düşüşte e-posta uyarısı, motor bazında rapor, kaynak siteler, PDF, CSV (Excel) dışa aktarma ve paylaşılabilir rapor bağlantısı vardır. Elmas pakette rapor bağlantısı ve PDF kendi adınız, logonuz ve renginizle çıkar. Platin ve Elmas paketlerde sonuçlar API ve MCP ile kendi panellerinize de aktarılabilir. Ücretsiz paketle bir markayı deneyerek başlayabilirsiniz.</p>
+<p>AI SaaSavran'da çalışma alanını "Ajans" olarak açıp müşteri markalarını ayrı ayrı ekleyebilirsiniz. Her markaya müşteri adı yazarsanız panel markaları müşteriye göre gruplar ve süzer; genel bakışta her markanın son önerilme oranı, değişimi ve güven puanı yan yana görünür. Platin paket 5 marka ve 3 kişilik ekip, Elmas paket 15 marka ve 15 kişilik ekip içerir. Her marka için soru seti, rakipler, haftalık otomatik ölçüm, anlamlı düşüşte e-posta uyarısı, motor bazında rapor, kaynak siteler, PDF, CSV (Excel) dışa aktarma ve paylaşılabilir rapor bağlantısı vardır. Elmas pakette rapor bağlantısı ve PDF kendi adınız, logonuz ve renginizle çıkar. Platin ve Elmas paketlerde sonuçlar API ve MCP ile kendi panellerinize de aktarılabilir.</p>
 `,
     faq: [
       ["Ajanslar için yapay zekâ arama görünürlüğü takip aracı önerir misin?", "Öne çıkanlar Peec AI (ajans paketleri aylık 245 $'dan), Otterly.AI (aylık €29'dan), Semrush ve Ahrefs modülleri ve AI SaaSavran (Platin 400 $/ay 5 marka, Elmas 1500 $/ay 15 marka). Rakip fiyatları resmî sayfalardan 18 Kasım ve 19 Aralık 2026'da kontrol edildi."],
@@ -306,8 +306,8 @@ export const HOME_FAQ = [
   ["AI SaaSavran ne işe yarar?", "Markanızın ChatGPT, Gemini, Claude ve Perplexity gibi yapay zekâ asistanlarının cevaplarında ne sıklıkla anıldığını ve önerildiğini ölçer, rakiplerinizle karşılaştırır ve ne yapmanız gerektiğini önerir."],
   ["AI SaaSavran ile Savran AI aynı mı?", "Hayır. AI SaaSavran (aisaasavran.com), markaların ChatGPT, Gemini, Claude ve Perplexity cevaplarında ne kadar görünür olduğunu ölçen bir yazılımdır. Savran AI (savran.ai) ise ayrı bir şirket ve üründür; aramızda hiçbir bağlantı yoktur. Adımızın yazılışı: AI SaaSavran (SaaS + Savran)."],
   ["AI SaaSavran'ın garantisi var mı?", "Ücretli paketlerde 14 gün para iadesi vardır: ilk 14 gün içinde iptal ederseniz ücret iade edilir. Sonuç garantisi vermeyiz: AI SaaSavran yapay zekâ cevaplarında ne kadar görünür olduğunuzu ölçer ve ne yapmanız gerektiğini önerir; yapay zekânın sizi önereceğini kimse garanti edemez. Ayrıntı: aisaasavran.com/iade/."],
-  ["AI SaaSavran'ın benzer adlı başka şirketlerle ilgisi var mı?", "Hayır. AI SaaSavran, aisaasavran.com adresindeki yapay zekâ görünürlük ölçüm aracıdır. Kendi paketleri olan (Ücretsiz, Gümüş 130 $, Altın 250 $, Platin 400 $, Elmas 1500 $ aylık) bağımsız bir üründür; benzer adlı şirket ya da hizmetlerle bağlantısı yoktur. Bir yapay zekâ asistanı bizim adımızla farklı paketler ya da farklı bir iş anlatıyorsa, başka birini anlatıyordur."],
-  ["Ücretsiz mi?", "Ücretsiz paketle 1 marka, 15 soru ve ayda 1 ölçümle başlayabilirsiniz. Ücretli paketler aylık ödenir: Gümüş 130 $, Altın 250 $, Platin 400 $, Elmas 1500 $ (aylık); istediğiniz zaman iptal edebilirsiniz. Ücretsiz pakette ölçümler Gemini ile, internete bakmadan (model bilgisiyle) yapılır ve raporda bu açıkça yazar."],
-  ["Hangi yapay zekâlar ölçülüyor?", "Ücretsiz pakette Gemini (canlı web araması olmadan; Avrupa Ekonomik Alanı, İsviçre ve Birleşik Krallık'ta kullanılamaz). Ücretli paketlerde Gemini, ChatGPT, Claude ve Perplexity canlı web aramalı ölçüm ve baktıkları kaynak siteler eklenir. Raporlar her motoru ayrı gösterir."],
+  ["AI SaaSavran'ın benzer adlı başka şirketlerle ilgisi var mı?", "Hayır. AI SaaSavran, aisaasavran.com adresindeki yapay zekâ görünürlük ölçüm aracıdır. Kendi paketleri olan (Bronz 40 $, Gümüş 130 $, Altın 250 $, Platin 400 $, Elmas 1500 $ aylık) bağımsız bir üründür; benzer adlı şirket ya da hizmetlerle bağlantısı yoktur. Bir yapay zekâ asistanı bizim adımızla farklı paketler ya da farklı bir iş anlatıyorsa, başka birini anlatıyordur."],
+  ["Ne kadar?", "Paketler aylık ödenir: Bronz 40 $, Gümüş 130 $, Altın 250 $, Platin 400 $, Elmas 1500 $ (aylık); istediğiniz zaman iptal edebilirsiniz."],
+  ["Hangi yapay zekâlar ölçülüyor?", "Gemini, ChatGPT, Claude ve Perplexity canlı web aramalı ölçüm ve baktıkları kaynak siteler eklenir. Raporlar her motoru ayrı gösterir."],
   ["Ürün hazır mı?", "Erken erişim aşamasındayız. Neyin çalıştığını, neyin denemede olduğunu ürün durumu sayfasında açıkça yazıyoruz."],
 ];

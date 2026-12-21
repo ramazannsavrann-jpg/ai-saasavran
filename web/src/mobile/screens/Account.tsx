@@ -5,13 +5,14 @@ import { useNavigate } from "react-router-dom";
 import { useApp, useLoad } from "../../lib/app";
 import { api } from "../../lib/data";
 import { sb, friendlyError } from "../../lib/supabase";
+import { CREDIT_TEXT } from "../../lib/plans";
 import { L, getLang, switchLang } from "../../lib/i18n";
 import { Err, Head, Icon, LoadError, Sheet, goBack } from "../ui";
 import { APPLE_AVAILABLE, appleRevoke, appleRevokeCode } from "../apple";
 import { disablePush, enablePush, pushState, type PushState } from "../push";
 import { DEVICE_STORE, manage, manageHint, myRenewingStore, storeIn, storeName, type StorePlatform } from "../store";
 
-const PLAN_TR: Record<string, [string, string]> = { free: ["Ücretsiz", "Free"], starter: ["Gümüş", "Silver"], altin: ["Altın", "Gold"], pro: ["Platin", "Platinum"], agency: ["Ajans paketi", "Agency plan"] }; // Elmas adı yalnız sitede (uygulamada geçmez)
+const PLAN_TR: Record<string, [string, string]> = { free: ["Ücretsiz", "Free"], bronz: ["Bronz", "Bronze"], starter: ["Gümüş", "Silver"], altin: ["Altın", "Gold"], pro: ["Platin", "Platinum"], agency: ["Ajans paketi", "Agency plan"] }; // Elmas adı yalnız sitede (uygulamada geçmez)
 const planTr = (id: string, name: string) => (PLAN_TR[id] ? L(PLAN_TR[id][0], PLAN_TR[id][1]) : /elmas|diamond/i.test(name) ? L("Ajans paketi", "Agency plan") : name);
 
 export function Account() {
@@ -144,9 +145,8 @@ export function Account() {
                 <div className="meter"><i style={{ width: `${Math.min(100, Math.round((used / Math.max(1, cap)) * 100))}%`, background: "var(--accent)" }} /></div>
               </>);
               return <>
-                {row(L("Soru hakkı (istediğiniz zaman)", "Question credits (any time)"), q.manual_used, q.manual_cap)}
-                {row(L("Haftalık otomatik ölçüm", "Weekly automatic measurement"), q.weekly_used, q.weekly_cap)}
-                <span className="muted small">{L("1 soru hakkı, bir sorunun bir yapay zekâya bir kez sorulmasıdır. Haklar her ay başında yenilenir.", "One credit is one question asked to one AI once. Credits renew at the start of each month.")}</span>
+                {row(L("Yanıt hakkı", "Answer credits"), q.manual_used, q.manual_cap)}
+                <span className="muted small">{CREDIT_TEXT()}</span>
               </>; })() : <>
               <div style={{ display: "flex", justifyContent: "space-between" }}><span>{L("Yapay zekâ cevabı", "AI answers")}</span><span style={{ fontWeight: 700 }}>{u.engine_calls.toLocaleString("tr-TR")} / {u.engine_call_limit.toLocaleString("tr-TR")}</span></div>
               <div className="meter"><i style={{ width: `${Math.min(100, Math.round((u.engine_calls / Math.max(1, u.engine_call_limit)) * 100))}%`, background: "var(--accent)" }} /></div>

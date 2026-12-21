@@ -1,6 +1,6 @@
 // Üye olmadan dene (13 Aralık tasarım yenilemesi): 3 adım + hesap. Kişi önce işletmesini yazar, sorulacak 5 soruyu görür,
-// "Ölçümü başlat" deyince hesap açar. Sorular telefonda hazırlanır (lib/sectors, sitedeki "Marka ekleyin" ile aynı kural);
-// hesap açılana kadar sunucuya bir şey gitmez, yapay zekâ çağrılmaz. Hesap açılınca kurulum ekranı ölçümü kendisi başlatır.
+// devam edince hesap açar. Sorular telefonda hazırlanır (lib/sectors, sitedeki "Marka ekleyin" ile aynı kural);
+// hesap açılana kadar sunucuya bir şey gitmez, yapay zekâ çağrılmaz. Hesap açılınca kurulum ekranı soruları kaydeder ve paketleri gösterir (0089).
 import { useState, type FormEvent, type ReactNode } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { starterQuestions } from "../../lib/sectors";
@@ -111,8 +111,8 @@ export function StartQuestions() {
           ))}
         </ul>
         <div className="sp" />
-        <button className="btn btn-primary btn-lg" onClick={() => { haptic.tap(); nav("/basla/hesap"); }}>{Icon.play}{L("Ölçümü başlat", "Start measuring")}</button>
-        <p className="muted small m0 center-t">{L("Ücretsiz pakette ayda 1 ölçüm hakkı. Kart bilgisi istenmez.", "Free plan: 1 measurement a month. No card required.")}</p>
+        <button className="btn btn-primary btn-lg" onClick={() => { haptic.tap(); nav("/basla/hesap"); }}>{L("Devam et", "Continue")}</button>
+        <p className="muted small m0 center-t">{L("Ölçüm aylık paketlerle yapılır. Siz paket seçmeden ödeme alınmaz.", "Measuring needs a monthly plan. You aren't charged until you choose one.")}</p>
       </Steps>
       <Sheet open={edit !== null} onClose={() => setEdit(null)} title={L("Soruyu değiştirin", "Change the question")}>
         <label className="field">{L("Müşterinizin yapay zekâya soracağı soru", "The question your customer would ask an AI")}<textarea rows={3} maxLength={300} value={text} onChange={(e) => setText(e.target.value)} /></label>
@@ -130,14 +130,14 @@ export function StartAccount() {
     <div className="screen" style={{ textAlign: "center" }}>
       <div style={{ display: "flex" }}><button type="button" className="iconbtn" aria-label={L("Geri", "Back")} onClick={() => nav("/basla/sorular")}>{Icon.back}</button></div>
       <span className="wait-ic" aria-hidden="true">{Icon.lock}</span>
-      <h1>{L("Sonucu size nasıl ulaştıralım?", "Where should we send your result?")}</h1>
-      <p className="muted m0">{L(`Ölçüm, hesabınızı açınca başlar. ${d.name} için yazdıklarınız ve ${d.questions.length} soru kaybolmaz.`, `Measuring starts once you create your account. What you entered for ${d.name} and the ${d.questions.length} questions are kept.`)}</p>
+      <h1>{L("Hesabınızı açalım", "Let's create your account")}</h1>
+      <p className="muted m0">{L(`${d.name} için yazdıklarınız ve ${d.questions.length} soru kaybolmaz.`, `What you entered for ${d.name} and the ${d.questions.length} questions are kept.`)}</p>
       <div className="sp" />
       <AppleButton />
       <GoogleButton />
       <Link className={`btn ${GOOGLE_AVAILABLE ? "btn-ghost" : "btn-primary btn-lg"}`} to="/kayit">{Icon.mail}{L("E-posta ile devam et", "Continue with email")}</Link>
       {GOOGLE_AVAILABLE && <p className="muted small m0">{APPLE_AVAILABLE ? L("Apple ya da Google ile devam ederek ", "By continuing with Apple or Google you accept the ") : L("Google ile devam ederek ", "By continuing with Google you accept the ")}<a href={`${SITE_ORIGIN}/kosullar`} target="_blank" rel="noreferrer">{L("Kullanım Koşulları", "Terms")}</a>{L("'nı ve ", " and the ")}<a href={`${SITE_ORIGIN}/gizlilik`} target="_blank" rel="noreferrer">{L("Gizlilik Bildirimi", "Privacy Notice")}</a>{L("'ni kabul etmiş olursunuz.", ".")}</p>}
-      <p className="muted small m0">{L("Ücretsiz. Kart bilgisi istenmez.", "Free. No card required.")}</p>
+      <p className="muted small m0">{L("Hesap açmak için ödeme gerekmez. Ölçüm için sonra paket seçersiniz.", "You don't pay to create an account. You choose a plan later, to measure.")}</p>
       <Link to="/giris" style={{ fontWeight: 600, minHeight: 48, display: "grid", placeItems: "center" }}>{L("Hesabım var, giriş yap", "I have an account, sign in")}</Link>
     </div>
   );

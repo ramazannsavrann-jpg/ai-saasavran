@@ -12,6 +12,9 @@
     },
     "NativePurchases": {
       "autoFinishTransactions": false
+    },
+    "SystemBars": {
+      "style": "LIGHT"
     }
   }
 }

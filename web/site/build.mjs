@@ -7,7 +7,6 @@ import { dirname, join } from "node:path";
 import { SITE, GUIDES, HOME_FAQ } from "./content.mjs";
 import { LEGAL } from "./legal.mjs";
 import { demoHtml } from "./demo.mjs";
-import { checkHtml, CHECK_FAQ_TR, CHECK_FAQ_EN } from "./check.mjs";
 import { GUIDES_EN, HOME_FAQ_EN } from "./content-en.mjs";
 import { POSTS } from "./blog.mjs";
 import { LESSONS, tutorialsHtml, tutorialsPath, tutorialsSchema } from "./tutorials.mjs";
@@ -36,6 +35,7 @@ for (const [pkg, f] of FONTS) copyFileSync(join("node_modules", "@fontsource", p
 copyFileSync("site/site.css", join(DIST, "site", "site.css"));
 copyFileSync("site/site.js", join(DIST, "site", "site.js"));
 // Önbellek kırıcı: dosya içeriği değişince adres de değişir, telefonlar eski stili göstermez.
+const PLAN_DATA = JSON.parse(readFileSync(new URL("../src/lib/plans.json", import.meta.url), "utf8")).plans; // panel ve uygulamayla aynı kaynak
 const ver = (f) => createHash("sha256").update(readFileSync(f)).digest("hex").slice(0, 10);
 const CSS_V = ver("site/site.css");
 const JS_V = ver("site/site.js");
@@ -117,31 +117,33 @@ const WEBSITE = { "@context": "https://schema.org", "@type": "WebSite", name: SI
 const crumbs = (items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE.url + path })) });
 const APP = {
   "@context": "https://schema.org", "@type": "SoftwareApplication", name: SITE.name, url: SITE.url, applicationCategory: "BusinessApplication",
-  operatingSystem: "Web", alternateName: "aisaasavran.com", description: `${DEF.en} Plans: Free, Silver $130/month, Gold $250/month, Platinum $400/month, Diamond $1500/month.`,
+  operatingSystem: "Web", alternateName: "aisaasavran.com", description: `${DEF.en} Plans: Bronze $40, Silver $130/month, Gold $250/month, Platinum $400/month, Diamond $1500/month.`,
   inLanguage: ["en", "tr"],
-  offers: [["Free", 0], ["Silver", 130], ["Gold", 250], ["Platinum", 400], ["Diamond", 1500]].map(([n, p]) => ({ "@type": "Offer", name: n, price: String(p), priceCurrency: "USD" })),
+  offers: PLAN_DATA.map((p) => [p.en, p.price]).map(([n, p]) => ({ "@type": "Offer", name: n, price: String(p), priceCurrency: "USD" })),
 };
 
 
 // Paketler (güncel fiyatlar migration 0060: 29 / 149 / 1500 $; satışta, ödeme Paddle ile).
+const PLAN_EXTRA = {
+  bronz: [["Yapay zekânın baktığı kaynak siteler", "Paylaşılabilir rapor bağlantısı ve PDF", "Denemek isteyen küçük işletmeler için"], ["Which websites the AI cited", "Shareable report link and PDF", "For small businesses getting started"]],
+  starter: [["Bronz'daki her şey", "TruthGuard: yapay zekâ hakkınızda yanlış bilgi veriyor mu", "Ürünler: doğruluk kontrolü ve haftalık Google Shopping sırası"], ["Everything in Bronze", "TruthGuard: is the AI saying wrong things about you", "Products: AI accuracy check and weekly Google Shopping position"]],
+  altin: [["Gümüş'teki her şey", "Tek kullanıcı", "Birden fazla markası olan küçük işletmeler için"], ["Everything in Silver", "Single user", "For small businesses with several brands"]],
+  pro: [["Altın'daki her şey", "3 kişilik ekip", "Yapay zekâ ajanları için API ve MCP erişimi", "Çok şubeli işletmeler ve serbest çalışanlar için"], ["Everything in Gold", "Team of 3", "API and MCP access for AI agents", "For multi-location businesses and freelancers"]],
+  agency: [["Platin'deki her şey", "15 kişilik ekip", "Raporda kendi adınız ve logonuz", "Müşteri markalarını yöneten ajanslar için"], ["Everything in Platinum", "15 team members", "Your own name and logo on reports", "For agencies managing client brands"]],
+};
 // Türkçe belirtme eki: Gümüş'ü, Altın'ı, Platin'i, Elmas'ı
-const SECIM_EKI = { starter: "'ü", altin: "'ı", pro: "'i", agency: "'ı" };
+const SECIM_EKI = { bronz: "'u", starter: "'ü", altin: "'ı", pro: "'i", agency: "'ı" };
 const PLAN_ROWS = (en) => [
-  { name: "Free", price: "$0", per: "", items: en
-      ? ["1 brand, 15 questions, 3 competitors", "1 measurement a month (automatic)", "Gemini, model knowledge (no live search)", "Website check and recommendations"]
-      : ["1 marka, 15 soru, 3 rakip", "Ayda 1 ölçüm (otomatik)", "Gemini, model bilgisi (canlı arama yok)", "Web sitesi kontrolü ve öneriler"], live: true },
-  { name: en ? "Silver" : "Gümüş", id: "starter", price: "$130", per: en ? "/month" : "/ay", items: en
-      ? ["1 brand, 25 questions, 5 competitors", "ChatGPT, Gemini, Claude and Perplexity with live web search", "760 queries a month: 30% for a short automatic weekly measurement, 70% as question credits for full measurements any time", "Which websites the AI cited", "Products: AI accuracy check and weekly Google Shopping position", "Shareable report link and PDF"]
-      : ["1 marka, 25 soru, 5 rakip", "ChatGPT, Gemini, Claude ve Perplexity canlı web aramasıyla", "Ayda 760 sorgu: %30'u her hafta otomatik kısa ölçüm, %70'i istediğiniz zaman tam ölçüm için soru hakkı", "Yapay zekânın baktığı kaynak siteler", "Ürünler: yapay zekâ doğruluk kontrolü ve haftalık Google Shopping sırası", "Paylaşılabilir rapor bağlantısı ve PDF"] },
-  { name: en ? "Gold" : "Altın", id: "altin", price: "$250", per: en ? "/month" : "/ay", items: en
-      ? ["3 brands, 30 questions each", "6 competitors per brand", "2,520 queries a month (30% weekly automatic, 70% question credits)", "ChatGPT, Gemini, Claude and Perplexity with live web search", "Single user", "Everything in Silver", "For small businesses with several brands"]
-      : ["3 marka, her biri 30 soru", "Marka başına 6 rakip", "Ayda 2.520 sorgu (%30 haftalık otomatik, %70 soru hakkı)", "ChatGPT, Gemini, Claude ve Perplexity canlı web aramasıyla", "Tek kullanıcı", "Gümüş'teki her şey", "Birden fazla markası olan küçük işletmeler için"] },
-  { name: en ? "Platinum" : "Platin", id: "pro", price: "$400", per: en ? "/month" : "/ay", items: en
-      ? ["5 brands, 30 questions each", "8 competitors per brand", "4,200 queries a month (30% weekly automatic, 70% question credits)", "Team of 3", "API and MCP access for AI agents", "Everything in Gold", "For multi-location businesses and freelancers"]
-      : ["5 marka, her biri 30 soru", "Marka başına 8 rakip", "Ayda 4.200 sorgu (%30 haftalık otomatik, %70 soru hakkı)", "3 kişilik ekip", "Yapay zekâ ajanları için API ve MCP erişimi", "Altın'daki her şey", "Çok şubeli işletmeler ve serbest çalışanlar için"] },
-  { name: en ? "Diamond" : "Elmas", id: "agency", price: "$1500", per: en ? "/month" : "/ay", items: en
-      ? ["15 brands, 30 questions each", "10 competitors per brand", "12,600 queries a month (30% weekly automatic, 70% question credits)", "15 team members", "Everything in Platinum", "For agencies managing client brands"]
-      : ["15 marka, her biri 30 soru", "Marka başına 10 rakip", "Ayda 12.600 sorgu (%30 haftalık otomatik, %70 soru hakkı)", "15 kişilik ekip", "Platin'deki her şey", "Müşteri markalarını yöneten ajanslar için"] },
+  ...PLAN_DATA.map((p) => {
+    const n = (x) => x.toLocaleString(en ? "en-US" : "tr-TR");
+    const engines = en
+      ? (p.engines === 4 ? "ChatGPT, Gemini, Claude and Perplexity with live web search" : `Your choice of ${p.engines}: ChatGPT, Gemini, Claude or Perplexity, with live web search`)
+      : (p.engines === 4 ? "ChatGPT, Gemini, Claude ve Perplexity canlı web aramasıyla" : `ChatGPT, Gemini, Claude ve Perplexity'den ${p.engines} tanesini siz seçersiniz, canlı web aramasıyla`);
+    const base = en
+      ? [`${p.brands} brand${p.brands > 1 ? "s" : ""}, ${p.rivals} competitors${p.brands > 1 ? " per brand" : ""}`, `${n(p.answers)} answers a month: about ${n(p.weeklyQuestions)} questions${p.brands > 1 ? " in total" : ""}, measured automatically every week`, engines]
+      : [`${p.brands} marka, ${p.brands > 1 ? "marka başına " : ""}${p.rivals} rakip`, `Ayda ${n(p.answers)} yanıt: ${p.brands > 1 ? "toplam " : ""}yaklaşık ${n(p.weeklyQuestions)} soru, her hafta otomatik ölçüm`, engines];
+    return { name: en ? p.en : p.tr, id: p.id, price: `$${p.price}`, per: en ? "/month" : "/ay", items: [...base, ...PLAN_EXTRA[p.id][en ? 1 : 0]] };
+  }),
 ];
 const plansHtml = (en) => `
 <section class="plans" id="${en ? "pricing" : "fiyatlar"}">
@@ -151,9 +153,7 @@ const plansHtml = (en) => `
       ${p.id === "altin" ? `<span class="badge">${en ? "Recommended" : "Önerilen"}</span>` : ""}<h3>${p.name}</h3>
       <p class="price"><span>${p.price}</span>${p.per}</p>
       <ul>${p.items.map((i) => `<li>${i}</li>`).join("")}</ul>
-      ${p.live
-        ? `<a class="btn" href="/kayit">${en ? "Start free" : "Ücretsiz başla"}</a>`
-        : `<a class="btn${p.id === "altin" ? "" : " ghost"}" href="/hesap?plan=${p.id}">${en ? `Choose ${p.name}` : `${p.name}${SECIM_EKI[p.id] ?? "'i"} seç`}</a>`}
+      ${`<a class="btn${p.id === "altin" ? "" : " ghost"}" href="/hesap?plan=${p.id}">${en ? `Choose ${p.name}` : `${p.name}${SECIM_EKI[p.id] ?? "'i"} seç`}</a>`}
     </div>`).join("")}
   </div>
   <p class="small">${en
@@ -199,8 +199,8 @@ const icon = (k) => `<svg class="ic" width="28" height="28" viewBox="0 0 24 24" 
 const finalCta = (en) => `
 <section class="final">
   <div><h2>${en ? "What does AI say about your brand?" : "Yapay zekâ markanız hakkında ne diyor?"}</h2>
-  <p>${en ? "See your first result in a few minutes. No signup, no card." : "İlk sonucu birkaç dakikada görün. Üyelik ve kart gerekmez."}</p></div>
-  <a class="btn bright" href="${en ? "/check/" : "/tr/kontrol/"}">${en ? "Run a free check" : "Ücretsiz kontrol et"}</a>
+  <p>${en ? "Pick a plan, and your first result is usually ready in a few minutes. 14-day money-back guarantee." : "Paketinizi seçin, ilk sonucunuz genellikle birkaç dakikada gelsin. 14 gün içinde tam iade."}</p></div>
+  <a class="btn bright" href="${en ? "/pricing/" : "/tr/fiyatlar/"}">${en ? "See plans" : "Paketleri gör"}</a>
 </section>`;
 
 // 3) Tanıtım sayfası
@@ -210,8 +210,8 @@ const home = `
     <p class="engines">ChatGPT · Claude · Perplexity · Gemini</p>
     <h1>Müşteriniz yapay zekâya sorduğunda <em>markanız cevapta mı?</em></h1>
     <p class="lede">Müşterilerinizin soracağı soruları ChatGPT, Claude, Perplexity ve Gemini'ye biz soruyoruz. Markanızın anılıp anılmadığını, önerilip önerilmediğini, yerinize hangi rakibin seçildiğini ve cevabın hangi sitelere dayandığını gösteriyoruz.</p>
-    <p class="actions"><a class="btn bright" href="/tr/kontrol/">Markanı ücretsiz kontrol et</a><a class="btn ghost" data-cta href="/kayit">Hesap aç</a></p>
-    <p class="small">Üye olmadan ayda 2 kontrol · Ücretsiz paket: 1 marka, 15 soru, ayda 1 ölçüm · Kart istenmez · <a href="#fiyatlar">Fiyatlar</a></p>
+    <p class="actions"><a class="btn bright" data-cta href="/kayit">Markanı ölç</a><a class="btn ghost" href="/tr/ornek-rapor/">Örnek raporu gör</a></p>
+    <p class="small">Paketler aylık 40 $'dan başlar · İstediğiniz zaman iptal · 14 gün içinde tam iade · <a href="#fiyatlar">Fiyatlar</a></p>
   </div>${heroCard(false)}
 </section>
 
@@ -226,7 +226,7 @@ const home = `
   <h2>Üç adımda nerede durduğunuzu görün</h2>
   <ol>
     <li><h3>Markanızı ve rakiplerinizi ekleyin</h3><p>Sektörünüzü seçin; örnek rakipler ve hazır Türkçe sorular gelsin.</p></li>
-    <li><h3>Ölçümü başlatın</h3><p>Her soru birden fazla kez sorulur; sonuç güven aralığı ve 0–100 güven puanıyla gösterilir.</p></li>
+    <li><h3>Ölçümü başlatın</h3><p>Her soru seçilen yapay zekâların her birine sorulur, ücretli paketlerde her hafta yeniden; sonuç güven aralığı ve 0–100 güven puanıyla gösterilir.</p></li>
     <li><h3>Ne yapacağınızı görün</h3><p>Web siteniz kontrol edilir, eksikler önem sırasına göre listelenir. Haftalık ölçümle değişimi izleyin.</p></li>
   </ol>
 </section>
@@ -245,7 +245,7 @@ ${demoHtml(false)}
     <div>${icon("shop")}<h3>Yapay zekâ ↔ Google Shopping</h3><p>Yapay zekânın en çok önerdiği marka ile Google Shopping'de 1. sıradaki aynı mı? Ürünleriniz haftada bir aranır.</p></div>
     <div>${icon("merge")}<h3>Aynı şirket, tek rakip</h3><p>Bir rakibin alt markası ya da sahibi olan şirket cevaplarda ayrı adla geçerse birleştirmeniz önerilir; aynı şirket iki kez sayılmaz.</p></div>
   </div>
-  <p class="small">Motor farkı, kaynak etkisi, TruthGuard ve Google Shopping canlı aramalı ölçümde, ücretli paketlerdedir. Gemini internete bakmadan, model bilgisiyle ölçülür ve raporda açıkça yazar. <a href="/durum">Ayrıntılı ürün durumu</a></p>
+  <p class="small">Motor farkı ve kaynak etkisi ücretli paketlerde, TruthGuard ve Google Shopping Gümüş ve üstü paketlerdedir. <a href="/durum">Ayrıntılı ürün durumu</a></p>
 </section>
 
 ${selfBox(false)}
@@ -263,8 +263,8 @@ const enHome = `
     <p class="engines">ChatGPT · Claude · Perplexity · Gemini</p>
     <h1>When customers ask AI for a recommendation, <em>are you in the answer?</em></h1>
     <p class="lede">AI SaaSavran asks ChatGPT, Claude, Perplexity and Gemini the questions your customers ask, then shows whether your business is mentioned, recommended, or passed over for a competitor, and which websites the AI relied on.</p>
-    <p class="actions"><a class="btn bright" href="/check/">Check your brand for free</a><a class="btn ghost" data-cta href="/kayit">Create account</a></p>
-    <p class="small">2 checks a month without signing up · Free plan: 1 brand, 15 questions, 1 measurement a month · No card · <a href="#pricing">See pricing</a></p>
+    <p class="actions"><a class="btn bright" data-cta href="/kayit">Measure your brand</a><a class="btn ghost" href="/sample-report/">See a sample report</a></p>
+    <p class="small">Plans from $40 a month · Cancel anytime · 14-day money-back guarantee · <a href="#pricing">See pricing</a></p>
   </div>${heroCard(true)}
 </section>
 
@@ -278,7 +278,7 @@ const enHome = `
   <p class="eyebrow">Method</p>
   <h2>Built to be honest about the numbers</h2>
   <ol>
-    <li><h3>Every question is asked more than once</h3><p>One answer is luck; rates over many answers are signal.</p></li>
+    <li><h3>Every question goes to each AI you choose</h3><p>On paid plans it is asked again every week. One answer is luck; rates over many answers are signal.</p></li>
     <li><h3>Ranges, not false precision</h3><p>Results come with a confidence range, a 0–100 confidence score and a warning when the sample is small.</p></li>
     <li><h3>Live search or not, always labelled</h3><p>Answers from model knowledge and answers from live web search are never mixed.</p></li>
   </ol>
@@ -298,7 +298,7 @@ ${demoHtml(true)}
     <div>${icon("shop")}<h3>AI ↔ Google Shopping</h3><p>Is AI's most recommended brand also #1 on Google Shopping? Your products are searched once a week.</p></div>
     <div>${icon("merge")}<h3>One company, one competitor</h3><p>When a competitor's sub-brand or parent company shows up under another name, you're prompted to merge them, so one company isn't counted twice.</p></div>
   </div>
-  <p class="small">Engine gaps, source impact, TruthGuard and Google Shopping are part of live-search measurement on paid plans. Gemini is measured from model knowledge (no live search) and labelled as such. The app is in English and Turkish.</p>
+  <p class="small">Engine gaps and source impact are on paid plans; TruthGuard and Google Shopping are on Silver and above. The app is in English and Turkish.</p>
 </section>
 
 ${selfBox(true)}
@@ -338,7 +338,7 @@ for (const g of GUIDES_EN) {
   <p class="meta">Updated ${new Date(SITE.updated).toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" })} · AI SaaSavran</p>
   ${g.body}
   ${faqHtml(g.faq, true)}
-  <aside class="next"><p><b>Measure your own brand.</b> The free plan includes 15 questions and ready-made question templates.</p><a class="btn" href="/kayit">Start free</a></aside>
+  <aside class="next"><p><b>Measure your own brand.</b> Ready-made questions for your sector; plans from $40 a month.</p><a class="btn" href="/kayit">Get started</a></aside>
   <nav class="related" aria-label="More guides"><h2>More guides</h2><ul>${others}</ul></nav>
 </article>`;
   const article = { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, inLanguage: "en", datePublished: SITE.updated, dateModified: SITE.updated, author: { "@type": "Organization", name: SITE.name, url: SITE.url }, publisher: { "@type": "Organization", name: SITE.name, logo: { "@type": "ImageObject", url: SITE.url + "/icon.svg" } }, mainEntityOfPage: SITE.url + path };
@@ -365,7 +365,7 @@ for (const g of GUIDES) {
   <p class="meta">Güncelleme: ${new Date(SITE.updated).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })} · AI SaaSavran</p>
   ${g.body}
   ${faqHtml(g.faq)}
-  <aside class="next"><p><b>Kendi markanızı ölçün.</b> Ücretsiz pakette 15 soru ve sektörünüze hazır Türkçe şablonlar.</p><a class="btn" href="/kayit">Ücretsiz başla</a></aside>
+  <aside class="next"><p><b>Kendi markanızı ölçün.</b> Sektörünüze hazır Türkçe sorular; paketler aylık 40 $'dan başlar.</p><a class="btn" href="/kayit">Başla</a></aside>
   <nav class="related" aria-label="Diğer rehberler"><h2>Diğer rehberler</h2><ul>${others}</ul></nav>
 </article>`;
   const article = { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, inLanguage: "tr", datePublished: SITE.updated, dateModified: SITE.updated, author: { "@type": "Organization", name: SITE.name, url: SITE.url }, publisher: { "@type": "Organization", name: SITE.name, logo: { "@type": "ImageObject", url: SITE.url + "/icon.svg" } }, mainEntityOfPage: SITE.url + path };
@@ -389,8 +389,8 @@ for (const lang of ["en", "tr"]) {
   <p class="lede">${en ? "Every week we ask ChatGPT, Claude and Gemini the questions real customers ask, and write up the most interesting findings. Real measurements, small samples, clearly labelled." : "Her hafta ChatGPT, Claude ve Gemini'ye gerçek müşterilerin sorduğu soruları soruyor, en ilginç sonuçları yazıyoruz. Gerçek ölçümler, küçük örneklemler, açıkça etiketli."}</p>
   <p>${en ? "Each post covers one category, such as phones, online stores, headphones or YouTube channels. We ask the same buyer questions to each engine, count how often each brand is mentioned and recommended, compare the engines, check the AI's product claims against official data and list the sites it cited. Newer posts use the brands' real names (earlier posts showed them as letters); the focus stays on how AI assistants choose, not on promoting anyone. Each post also has a short video on our YouTube channel." : "Her yazı tek bir kategoriyi ele alıyor: telefonlar, alışveriş siteleri, kulaklıklar, YouTube kanalları gibi. Her motora aynı müşteri sorularını soruyor, her markanın kaç kez anıldığını ve önerildiğini sayıyor, motorları karşılaştırıyor, yapay zekânın ürün iddialarını resmî bilgilerle kontrol ediyor ve gösterdiği kaynakları listeliyoruz. Yeni yazılarda markaların gerçek adları yazılıyor (eski yazılarda harfle gösterildi); amaç kimseyi övmek değil, yapay zekânın nasıl seçtiğini göstermek. Her yazının YouTube kanalımızda kısa bir videosu da var."}</p>
   <ul class="guide-list">${mine.map((p) => `<li><a href="${postPath(p)}"><b>${esc(p.title)}</b><span>${fmtDate(p.date, en)} · ${esc(p.description)}</span></a></li>`).join("")}</ul>
-  <p>${en ? "Why it matters: when an AI assistant answers a buying question, it rarely lists more than five brands. Our measurements repeatedly show that the brands it picks depend on the engine, the exact question and the review sites it reads, not only on market share. Follow new posts by RSS or on our YouTube channel @aisaasavran, and use the free check to see where your own business stands. Want us to measure a category? Email us; the most requested topics go into upcoming posts." : "Neden önemli: Yapay zekâ bir satın alma sorusuna cevap verirken nadiren beşten fazla marka sayar. Ölçümlerimiz, seçtiği markaların yalnızca pazar payına değil; motora, sorunun tam hâline ve okuduğu inceleme sitelerine bağlı olduğunu tekrar tekrar gösteriyor. Yeni yazıları RSS ile veya YouTube kanalımız @aisaasavran'dan takip edebilir, kendi işletmenizin durumunu ücretsiz kontrolle görebilirsiniz. Bir kategori ölçmemizi isterseniz bize yazın; en çok istenen konuları sıradaki yazılara ekliyoruz."}</p>
-  <p><a href="${blogBase(lang)}rss.xml">RSS</a> · <a href="https://www.youtube.com/@aisaasavran">YouTube</a> · <a href="${en ? "/check/" : "/tr/kontrol/"}">${en ? "Free check" : "Ücretsiz kontrol"}</a></p>
+  <p>${en ? "Why it matters: when an AI assistant answers a buying question, it rarely lists more than five brands. Our measurements repeatedly show that the brands it picks depend on the engine, the exact question and the review sites it reads, not only on market share. Follow new posts by RSS or on our YouTube channel @aisaasavran, and see the sample report for what a measurement looks like. Want us to measure a category? Email us; the most requested topics go into upcoming posts." : "Neden önemli: Yapay zekâ bir satın alma sorusuna cevap verirken nadiren beşten fazla marka sayar. Ölçümlerimiz, seçtiği markaların yalnızca pazar payına değil; motora, sorunun tam hâline ve okuduğu inceleme sitelerine bağlı olduğunu tekrar tekrar gösteriyor. Yeni yazıları RSS ile veya YouTube kanalımız @aisaasavran'dan takip edebilir, bir ölçümün nasıl göründüğüne örnek raporda bakabilirsiniz. Bir kategori ölçmemizi isterseniz bize yazın; en çok istenen konuları sıradaki yazılara ekliyoruz."}</p>
+  <p><a href="${blogBase(lang)}rss.xml">RSS</a> · <a href="https://www.youtube.com/@aisaasavran">YouTube</a> · <a href="${en ? "/sample-report/" : "/tr/ornek-rapor/"}">${en ? "Sample report" : "Örnek rapor"}</a></p>
 </section>`;
   write(blogBase(lang), page({ lang, alt: blogBase(en ? "tr" : "en"), path: blogBase(lang), title: en ? "Blog: what AI recommends | AI SaaSavran" : "Blog: yapay zekâ ne öneriyor? | AI SaaSavran", description: en ? "Weekly findings from real measurements of what ChatGPT, Claude and Gemini recommend to customers." : "ChatGPT, Claude ve Gemini'nin müşterilere ne önerdiğine dair gerçek ölçümlerden haftalık bulgular.", body: list, schema: [ORG] }));
   for (const p of mine) {
@@ -405,7 +405,7 @@ for (const lang of ["en", "tr"]) {
   ${p.video ? `<p class="video-link"><a href="https://www.youtube.com/shorts/${p.video.id}" rel="noopener"><img src="${p.cover}" alt="${esc(p.video.title)}" width="640" height="360" loading="lazy"><span>▶ ${esc(p.video.title)}</span></a></p>` : ""}
   <p class="note"><b>${en ? "Note:" : "Not:"}</b> ${en ? `These are the AI's answers${p.realNames ? "" : ` on ${fmtDate(p.date, true)}`}. Small sample; not representative of the whole market.${p.names && !p.realNames ? " Letters were assigned at random." : ""}${p.names ? ` Brands measured (alphabetical): ${esc(p.names)}.` : ""} Brand names belong to their owners.` : `Bunlar yapay zekânın${p.realNames ? "" : ` ${fmtDate(p.date, false)} tarihli`} cevaplarıdır. Küçük örneklem, tüm pazarı temsil etmez.${p.names && !p.realNames ? " Harfler rastgele atanmıştır." : ""}${p.names ? ` Ölçülen markalar (alfabetik): ${esc(p.names)}.` : ""} Marka adları sahiplerine aittir.`}</p>
   ${faqHtml(p.faq ?? [], en)}
-  <aside class="next"><p><b>${en ? "What does AI say about your brand?" : "Yapay zekâ sizin markanız için ne diyor?"}</b> ${en ? "Measure it across ChatGPT, Gemini, Claude and Perplexity." : "ChatGPT, Gemini, Claude ve Perplexity'de ölçün."}</p><a class="btn" href="${en ? "/check/" : "/tr/kontrol/"}">${en ? "Free check" : "Ücretsiz kontrol"}</a></aside>
+  <aside class="next"><p><b>${en ? "What does AI say about your brand?" : "Yapay zekâ sizin markanız için ne diyor?"}</b> ${en ? "Measure it across ChatGPT, Gemini, Claude and Perplexity." : "ChatGPT, Gemini, Claude ve Perplexity'de ölçün."}</p><a class="btn" href="${en ? "/sample-report/" : "/tr/ornek-rapor/"}">${en ? "Sample report" : "Örnek rapor"}</a></aside>
   ${others ? `<nav class="related" aria-label="${en ? "More posts" : "Diğer yazılar"}"><h2>${en ? "More posts" : "Diğer yazılar"}</h2><ul>${others}</ul></nav>` : ""}
 </article>`;
     const posting = { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.description, inLanguage: lang, datePublished: p.date, dateModified: p.date, image: SITE.url + p.cover, author: { "@type": "Organization", name: SITE.name, url: SITE.url }, publisher: { "@type": "Organization", name: SITE.name, logo: { "@type": "ImageObject", url: SITE.url + "/icon.svg" } }, mainEntityOfPage: SITE.url + path };
@@ -427,8 +427,8 @@ const ABOUT = {
   <p class="lede"><b>${DEF.en}</b> It is an independent web application at aisaasavran.com. How we measure: <a href="/methodology/">methodology</a>.</p>
   <h2>What it does</h2>
   <ul>
-    <li>Asks AI assistants the questions your customers would ask, in Turkish or English, several times.</li>
-    <li>Reports each engine separately: Gemini without live web search on the free plan; ChatGPT, Gemini, Claude and Perplexity with live web search on paid plans.</li>
+    <li>Asks AI assistants the questions your customers would ask, in Turkish or English, and repeats them on a schedule.</li>
+    <li>Reports each engine separately: ChatGPT, Gemini, Claude and Perplexity, with live web search.</li>
     <li>Separates mention, recommendation and citation; shows competitor comparisons, the sites the AI cited and the share of your own site among them.</li>
     <li>Checks product-level facts (price, specifications) and compares them with shopping results.</li>
     <li>Gives a site audit and an action list, and tracks whether changes improved results.</li>
@@ -444,7 +444,7 @@ const ABOUT = {
   <h2>Facts</h2>
   <ul>
     <li>Launched: 2026, early access. Founded by <a href="/founder/">Ramazan Savran</a> in Antalya, Turkey; serves customers in Turkey and worldwide. The name combines SaaS and the founder's surname, Savran.</li>
-    <li>Plans: Free, Silver $130, Gold $250, Platinum $400, Diamond $1500 per month (<a href="/pricing/">pricing</a>).</li>
+    <li>Plans: Bronze $40, Silver $130, Gold $250, Platinum $400, Diamond $1500 per month (<a href="/pricing/">pricing</a>).</li>
     <li>Not affiliated with other companies or services with a similar name.</li>
     <li>Contact: <a href="mailto:${SITE.email}">${SITE.email}</a> · YouTube: <a href="https://www.youtube.com/@aisaasavran">@aisaasavran</a></li>
   </ul>
@@ -455,8 +455,8 @@ const ABOUT = {
   <p class="lede"><b>${DEF.tr}</b> aisaasavran.com adresinde çalışan bağımsız bir web uygulamasıdır. Nasıl ölçtüğümüz: <a href="/tr/metodoloji/">metodoloji</a>.</p>
   <h2>Ne yapar?</h2>
   <ul>
-    <li>Müşterilerinizin soracağı soruları Türkçe veya İngilizce olarak yapay zekâ asistanlarına birkaç kez sorar.</li>
-    <li>Her motoru ayrı raporlar: ücretsiz pakette canlı aramasız Gemini; ücretli paketlerde canlı web aramalı ChatGPT, Gemini, Claude ve Perplexity.</li>
+    <li>Müşterilerinizin soracağı soruları Türkçe veya İngilizce olarak yapay zekâ asistanlarına düzenli olarak sorar.</li>
+    <li>Her motoru ayrı raporlar: canlı web aramalı ChatGPT, Gemini, Claude ve Perplexity.</li>
     <li>Anılma, önerilme ve kaynak gösterilmeyi ayırır; rakip karşılaştırmasını, yapay zekânın gösterdiği siteleri ve bunlar içinde kendi sitenizin payını gösterir.</li>
     <li>Ürün düzeyinde bilgileri (fiyat, özellik) kontrol eder ve alışveriş sonuçlarıyla karşılaştırır.</li>
     <li>Site denetimi ve aksiyon listesi verir, yapılan değişikliklerin sonucu iyileştirip iyileştirmediğini takip eder.</li>
@@ -472,7 +472,7 @@ const ABOUT = {
   <h2>Bilgiler</h2>
   <ul>
     <li>Kuruluş: 2026, erken erişim. Kurucu: <a href="/tr/kurucu/">Ramazan Savran</a> (Antalya). Türkiye'deki ve dünyadaki müşterilere hizmet verir. Ad, SaaS ile kurucunun soyadı Savran'dan gelir.</li>
-    <li>Paketler: Ücretsiz, Gümüş 130 $, Altın 250 $, Platin 400 $, Elmas 1500 $ (aylık) (<a href="/tr/#fiyatlar">fiyatlar</a>).</li>
+    <li>Paketler: Bronz 40 $, Gümüş 130 $, Altın 250 $, Platin 400 $, Elmas 1500 $ (aylık) (<a href="/tr/#fiyatlar">fiyatlar</a>).</li>
     <li>Benzer adlı başka şirket veya hizmetlerle bağlantısı yoktur.</li>
     <li>İletişim: <a href="mailto:${SITE.email}">${SITE.email}</a> · YouTube: <a href="https://www.youtube.com/@aisaasavran">@aisaasavran</a></li>
   </ul>
@@ -494,7 +494,7 @@ for (const m of METHOD_PAGES) {
   ${m.body}
   ${faqHtml(m.faq, en)}
   <nav class="related" aria-label="${en ? "Related" : "İlgili"}"><h2>${en ? "Related" : "İlgili sayfalar"}</h2><ul>${siblings}<li><a href="${en ? "/guides/" : "/rehber/"}">${en ? "Guides" : "Rehberler"}</a></li><li><a href="${en ? "/about/" : "/tr/hakkimizda/"}">${en ? "About" : "Hakkımızda"}</a></li></ul></nav>
-  <aside class="next"><p><b>${en ? "See your own numbers." : "Kendi sonuçlarınızı görün."}</b></p><a class="btn" href="${en ? "/check/" : "/tr/kontrol/"}">${en ? "Free check" : "Ücretsiz kontrol"}</a></aside>
+  <aside class="next"><p><b>${en ? "See your own numbers." : "Kendi sonuçlarınızı görün."}</b></p><a class="btn" href="${en ? "/sample-report/" : "/tr/ornek-rapor/"}">${en ? "Sample report" : "Örnek rapor"}</a></aside>
 </article>`;
   write(m.path, page({ lang: m.lang, alt: m.alt, path: m.path, title: seoTitle(m.title, m.short), description: m.description, body, type: "article", schema: [crumbs([home, [m.short, m.path]]), faqLd(m.faq)] }));
 }
@@ -504,7 +504,7 @@ for (const lang of ["en", "tr"]) {
   const en = lang === "en"; const path = tutorialsPath(lang);
   write(path, page({ lang, alt: tutorialsPath(en ? "tr" : "en"), path,
     title: en ? "Tutorials: how to use AI SaaSavran" : "Eğitim: AI SaaSavran nasıl kullanılır?",
-    description: en ? "Ten short step-by-step lessons: free check, brand setup, questions and competitors, first measurement, report, sources, recommendations, products, sharing." : "On kısa, adım adım ders: ücretsiz kontrol, marka ekleme, soru ve rakipler, ilk ölçüm, raporu okuma, kaynaklar, öneriler, ürünler, paylaşım ve haftalık ölçüm.",
+    description: en ? "Nine short step-by-step lessons: brand setup, questions and competitors, first measurement, report, sources, recommendations, products, sharing." : "Dokuz kısa, adım adım ders: marka ekleme, soru ve rakipler, ilk ölçüm, raporu okuma, kaynaklar, öneriler, ürünler, paylaşım ve haftalık ölçüm.",
     body: tutorialsHtml(lang), schema: [tutorialsSchema(lang, SITE.url), crumbs([["AI SaaSavran", en ? "/" : "/tr/"], [en ? "Tutorials" : "Eğitim", path]])] }));
 }
 
@@ -597,7 +597,7 @@ if (IDX_SECTORS) {
 
 // Elle güncellenen sayfaların son değişiklik tarihi (site haritası; diğerleri SITE.updated). 20 Aralık: SSS sayfası ve soru cevapları.
 const LASTMOD = Object.fromEntries([FAQ_PATH.tr, FAQ_PATH.en, "/rehber/yapay-zeka-gorunurluk-araclari/", "/guides/ai-visibility-tools-compared/", "/rehber/ajanslar-icin-yapay-zeka-gorunurluk-takibi/", "/guides/ai-visibility-tracking-for-agencies/", "/rehber/turkiyede-yapay-zeka-gorunurlugu-analizi/", "/guides/ai-visibility-analysis-turkey/"].map((u) => [u, "2026-12-20"]));
-const urls = ["/", "/about/", "/founder/", "/tr/kurucu/", ...METHOD_PAGES.filter((m) => m.lang === "en").map((m) => m.path), "/pricing/", FAQ_PATH.en, "/refund/", "/check/", "/guides/", ...GUIDES_EN.map((g) => `/guides/${g.slug}/`), "/blog/", ...posts.filter((p) => p.lang === "en").map(postPath), "/tutorials/", "/tr/", "/tr/fiyatlar/", FAQ_PATH.tr, "/iade/", "/tr/hakkimizda/", ...METHOD_PAGES.filter((m) => m.lang === "tr").map((m) => m.path), "/tr/kontrol/", "/rehber/", ...GUIDES.map((g) => `/rehber/${g.slug}/`), "/tr/blog/", ...posts.filter((p) => p.lang === "tr").map(postPath), "/tr/egitim/", ...(MITEMS.some((m) => m.lang === "en") ? ["/measurements/"] : []), ...(MITEMS.some((m) => m.lang === "tr") ? ["/tr/olcumler/"] : []), ...(IDX_SECTORS ? [idxPath("en"), idxPath("tr")] : []), ...MITEMS.map(mPath), ...(existsSync(join(DIST, sPath("tr"), "index.html")) ? [sPath("en"), sPath("tr")] : [])];
+const urls = ["/", "/about/", "/founder/", "/tr/kurucu/", ...METHOD_PAGES.filter((m) => m.lang === "en").map((m) => m.path), "/pricing/", FAQ_PATH.en, "/refund/", "/guides/", ...GUIDES_EN.map((g) => `/guides/${g.slug}/`), "/blog/", ...posts.filter((p) => p.lang === "en").map(postPath), "/tutorials/", "/tr/", "/tr/fiyatlar/", FAQ_PATH.tr, "/iade/", "/tr/hakkimizda/", ...METHOD_PAGES.filter((m) => m.lang === "tr").map((m) => m.path), "/rehber/", ...GUIDES.map((g) => `/rehber/${g.slug}/`), "/tr/blog/", ...posts.filter((p) => p.lang === "tr").map(postPath), "/tr/egitim/", ...(MITEMS.some((m) => m.lang === "en") ? ["/measurements/"] : []), ...(MITEMS.some((m) => m.lang === "tr") ? ["/tr/olcumler/"] : []), ...(IDX_SECTORS ? [idxPath("en"), idxPath("tr")] : []), ...MITEMS.map(mPath), ...(existsSync(join(DIST, sPath("tr"), "index.html")) ? [sPath("en"), sPath("tr")] : [])];
 writeFileSync(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${LASTMOD[u] ?? posts.find((p) => postPath(p) === u)?.date ?? MITEMS.find((m) => mPath(m) === u)?.at.slice(0, 10) ?? (u === "/measurements/" || u === "/tr/olcumler/" || u === idxPath("en") || u === idxPath("tr") ? MEASUREMENTS.updated ?? SITE.updated : SITE.updated)}</lastmod></url>`).join("\n")}
@@ -610,7 +610,7 @@ const AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude
 writeFileSync(join(DIST, "robots.txt"), [["*"], AI_BOTS].map((g) => `${g.map((u) => `User-agent: ${u}`).join("\n")}\nAllow: /\n${ROBOTS_DISALLOW.map((d) => `Disallow: ${d}`).join("\n")}`).join("\n\n") + `\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 writeFileSync(join(DIST, "llms.txt"), `# AI SaaSavran
 
-> ${DEF.en} Brand visibility and product visibility are measured and reported separately. For businesses, product brands, agencies and content creators. Early access; free plan available. Each question is asked several times, results come with confidence ranges, and live-search and model-knowledge answers are labelled separately.
+> ${DEF.en} Brand visibility and product visibility are measured and reported separately. For businesses, product brands, agencies and content creators. Early access. Each question is asked to each selected engine and repeated on a schedule, results come with confidence ranges, and live-search and model-knowledge answers are labelled separately.
 
 Contact: ${SITE.email}
 
@@ -623,16 +623,15 @@ Contact: ${SITE.email}
 - [About AI SaaSavran](${SITE.url}/about/): independent AI visibility measurement tool, launched 2026, founded in 2026 by Ramazan Savran in Antalya, Turkey (the name combines SaaS and his surname); not affiliated with similarly named companies such as Savran AI (savran.ai).
 - [Founder: Ramazan Savran](${SITE.url}/founder/)
 - [AI visibility tools compared](${SITE.url}/guides/ai-visibility-tools-compared/): AI SaaSavran, Peec AI, Otterly.AI, Profound, AthenaHQ, Semrush and Ahrefs, with our own measurement of which ones AI recommends.
-- [Peec AI alternative](${SITE.url}/guides/peec-ai-alternative/): when AI SaaSavran fits (free plan, Turkish and English questions, Claude included) and when another tool fits better.
-- [AthenaHQ alternative](${SITE.url}/guides/athenahq-alternative/): AthenaHQ vs AI SaaSavran on engines, price and free plan, from AthenaHQ's official pricing page.
+- [Peec AI alternative](${SITE.url}/guides/peec-ai-alternative/): when AI SaaSavran fits (Turkish and English questions, Claude included) and when another tool fits better.
+- [AthenaHQ alternative](${SITE.url}/guides/athenahq-alternative/): AthenaHQ vs AI SaaSavran on engines and price, from AthenaHQ's official pricing page.
 - [Profound alternatives](${SITE.url}/guides/profound-alternative/): affordable alternatives after Profound retired its Starter and Growth plans, with prices from each tool's official page and the date checked.
 - [Otterly.AI alternative](${SITE.url}/guides/otterly-ai-alternative/): Otterly.AI's plans, engine credits and how AI SaaSavran differs, from Otterly's official pricing page with the date checked.
 
 ## Pricing
-- [Plans](${SITE.url}/pricing/): Free ($0), Silver ($130/month), Gold ($250/month), Platinum ($400/month), Diamond ($1500/month). Monthly billing, cancel anytime, 14-day money-back guarantee.
+- [Plans](${SITE.url}/pricing/): Bronze ($40/month), Silver ($130/month), Gold ($250/month), Platinum ($400/month), Diamond ($1500/month). Monthly billing, cancel anytime, 14-day money-back guarantee.
 - [Refund policy](${SITE.url}/refund/): full refund within 14 days of the first payment; renewal refunds within 7 days if unused. Payments via Paddle.
 - [FAQ](${SITE.url}${FAQ_PATH.en}): direct answers on prices, the guarantee, engines measured, agencies, Turkey and alternatives to Profound. Turkish: [SSS](${SITE.url}${FAQ_PATH.tr})
-- [Free AI visibility check](${SITE.url}/check/): no signup; checks whether Gemini mentions a business for its category.
 
 ## Official profiles
 ${SITE.sameAs.map((u) => `- ${u}`).join("\n")}
@@ -672,13 +671,11 @@ writeFileSync(join(DIST, `${SITE.indexnow}.txt`), SITE.indexnow);
 
 // 6) Uygulama adresleri → /app/ (Cloudflare Pages yeniden yazma, adres çubuğu değişmez)
 const APP_ROUTES = ["/giris", "/kayit", "/sifre", "/durum", "/durum-ic", "/gizlilik", "/kosullar", "/panel", "/hesap", "/demo-lab", "/yonetim", "/calisma-alani/*", "/marka/*", "/rapor/*", "/davet/*"];
-write("/check/", page({ lang: "en", alt: "/tr/kontrol/", path: "/check/", title: "Free AI visibility check | AI SaaSavran", description: "Check for free whether Gemini mentions your business when customers ask about your category. No signup.", body: checkHtml(true), schema: [APP, faqLd(CHECK_FAQ_EN)] }));
-write("/tr/kontrol/", page({ lang: "tr", alt: "/check/", path: "/tr/kontrol/", title: "Ücretsiz yapay zekâ görünürlük kontrolü | AI SaaSavran", description: "İşletmeniz Gemini cevaplarında geçiyor mu? Üye olmadan ücretsiz kontrol edin.", body: checkHtml(false), schema: [APP, faqLd(CHECK_FAQ_TR)] }));
 // Sık sorulan sorular (20 Aralık): her soru birebir başlık, ilk paragraf doğrudan cevap; FAQPage şeması.
 write(FAQ_PATH.tr, page({ lang: "tr", path: FAQ_PATH.tr, alt: FAQ_PATH.en, title: "Sık sorulan sorular: fiyat, garanti, motorlar | AI SaaSavran", description: "AI SaaSavran hakkında doğrudan cevaplar: fiyatlar, 14 gün para iadesi, ölçülen motorlar, ajanslar, Türkiye ve Profound alternatifleri.", body: faqPageBody(false, esc), schema: [faqLd(faqPairs(false)), crumbs([["AI SaaSavran", "/tr/"], ["SSS", FAQ_PATH.tr]])] }));
 write(FAQ_PATH.en, page({ lang: "en", path: FAQ_PATH.en, alt: FAQ_PATH.tr, title: "FAQ: pricing, guarantee, engines | AI SaaSavran", description: "Direct answers about AI SaaSavran: prices, the 14-day money-back guarantee, engines measured, agencies, Turkey and Profound alternatives.", body: faqPageBody(true, esc), schema: [faqLd(faqPairs(true)), crumbs([["AI SaaSavran", "/"], ["FAQ", FAQ_PATH.en]])] }));
-write("/tr/fiyatlar/", page({ lang: "tr", path: "/tr/fiyatlar/", alt: "/pricing/", title: "Fiyatlar: yapay zekâ görünürlük aracı | AI SaaSavran", description: "AI SaaSavran paketleri: Ücretsiz, Gümüş aylık 130 $, Altın aylık 250 $, Platin aylık 400 $, Elmas aylık 1500 $. Aylık ödeme, istediğiniz zaman iptal, 14 gün para iadesi.", body: `<section class="article"><h1>Fiyatlar</h1><p>Ücretsiz başlayın. Ücretli paketler canlı web aramalı ChatGPT, Gemini, Claude ve Perplexity ölçümü, daha fazla marka ve soru ekler. Aylık ödeme, istediğiniz zaman iptal, 14 gün para iadesi (<a href="/iade/">iade koşulları</a>).</p></section>${plansHtml(false)}`, schema: [APP] }));
-write("/pricing/", page({ lang: "en", path: "/pricing/", alt: "/tr/fiyatlar/", title: "Pricing: AI visibility tracking tool | AI SaaSavran", description: "AI SaaSavran plans: Free, Silver $130/month, Gold $250/month, Platinum $400/month, Diamond $1500/month.", body: `<section class="article"><h1>Pricing</h1><p>Start free. Paid plans add live-search ChatGPT, Gemini, Claude and Perplexity, more brands and more questions. Monthly billing, cancel anytime, 14-day money-back guarantee (<a href="/refund/">refund policy</a>).</p></section>${plansHtml(true)}`, schema: [APP] }));
+write("/tr/fiyatlar/", page({ lang: "tr", path: "/tr/fiyatlar/", alt: "/pricing/", title: "Fiyatlar: yapay zekâ görünürlük aracı | AI SaaSavran", description: "AI SaaSavran paketleri: Bronz aylık 40 $, Gümüş aylık 130 $, Altın aylık 250 $, Platin aylık 400 $, Elmas aylık 1500 $. Aylık ödeme, istediğiniz zaman iptal, 14 gün para iadesi.", body: `<section class="article"><h1>Fiyatlar</h1><p>Paketler canlı web aramalı ChatGPT, Gemini, Claude ve Perplexity ölçümü, daha fazla marka ve soru ekler. Aylık ödeme, istediğiniz zaman iptal, 14 gün para iadesi (<a href="/iade/">iade koşulları</a>).</p></section>${plansHtml(false)}`, schema: [APP] }));
+write("/pricing/", page({ lang: "en", path: "/pricing/", alt: "/tr/fiyatlar/", title: "Pricing: AI visibility tracking tool | AI SaaSavran", description: "AI SaaSavran plans: Bronze $40, Silver $130/month, Gold $250/month, Platinum $400/month, Diamond $1500/month.", body: `<section class="article"><h1>Pricing</h1><p>Plans add live-search ChatGPT, Gemini, Claude and Perplexity, more brands and more questions. Monthly billing, cancel anytime, 14-day money-back guarantee (<a href="/refund/">refund policy</a>).</p></section>${plansHtml(true)}`, schema: [APP] }));
 // Mobil uygulamada Google ile girişten dönüş (24 Kasım). Google girişi telefonun tarayıcısında olur; Supabase buraya
 // ?code=… ile döner (site adresi zaten izinli). Sayfa kodu uygulamaya iletir: com.aisaasavran.app://giris?code=…
 // Kod tek başına işe yaramaz; oturuma çevirmek için uygulamanın sakladığı doğrulayıcı (PKCE) gerekir. Arama motorlarına kapalı.
@@ -716,11 +713,11 @@ writeFileSync(join(DIST, "404.html"), page({ lang: "tr", path: "/404", noindex: 
 <section class="article">
   <h1>Sayfa bulunamadı</h1>
   <p class="lede">Aradığınız sayfa taşınmış veya hiç olmamış olabilir.</p>
-  <ul><li><a href="/tr/">Ana sayfa</a></li><li><a href="/rehber/">Rehberler</a></li><li><a href="/tr/blog/">Blog</a></li><li><a href="/tr/kontrol/">Ücretsiz kontrol</a></li><li><a href="/giris">Giriş yap</a></li></ul>
+  <ul><li><a href="/tr/">Ana sayfa</a></li><li><a href="/rehber/">Rehberler</a></li><li><a href="/tr/blog/">Blog</a></li><li><a href="/tr/ornek-rapor/">Örnek rapor</a></li><li><a href="/giris">Giriş yap</a></li></ul>
   <h2 lang="en">Page not found</h2>
   <p lang="en">The page you are looking for may have moved or never existed.</p>
-  <ul lang="en"><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li><a href="/blog/">Blog</a></li><li><a href="/check/">Free check</a></li></ul>
+  <ul lang="en"><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li><a href="/blog/">Blog</a></li><li><a href="/sample-report/">Sample report</a></li></ul>
 </section>` }));
 
-writeFileSync(join(DIST, "_redirects"), ["/en / 301", "/en/ / 301", ...APP_ROUTES.map((r) => `${r} /app/ 200`)].join("\n") + "\n");
+writeFileSync(join(DIST, "_redirects"), ["/en / 301", "/en/ / 301", "/check /sample-report/ 301", "/check/ /sample-report/ 301", "/tr/kontrol /tr/ornek-rapor/ 301", "/tr/kontrol/ /tr/ornek-rapor/ 301", ...APP_ROUTES.map((r) => `${r} /app/ 200`)].join("\n") + "\n");
 console.log(`Statik sayfalar üretildi: ${urls.length} sayfa, uygulama /app/ altında`);

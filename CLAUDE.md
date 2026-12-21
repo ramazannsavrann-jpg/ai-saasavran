@@ -32,6 +32,10 @@ Güncel durum: `docs/STATUS.md` · Mimari: `docs/ARCHITECTURE.md` · Fiyat: `doc
 - Her yeni GitHub Actions workflow'unda `push` tetikleyicisi + `workflow_dispatch` olsun
   (telefonda "Run workflow" menüsü bulunamıyor).
 
+- Paketler (22 Aralık, sahip kararı): tek kaynak `web/src/lib/plans.json`. Bronz 40 $ / Gümüş 130 $ / Altın 250 $ / Platin 400 $ (Elmas yalnız site).
+  Hak birimi "yanıt" (1 soru × 1 yapay zekâ); motoru müşteri seçer (Bronz 2, Gümüş 3, diğerleri 4). **Ücretsiz ölçüm ve deneme yok**; hiçbir metinde söz verilmez.
+  Sitede rakiplerin ücretsiz planı ya da denemesi hakkında bilgi yazılmaz; "ücretsizi yok" da denmez.
+
 ## Klasörler
 ```
 engine/src/          Ölçüm motoru (pipeline, metrics, usage, report, pricing, truth, shopping…)

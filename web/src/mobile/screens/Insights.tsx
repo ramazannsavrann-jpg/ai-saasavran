@@ -11,6 +11,7 @@ import { fanoutQueries, perceptionSummary, rivalTraits } from "../../../../engin
 import { sourceNetwork } from "../../../../engine/src/network.ts";
 import { appendToFactCard, sourceMix, statSummary, truthSummary, type SourceType, type TruthClaim } from "../../../../engine/src/truth.ts";
 import { botSummary, snippet, trafficSummary, workerCode, SOURCE_PROVIDER, type AiSource, type BotKind } from "../../../../engine/src/traffic.ts";
+import { hasExtras } from "../../lib/plans";
 import { Head, Icon, LoadError, SendToDev, Sheet, Spinner, goBack, haptic, isPaid, shareText } from "../ui";
 import { useSelectedBrand, NoBrand } from "./Home";
 import { Term, type TermKey } from "../../components/Term";
@@ -32,11 +33,11 @@ function Frame({ title, children }: { title: string; children: (b: Brand) => Rea
 
 const Note = ({ children }: { children: ReactNode }) => <p className="muted small" style={{ margin: 0 }}>{children}</p>;
 const Section = ({ title, term, children }: { title: string; term?: TermKey; children: ReactNode }) => <section style={{ display: "flex", flexDirection: "column", gap: 10 }}><h2 className="label">{title}{term && <> <Term k={term} /></>}</h2>{children}</section>;
-function PaidOnly({ text }: { text: string }) {
+function PaidOnly({ text, plus = false }: { text: string; plus?: boolean }) {
   const nav = useNavigate();
   return (
     <div className="card" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-      <span>{text} {L("Ücretli paketlerde açık.", "Available on paid plans.")}</span>
+      <span>{text} {plus ? L("Gümüş ve üstü paketlerde açık.", "Available on Silver and above.") : L("Ücretli paketlerde açık.", "Available on paid plans.")}</span>
       <button className="btn btn-text" style={{ alignSelf: "flex-start", padding: 0 }} onClick={() => nav("/paket")}>{L("Paketleri gör", "See plans")} {Icon.chevron}</button>
     </div>
   );
@@ -77,7 +78,7 @@ export function Accuracy() {
 function AccuracyBody({ brand }: { brand: Brand }) {
   const nav = useNavigate();
   const { current } = useApp();
-  const paid = isPaid(current);
+  const paid = hasExtras(current);
   const checks = useLoad(() => (paid && brand.fact_card ? api.truthChecks(brand.id) : Promise.resolve([])), [brand.id, paid, brand.fact_card ?? ""]);
   const confl = useLoad(() => (paid ? api.engineConflicts(brand.id) : Promise.resolve([])), [brand.id, paid]);
   const live = useLastLive(brand);
@@ -95,7 +96,7 @@ function AccuracyBody({ brand }: { brand: Brand }) {
     <>
       <Note>{L("Yapay zekâların işletmeniz hakkında söyledikleri sizin yazdığınız doğru bilgilerle karşılaştırılır.", "What the AIs say about your business is checked against the facts you wrote.")}</Note>
       <Section title={L("Doğru mu söylüyorlar?", "Are they right?")} term="truthguard">
-        {!paid ? <PaidOnly text={L("Fiyat, adres, çalışma saati gibi iddiaların sizin bilgilerinizle karşılaştırılması.", "Checking claims like prices, address and opening hours against your facts.")} />
+        {!paid ? <PaidOnly plus text={L("Fiyat, adres, çalışma saati gibi iddiaların sizin bilgilerinizle karşılaştırılması.", "Checking claims like prices, address and opening hours against your facts.")} />
           : !brand.fact_card ? <FactDraftCard brand={brand} onWrite={() => nav("/marka-duzenle")} /> : s.checks === 0 ? <Note>{s.stale > 0
               ? L("Doğru bilgileriniz güncellendi. Son 7 günün cevapları yeni bilgilerinizle yeniden kontrol ediliyor; sonuç genelde bir saat içinde burada görünür.", "Your facts were updated. Answers from the last 7 days are being re-checked against them; results usually appear here within an hour.")
               : s.failed > 0

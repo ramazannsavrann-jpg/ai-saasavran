@@ -98,6 +98,11 @@ const DB_EN: [RegExp, (m: string) => string][] = [
   [/Çalışma alanı durduruldu/, () => "This workspace is paused."],
   [/Önce en az bir soru ekleyin/, () => "Add at least one question first."],
   [/Önce markaya web sitesi ekleyin/, () => "Add a website to the brand first."],
+  [/Ölçüm için bir paket gerekir/, () => "Measuring needs a plan. Choose one and you can start."],
+  [/Yanıt hakkınız yetmiyor/, (m) => { const n = m.match(/\d+/g) ?? []; return `Not enough answer credits: this measurement uses ${n[0]}, you have ${n[1]} left this month. Credits renew next month.`; }],
+  [/Yapay zekâ seçimi ayda 1 kez/, () => "The AI selection can be changed once a month."],
+  [/en fazla \d+ yapay zekâ/, (m) => `Your plan includes up to ${num(m)} AIs.`],
+  [/Gümüş ve üstü paketlerde/, () => "Available on Silver and above."],
   [/Ücretli kullanım tavanına ulaşıldı/, () => "The paid usage cap has been reached."],
 ];
 

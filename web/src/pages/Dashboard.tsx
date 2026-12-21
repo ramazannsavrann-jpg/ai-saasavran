@@ -7,6 +7,8 @@ import { PAUSE_TEXT } from "../lib/messages";
 import { downloadCsv } from "../lib/csv";
 import { portfolioRows, type PortfolioStatus } from "../../../engine/src/portfolio.ts";
 import { confidenceScore, type Confidence } from "../../../engine/src/metrics.ts";
+import { ENGINE_NAMES, engineList } from "../components/EnginePicker";
+import { CREDIT_TEXT } from "../lib/plans";
 import { formatDateTime, lowSample, numLoc, rangeText, series, pct, usd } from "../lib/report";
 import { SECTORS, starterQuestions } from "../lib/sectors";
 import { L, isEn } from "../lib/i18n";
@@ -28,6 +30,7 @@ function WorkspaceView() {
   const type: MeasurementType = ws.kind === "demo_lab" ? "simulated" : "model_knowledge";
   const usage = useLoad(() => api.usage(ws.id), [ws.id]);
   const quota = useLoad(() => api.quota(ws.id), [ws.id]);
+  const eng = useLoad(() => (ws.paid_live_allowed ? api.engines(ws.id) : Promise.resolve(null)), [ws.id, ws.paid_live_allowed]);
   const brands = useLoad(() => api.brands(ws.id), [ws.id]);
   const own = (brands.data ?? []).filter((b) => !b.is_competitor);
   const u = usage.data;
@@ -55,7 +58,7 @@ function WorkspaceView() {
         <p className="error-box" role="alert">{PAUSE_TEXT[ws.paused_reason ?? ""] ?? L("Bu çalışma alanı durduruldu.", "This workspace is paused.")}</p>
       )}
 
-      {ws.paid_live_allowed ? (
+      {ws.paid_live_allowed && ws.kind !== "growth_lab" ? null : ws.paid_live_allowed ? (
         <aside className="notice notice-live" role="note">
           <strong>{L("Bu alanda iki tür ölçüm var", "This workspace has two kinds of measurement")}</strong>
           {isEn()
@@ -107,13 +110,12 @@ function WorkspaceView() {
           <h2>{L("Bu ayki kullanım", "This month's usage")}</h2>
           {q?.hybrid ? (
             <>
-              <Meter label={L("Soru hakkı (istediğiniz zaman)", "Question credits (any time)")} used={q.manual_used} limit={q.manual_cap} />
-              <Meter label={L("Haftalık otomatik ölçüm", "Weekly automatic measurement")} used={q.weekly_used} limit={q.weekly_cap} warn={false} />
-              <p className="src-sup muted">{L(`Paketinizdeki ${q.total.toLocaleString("tr-TR")} aylık sorgunun %30'u her hafta kendiliğinden yapılan kısa ölçüme, %70'i sizin "Şimdi ölç" ile istediğiniz zaman başlattığınız tam ölçümlere ayrılır. 1 soru hakkı, bir sorunun bir yapay zekâya bir kez sorulmasıdır. Haklar her ay başında yenilenir.`, `Of your plan's ${q.total.toLocaleString("en-US")} monthly queries, 30% go to a short automatic measurement every week and 70% to full measurements you start any time with "Measure now". One credit is one question asked to one AI once. Credits renew at the start of each month.`)}</p>
+              <Meter label={L("Yanıt hakkı", "Answer credits")} used={q.manual_used} limit={q.manual_cap} />
+              <p className="src-sup muted">{CREDIT_TEXT()} <Link to="/hesap#paket">{L("Yapay zekâları seç", "Choose AIs")}</Link></p>
               {q.manual_left < q.manual_cap * 0.2 && (
                 <p className="caution">{q.manual_left === 0
-                  ? L("Bu ayki soru hakkınız bitti. Haftalık otomatik ölçüm sürer; hakkınız ay başında yenilenir. ", "This month's question credits are used up. Weekly automatic measurement continues; credits renew next month. ")
-                  : L(`Bu ay ${q.manual_left} soru hakkınız kaldı. `, `${q.manual_left} question credits left this month. `)}
+                  ? L("Bu ayki yanıt hakkınız bitti. Ölçümler ay başında kendiliğinden yeniden başlar. ", "This month's answer credits are used up. Measurements resume automatically next month. ")
+                  : L(`Bu ay ${q.manual_left} yanıt hakkınız kaldı. `, `${q.manual_left} answer credits left this month. `)}
                   <Link to="/hesap#paket">{L("Paketleri gör", "See plans")}</Link>
                 </p>
               )}
@@ -137,10 +139,10 @@ function WorkspaceView() {
           ) : (
             <dl className="facts">
               <div><dt>{L("Hangi yapay zekâlar", "Which AIs")}</dt><dd>{ws.paid_live_allowed
-                ? <>{L("ChatGPT, Gemini, Claude, Perplexity (canlı web aramasıyla)", "ChatGPT, Gemini, Claude, Perplexity (with live web search)")} <Term k="canli" /></>
-                : <>{L("Gemini (aramasız). ChatGPT, Claude ve Perplexity ücretli paketlerde.", "Gemini (no search). ChatGPT, Claude and Perplexity on paid plans.")} <Term k="aramasiz" /></>}</dd></div>
+                ? <>{L(`${engineList(eng.data?.engines ?? Object.keys(ENGINE_NAMES))} (canlı web aramasıyla)`, `${engineList(eng.data?.engines ?? Object.keys(ENGINE_NAMES))} (with live web search)`)} <Term k="canli" /></>
+                : <>{L("Paket seçince ChatGPT, Gemini, Claude ve Perplexity", "ChatGPT, Gemini, Claude and Perplexity once you choose a plan")} <Term k="aramasiz" /></>}</dd></div>
               <div><dt>{L("Otomatik ölçüm", "Automatic measurement")}</dt><dd>{ws.paid_live_allowed
-                ? L("Her hafta (kısa ölçüm) + istediğiniz zaman soru hakkıyla tam ölçüm", "Weekly (short) + a full measurement whenever you want, with question credits")
+                ? L("Her hafta", "Every week")
                 : L("Ayda 1 ölçüm", "1 measurement a month")}</dd></div>
             </dl>
           )}
@@ -326,16 +328,11 @@ export function NewBrand() {
   const nav = useNavigate();
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  // Ziyaretçinin ülkesi: ülke kodu önceden doldurulur. Avrupa Ekonomik Alanı, İsviçre ve Birleşik Krallık'ta ücretsiz Gemini kapalıdır.
-  const [geo, setGeo] = useState<{ country: string; geminiFree: boolean }>({ country: "", geminiFree: true });
-  // 1 Aralık: sunucu kısıtı markanın ülkesine bakar (gemini_free_restricted(b.country)); uyarı da yazılan ülkeye göre
-  const [typed, setTyped] = useState<string | null>(null);
-  const restricted = new Set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO CH GB".split(" "));
-  const countryNow = typed ?? (isEn() ? geo.country : "TR");
-  const geminiBlocked = countryNow.length === 2 ? restricted.has(countryNow) : !geo.geminiFree;
+  // Ziyaretçinin ülkesi: ülke kodu önceden doldurulur.
+  const [geo, setGeo] = useState<{ country: string }>({ country: "" });
   useEffect(() => {
     let live = true;
-    fetch("/api/geo").then((r) => (r.ok ? r.json() : null)).then((j) => { if (live && j && typeof j.country === "string") setGeo({ country: j.country, geminiFree: j.geminiFree !== false }); }).catch(() => {});
+    fetch("/api/geo").then((r) => (r.ok ? r.json() : null)).then((j) => { if (live && j && typeof j.country === "string") setGeo({ country: j.country }); }).catch(() => {});
     return () => { live = false; };
   }, []);
   if (!current) return <Navigate to="/panel" replace />;
@@ -384,8 +381,7 @@ export function NewBrand() {
       </Select>
       <Field label={L("Ne satıyorsunuz ya da hangi hizmeti veriyorsunuz?", "What do you sell or offer?")} name="product" maxLength={80} placeholder={L("Örn. gübre, zirai ilaç, tohum", "e.g. fertilizer, seeds, garden tools")} hint={L("Virgülle birkaç tane yazabilirsiniz. Yapay zekâya bu ürünlerle ilgili sorular sorarız.", "You can list a few, separated by commas. We ask the AI questions about these.")} />
       <Field label={L("Şehir veya ilçe", "City or area")} name="city" placeholder={L("Örn. Antalya", "e.g. Austin")} />
-      <Field label={L("Ülke kodu (isteğe bağlı)", "Country code (optional)")} name="country" key={geo.country} defaultValue={isEn() ? geo.country : "TR"} onChange={(e) => setTyped(e.target.value.trim().toUpperCase())} maxLength={2} placeholder={L("TR", "US")} hint={L("İki harf: TR, US, DE, GB… Boşsa Türkiye sayılır.", "Two letters: US, GB, DE, TR… Empty means Turkey.")} />
-      {geminiBlocked && !demo && <p className="caution">{L("Bulunduğunuz ülkede ücretsiz Gemini ölçümü kapalı (Avrupa Ekonomik Alanı, İsviçre, Birleşik Krallık). Marka ekleyebilir ve sorularınızı hazırlayabilirsiniz; ölçüm için ChatGPT canlı aramalı ücretli paketler kullanılabilir.", "Free Gemini measurement isn't available in your country (EEA, Switzerland, UK). You can add your brand and prepare questions; measurement is available with ChatGPT live search on paid plans.")}</p>}
+      <Field label={L("Ülke kodu (isteğe bağlı)", "Country code (optional)")} name="country" key={geo.country} defaultValue={isEn() ? geo.country : "TR"} maxLength={2} placeholder={L("TR", "US")} hint={L("İki harf: TR, US, DE, GB… Boşsa Türkiye sayılır.", "Two letters: US, GB, DE, TR… Empty means Turkey.")} />
       <ErrorBox message={err} />
       <Button type="submit" busy={busy}>{L("Markayı ekle", "Add brand")}</Button>
     </form>

@@ -18,105 +18,6 @@
   } catch (e) { /* depolama kapalı olabilir */ }
 })();
 
-// Ücretsiz kontrol formu (/check/, /tr/kontrol/)
-(function () {
-  var form = document.getElementById("free-check");
-  if (!form) return;
-  var out = document.getElementById("check-result");
-  var tr = form.getAttribute("data-lang") === "tr";
-  var T = tr ? {
-    busy: "Gemini'ye 5 soru soruluyor… (20–30 saniye)", input: "İşletme adını ve ne iş yaptığınızı yazın.",
-    person_limit: "Bu bağlantıdan son 30 günde 2 ücretsiz kontrol yapıldı. Ücretsiz hesap açarak ölçmeye devam edebilirsiniz.",
-    provider: "Yapay zekâdan şu an cevap alınamadı. Bu deneme hakkınızdan düşülmedi; birkaç dakika sonra tekrar deneyin.",
-    notRec: "Gemini adınızı biliyor ama sizi önermedi: sizi tanıyor ama başkalarını seçiyor. Aşağıdaki diğer adlar, kimi seçtiğini gösteriyor.",
-    see: "Cevabı gör", paidNote: "Haftalık ölçüm ve ChatGPT, Claude, Perplexity canlı araması ücretli paketlerde.",
-    daily_limit: "Bugünkü ücretsiz kontrol kapasitesi doldu. Yarın tekrar deneyin ya da ücretsiz hesap açın.",
-    err: "Kontrol şu an yapılamadı. Biraz sonra tekrar deneyin.",
-    bot: "Lütfen \"robot değilim\" doğrulamasını tamamlayıp tekrar deneyin.",
-    botWait: "Doğrulama kutusu yükleniyor…",
-    region: "Ücretsiz kontrol bulunduğunuz ülkede şu an kapalı (Avrupa Ekonomik Alanı, İsviçre, Birleşik Krallık). ChatGPT canlı aramalı ölçüm ücretli paketlerde kullanılabilir.",
-    sum: function (m, r, n, b) { return "<strong>" + b + "</strong>, " + n + " cevabın <strong>" + m + "</strong> tanesinde anıldı, <strong>" + r + "</strong> tanesinde önerildi."; },
-    zero: "Bu sorularda yapay zekâ işletmenizi hiç anmadı. Yeni ya da yerel markalarda bu sık görülür; neyin değiştirilebileceğini düzenli ölçümle görürsünüz.",
-    others: "Cevaplarda en çok geçen diğer adlar:", q: "Soru", yes: "Anıldı", rec: "Önerildi", no: "Geçmedi", na: "Cevap alınamadı", miss: function (k) { return k + " soruya yapay zekâdan cevap alınamadı; bunlar sonuca katılmadı. Biraz sonra tekrar deneyebilirsiniz."; },
-    engine: "Gemini, model bilgisi (canlı web araması yok). Tek seferlik kontrol; yapay zekâ cevapları sorudan soruya değişir.",
-    tag: "Ücretsiz AI Model Bilgisi Kontrolü", tagNote: "Bu sonuç Gemini'nin model bilgisine dayanır; canlı web araması yapılmadı, bugünkü web görünürlüğünüzü göstermez.",
-    next: "Sorularınızı ve rakiplerinizi kaydedip her ay otomatik ölçmek için", cta: "ücretsiz hesap açın",
-  } : {
-    tag: "Free AI Model Knowledge Check", tagNote: "This result is based on Gemini's model knowledge; no live web search was run, so it does not show your current web visibility.",
-    busy: "Asking Gemini 5 questions… (20–30 seconds)", input: "Enter your business name and what you do.",
-    person_limit: "2 free checks were already run from this connection in the last 30 days. Create a free account to keep measuring.",
-    provider: "No answer came back from the AI right now. This attempt wasn't counted; please try again in a few minutes.",
-    notRec: "Gemini knows your name but didn't recommend you: it recognises you but picks others. The names below show who it chose.",
-    see: "See answer", paidNote: "Weekly measurement and ChatGPT, Claude, Perplexity live search are on paid plans.",
-    daily_limit: "Today's free check capacity is used up. Try again tomorrow or create a free account.",
-    err: "The check couldn't run right now. Please try again in a moment.",
-    bot: "Please complete the \"I'm not a robot\" check and try again.",
-    botWait: "Loading the verification box…",
-    region: "The free check isn't available in your country yet (EEA, Switzerland, UK). ChatGPT live-search measurement is available on paid plans.",
-    sum: function (m, r, n, b) { return "<strong>" + b + "</strong> was mentioned in <strong>" + m + "</strong> of " + n + " answers and recommended in <strong>" + r + "</strong>."; },
-    zero: "The AI didn't mention your business for these questions. That's common for new or local brands; regular measurement shows what moves the needle.",
-    others: "Names that came up most in the answers:", q: "Question", yes: "Mentioned", rec: "Recommended", no: "Not mentioned", na: "No answer", miss: function (k) { return "No answer came back for " + k + " question(s); they are not counted. You can try again a little later."; },
-    engine: "Gemini, model knowledge (no live web search). A one-off check; AI answers vary from one request to the next.",
-    next: "To save your questions and competitors and measure automatically every month,", cta: "create a free account",
-  };
-  // Bot koruması (Cloudflare Turnstile): site anahtarı config.json'da varsa görünür; yoksa form eskisi gibi çalışır.
-  var siteKey = "", widgetId = null;
-  fetch("/config.json").then(function (r) { return r.json(); }).then(function (c) {
-    if (!c || !c.turnstileSiteKey) return;
-    siteKey = c.turnstileSiteKey;
-    var box = document.createElement("div"); box.className = "check-human";
-    // Kutu birkaç saniyede yüklenebilir: o sırada boş alan yerine bekleme yazısı göster
-    var wait = document.createElement("p"); wait.className = "check-human-wait"; wait.textContent = T.botWait;
-    box.appendChild(wait);
-    form.insertBefore(box, form.querySelector("button"));
-    var gone = function () { if (wait.parentNode) wait.parentNode.removeChild(wait); };
-    if (window.MutationObserver) new MutationObserver(function (_, o) { if (box.querySelector("iframe")) { gone(); o.disconnect(); } }).observe(box, { childList: true, subtree: true });
-    window.aisvTurnstile = function () {
-      widgetId = window.turnstile.render(box, { sitekey: siteKey, language: tr ? "tr" : "en", theme: "auto",
-        // Doğrulama bitince "robot değilim" uyarısı kalmasın
-        callback: function () { gone(); var m = out.querySelector(".check-msg"); if (m && m.textContent === T.bot) out.innerHTML = ""; } });
-    };
-    var sc = document.createElement("script"); sc.async = true; sc.defer = true;
-    sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=aisvTurnstile";
-    document.head.appendChild(sc);
-  }).catch(function () { /* ayar okunamadıysa koruma sunucuda yine geçerli */ });
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var fd = new FormData(form), body = { lang: tr ? "tr" : "en" };
-    fd.forEach(function (v, k) { body[k] = String(v).trim(); });
-    if ((body.brand || "").length < 2 || (body.category || "").length < 2) { out.innerHTML = '<p class="check-msg">' + T.input + "</p>"; return; }
-    if (siteKey) {
-      var tok = window.turnstile && widgetId !== null ? window.turnstile.getResponse(widgetId) : "";
-      if (!tok) { out.innerHTML = '<p class="check-msg">' + T.bot + "</p>"; return; }
-      body.cf_token = tok;
-    }
-    var btn = form.querySelector("button"); btn.disabled = true;
-    out.innerHTML = '<p class="check-msg">' + T.busy + "</p>";
-    fetch("/api/check", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
-      .then(function (r) { if (siteKey && window.turnstile && widgetId !== null) window.turnstile.reset(widgetId); return r; })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (x) {
-        btn.disabled = false;
-        if (!x.ok) { out.innerHTML = '<p class="check-msg">' + (T[x.j && x.j.error] || T.err) + "</p>"; return; }
-        var j = x.j, h = '<p class="check-tag"><strong>' + T.tag + "</strong>. " + T.tagNote + "</p>" + '<div class="check-sum"><p>' + T.sum(j.mentioned, j.recommended, j.total, esc(body.brand)) + "</p>";
-        var miss = j.questions.filter(function (q) { return !q.ok; }).length;
-        if (miss) h += "<p>" + T.miss(miss) + "</p>";
-        if (!j.mentioned && j.total) h += "<p>" + T.zero + "</p>";
-        if (j.mentioned && !j.recommended) h += "<p>" + T.notRec + "</p>";
-        if (j.others && j.others.length) h += "<p>" + T.others + " " + j.others.map(esc).join(", ") + "</p>";
-        h += '<p class="small">' + T.engine + "</p></div><ol class=\"check-qs\">";
-        j.questions.forEach(function (q) {
-          var tag = !q.ok ? '<span class="tag na">' + T.na + "</span>" : q.recommended ? '<span class="tag rec">' + T.rec + "</span>" : q.mentioned ? '<span class="tag yes">' + T.yes + "</span>" : '<span class="tag no">' + T.no + "</span>";
-          h += "<li><p><strong>" + esc(q.q) + "</strong> " + tag + "</p>" + (q.excerpt ? "<details><summary>" + T.see + "</summary><p>" + esc(q.excerpt) + "</p></details>" : "") + "</li>";
-        });
-        h += '</ol><p>' + T.next + ' <a href="/kayit">' + T.cta + "</a>. " + T.paidNote + "</p>";
-        out.innerHTML = h;
-      })
-      .catch(function () { btn.disabled = false; out.innerHTML = '<p class="check-msg">' + T.err + "</p>"; });
-  });
-})();
-
 // Bugünün ölçümü: her gün Growth Lab'in gerçek bir sonucu (marka adları gizli). Gelmezse sabit örnek kalır.
 (function () {
   var box = document.getElementById("daily");
@@ -129,7 +30,7 @@
     rec: function (b, n) { return "recommended in " + b.recommended + " of " + n + (b.first ? ", first pick " + b.first + "×" : ""); },
     brand: "Brand ", src: function (k) { return "The AI read " + k + " different websites."; },
     note: "In your report every question is asked again each week and shown with confidence ranges.",
-    c1: "Free check, no signup", c1h: "/check/", c2: "Measure your own brand"
+    c1: "See a sample report", c1h: "/sample-report/", c2: "Measure your own brand"
   } : {
     h: "Ölçümlerimizden", sub: "Kendi laboratuvarımızdan gerçek sorular; her saat değişir. Marka adlarını gizledik; sayılar ölçüldüğü gibi.", next: "Başka bir ölçüm göster",
     q: "Soru", trNote: "", eng: { openai: "ChatGPT", claude: "Claude", gemini: "Gemini", perplexity: "Perplexity" },
@@ -137,7 +38,7 @@
     rec: function (b, n) { return n + " cevabın " + b.recommended + " tanesinde önerildi" + (b.first ? ", " + b.first + " kez ilk sırada" : ""); },
     brand: "Marka ", src: function (k) { return "Yapay zekâ " + k + " farklı siteye baktı."; },
     note: "Raporunuzda her soru her hafta yeniden sorulur ve güven aralığıyla gösterilir.",
-    c1: "Üye olmadan ücretsiz kontrol", c1h: "/tr/kontrol/", c2: "Kendi markanızı ölçün"
+    c1: "Örnek raporu gör", c1h: "/tr/ornek-rapor/", c2: "Kendi markanızı ölçün"
   };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   // Örnek her saat değişir; "Başka bir ölçüm göster" sıradakine geçer (18 Kasım: hep aynı sorunun görünmesi düzeltildi)

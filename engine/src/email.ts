@@ -127,7 +127,7 @@ export function buildWelcome(lang: "en" | "tr"): { subject: string; html: string
     steps: [
       "Markanızı ekleyin: sektörünüzü ve şehrinizi seçin.",
       "Rakiplerinizi ve müşterilerinizin soracağı soruları ekleyin. Hazır soruları kullanabilir ya da \"Bana soru öner\" ile yapay zekâya taslak hazırlatabilirsiniz.",
-      "İlk ölçümü başlatın. Sonra her hafta kendiliğinden ölçülür.",
+      "Paketinizi seçip ilk ölçümü başlatın. Sonra her hafta kendiliğinden ölçülür.",
     ],
     canTitle: "Raporda neler var",
     can: [
@@ -138,8 +138,8 @@ export function buildWelcome(lang: "en" | "tr"): { subject: string; html: string
     ],
     paidTitle: "Ücretli paketlerde ayrıca",
     paid: [
-      "ChatGPT, Gemini, Claude ve Perplexity'nin canlı web aramalı cevapları (müşterinin gördüğüne en yakın).",
-      "Ürün takibi: yapay zekâ ürününüz hakkında doğru bilgi veriyor mu, Google Shopping'de kaçıncı sıradasınız.",
+      "ChatGPT, Gemini, Claude ve Perplexity'nin canlı web aramalı cevapları (müşterinin gördüğüne en yakın); Bronz'da 2, Gümüş'te 3 yapay zekâ seçersiniz.",
+      "Ürün takibi (Gümüş ve üstü): yapay zekâ ürününüz hakkında doğru bilgi veriyor mu, Google Shopping'de kaçıncı sıradasınız.",
       "Paylaşılabilir rapor bağlantısı ve PDF; Platin'de ekip daveti ile yapay zekâ ajanları için API ve MCP.",
     ],
     cta: "Panele git", help: "Sorunuz olursa bu e-postayı yanıtlayın; size yardımcı olalım.",
@@ -151,7 +151,7 @@ export function buildWelcome(lang: "en" | "tr"): { subject: string; html: string
     steps: [
       "Add your brand: choose your industry and city.",
       "Add your competitors and the questions your customers would ask. Use the suggested questions or let the AI draft some with \"Suggest questions\".",
-      "Start your first measurement. After that it runs automatically every week.",
+      "Choose a plan and start your first measurement. After that it runs automatically every week.",
     ],
     canTitle: "What the report shows",
     can: [
@@ -162,8 +162,8 @@ export function buildWelcome(lang: "en" | "tr"): { subject: string; html: string
     ],
     paidTitle: "Paid plans also include",
     paid: [
-      "ChatGPT, Gemini, Claude and Perplexity answers with live web search (closest to what customers see).",
-      "Product tracking: is the AI accurate about your product, and where you rank on Google Shopping.",
+      "ChatGPT, Gemini, Claude and Perplexity answers with live web search (closest to what customers see); you pick 2 on Bronze, 3 on Silver.",
+      "Product tracking (Silver and above): is the AI accurate about your product, and where you rank on Google Shopping.",
       "Shareable report links and PDF; on Platinum, team invitations and API & MCP access for AI agents.",
     ],
     cta: "Go to your dashboard", help: "Questions? Just reply to this email and we'll help.",

@@ -64,8 +64,8 @@ export function BrandForm({ onDone, title, error }: { onDone: (brandId: string) 
   );
 }
 
-/** Üye olmadan dene taslağı varsa (Start.tsx): işletme, marka ve sorular taslaktan açılır, ilk ölçüm kendiliğinden başlar,
- *  kişi bekleme ekranına (Ölç) gider. Hata olursa taslak silinmez; form taslaktaki bilgilerle gösterilir. */
+/** Üye olmadan dene taslağı varsa (Start.tsx): işletme, marka ve sorular taslaktan açılır, sonra paket seçimi
+ *  (paketi olan alanda ölçüm) açılır. Hata olursa taslak silinmez; form taslaktaki bilgilerle gösterilir. */
 function FromDraft({ onFail }: { onFail: (msg: string) => void }) {
   const { current, workspaces, wsError, reload, select } = useApp();
   const nav = useNavigate();
@@ -84,7 +84,8 @@ function FromDraft({ onFail }: { onFail: (msg: string) => void }) {
         const b = await addBrandWithStarter(ws, { name: d.name, city: d.city, sector: "", website: d.website, offering: d.offering }, d.questions);
         try { localStorage.setItem("mobil-marka", b.id); } catch { /* yok say */ }
         clearDraft();
-        // Yeni hesap ücretsiz pakette: aramasız ölçüm (canlı ölçüm yalnız izin ve bütçe varsa, Ölç ekranındaki kural)
+        // Yeni hesapta paket yoktur: sorular hazır, sıradaki adım paket seçimi (0089)
+        if ((await api.monthlyRuns("free")) === 0 && (await api.usage(ws))?.plan_id === "free") { nav("/paket", { replace: true }); return; }
         try { await api.requestRun(b.id, false); } catch { /* başlatılamazsa Ölç ekranında düğme görünür */ }
         nav("/olc", { replace: true });
       } catch (e) { onFail(friendlyError(e)); }
@@ -95,7 +96,7 @@ function FromDraft({ onFail }: { onFail: (msg: string) => void }) {
     <div className="screen" role="status" style={{ justifyContent: "center", textAlign: "center" }}>
       <span className="wait-ic" aria-hidden="true">{Icon.check}</span>
       <h1>{L("Hesabınız hazır", "Your account is ready")}</h1>
-      <p className="muted m0">{L("İşletmenizi ve sorularınızı kaydediyoruz, ardından ölçüm başlıyor.", "We're saving your business and questions, then measuring starts.")}</p>
+      <p className="muted m0">{L("İşletmenizi ve sorularınızı kaydediyoruz, birazdan hazır.", "We're saving your business and questions. Almost there.")}</p>
       <div className="bar-indet" aria-hidden="true"><i /></div>
     </div>
   );

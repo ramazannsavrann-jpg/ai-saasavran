@@ -209,7 +209,7 @@ function Summary({ brandId, pts, rows, type, onTab }: { brandId: string; pts: Re
       <details className="card rdetails">
         <summary>{L("Ölçüm ayrıntıları", "Measurement details")}</summary>
         <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 10 }}>
-          <span className="small">{type === "simulated" ? <b>{L("SİMÜLASYON: gerçek ölçüm değil", "SIMULATION: not a real measurement")}</b> : type === "live_search" ? <>{L("Yapay zekâ internette arayarak cevap verdi.", "The AI searched the web to answer.")} <Term k="canli" /></> : <>{L("Yapay zekâ internette arama yapmadan, kendi bildikleriyle cevap verdi.", "The AI answered from what it already knows, without searching the web.")} <Term k="aramasiz" /></>}</span>
+          <span className="small">{type === "simulated" ? <b>{L("SİMÜLASYON: gerçek ölçüm değil", "SIMULATION: not a real measurement")}</b> : type === "live_search" ? <>{L("Yapay zekâlara internet araması açıkken soruldu. Bazı sorularda aramaya gerek görmeyip bildiğiyle cevap verebilirler.", "The AIs were asked with web search on. For some questions they may answer from what they know without searching.")} <Term k="canli" /></> : <>{L("Yapay zekâ internette arama yapmadan, kendi bildikleriyle cevap verdi.", "The AI answered from what it already knows, without searching the web.")} <Term k="aramasiz" /></>}</span>
           <span className="small">{L(`Son ölçüm: ${formatDateTime(last.at)}. Adınızın geçtiği cevaplar: ${last.mention.n} cevabın ${numLoc(last.mention.k)}.`, `Last measurement: ${formatDateTime(last.at)}. Answers naming you: ${last.mention.k} of ${last.mention.n}.`)}</span>
           {lowSample(last.recommend) && <span className="small">{L(`Henüz ${last.recommend.n} cevap var. Soru ekledikçe sonuç netleşir.`, `Only ${last.recommend.n} answers so far. Adding questions makes it clearer.`)}</span>}
           {c && <span className="small"><b>{L("Güven puanı", "Confidence")} {c.score}/100.</b> <Term k="guven" /> {L(`Sorular yapay zekâya ${c.clusters} kez soruldu, toplam ${c.answers} cevap.`, `Questions were put to the AI ${c.clusters} times, ${c.answers} answers in total.`)}{c.consistency != null ? L(` Tekrar sorulan sorularda aynı sonuç oranı %${pct(c.consistency)}.`, ` Same result when asked again: ${pct(c.consistency)}%.`) : ""}</span>}
@@ -408,7 +408,7 @@ function Runs({ list }: { list: { id: string; status: string; created_at: string
   const st = (s: string) => s === "done" ? L("Tamamlandı", "Done") : s === "failed" ? L("Tamamlanamadı", "Failed") : s === "running" ? L("Çalışıyor", "Running") : s === "queued" ? L("Sırada", "Queued") : L("Durduruldu", "Stopped");
   // 1 Aralık: tamamlanamayan ölçümün nedeni sade dille
   const why = (r: { status: string }) => r.status === "budget_blocked"
-    ? L("Bu ayki soru hakkı ya da kullanım sınırı yetmedi.", "This month's credits or usage limit ran out.")
+    ? L("Bu ayki yanıt hakkı ya da kullanım sınırı yetmedi.", "This month's credits or usage limit ran out.")
     : r.status === "failed" ? L("Yapay zekâ servislerine ulaşılamadı. Ana sayfadan tekrar deneyebilirsiniz.", "Couldn't reach the AI services. You can try again from Home.") : null;
   const kind = (t: string) => t === "live_search" ? L("canlı aramalı", "live search") : t === "simulated" ? L("simülasyon", "simulation") : L("aramasız", "without search");
   return (

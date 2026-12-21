@@ -1,0 +1,80 @@
+{
+ "_": "Paketlerin tek kaynağı (22 Aralık, sahibin kararı). Veritabanı (0088) ile aynı olmalı: engine/test/plans.test.ts ve scripts/check-migrations.mjs denetler. answers = aylık yanıt hakkı (1 sorunun 1 yapay zekâya 1 kez sorulması); weeklyQuestions = seçilebilecek bütün motorlarla haftalık ölçüme yeten yaklaşık toplam soru.",
+ "plans": [
+  {
+   "id": "bronz",
+   "store": "bronz",
+   "tr": "Bronz",
+   "en": "Bronze",
+   "price": 40,
+   "brands": 1,
+   "maxQuestions": 40,
+   "rivals": 3,
+   "answers": 175,
+   "engines": 2,
+   "weeklyQuestions": 20,
+   "extras": false,
+   "team": 1
+  },
+  {
+   "id": "starter",
+   "store": "gumus",
+   "tr": "Gümüş",
+   "en": "Silver",
+   "price": 130,
+   "brands": 1,
+   "maxQuestions": 100,
+   "rivals": 5,
+   "answers": 800,
+   "engines": 3,
+   "weeklyQuestions": 60,
+   "extras": true,
+   "team": 1
+  },
+  {
+   "id": "altin",
+   "store": "altin",
+   "tr": "Altın",
+   "en": "Gold",
+   "price": 250,
+   "brands": 3,
+   "maxQuestions": 100,
+   "rivals": 6,
+   "answers": 1600,
+   "engines": 4,
+   "weeklyQuestions": 90,
+   "extras": true,
+   "team": 1
+  },
+  {
+   "id": "pro",
+   "store": "platin",
+   "tr": "Platin",
+   "en": "Platinum",
+   "price": 400,
+   "brands": 5,
+   "maxQuestions": 100,
+   "rivals": 8,
+   "answers": 2800,
+   "engines": 4,
+   "weeklyQuestions": 160,
+   "extras": true,
+   "team": 3
+  },
+  {
+   "id": "agency",
+   "store": null,
+   "tr": "Elmas",
+   "en": "Diamond",
+   "price": 1500,
+   "brands": 15,
+   "maxQuestions": 100,
+   "rivals": 10,
+   "answers": 12600,
+   "engines": 4,
+   "weeklyQuestions": 700,
+   "extras": true,
+   "team": 15
+  }
+ ]
+}

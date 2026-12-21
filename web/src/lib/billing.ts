@@ -3,12 +3,12 @@ import { runtimeConfig, sb } from "./supabase";
 import { API_BASE } from "./env";
 import { isEn } from "./i18n";
 
-export type PaidPlan = "starter" | "altin" | "pro" | "agency";
-export const PLAN_INFO: Record<PaidPlan, { name: string; price: number }> = {
-  starter: { name: "Gümüş", price: 130 }, altin: { name: "Altın", price: 250 }, pro: { name: "Platin", price: 400 }, agency: { name: "Elmas", price: 1500 },
-};
+import { PLANS } from "./plans";
+
+export type PaidPlan = "bronz" | "starter" | "altin" | "pro" | "agency";
+export const PLAN_INFO = Object.fromEntries(PLANS.map((p) => [p.id, { name: isEn() ? p.en : p.tr, price: p.price }])) as Record<PaidPlan, { name: string; price: number }>;
 /** Türkçe yönelme eki: Gümüş'e, Altın'a, Platin'e, Elmas'a geç. */
-export const PLAN_DATIVE: Record<PaidPlan, string> = { starter: "Gümüş'e", altin: "Altın'a", pro: "Platin'e", agency: "Elmas'a" };
+export const PLAN_DATIVE: Record<PaidPlan, string> = { bronz: "Bronz'a", starter: "Gümüş'e", altin: "Altın'a", pro: "Platin'e", agency: "Elmas'a" };
 export const RECOMMENDED_PLAN: PaidPlan = "altin";
 export const planName = (id: string) => (id in PLAN_INFO ? PLAN_INFO[id as PaidPlan].name : id === "free" ? "Free" : id);
 

@@ -51,7 +51,7 @@ export function Privacy() {
         <li><strong>Çalışma alanı içeriği:</strong> eklediğiniz marka ve rakip adları, web siteleri, sektör, şehir ve yazdığınız sorular.</li>
         <li><strong>Ölçüm sonuçları:</strong> sorularınıza yapay zekâ servislerinden gelen cevaplar ve bunlardan hesaplanan oranlar.</li>
         <li><strong>Kullanım kayıtları:</strong> ölçüm sayısı, hata kayıtları ve maliyet hesapları (kota ve güvenlik için).</li>
-        <li><strong>Üye olmadan ücretsiz kontrol:</strong> girdiğiniz işletme adı, sektör ve şehir, sonuç sayıları, ziyaretçinin ülkesi, tarayıcı bilgisinden tahmin edilen ziyaretçi türü ve IP adresinin geri çevrilemez özeti (ayda 2 kontrol sınırı için); IP adresi açık hâliyle saklanmaz.</li>
+        <li><strong>Üye olmadan kontrol (22 Aralık 2026'ya kadar sunuldu):</strong> girilen işletme adı, sektör ve şehir, sonuç sayıları, ziyaretçinin ülkesi, tarayıcı bilgisinden tahmin edilen ziyaretçi türü ve IP adresinin geri çevrilemez özeti (ayda 2 kontrol sınırı için); IP adresi açık hâliyle saklanmaz.</li>
         <li><strong>Yapay zekâ ziyaretçi sayacı (isteğe bağlı):</strong> müşterimiz kendi sitesine sayaç kodumuzu eklerse, o siteye bir yapay zekâ asistanından (ChatGPT, Gemini vb.) gelen ziyaretler için yalnız tarih, asistanın adı ve sayfa yolu sayılır. IP adresi, çerez, tarayıcı bilgisi veya ziyaretçiyi tanımlayan başka bir veri saklanmaz; sayfa yolundaki e-posta ve uzun sayılar maskelenir. Müşterimiz bot sayacını (WordPress eklentisi veya Cloudflare kodu) kurarsa, yalnız yapay zekâ botlarının istekleri için bot adı, sayfa yolu ve cevap kodu sayılır; botun IP adresi yalnız gerçek bot olduğunu doğrulamak için kullanılır ve saklanmaz. İnsan ziyaretçilerin bilgisi gönderilmez.</li>
       </ul>
       <p>Reklam veya analiz amaçlı çerez kullanmıyoruz. Ziyaretçi sayısını görmek için Cloudflare'ın çerez kullanmayan, kişiyi tanımlamayan sayfa görüntüleme sayımı (Cloudflare Web Analytics) açıktır. Tarayıcınızda yalnızca oturumunuzu açık tutmak ve seçtiğiniz çalışma alanını hatırlamak için gerekli bilgiler saklanır.</p>
@@ -68,7 +68,7 @@ export function Privacy() {
       <ul className="plain">
         <li><strong>Supabase</strong> (veritabanı ve giriş sistemi; sunucu: Frankfurt, Almanya).</li>
         <li><strong>Cloudflare</strong> (web sitesinin barındırılması, alan adı ve çerezsiz ziyaret sayımı).</li>
-        <li><strong>Google</strong> (Gemini yapay zekâ servisi ve Google ile giriş). Ölçüm yaparken yazdığınız sorular Gemini'ye gönderilir. Ücretsiz pakette ve ücretsiz kontrolde Gemini'nin ücretsiz katmanını kullandığımız için <strong>Google bu içerikleri kendi ürünlerini geliştirmek için kullanabilir</strong>. Ücretli paketlerdeki canlı aramalı Gemini ölçümleri Gemini'nin ücretli API'siyle yapılır ve Google'ın ücretli hizmet koşulları geçerlidir. Her durumda sorulara kişisel veri (ad, telefon, adres vb.) yazmayın.</li>
+        <li><strong>Google</strong> (Gemini yapay zekâ servisi ve Google ile giriş). Ölçüm yaparken yazdığınız sorular Gemini'ye gönderilir. Soru önerilerinde Gemini'nin ücretsiz katmanını kullandığımız için <strong>Google bu içerikleri kendi ürünlerini geliştirmek için kullanabilir</strong>. Ücretli paketlerdeki canlı aramalı Gemini ölçümleri Gemini'nin ücretli API'siyle yapılır ve Google'ın ücretli hizmet koşulları geçerlidir. Her durumda sorulara kişisel veri (ad, telefon, adres vb.) yazmayın.</li>
         <li><strong>OpenAI</strong> (ücretli paketlerde ChatGPT ile canlı web aramalı ölçüm).</li>
         <li><strong>Anthropic</strong> (ücretli paketlerde Claude ile canlı web aramalı ölçüm).</li>
         <li><strong>Perplexity</strong> (ücretli paketlerde Perplexity ile canlı web aramalı ölçüm).</li>
@@ -119,7 +119,7 @@ export function Terms() {
       </ul>
 
       <h2>Ücretler, iptal ve iade</h2>
-      <p>Paketler ve fiyatlar ana sayfadaki fiyat bölümünde yazar: Free (0 $), Gümüş (aylık 130 $), Altın (aylık 250 $), Platin (aylık 400 $), Elmas (aylık 1500 $).</p>
+      <p>Paketler ve fiyatlar ana sayfadaki fiyat bölümünde yazar: Bronz (aylık 40 $), Gümüş (aylık 130 $), Altın (aylık 250 $), Platin (aylık 400 $), Elmas (aylık 1500 $).</p>
       <ul className="plain">
         <li>Ücretli paketler aylık yenilenir. Web sitesindeki siparişler, bu siparişlerin tümünde yetkili satıcı (merchant of record) olan çevrim içi satıcımız Paddle.com üzerinden alınır; faturayı, vergileri ve ödeme sorularını Paddle düzenler.</li>
         <li>Aboneliğinizi istediğiniz zaman iptal edebilirsiniz; iptal, ödenmiş dönemin sonunda geçerli olur.</li>
@@ -151,7 +151,7 @@ function PrivacyEn() {
         <li><strong>Workspace content:</strong> brand and competitor names, websites, sector, city and the questions you write.</li>
         <li><strong>Measurement results:</strong> answers returned by AI services to your questions, and the rates calculated from them.</li>
         <li><strong>Usage records:</strong> number of measurements, error logs and cost records (for quotas and security).</li>
-        <li><strong>Free check (no sign-up):</strong> the business name, category and city you enter, the result counts, the visitor's country, a guess of the visitor type from the browser's user agent and a one-way hash of the IP address (to enforce 2 checks a month); the plain IP address is not stored.</li>
+        <li><strong>Check without sign-up (offered until 22 December 2026):</strong> the business name, category and city that were entered, the result counts, the visitor's country, a guess of the visitor type from the browser's user agent and a one-way hash of the IP address (to enforce 2 checks a month); the plain IP address is not stored.</li>
         <li><strong>AI visitor counter (optional):</strong> if a customer adds our counter code to their own site, visits to that site coming from an AI assistant (ChatGPT, Gemini, etc.) are counted by date, assistant name and page path only. No IP address, cookie, browser details or anything else identifying the visitor is stored; emails and long numbers in page paths are masked. If a customer installs the crawler counter (WordPress plugin or Cloudflare code), only AI crawler requests are counted by bot name, page path and response code; the bot's IP address is used only to verify it is the real bot and is not stored. Nothing about human visitors is sent.</li>
       </ul>
       <p>We don't use advertising or tracking cookies. Cloudflare Web Analytics counts page views without cookies and without identifying you. Your browser stores only what's needed to keep you signed in and remember your workspace and language.</p>
@@ -168,7 +168,7 @@ function PrivacyEn() {
       <ul className="plain">
         <li><strong>Supabase</strong>: database and sign-in (servers in Frankfurt, Germany).</li>
         <li><strong>Cloudflare</strong>: website hosting, domain and cookieless visit counting.</li>
-        <li><strong>Google</strong>: the Gemini AI service and Google sign-in. Your questions are sent to Gemini when measuring. The free plan and the free check use Gemini's free tier, so <strong>Google may use this content to improve its products</strong>. Live-search Gemini measurements on paid plans use Gemini's paid API under Google's paid-service terms. In all cases, don't put personal data (names, phone numbers, addresses) in your questions.</li>
+        <li><strong>Google</strong>: the Gemini AI service and Google sign-in. Your questions are sent to Gemini when measuring. Question suggestions use Gemini's free tier, so <strong>Google may use this content to improve its products</strong>. Live-search Gemini measurements on paid plans use Gemini's paid API under Google's paid-service terms. In all cases, don't put personal data (names, phone numbers, addresses) in your questions.</li>
         <li><strong>OpenAI</strong>: ChatGPT live web-search measurement on paid plans.</li>
         <li><strong>Anthropic</strong>: Claude live web-search measurement on paid plans.</li>
         <li><strong>Perplexity</strong>: Perplexity live web-search measurement on paid plans.</li>
@@ -218,7 +218,7 @@ function TermsEn() {
       </ul>
 
       <h2>Fees, cancellation and refunds</h2>
-      <p>Plans and prices are listed in the pricing section of our home page: Free ($0), Silver ($130/month), Gold ($250/month), Platinum ($400/month), Diamond ($1500/month).</p>
+      <p>Plans and prices are listed in the pricing section of our home page: Bronze ($40/month), Silver ($130/month), Gold ($250/month), Platinum ($400/month), Diamond ($1500/month).</p>
       <ul className="plain">
         <li>Paid plans renew monthly. Orders on our website are conducted by our online reseller Paddle.com, the merchant of record for all website orders, which handles invoices, sales tax and billing enquiries.</li>
         <li>You can cancel at any time; cancellation takes effect at the end of the period you've paid for.</li>

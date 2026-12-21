@@ -1,0 +1,32 @@
+# 1 soruyu 4 gerçek yapay zekâya sorup bütün zinciri dener (~0,05 $). Yalnız scripts/CANLI_DENEME değişince çalışır; canlı veritabanına dokunmaz.
+name: Canlı deneme (1 soru)
+on:
+  push:
+    paths: ["scripts/CANLI_DENEME"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: canli-deneme
+  cancel-in-progress: false
+jobs:
+  deneme:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: 1 soru, 4 yapay zekâ
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_CANLI_API_KEY: ${{ secrets.GEMINI_CANLI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
+          GEMINI_TIER: free
+          ALLOW_PAID_API: "true"
+          LLM_CLASSIFY: "true"
+        run: node scripts/canli-deneme.ts

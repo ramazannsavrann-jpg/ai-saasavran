@@ -129,7 +129,7 @@ export function shareSummary(o: {
     if (topEn.length) en.push(`Recommended instead of you most often: ${topEn.map((c) => `${c.name} (${c.recommend.k}/${c.recommend.n})`).join(", ")}`);
     if (o.absentPrompts.length) en.push("", "Some questions where you weren't mentioned at all:", ...o.absentPrompts.slice(0, 3).map((p) => `- ${p}`));
     if (o.topSources.length) en.push("", `Sites the AI relied on most: ${o.topSources.slice(0, 5).join(", ")}`);
-    en.push("", "Note: one measurement based on a small number of answers; don't read it as final.", "Details and free plan: https://aisaasavran.com");
+    en.push("", "Note: one measurement based on a small number of answers; don't read it as final.", "Details: https://aisaasavran.com");
     return en.join("\n");
   }
   const kind = o.simulated ? "Simülasyon (gerçek veri değil)" : o.live ? "ChatGPT, canlı web aramasıyla" : "Gemini, internete bakmadan (model bilgisi)";
@@ -144,6 +144,6 @@ export function shareSummary(o: {
   if (top.length) lines.push(`Sizin yerinize en çok önerilenler: ${top.map((c) => `${c.name} (${c.recommend.k}/${c.recommend.n})`).join(", ")}`);
   if (o.absentPrompts.length) lines.push("", "Hiç anılmadığınız sorulardan bazıları:", ...o.absentPrompts.slice(0, 3).map((p) => `- ${p}`));
   if (o.topSources.length) lines.push("", `Yapay zekânın en çok baktığı siteler: ${o.topSources.slice(0, 5).join(", ")}`);
-  lines.push("", "Not: Az sayıda cevaba dayanan tek bir ölçümdür; kesin sonuç gibi okunmamalıdır.", "Ayrıntılar ve ücretsiz deneme: https://aisaasavran.com");
+  lines.push("", "Not: Az sayıda cevaba dayanan tek bir ölçümdür; kesin sonuç gibi okunmamalıdır.", "Ayrıntılar: https://aisaasavran.com");
   return lines.join("\n");
 }

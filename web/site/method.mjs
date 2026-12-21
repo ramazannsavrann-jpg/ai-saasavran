@@ -24,21 +24,20 @@ export const METHOD_PAGES = [
 <h2>Question set</h2>
 <ul>
 <li>Questions are the ones your customers would ask: you write them or pick from suggestions. Each brand has its own set in Turkish or English, for a chosen country.</li>
-<li>Set size by plan: Free 15 questions, Silver 25, Gold, Platinum and Diamond 30 per brand.</li>
+<li>Number of questions: it follows from the monthly answer credits: about 20 on Bronze, 60 on Silver, 90 on Gold, 160 on Platinum and 700 on Diamond in total, when measured every week with all the AIs in the plan. Up to 40 questions per brand on Bronze, 100 on the others.</li>
 <li>The set stays fixed between runs so results are comparable week to week. If you change questions, the trend restarts from that point.</li>
 </ul>
 
 <h2>Run model</h2>
 <ul>
 <li>Measurements run automatically once a week. On paid plans you can also start a full measurement any time with "Measure now".</li>
-<li>Free plan: Gemini, each question once, without live web search (4 runs a month).</li>
-<li>On paid plans the monthly query quota is split (question credits): 30% goes to a short automatic weekly measurement, 70% to full measurements you start. The short weekly measurement asks every question once to ChatGPT (with live web search). A full measurement has ChatGPT and Gemini ask each question twice, Claude and Perplexity once, all with live web search. All four engines use live web search. One credit is one question asked to one AI once.</li>
+<li>Paid plans have a monthly number of answer credits. One credit is one question asked to one AI once. In each measurement every question is asked once to each AI you selected (2 on Bronze, 3 on Silver, up to 4 on the others), with live web search. Measurements run automatically every week; you can start extra ones while you have credits. The AI selection can change once a month, so weeks stay comparable.</li>
 <li>Answers are requested through the official APIs, without a logged-in user, so there is no personal history or personalisation.</li>
 </ul>
 
 <h2>Live web search vs. model knowledge</h2>
 <p>An answer with live web search reflects pages on the web today and comes with the sources used. An answer from model knowledge reflects the model's training data and has no sources. Both are useful, but they answer different questions, so every result is labelled with its type and they are never mixed in one number.</p>
-<p>For live-search answers we also record the search phrases the AI used before answering. The pages that rank for those phrases are the ones the AI reads.</p>
+<p>Even with search on, an AI sometimes answers without looking at the web (mostly Gemini, on general questions); the report marks those answers. For live-search answers we also record the search phrases the AI used before answering. The pages that rank for those phrases are the ones the AI reads.</p>
 
 <h2>Metric definitions</h2>
 <table><thead><tr><th>Metric</th><th>Definition</th></tr></thead><tbody>
@@ -55,7 +54,7 @@ export const METHOD_PAGES = [
 <p>AI assistants can answer the same question differently each time. Every rate comes with a 95% confidence range, so 3 of 5 different questions shows as roughly 16–92%, not as a precise 60%. Answers to the same question tend to agree, both when it is repeated and when different engines answer it, so the unit we count is the question, not the answer: we measure how much results vary from question to question and widen the range accordingly (a Wilson interval on the effective sample size, with a t value based on the number of questions). With few questions the range is deliberately cautious. In our simulations with 25 questions and rates of 20–40%, the range contained the true rate about 95–97% of the time; for rare results (around 5–10%) it can drop to about 92%. When a result rests on fewer than 20 answers or fewer than 10 different questions, the report marks it as low confidence.</p>
 <p>When two brands are less than 10 points apart, or their ranges overlap, we call it a tie and do not rank one above the other.</p>
 <h2>Confidence score</h2>
-<p>Each report also shows a confidence score from 0 to 100. It tells you how solid the result is, not whether the brand is doing well. Half of it (up to 50 points) comes from sample size: how many different question × engine pairs were measured (full at 20) and how many answers were collected (full at 100). The other half (up to 50 points) comes from repeat consistency: when the same question is asked to the same engine more than once, how often the "recommended / not recommended" result stays the same. With fewer than 5 repeated questions this part is scaled down; with no repeats (the free plan asks each question once) it is 0. 70 and above is high, 40–69 medium, below 40 low. The report lists what lowered the score.</p>
+<p>Each report also shows a confidence score from 0 to 100. It tells you how solid the result is, not whether the brand is doing well. Half of it (up to 50 points) comes from sample size: how many different question × engine pairs were measured (full at 20) and how many answers were collected (full at 100). The other half (up to 50 points) comes from repeat consistency: when the same question goes to the same engine again, how often the "recommended / not recommended" result stays the same. If a measurement asks each question once, we compare it with the previous measurement of the same brand (up to 35 days earlier). With fewer than 5 comparable questions this part is scaled down; on a first measurement it is 0. 70 and above is high, 40–69 medium, below 40 low. The report lists what lowered the score.</p>
 
 <h2>Product-level checks</h2>
 <ul>
@@ -80,8 +79,8 @@ export const METHOD_PAGES = [
 `,
     faq: [
       ["How does AI SaaSavran calculate recommendation rate?", "Recommendation rate is the share of answers that recommend the brand: it appears in a list without negative wording, or next to a recommendation phrase. Ambiguous plain-text mentions are checked by a small AI classifier."],
-      ["Does AI SaaSavran use live web search?", "Yes on paid plans: ChatGPT, Gemini, Claude and Perplexity answer with live web search and their sources are recorded. The free plan uses Gemini without live search, labelled as model knowledge."],
-      ["How many times is each question asked?", "On paid plans a short automatic measurement runs every week: each question is asked once to ChatGPT (with live web search). You also start full measurements any time with your question credits: ChatGPT and Gemini ask each question twice, Claude and Perplexity once, all with live web search. 30% of the monthly quota goes to the weekly measurement, 70% to question credits. On the free plan there is one measurement a month and Gemini asks each question once."],
+      ["Does AI SaaSavran use live web search?", "Yes on paid plans: ChatGPT, Gemini, Claude and Perplexity answer with live web search and their sources are recorded."],
+      ["How many times is each question asked?", "On paid plans, every measurement asks each question once to each AI you selected, with live web search. Measurements run automatically every week, and you can start extra ones while you have answer credits."],
     ],
   },
   {
@@ -98,21 +97,20 @@ export const METHOD_PAGES = [
 <h2>Soru seti</h2>
 <ul>
 <li>Sorular, müşterilerinizin soracağı sorulardır: siz yazarsınız ya da önerilerden seçersiniz. Her markanın seçilen ülke için Türkçe veya İngilizce kendi soru seti vardır.</li>
-<li>Paket başına soru sayısı: Ücretsiz 15, Gümüş 25, Altın, Platin ve Elmas marka başına 30.</li>
+<li>Soru sayısı: aylık yanıt hakkına göre belirlenir: paketteki bütün yapay zekâlarla her hafta ölçülünce toplam yaklaşık Bronz 20, Gümüş 60, Altın 90, Platin 160, Elmas 700. Marka başına en çok Bronz'da 40, diğerlerinde 100 soru.</li>
 <li>Sonuçlar haftadan haftaya karşılaştırılabilsin diye soru seti ölçümler arasında sabit kalır. Soruları değiştirirseniz eğilim o noktadan yeniden başlar.</li>
 </ul>
 
 <h2>Çalıştırma modeli</h2>
 <ul>
 <li>Ölçümler haftada bir otomatik çalışır. Ücretli paketlerde ayrıca istediğiniz zaman "Şimdi ölç" ile tam ölçüm başlatabilirsiniz.</li>
-<li>Ücretsiz paket: Gemini, her soru bir kez, canlı web araması olmadan (ayda 1 ölçüm).</li>
-<li>Ücretli paketlerde aylık sorgu kotası ikiye ayrılır (soru hakkı): %30'u haftalık otomatik kısa ölçüme, %70'i sizin başlattığınız tam ölçümlere. Haftalık kısa ölçümde tüm sorular ChatGPT'ye (canlı web aramasıyla) birer kez sorulur. Tam ölçümde ChatGPT ve Gemini her soruyu iki kez, Claude ve Perplexity bir kez sorar. Dört motor da canlı web aramasıyla cevap verir. 1 soru hakkı, bir sorunun bir yapay zekâya bir kez sorulmasıdır.</li>
+<li>Ücretli paketlerde aylık yanıt hakkı vardır. 1 yanıt hakkı, bir sorunun bir yapay zekâya bir kez sorulmasıdır. Her ölçümde her soru, seçtiğiniz yapay zekâların her birine (Bronz'da 2, Gümüş'te 3, diğerlerinde 4'e kadar) canlı web aramasıyla bir kez sorulur. Ölçüm her hafta kendiliğinden yapılır; hakkınız varsa istediğiniz zaman ek ölçüm başlatabilirsiniz. Yapay zekâ seçimi ayda 1 kez değiştirilebilir; böylece haftalar karşılaştırılabilir kalır.</li>
 <li>Cevaplar resmî API'ler üzerinden, oturum açmış bir kullanıcı olmadan alınır; kişisel geçmiş veya kişiselleştirme yoktur.</li>
 </ul>
 
 <h2>Canlı web araması ve model bilgisi</h2>
 <p>Canlı web aramalı cevap bugünkü internet sayfalarını yansıtır ve kullanılan kaynaklarla gelir. Model bilgisine dayalı cevap modelin eğitim verisini yansıtır ve kaynak içermez. İkisi de faydalıdır ama farklı sorulara cevap verir; bu yüzden her sonuç türüyle etiketlenir ve ikisi asla tek bir sayıda karıştırılmaz.</p>
-<p>Canlı aramalı cevaplarda yapay zekânın cevap vermeden önce internette kullandığı arama ifadelerini de kaydederiz. Bu ifadelerde çıkan sayfalar yapay zekânın okuduğu sayfalardır.</p>
+<p>Arama açık olsa da yapay zekâ bazı sorularda (en çok Gemini, genel bilgi sorularında) internete bakmadan cevap verebilir; raporda bu cevaplar ayrıca yazılır. Canlı aramalı cevaplarda yapay zekânın cevap vermeden önce internette kullandığı arama ifadelerini de kaydederiz. Bu ifadelerde çıkan sayfalar yapay zekânın okuduğu sayfalardır.</p>
 
 <h2>Metrik tanımları</h2>
 <table><thead><tr><th>Metrik</th><th>Tanım</th></tr></thead><tbody>
@@ -129,7 +127,7 @@ export const METHOD_PAGES = [
 <p>Yapay zekâ aynı soruya her seferinde farklı cevap verebilir. Her oran %95 güven aralığıyla gösterilir; yani 5 farklı soruda 3, kesin bir %60 olarak değil, yaklaşık %16–92 olarak görünür. Aynı sorunun cevapları hem tekrarlarda hem farklı motorlarda birbirine benzer. Bu yüzden saydığımız birim cevap değil sorudur: sonucun sorudan soruya ne kadar değiştiğini ölçer, aralığı buna göre genişletiriz (etkin örneklem üzerinden Wilson aralığı, soru sayısına bağlı t değeriyle). Az soruda aralık bilerek temkinlidir. Simülasyonlarımızda 25 soru ve %20–40 oranlarda aralık gerçek değeri yaklaşık %95–97 oranında kapsadı; seyrek sonuçlarda (%5–10 civarı) bu %92'ye inebilir. Bir sonuç 20'den az cevaba ya da 10'dan az farklı soruya dayanıyorsa raporda düşük güven olarak işaretlenir.</p>
 <p>İki marka arasındaki fark 10 puandan azsa ya da aralıkları çakışıyorsa bunu "başa baş" sayarız ve birini diğerinin önüne koymayız.</p>
 <h2>Güven puanı</h2>
-<p>Her raporda 0–100 arası bir güven puanı da gösterilir. Puan, sonucun ne kadar sağlam olduğunu anlatır; markanın iyi ya da kötü olduğunu değil. Yarısı (en çok 50 puan) örneklemden gelir: kaç farklı soru × motor ölçüldüğü (20'de tam puan) ve kaç cevap toplandığı (100'de tam puan). Diğer yarısı (en çok 50 puan) tekrar tutarlılığıdır: aynı soru aynı motora birden çok kez sorulduğunda "önerildi / önerilmedi" sonucunun ne sıklıkla aynı kaldığı. 5'ten az soru tekrarlandıysa bu kısım orantılı azalır; hiç tekrar yoksa (ücretsiz paket her soruyu bir kez sorar) 0'dır. 70 ve üstü yüksek, 40–69 orta, altı düşük sayılır. Rapor, puanı neyin düşürdüğünü de yazar.</p>
+<p>Her raporda 0–100 arası bir güven puanı da gösterilir. Puan, sonucun ne kadar sağlam olduğunu anlatır; markanın iyi ya da kötü olduğunu değil. Yarısı (en çok 50 puan) örneklemden gelir: kaç farklı soru × motor ölçüldüğü (20'de tam puan) ve kaç cevap toplandığı (100'de tam puan). Diğer yarısı (en çok 50 puan) tekrar tutarlılığıdır: aynı soru aynı motora yeniden sorulduğunda "önerildi / önerilmedi" sonucunun ne sıklıkla aynı kaldığı. Ölçümde her soru bir kez soruluyorsa markanın önceki ölçümüyle (en çok 35 gün önce) karşılaştırırız. Karşılaştırılabilen soru 5'ten azsa bu kısım orantılı azalır; ilk ölçümde 0'dır. 70 ve üstü yüksek, 40–69 orta, altı düşük sayılır. Rapor, puanı neyin düşürdüğünü de yazar.</p>
 
 <h2>Ürün düzeyindeki kontroller</h2>
 <ul>
@@ -154,8 +152,8 @@ export const METHOD_PAGES = [
 `,
     faq: [
       ["AI SaaSavran önerilme oranını nasıl hesaplar?", "Önerilme oranı, markayı öneren cevapların oranıdır: marka olumsuz ifade olmadan bir listede veya bir öneri ifadesinin yanında geçer. Belirsiz düz metin anılmaları küçük bir yapay zekâ sınıflandırıcısıyla kontrol edilir."],
-      ["AI SaaSavran canlı web araması kullanıyor mu?", "Ücretli paketlerde evet: ChatGPT, Gemini, Claude ve Perplexity canlı web aramasıyla cevap verir ve kaynakları kaydedilir. Ücretsiz paket Gemini'yi canlı arama olmadan kullanır ve bu model bilgisi olarak etiketlenir."],
-      ["Her soru kaç kez soruluyor?", "Ücretli paketlerde her hafta otomatik kısa ölçüm yapılır: her soru ChatGPT'ye (canlı web aramasıyla) birer kez sorulur. Ayrıca soru hakkınızla istediğiniz zaman tam ölçüm başlatırsınız: ChatGPT ve Gemini her soruyu iki kez, Claude ve Perplexity bir kez sorar. Aylık kotanın %30'u haftalık ölçüme, %70'i soru hakkına ayrılır. Ücretsiz pakette ayda bir ölçüm yapılır ve Gemini her soruyu bir kez sorar."],
+      ["AI SaaSavran canlı web araması kullanıyor mu?", "Ücretli paketlerde evet: ChatGPT, Gemini, Claude ve Perplexity canlı web aramasıyla cevap verir ve kaynakları kaydedilir."],
+      ["Her soru kaç kez soruluyor?", "Ücretli paketlerde her ölçümde her soru, seçtiğiniz yapay zekâların her birine canlı web aramasıyla bir kez sorulur. Ölçüm her hafta kendiliğinden yapılır; yanıt hakkınız varsa istediğiniz zaman ek ölçüm başlatırsınız."],
     ],
   },
   {

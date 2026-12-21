@@ -24,3 +24,14 @@ test("otomatik başlangıç sorularında tanım/meslek sorusu yok", () => {
     assert.ok(!/nasıl olunur|açmak|maaş|nedir\?$/i.test(q.text) || /en iyi|en kaliteli/i.test(q.text), `${s.label}: ${q.text}`);
   }
 });
+
+test("ücretsiz dene: önerilen sorular işin türüne uyar (22 Aralık: \"diş hekimi nereden alınır?\" çıkıyordu)", () => {
+  const q = (o: string, c: string | null) => m.starterQuestions("Diğer", c, "Marka", 5, o).map((x: { text: string }) => x.text);
+  for (const [o, kind] of [["diş hekimi", "place"], ["kahve", "food"], ["oto tamir", "service"], ["yapay zekâ görünürlük aracı", "software"], ["gübre", "other"], ["kahve makinesi", "other"]]) assert.equal(m.offeringKind(o), kind, o);
+  for (const o of ["diş hekimi", "kahve ve kahvaltı", "oto tamir", "emlak", "gübre ve tarım ilacı", "el dokuma kilim", "muhasebe programı"]) for (const c of ["İzmir", null]) {
+    const list = q(o, c);
+    assert.equal(list.length, 5, `${o}: ${list.join(" | ")}`);
+    for (const t of list) { assert.ok(!/nereden alınır|satan güvenilir|markaları/.test(t), t); assert.ok(!t.includes("Marka"), t); }
+  }
+  assert.equal(q("diş hekimi", "İzmir")[0], "İzmir'de iyi bir diş hekimi önerir misin?");
+});

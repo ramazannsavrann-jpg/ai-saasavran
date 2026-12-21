@@ -7,7 +7,8 @@ import { api, FACT_CARD_MAX } from "../../lib/data";
 import { friendlyError } from "../../lib/supabase";
 import { SECTORS } from "../../lib/sectors";
 import { L } from "../../lib/i18n";
-import { Confirm, Err, Head, Spinner, goBack, haptic, isPaid } from "../ui";
+import { hasExtras } from "../../lib/plans";
+import { Confirm, Err, Head, Spinner, goBack, haptic } from "../ui";
 import { useSelectedBrand, NoBrand } from "./Home";
 
 const splitAliases = (v: FormDataEntryValue | null) => String(v || "").split(",").map((x) => x.trim()).filter(Boolean).slice(0, 20);
@@ -26,7 +27,7 @@ export function BrandEdit() {
   if (sel.loading) return <div className="app"><Spinner /></div>;
   if (!b) return <NoBrand sel={sel} />;
   const sim = b.data_origin === "simulated";
-  const paid = isPaid(current);
+  const paid = hasExtras(current);
 
   async function save(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -81,7 +82,7 @@ export function BrandEdit() {
             <textarea key={draft ? "taslak" : "kart"} name="fact_card" rows={5} maxLength={FACT_CARD_MAX} defaultValue={b.fact_card ?? draft ?? ""} placeholder={L("Örn. 2009'dan beri açığız. Adres: Muratpaşa, Antalya. Her gün 10:00–02:00. Paket servis var.", "e.g. Open since 2009. Address: Main St, Austin. Daily 10am–2am. Delivery available.")} />
             <span className="hint">{paid
               ? L("Yapay zekâların işletmeniz hakkında söyledikleri bu bilgilerle karşılaştırılır. Kısa ve kesin cümleler yazın.", "What the AIs say about your business is checked against these facts. Write short, exact sentences.")
-              : L("Yapay zekâların söylediklerinin bu bilgilerle karşılaştırılması ücretli paketlerde açık.", "Checking what the AIs say against these facts is available on paid plans.")}
+              : L("Yapay zekâların söylediklerinin bu bilgilerle karşılaştırılması Gümüş ve üstü paketlerde açık.", "Checking what the AIs say against these facts is available on Silver and above.")}
               {draft && <> {L("Bilgiler web sitenizden bulundu; kontrol edip kaydedin.", "These were found on your website; check them and save.")}</>}</span></label>
         </>
       )}

@@ -1,14 +1,13 @@
-// Paddle katalogunu kurar (tekrar çalıştırmak güvenli): Gümüş / Altın / Platin / Elmas ürünleri ve aylık USD fiyatları.
-// Fiyatlar migration 0062 ve 0063 ile aynı olmalı (22 Kasım 2026: 130 / 250 / 400 / 1500 $). Fiyat değişince yeni fiyat oluşturulur; eski fiyat Paddle'da kalır ama kullanılmaz. Anahtar yazdırılmaz; yalnız ürün/fiyat kimlikleri (gizli değil) yazdırılır.
+// Paddle katalogunu kurar (tekrar çalıştırmak güvenli): Bronz / Gümüş / Altın / Platin / Elmas ürünleri ve aylık USD fiyatları.
+// Fiyatlar veritabanıyla (0088) aynı olmalı. Fiyat değişince yeni fiyat oluşturulur; eski fiyat Paddle'da kalır ama kullanılmaz. Anahtar yazdırılmaz; yalnız ürün/fiyat kimlikleri (gizli değil) yazdırılır.
 const KEY = process.env.PADDLE_API_KEY;
 if (!KEY) { console.log("PADDLE_API_KEY yok; atlandı."); process.exit(0); }
 const BASE = KEY.includes("_sdbx_") ? "https://sandbox-api.paddle.com" : "https://api.paddle.com";
-const PLANS = [
-  { plan: "starter", name: "AI SaaSavran Gümüş", cents: 13000, description: "1 brand, 25 questions, 5 competitors. ChatGPT, Claude and Perplexity with live web search + Gemini, measured weekly." },
-  { plan: "altin", name: "AI SaaSavran Altın", cents: 25000, description: "3 brands, 30 questions each, 6 competitors per brand. ChatGPT, Claude and Perplexity with live web search + Gemini, measured weekly." },
-  { plan: "pro", name: "AI SaaSavran Platin", cents: 40000, description: "5 brands, 30 questions each, 8 competitors per brand. ChatGPT, Claude and Perplexity with live web search + Gemini, measured weekly." },
-  { plan: "agency", name: "AI SaaSavran Elmas", cents: 150000, description: "15 brands, 30 questions each, 10 competitors per brand. For agencies managing client brands." },
-];
+// Rakamlar ve adlar web/src/lib/plans.json'dan (site, panel ve uygulamayla aynı kaynak)
+const PLANS = JSON.parse((await import("node:fs")).readFileSync(new URL("../web/src/lib/plans.json", import.meta.url), "utf8")).plans.map((p) => ({
+  plan: p.id, name: `AI SaaSavran ${p.tr}`, cents: p.price * 100,
+  description: `${p.brands} brand${p.brands > 1 ? "s" : ""}, ${p.answers.toLocaleString("en-US")} AI answers a month, ${p.engines === 4 ? "ChatGPT, Gemini, Claude and Perplexity" : `any ${p.engines} of ChatGPT, Gemini, Claude and Perplexity`} with live web search, ${p.rivals} competitors per brand, measured weekly.`,
+}));
 async function api(method, path, body) {
   const r = await fetch(BASE + path, { method, headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
   const j = await r.json().catch(() => ({}));

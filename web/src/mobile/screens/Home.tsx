@@ -162,7 +162,7 @@ export function Home() {
 
   const pts = series(vis.data ?? []);
   const last = pts[pts.length - 1];
-  // 1 Aralık: önceki nokta yalnız aynı yapay zekâ setiyle yapılmış ölçümden seçilir (kısa haftalık ölçüm 2, tam ölçüm 4 motor);
+  // 1 Aralık: önceki nokta yalnız aynı yapay zekâ setiyle yapılmış ölçümden seçilir (motor seçimi değişebilir);
   // fark gürültü içindeyse (10 puandan az ya da güven aralıkları çakışıyor) "düştü/arttı" denmez
   const key = (ps: string[]) => [...ps].sort().join(",");
   const prev = last ? [...pts.slice(0, -1)].reverse().find((p) => key(p.providers) === key(last.providers)) : undefined;
@@ -210,10 +210,10 @@ export function Home() {
           <>
             <p className="m0">{L("Müşterilerinizin soracağı soruları yapay zekâya sorup sizi önerip önermediğine bakacağız.", "We'll ask the AIs the questions your customers would ask and check whether they recommend you.")}</p>
             {pending ? <p className="ok" role="status">{pendingText}</p>
-              : m.freeUsed ? (
+              : m.needsPlan ? (
                 <>
-                  <p className="m0">{L(`Bu ayki ücretsiz ölçümünüzü kullandınız. Sonraki ölçüm: ${m.nextMonth}.`, `You've used this month's free measurement. Next one: ${m.nextMonth}.`)}</p>
-                  <button className="btn btn-ghost" onClick={() => nav("/paket")}>{L("Paketleri gör", "See plans")}</button>
+                  <p className="m0">{L("Ölçüm için bir paket gerekir. Sorularınız hazır; paketinizi seçince ölçümü başlatabilirsiniz.", "Measuring needs a plan. Your questions are ready; choose a plan and start.")}</p>
+                  <button className="btn btn-primary btn-lg" onClick={() => nav("/paket")}>{L("Paketleri gör", "See plans")}</button>
                 </>
               ) : !sim && <button className="btn btn-primary btn-lg" onClick={() => void m.start()} disabled={m.busy}>{Icon.play}{m.busy ? L("Başlatılıyor…", "Starting…") : L("İlk ölçümü başlat", "Start the first measurement")}</button>}
           </>
@@ -246,7 +246,7 @@ export function Home() {
         <div className="card" role="status" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           <b>{L("Son ölçüm tamamlanamadı", "The last measurement didn't finish")}</b>
           <span className="small">{lastFailed.status === "budget_blocked"
-            ? L("Bu ayki soru hakkınız ya da kullanım sınırınız yetmedi.", "This month's credits or usage limit ran out.")
+            ? L("Bu ayki yanıt hakkınız ya da kullanım sınırınız yetmedi.", "This month's credits or usage limit ran out.")
             : L("Yapay zekâ servislerine şu an ulaşılamadı. Birkaç dakika sonra Ölç bölümünden tekrar deneyebilirsiniz.", "The AI services couldn't be reached. You can try again from Measure in a few minutes.")}</span>
         </div>
       )}
