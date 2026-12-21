@@ -28,6 +28,12 @@ async function open(sess, extra = {}) {
       isBillingSupported: async () => ({ isBillingSupported: true }), getProducts: async () => ({ products }),
       getUnfinishedTransactions: async () => ({ transactions: [] }), getPurchases: async () => ({ purchases: [] }) } } };
   }, { key, sess, extra, fiyat: JSON.parse(FIYATLAR) });
+  // Mağaza eklentisinin tarayıcı sürümü fiyat veremez: aynı arayüzle, App Store Connect'te kayıtlı fiyatları veren karşılığı konur
+  await c.route("**/assets/web-*.js", async (r) => {
+    const body = await (await r.fetch()).text(), name = body.match(/(\w*NativePurchasesWeb)\b/)?.[1];
+    if (!name) return r.fulfill({ body, contentType: "text/javascript" });
+    return r.fulfill({ contentType: "text/javascript", body: `const f=${FIYATLAR};export class ${name}{async isBillingSupported(){return{isBillingSupported:true}}async getProducts(){return{products:Object.entries(f).map(([id,p])=>({identifier:id,planIdentifier:id,priceString:p,title:id}))}}async getUnfinishedTransactions(){return{transactions:[]}}async getPurchases(){return{purchases:[]}}addListener(){return Promise.resolve({remove(){}})}}` });
+  });
   const p = await c.newPage(); p.on("pageerror", (e) => console.log("sayfa hatası:", e.message.slice(0, 200)));
   await p.goto("http://localhost:4199/"); await p.waitForTimeout(3500); return p;
 }
