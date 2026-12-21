@@ -39,15 +39,10 @@ for (const [lang, f] of [["tr", ["Devam et", "Deniz Kafe", "kahve ve kahvaltı",
   await p.fill("[name=city]", f[3]); await p.getByRole("button", { name: f[0] }).click(); await p.waitForTimeout(1500); await p.evaluate(() => document.activeElement?.blur()); await shot(p, `${lang}-02-sorular`);
   await p.context().close();
 }
-const play = await session("inceleme@aisaasavran.com");
+const rev = await session("apple-inceleme@aisaasavran.com"); // kendi markamız, gerçek ölçüm, rakip adı yok
 for (const lang of ["tr", "en"]) {
-  const p = await open(play, { lang, "mobil-marka": "40cfb24b-9d4a-47de-b999-103699049ae7" });
-  for (const [n, h] of [["10-ana", "/ana"], ["11-rapor", "/rapor"], ["12-sorular", "/rapor?b=sorular"], ["13-yapilacak", "/oneriler"], ["14-olc", "/olc"], ["15-dogruluk", "/dogruluk"], ["16-kaynaklar", "/kaynaklar"]]) { if (lang === "en" && +n.slice(0, 2) > 13) continue; await go(p, h); await shot(p, `${lang}-${n}`); }
-  await p.context().close();
-}
-{
-  const p = await open(await session("apple-inceleme@aisaasavran.com"), { lang: "tr" });
-  for (const [n, h] of [["20-ana", "/ana"], ["21-rapor", "/rapor"], ["22-paket", "/paket"]]) { await go(p, h); await shot(p, `tr-${n}`); }
+  const p = await open(rev, { lang });
+  for (const [n, h] of [["10-ana", "/ana"], ["11-rapor", "/rapor"], ["12-sorular", "/rapor?b=sorular"], ["13-yapilacak", "/oneriler"], ["14-olc", "/olc"], ["22-paket", "/paket"]]) { await go(p, h); await shot(p, `${lang}-${n}`); }
   await p.context().close();
 }
 await br.close(); srv.close();
