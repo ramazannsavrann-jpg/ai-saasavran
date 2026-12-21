@@ -148,6 +148,12 @@ test("Aramasız ölçüm: kuyruk → işçi → ayrı veri türü olarak kayıt 
   assert.ok(resp.every((r) => r.measurement_type === "model_knowledge" && r.method === "api_no_search" && r.billing === "free" && Number(r.cost_usd) === 0));
 
   const series = ok(await A.c.rpc("brand_visibility", { p_brand: brandA, p_type: "model_knowledge" })) as any[];
+  for (const r of series) { // 0087: soru bazlı toplamlar satır sayılarıyla tutarlı
+    assert.equal(r.cl.e.n, r.n); assert.equal(r.cl.e.g, r.prompts); assert.ok(r.cl.r.n >= r.n && r.cl.r.g >= r.prompts);
+    assert.ok(r.cl.e.rec[1] >= r.recommended && r.cl.e.rec[0] <= r.cl.e.rec[1] && r.cl.e.nn >= r.n);
+    const all = series.filter((x: any) => x.run_id === r.run_id && x.brand_id === r.brand_id);
+    assert.equal(r.cl.r.n, all.reduce((a: number, x: any) => a + x.n, 0));
+  }
   const us = series.find((x) => x.is_target);
   assert.deepEqual([us.n, us.mentioned, us.recommended], [2, 2, 2]);
   const liveSeries = ok(await A.c.rpc("brand_visibility", { p_brand: brandA, p_type: "live_search" })) as any[];
@@ -414,7 +420,7 @@ test("Ücretli canlı ölçüm: müşteri alanında imkânsız, Growth Lab'de ç
   assert.equal(calls[0].body.max_tool_calls, 1);
   // Yöntem kaydı (0051)
   const meta = ok(await svc.from("runs").select("method_version,classifier_version,prompt_set_hash,engines").eq("id", runId).single()) as any;
-  assert.equal(meta.method_version, "2026-11-18"); assert.ok(meta.prompt_set_hash?.length === 16); assert.deepEqual(meta.engines, ["openai"]);
+  assert.equal(meta.method_version, "2026-12-21"); assert.ok(meta.prompt_set_hash?.length === 16); assert.deepEqual(meta.engines, ["openai"]);
   const resp = ok(await G.c.from("responses").select("provider,cited_urls,measurement_type,billing").eq("run_id", runId)) as any[];
   assert.ok(resp.length >= 1 && resp.every((x) => x.provider === "openai" && x.billing === "paid" && x.measurement_type === "live_search"));
   assert.equal(resp[0].cited_urls.length, 2);
@@ -493,6 +499,17 @@ test("Yeniden analiz: takma ad eklenince marka işaretlenir, işçi eski cevapla
   assert.match((await R.c.rpc("pending_reanalysis", { p_limit: 5 })).error?.message ?? "", /permission denied/);
   await processReanalysis({ db: svc }, 500);
   assert.equal(stack.sql(`select mentioned from mentions where response_id='${resp.id}' and brand_id='${b.id}'`), "t");
+  // LLM kararı ve algı korunur; artık izlenmeyen markanın bütün satırları silinir, diğerleri kalır
+  const resp2 = ok(await svc.from("responses").insert({ workspace_id: ws, run_id: run.id, prompt_id: p.id, provider: "gemini", model: "m", method: "api_no_search", repetition: 2, answer_text: "1. QNB kart", measurement_type: "model_knowledge", data_origin: "live_api", billing: "free" }).select("id").single()) as any;
+  const ws2 = ok(await R.c.rpc("create_workspace", { p_name: "Reanaliz 2", p_kind: "business" })) as string;
+  const other = ok(await svc.from("brands").insert({ workspace_id: ws2, name: "Eski Rakip" }).select("id").single()) as any;
+  for (const id of [resp.id, resp2.id]) ok(await svc.from("mentions").insert({ response_id: id, workspace_id: ws, brand_id: other.id, mentioned: false, recommended: false, cited: false, classifier: "rules_v2" }));
+  ok(await svc.from("mentions").update({ recommended: false, classifier: "llm:test", perception: { tone: "x" } }).eq("response_id", resp.id).eq("brand_id", qnb.id));
+  const { reanalyzeBrand } = await import("../src/worker.ts");
+  assert.equal(await reanalyzeBrand(svc, b.id), 2);
+  assert.equal(stack.sql(`select recommended::text || classifier || (perception->>'tone') from mentions where response_id='${resp.id}' and brand_id='${qnb.id}'`), "falsellm:testx");
+  assert.equal(stack.sql(`select count(*) from mentions where brand_id='${other.id}'`), "0");
+  assert.equal(stack.sql(`select count(*) from mentions where response_id in ('${resp.id}','${resp2.id}')`), "4");
 });
 
 test("Kötüye kullanım sınırı: Free pakette ayda 4 ölçüm; 5. istek reddedilir, haftalık plan da sıraya almaz", async () => {

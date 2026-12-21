@@ -7,7 +7,7 @@ import { api, FACT_CARD_MAX, INTENT_LABEL, type Brand, type BrandAction, type Pr
 import { friendlyError, sb } from "../lib/supabase";
 import { L, isEn } from "../lib/i18n";
 import { ERROR_CLASS_TEXT, STOP_TEXT, runStatusText } from "../lib/messages";
-import { actionImpact, compareProducts, engineComparison, engineScoreChanges, perceptionSummary, rivalTraits, scoreChange, visibilityScore, type ScoreInput, type ScorePartKey, ownedSourceShare, ownCitedRivals, visibilityForecast, sourcesByEngine, rivalReasons, conditionMap, lossCards, productVisibility, promptKind, shoppingSources, sourceDominance, splitByKind, winRates, fanoutQueries, weeklyTodo, type EngineCompareRow, type LossCard, type SourceRow } from "../../../engine/src/insights.ts";
+import { actionImpact, visStats, compareProducts, engineComparison, engineScoreChanges, perceptionSummary, rivalTraits, scoreChange, visibilityScore, type ScoreInput, type ScorePartKey, ownedSourceShare, ownCitedRivals, visibilityForecast, sourcesByEngine, rivalReasons, conditionMap, lossCards, productVisibility, promptKind, shoppingSources, sourceDominance, splitByKind, winRates, fanoutQueries, weeklyTodo, type EngineCompareRow, type LossCard, type SourceRow } from "../../../engine/src/insights.ts";
 import { competitorsInRun, formatDate, formatDateTime, lowSample, MIN_SAMPLE, numLoc, pct, providerLabel, rangeText, series, shareSummary, sourceOpportunities, topDomains, usd } from "../lib/report";
 import { Button, Confirm, DataNotice, Empty, ErrorBox, Field, Loading, Select, TypeBadge } from "../components/ui";
 import { CompareBars, TrendChart } from "../components/Chart";
@@ -459,9 +459,8 @@ function Products({ brand, paidAllowed, manualShopping }: { brand: Brand; paidAl
     const m = new Map<string, AiShopBrand>();
     for (const r of rows.filter((x) => x.run_id === lastRun)) {
       const b = all.find((x) => x.id === r.brand_id);
-      const cur = m.get(r.brand_id) ?? { name: r.brand_name, aliases: b?.aliases ?? [], recommended: 0, isTarget: r.is_target, answers: 0, clusters: 0 };
+      const cur = m.get(r.brand_id) ?? { name: r.brand_name, aliases: b?.aliases ?? [], recommended: 0, isTarget: r.is_target, answers: 0, q: visStats(rows.filter((x) => x.run_id === lastRun && x.brand_id === r.brand_id), "rec") };
       cur.recommended += r.recommended; cur.answers = (cur.answers ?? 0) + r.n;
-      cur.clusters = r.prompts != null && cur.clusters !== undefined ? cur.clusters + r.prompts : undefined;
       m.set(r.brand_id, cur);
     }
     return [...m.values()];
@@ -1946,7 +1945,7 @@ function ActionsPanel({ brand }: { brand: Brand }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const today = new Date().toISOString().slice(0, 10);
-  const toPoints = (rows: typeof live.data) => series(rows ?? []).map((p) => ({ at: p.at, k: p.recommend.k, n: p.recommend.n }));
+  const toPoints = (rows: typeof live.data) => series(rows ?? []).map((p) => ({ at: p.at, k: p.recommend.k, n: p.recommend.n, q: p.recommend.q }));
   const liveEngines = [...new Set((live.data ?? []).map((r) => r.provider))].sort((x, y) => ENGINE_ORDER.indexOf(x) - ENGINE_ORDER.indexOf(y));
   const engines = [
     ...liveEngines.map((e) => ({ label: `${providerLabel(e)} ${L("(canlı arama)", "(live search)")}`, points: toPoints((live.data ?? []).filter((r) => r.provider === e)) })),
@@ -2465,7 +2464,7 @@ function ShareButton({ text }: { text: () => string }) {
 }
 
 // Kazanma oranı: markanın cevapta 1 numara önerildiği cevapların oranı (mentions.rank = 1 ve önerildi)
-function WinRatePanel({ answers, mentions, brands, perEngine }: { answers: { id: string; provider: string }[]; mentions: { response_id: string; brand_id: string; recommended: boolean; rank?: number | null }[]; brands: { id: string; name: string; isTarget: boolean }[]; perEngine: boolean }) {
+function WinRatePanel({ answers, mentions, brands, perEngine }: { answers: { id: string; provider: string; prompt_id?: string }[]; mentions: { response_id: string; brand_id: string; recommended: boolean; rank?: number | null }[]; brands: { id: string; name: string; isTarget: boolean }[]; perEngine: boolean }) {
   const w = winRates(answers, mentions, brands);
   if (!w.brands.length || !w.brands[0].n) return null;
   const top = w.brands.filter((b) => b.wins > 0 || b.isTarget).slice(0, 6);

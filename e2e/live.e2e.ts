@@ -72,7 +72,7 @@ test("Canlı site: açılıyor, doğru yapılandırılmış, güvenlik başlıkl
   await page.goto(`${base}/giris`);
   await expect(page.getByRole("heading", { name: "Giriş yap" })).toBeVisible();
   await page.goto(`${base}/durum`);
-  await expect(page.getByText("gerçek müşteri kullanımına hazır değildir")).toBeVisible();
+  await expect(page.getByText("Ücretli paketler satışta")).toBeVisible();
   await page.screenshot({ path: "e2e/screenshots/canli-durum.png", fullPage: true });
   await page.goto(`${base}/giris`);
   await page.screenshot({ path: "e2e/screenshots/canli-giris.png", fullPage: true });
