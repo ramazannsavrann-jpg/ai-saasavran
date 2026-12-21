@@ -120,6 +120,6 @@ test("web paneli: açık tema, uygulamayla aynı alt menü, Diğer sayfası", as
   await noOverflow(page);
   await shot(page, "site-07-diger");
   await page.getByRole("link", { name: /Ürün durumu/ }).click();
-  await expect(page.getByText("gerçek müşteri kullanımına hazır değildir")).toBeVisible();
+  await expect(page.getByText("Ücretli paketler satışta")).toBeVisible();
   await expect(nav.getByRole("link", { name: "Diğer" })).toHaveAttribute("aria-current", "page");
 });

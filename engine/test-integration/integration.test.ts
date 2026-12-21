@@ -499,6 +499,16 @@ test("Yeniden analiz: takma ad eklenince marka işaretlenir, işçi eski cevapla
   assert.match((await R.c.rpc("pending_reanalysis", { p_limit: 5 })).error?.message ?? "", /permission denied/);
   await processReanalysis({ db: svc }, 500);
   assert.equal(stack.sql(`select mentioned from mentions where response_id='${resp.id}' and brand_id='${b.id}'`), "t");
+  // LLM kararı ve algı korunur; artık izlenmeyen markanın bütün satırları silinir, diğerleri kalır
+  const resp2 = ok(await svc.from("responses").insert({ workspace_id: ws, run_id: run.id, prompt_id: p.id, provider: "gemini", model: "m", method: "api_no_search", repetition: 2, answer_text: "1. QNB kart", measurement_type: "model_knowledge", data_origin: "live_api", billing: "free" }).select("id").single()) as any;
+  const other = ok(await svc.from("brands").insert({ workspace_id: ws, name: "Eski Rakip" }).select("id").single()) as any;
+  for (const id of [resp.id, resp2.id]) ok(await svc.from("mentions").insert({ response_id: id, workspace_id: ws, brand_id: other.id, mentioned: false, recommended: false, cited: false, classifier: "rules_v2" }));
+  ok(await svc.from("mentions").update({ recommended: false, classifier: "llm:test", perception: { tone: "x" } }).eq("response_id", resp.id).eq("brand_id", qnb.id));
+  const { reanalyzeBrand } = await import("../src/worker.ts");
+  assert.equal(await reanalyzeBrand(svc, b.id), 2);
+  assert.equal(stack.sql(`select recommended::text || classifier || (perception->>'tone') from mentions where response_id='${resp.id}' and brand_id='${qnb.id}'`), "falsellm:testx");
+  assert.equal(stack.sql(`select count(*) from mentions where brand_id='${other.id}'`), "0");
+  assert.equal(stack.sql(`select count(*) from mentions where response_id in ('${resp.id}','${resp2.id}')`), "4");
 });
 
 test("Kötüye kullanım sınırı: Free pakette ayda 4 ölçüm; 5. istek reddedilir, haftalık plan da sıraya almaz", async () => {

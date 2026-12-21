@@ -5,7 +5,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { BudgetGuard, ResponseCache } from "./budget.ts";
 import { createHash } from "node:crypto";
-import { allRows } from "./paging.ts";
+import { allRows, allRowsIn, ID_CHUNK } from "./paging.ts";
 import { analyzeResponse, listRank, type BrandRef } from "./metrics.ts";
 
 /** Ölçüm yöntemi sürümü: güven aralığı, başa baş, marka tespiti ya da arama sayısı değişince artırılır (runs.method_version). */
@@ -389,23 +389,27 @@ export async function reanalyzeBrand(db: SupabaseClient, brandId: string): Promi
   for (const run of runs) {
     const resp = await allRows<any>((a, z) => db.from("responses").select("id,prompt_id,provider,answer_text,cited_urls", { count: "exact" }).eq("run_id", run.id).order("id").range(a, z));
     const qText = new Map((must(await db.from("prompts").select("id,text").eq("brand_id", brandId), "sorular") as { id: string; text: string }[]).map((p) => [p.id, p.text]));
-    for (const r of resp) {
-      const hits = analyzeResponse({ promptId: r.prompt_id, provider: r.provider, answerText: r.answer_text, citedUrls: r.cited_urls ?? [] }, brands, { question: qText.get(r.prompt_id) });
-      // LLM ile sınıflandırılmış "önerildi" kararları korunur (kural tabanlı yeniden hesap onları ezmez)
-      const prev = must(await db.from("mentions").select("brand_id,recommended,classifier,perception").eq("response_id", r.id), "önceki anılma") as { brand_id: string; recommended: boolean; classifier: string; perception: unknown }[];
-      const perc = new Map(prev.filter((x) => x.perception).map((x) => [x.brand_id, x.perception]));
-      const llm = new Map(prev.filter((x) => x.classifier?.startsWith("llm:")).map((x) => [x.brand_id, x]));
-      must(await db.from("mentions").delete().eq("response_id", r.id), "eski anılma");
-      must(await db.from("mentions").insert(hits.map((h) => {
-        const k = h.mentioned ? llm.get(h.brandId) : undefined;
-        return {
-          response_id: r.id, workspace_id: run.workspace_id, brand_id: h.brandId, mentioned: h.mentioned,
-          recommended: k ? k.recommended : h.recommended, cited: h.cited, rank: k && !k.recommended ? null : h.rank, classifier: k ? k.classifier : "rules_v3",
-          ...(h.mentioned && perc.has(h.brandId) ? { perception: perc.get(h.brandId) } : {}),
-        };
-      })), "anılma");
-      n++;
+    // LLM ile sınıflandırılmış "önerildi" kararları ve algı kaydı korunur (kural tabanlı yeniden hesap onları ezmez)
+    type Prev = { response_id: string; brand_id: string; recommended: boolean; classifier: string; perception: unknown };
+    const prev = new Map((await allRowsIn<Prev>(resp.map((r) => r.id), (c, a, z) => db.from("mentions").select("response_id,brand_id,recommended,classifier,perception", { count: "exact" })
+      .in("response_id", c).order("response_id").order("brand_id").range(a, z))).map((x) => [`${x.response_id}|${x.brand_id}`, x]));
+    const rows = resp.flatMap((r) => analyzeResponse({ promptId: r.prompt_id, provider: r.provider, answerText: r.answer_text, citedUrls: r.cited_urls ?? [] }, brands, { question: qText.get(r.prompt_id) }).map((h) => {
+      const p = h.mentioned ? prev.get(`${r.id}|${h.brandId}`) : undefined;
+      const k = p?.classifier?.startsWith("llm:") ? p : undefined;
+      return {
+        response_id: r.id, workspace_id: run.workspace_id, brand_id: h.brandId, mentioned: h.mentioned,
+        recommended: k ? k.recommended : h.recommended, cited: h.cited, rank: k && !k.recommended ? null : h.rank, classifier: k ? k.classifier : "rules_v3",
+        perception: p?.perception ?? null,
+      };
+    }));
+    // Önce yazılır, sonra artık izlenmeyen markaların satırları silinir: iş yarıda kesilse de cevap boş kalmaz (21 Aralık).
+    for (let i = 0; i < rows.length; i += 500) must(await db.from("mentions").upsert(rows.slice(i, i + 500), { onConflict: "response_id,brand_id" }), "anılma");
+    const current = new Set(brands.map((b) => b.id));
+    const stale = [...new Set([...prev.values()].map((x) => x.brand_id))].filter((id) => !current.has(id));
+    if (stale.length) for (let i = 0; i < resp.length; i += ID_CHUNK) {
+      must(await db.from("mentions").delete().in("response_id", resp.slice(i, i + ID_CHUNK).map((r) => r.id)).in("brand_id", stale), "eski anılma");
     }
+    n += resp.length;
   }
   return n;
 }
