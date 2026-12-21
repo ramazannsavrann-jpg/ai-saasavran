@@ -64,7 +64,7 @@ export function ProductStatus() {
     <div className="stack">
       <header className="page-head">
         <h1>{L("Ürünün şu anki durumu", "Product status")}</h1>
-        <p className="lead">{L("Erken erişim aşamasındayız. Ücretsiz ölçümler internete bakmadan (model bilgisiyle) yapılır ve raporda bu açıkça yazar.", "We are in early access. Free measurements use model knowledge without web search, and reports say so clearly.")} {L("Ürün henüz gerçek müşteri kullanımına hazır değildir.", "The product is not yet ready for real customer use.")}</p>
+        <p className="lead">{L("Erken erişim aşamasındayız. Ücretsiz ölçümler internete bakmadan (model bilgisiyle) yapılır ve raporda bu açıkça yazar.", "We are in early access. Free measurements use model knowledge without web search, and reports say so clearly.")} {L("Ücretli paketler satışta: ChatGPT, Gemini, Claude ve Perplexity canlı web aramasıyla ölçülür. Aşağıda neyin çalıştığı, neyin kısmen çalıştığı tek tek yazıyor.", "Paid plans are on sale and measure ChatGPT, Gemini, Claude and Perplexity with live web search. The list below shows what works and what only partly works.")}</p>
         {env && env !== "production" && <p className="muted">{L("Ortam:", "Environment:")} {env === "test" ? L("test (yerel)", "test (local)") : env}</p>}
       </header>
       {STATUS.map((g) => (

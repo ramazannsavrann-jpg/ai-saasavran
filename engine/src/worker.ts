@@ -5,6 +5,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { BudgetGuard, ResponseCache } from "./budget.ts";
 import { createHash } from "node:crypto";
+import { allRows } from "./paging.ts";
 import { analyzeResponse, listRank, type BrandRef } from "./metrics.ts";
 
 /** Ölçüm yöntemi sürümü: güven aralığı, başa baş, marka tespiti ya da arama sayısı değişince artırılır (runs.method_version). */
@@ -386,7 +387,7 @@ export async function reanalyzeBrand(db: SupabaseClient, brandId: string): Promi
   const runs = must(await db.from("runs").select("id,workspace_id").eq("brand_id", brandId).eq("status", "done"), "ölçümler") as { id: string; workspace_id: string }[];
   let n = 0;
   for (const run of runs) {
-    const resp = must(await db.from("responses").select("id,prompt_id,provider,answer_text,cited_urls").eq("run_id", run.id), "cevaplar") as any[];
+    const resp = await allRows<any>((a, z) => db.from("responses").select("id,prompt_id,provider,answer_text,cited_urls", { count: "exact" }).eq("run_id", run.id).order("id").range(a, z));
     const qText = new Map((must(await db.from("prompts").select("id,text").eq("brand_id", brandId), "sorular") as { id: string; text: string }[]).map((p) => [p.id, p.text]));
     for (const r of resp) {
       const hits = analyzeResponse({ promptId: r.prompt_id, provider: r.provider, answerText: r.answer_text, citedUrls: r.cited_urls ?? [] }, brands, { question: qText.get(r.prompt_id) });

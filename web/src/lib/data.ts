@@ -2,6 +2,7 @@
 import { sb } from "./supabase";
 import { API_BASE } from "./env";
 import { L } from "./i18n";
+import { allRows, allRowsIn } from "../../../engine/src/paging.ts";
 import type { VisClusters } from "../../../engine/src/insights.ts";
 
 export type MeasurementType = "live_search" | "model_knowledge" | "simulated";
@@ -184,17 +185,16 @@ export const api = {
   async updatePrompt(id: string, patch: { text?: string; intent?: Intent; segment?: string | null }) { must(await sb().from("prompts").update(patch).eq("id", id)); },
   /** Bir ölçümdeki ham yapay zekâ cevapları (soru başına). */
   async answers(runId: string): Promise<{ id: string; prompt_id: string; repetition: number; answer_text: string; model: string; provider: string; cited_urls: string[]; search_queries: string[] | null }[]> {
-    return must(await sb().from("responses").select("id,prompt_id,repetition,answer_text,model,provider,cited_urls,search_queries").eq("run_id", runId).order("repetition"));
+    return allRows((a, z) => sb().from("responses").select("id,prompt_id,repetition,answer_text,model,provider,cited_urls,search_queries", { count: "exact" }).eq("run_id", runId).order("repetition").order("id").range(a, z));
   },
   /** Süren bir ölçümde cevabı gelmiş soruların kimlikleri (bekleme ekranında soru soru ilerleme; cevap metni okunmaz). */
   async askedPrompts(runId: string): Promise<string[]> {
-    const rows = must(await sb().from("responses").select("prompt_id").eq("run_id", runId).limit(1000)) as { prompt_id: string }[];
+    const rows = await allRows<{ prompt_id: string }>((a, z) => sb().from("responses").select("prompt_id", { count: "exact" }).eq("run_id", runId).order("id").range(a, z));
     return [...new Set(rows.map((r) => r.prompt_id))];
   },
   /** Bir ölçümdeki cevap başına marka sonuçları (kaynak fırsatları için). */
   async mentionsFor(responseIds: string[]): Promise<{ response_id: string; brand_id: string; recommended: boolean; mentioned: boolean; rank: number | null; perception?: unknown }[]> {
-    if (!responseIds.length) return [];
-    return must(await sb().from("mentions").select("response_id,brand_id,recommended,mentioned,rank,perception").in("response_id", responseIds));
+    return allRowsIn(responseIds, (ids, a, z) => sb().from("mentions").select("response_id,brand_id,recommended,mentioned,rank,perception", { count: "exact" }).in("response_id", ids).order("response_id").order("brand_id").range(a, z));
   },
   async deletePrompt(id: string) { must(await sb().from("prompts").delete().eq("id", id)); changed(); },
   async runs(brandId: string): Promise<Run[]> {
@@ -218,7 +218,9 @@ export const api = {
     return rows[0] ?? null;
   },
   async visibility(brandId: string, type: MeasurementType): Promise<VisRow[]> {
-    return must(await sb().rpc("brand_visibility", { p_brand: brandId, p_type: type }));
+    // Marka × motor × ölçüm satırı; geçmiş uzayınca 1.000'i aşar ve sıralama eskiden yeniye olduğu için en yeni ölçüm kesilirdi
+    return allRows<VisRow>((a, z) => sb().rpc("brand_visibility", { p_brand: brandId, p_type: type }, { count: "exact" })
+      .order("run_at").order("brand_name").order("run_id").order("brand_id").order("provider").order("model").range(a, z));
   },
   /** Güven puanı girdileri (0066): motor bazında cevap, soru, tekrar grubu ve tutarlı grup sayısı. */
   async runConfidence(runId: string): Promise<{ provider: string; answers: number; prompts: number; repeat_groups: number; consistent_groups: number }[]> {
