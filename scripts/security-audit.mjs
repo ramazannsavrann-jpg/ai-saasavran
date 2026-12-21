@@ -18,7 +18,8 @@ const ANON_OK = new Set(["is_member", "is_platform_admin",
 // üyelik (is_member), auth.uid() ya da yönetici kontrolü yapar. Yeni fonksiyon eklerken kontrolü yazıp buraya ekleyin;
 // yalnız işçinin çağıracağı fonksiyonlar authenticated'dan da revoke edilir (0075).
 const AUTH_OK = new Set([...ANON_OK,
-  "accept_invite", "admin_free_checks", "admin_set_plan", "admin_workspaces", "billing_customer", "billing_summary",
+  "accept_invite", "my_engines", "set_workspace_engines", // 0088: kendi alanı (is_member / editör denetimi içeride)
+  "admin_free_checks", "admin_set_plan", "admin_workspaces", "billing_customer", "billing_summary",
   "brand_alerts", "can_buy_quota_pack", "create_api_key", "create_invite", "create_report_share", "create_workspace",
   "delete_my_account", "my_drop_alerts", "my_email", "my_email_prefs", "my_invites", "my_quota", "paid_budget",
   "register_push_device", "remove_member", "rename_workspace", "request_content_brief", "request_product_check",

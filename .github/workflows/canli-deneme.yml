@@ -2,6 +2,7 @@
 name: Canlı deneme (1 soru)
 on:
   push:
+    branches-ignore: [main] # birleştirmede ikinci kez para harcamasın
     paths: ["scripts/CANLI_DENEME"]
   workflow_dispatch:
 permissions:
