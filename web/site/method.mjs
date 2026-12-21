@@ -112,7 +112,7 @@ export const METHOD_PAGES = [
 
 <h2>Canlı web araması ve model bilgisi</h2>
 <p>Canlı web aramalı cevap bugünkü internet sayfalarını yansıtır ve kullanılan kaynaklarla gelir. Model bilgisine dayalı cevap modelin eğitim verisini yansıtır ve kaynak içermez. İkisi de faydalıdır ama farklı sorulara cevap verir; bu yüzden her sonuç türüyle etiketlenir ve ikisi asla tek bir sayıda karıştırılmaz.</p>
-<p>Canlı aramalı cevaplarda yapay zekânın cevap vermeden önce internette kullandığı arama ifadelerini de kaydederiz. Bu ifadelerde çıkan sayfalar yapay zekânın okuduğu sayfalardır.</p>
+<p>Arama açık olsa da yapay zekâ bazı sorularda (en çok Gemini, genel bilgi sorularında) internete bakmadan cevap verebilir; raporda bu cevaplar ayrıca yazılır. Canlı aramalı cevaplarda yapay zekânın cevap vermeden önce internette kullandığı arama ifadelerini de kaydederiz. Bu ifadelerde çıkan sayfalar yapay zekânın okuduğu sayfalardır.</p>
 
 <h2>Metrik tanımları</h2>
 <table><thead><tr><th>Metrik</th><th>Tanım</th></tr></thead><tbody>

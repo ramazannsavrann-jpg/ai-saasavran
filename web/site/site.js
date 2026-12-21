@@ -75,6 +75,7 @@
       widgetId = window.turnstile.render(box, { sitekey: siteKey, language: tr ? "tr" : "en", theme: "auto",
         // Doğrulama bitince "robot değilim" uyarısı kalmasın
         callback: function () { gone(); var m = out.querySelector(".check-msg"); if (m && m.textContent === T.bot) out.innerHTML = ""; } });
+      gone(); // kutu gölge DOM içinde çizildiği için iframe görünmüyor, "yükleniyor" yazısı kalıyordu (22 Aralık)
     };
     var sc = document.createElement("script"); sc.async = true; sc.defer = true;
     sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=aisvTurnstile";
