@@ -5,11 +5,11 @@ name: iPhone (TestFlight)
 # Team ID gizli değil. Uygulamanın App Store Connect'te kayıtlı olması gerekir (Uygulamalar → Yeni Uygulama, paket kimliği
 # com.aisaasavran.app). Başlatma: web/ios/IOS_SURUM (sürüm numarası, ör. 1.0.0) değişip main'e gelince ya da elle.
 # İncelemeye göndermez; yalnız TestFlight'a yükler. Bildirim yok (VITE_PUSH açılmaz).
-# IOS_SURUM dosyası bilerek henüz yok: ilk yükleme App Store Connect'i değiştirdiği için sahibin onayıyla eklenir (20 Aralık).
+# İlk yükleme 22 Aralık, sahip onayıyla. Bu dosya değişince de yeniden derlenir ve yüklenir.
 on:
   push:
     branches: [main]
-    paths: ["web/ios/IOS_SURUM"]
+    paths: ["web/ios/IOS_SURUM", ".github/workflows/mobil-ios.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -42,7 +42,7 @@ jobs:
           echo "ASC_KEY_PATH=$RUNNER_TEMP/keys/AuthKey_$ASC_KEY_ID.p8" >> "$GITHUB_ENV"
       - name: Uygulama kimliği ve Apple ile giriş yeteneği
         run: |
-          python3 -m pip install -q pyjwt cryptography requests
+          python3 -m pip install -q --break-system-packages pyjwt cryptography requests
           python3 .github/ios/yetenekler.py
       - name: Xcode sürümü (en az 26)
         run: |
