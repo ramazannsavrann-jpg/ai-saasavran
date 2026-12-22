@@ -329,7 +329,7 @@ test("Paylaşılan rapor: giriş yapmadan açılır, logolu başlık ve PDF dü�
   await expect(page.getByText("Bu rapor bağlantısı geçersiz ya da süresi dolmuş")).toBeVisible();
 });
 
-test("Gizlilik ve koşullar sayfaları herkese açık, iletişim adresi var, "taslak" yazmaz", async ({ page }) => {
+test("Gizlilik ve koşullar sayfaları herkese açık, iletişim adresi var, taslak yazmaz", async ({ page }) => {
   for (const [path, title] of [["/gizlilik", "Gizlilik politikası ve aydınlatma metni"], ["/kosullar", "Kullanım koşulları"]]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { name: title, level: 1 })).toBeVisible();
