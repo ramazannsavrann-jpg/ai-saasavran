@@ -1,0 +1,36 @@
+name: iPhone uygulama içi güncelleme
+# Ekran ve hata düzeltmelerini App Store onayı beklemeden iPhone'lara gönderir. Başlatma: web/MOBIL_GUNCELLEME sayısı artırılıp main'e gelince.
+# Yalnız web kodu gider. Swift, eklenti ya da izin değiştiyse kullanılmaz: IOS_SURUM artırılır ve App Store'a yeni sürüm gönderilir.
+on:
+  push:
+    branches: [main]
+    paths: ["web/MOBIL_GUNCELLEME"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mobil-guncelleme
+  cancel-in-progress: false
+jobs:
+  yayinla:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix web
+      - name: Derle ve yayınla
+        run: |
+          N="$(tr -d '[:space:]' < web/MOBIL_GUNCELLEME)"; V="$(tr -d '[:space:]' < web/ios/IOS_SURUM)"
+          [ "$N" -gt 0 ] || { echo "Paket no 0: yayınlanacak güncelleme yok"; exit 0; }
+          npm run build:mobile --prefix web
+          (cd web/dist-mobile && test -f index.html && zip -qr "$RUNNER_TEMP/paket.zip" .)
+          S="$(sha256sum "$RUNNER_TEMP/paket.zip" | cut -d' ' -f1)"
+          gh release create "mobil-ios-$V-$N" "$RUNNER_TEMP/paket.zip" --title "iPhone güncelleme $V-$N" --notes "Uygulama içi güncelleme paketi. Dal: ${{ github.ref_name }}" --latest=false
+          echo "{\"no\":$N,\"sha256\":\"$S\"}" > "$RUNNER_TEMP/ios-$V.json"
+          gh release view mobil-kanal >/dev/null 2>&1 || gh release create mobil-kanal --title "iPhone güncelleme kanalı" --notes "Uygulamanın baktığı güncel paket bilgisi." --latest=false
+          gh release upload mobil-kanal "$RUNNER_TEMP/ios-$V.json" --clobber
