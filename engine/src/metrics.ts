@@ -246,12 +246,24 @@ function sentences(line: string): string[] {
   return line.split(/(?<=[!?])\s+|(?<=[。！？؟])|(?<=[\p{L})\]*][.])\s+/u).filter(Boolean);
 }
 
+/** Adın aranacak yazılışları (22 Aralık): "DenizBank" → "deniz bank", "A101" → "a 101", "Deniz Bank" → "denizbank".
+ *  Yalnız büyük harf ya da harf/rakam sınırından ayrılır; gündelik kelimeyle başlayan ("OnePlus" → "one plus") ayrılmaz. */
+function nameForms(name: string): string[] {
+  const raw = name.trim(), out = [normalize(raw)];
+  const camel = raw.match(/^(\p{Lu}\p{Ll}{2,})(\p{Lu}\p{L}{2,})$/u), digit = raw.match(/^(\p{L}+)(\d{2,})$/u), two = raw.match(/^(\p{L}{3,})[ -](\p{L}{3,})$/u), dig2 = raw.match(/^(\p{L}+)[ -](\d{2,})$/u);
+  const p = camel ?? digit;
+  if (p && !COMMON_WORD_NAMES.has(p[1].toLocaleLowerCase("tr-TR"))) out.push(normalize(`${p[1]} ${p[2]}`));
+  const j = two ?? dig2;
+  if (j) out.push(normalize(j[1] + j[2]));
+  return [...new Set(out)];
+}
+
 /** Marka adı / takma adları metinde geçiyor mu? Peec yöntemi: yalnız tam ad ve tanımlı takma adlar sayılır;
  *  çok kelimeli adın ilk kelimesi tek başına marka sayılmaz ("Seattle", "Garanti" gibi). */
 function brandMatcher(b: BrandRef): (text: string) => boolean {
   const caps = commonWordCaps(b.name);
   const aliasCaps = countableAliases(b.aliases).map(commonWordCaps).filter((x): x is RegExp => !!x);
-  const needles = [...(caps ? [] : [b.name]), ...countableAliases(b.aliases).filter((a) => !commonWordCaps(a))].map(normalize).filter((n) => n.length >= 2);
+  const needles = [...(caps ? [] : [b.name]), ...countableAliases(b.aliases).filter((a) => !commonWordCaps(a))].flatMap(nameForms).filter((n) => n.length >= 2);
   return (text: string) => {
     const t = normalize(text);
     return needles.some((n) => hasName(t, n)) || (!!caps && caps.test(text)) || aliasCaps.some((r) => r.test(text));
@@ -266,7 +278,7 @@ export function analyzeResponse(resp: AIResponse, brands: BrandRef[], opts: { qu
   const rowByLine = new Map([...table].map(([i, r]) => [lines[i], r]));
 
   const matchers = brands.map((b) => brandMatcher(b));
-  const namesOf = (b: BrandRef) => [b.name, ...countableAliases(b.aliases)].map(normalize).filter((n) => n.length >= 2);
+  const namesOf = (b: BrandRef) => [b.name, ...countableAliases(b.aliases)].flatMap(nameForms).filter((n) => n.length >= 2);
   const allNames = brands.flatMap(namesOf);
   const hits = brands.map((b, bi): BrandHit => {
     const containsBrand = matchers[bi];
@@ -283,7 +295,7 @@ export function analyzeResponse(resp: AIResponse, brands: BrandRef[], opts: { qu
     };
     // Markanın geçtiği cümle parçası olumsuz mu? (aynı satırdaki başka markanın olumsuzluğu bulaşmaz)
     const clauseNegative = (line: string) => clauses(line).some((c) => containsBrand(c) && isNegative(normalize(c))) || itemNegative(line) ||
-      [b.name, ...countableAliases(b.aliases)].map(normalize).some((n) => n.length >= 2 && insteadOf(normalize(line), n));
+      [b.name, ...countableAliases(b.aliases)].flatMap(nameForms).some((n) => n.length >= 2 && insteadOf(normalize(line), n));
 
     // "X değil, Y" / "not X but Y": yalnız geçtiği satırdaki öneriyi kaldırır; markanın başka satırdaki gerçek önerisi durur
     const ownNames = namesOf(b);
@@ -362,7 +374,7 @@ function listItems(answerText: string): Array<[string, number]> {
 function rankInItems(items: Array<[string, number]>, b: BrandRef): number | null {
   const caps = commonWordCaps(b.name);
   const aliasCaps = countableAliases(b.aliases).map(commonWordCaps).filter((x): x is RegExp => !!x);
-  const n = [...(caps ? [] : [b.name]), ...countableAliases(b.aliases).filter((a) => !commonWordCaps(a))].map(normalize).filter((x) => x.length >= 2);
+  const n = [...(caps ? [] : [b.name]), ...countableAliases(b.aliases).filter((a) => !commonWordCaps(a))].flatMap(nameForms).filter((x) => x.length >= 2);
   const i = items.findIndex(([line]) => n.some((x) => hasName(normalize(line), x)) || (!!caps && caps.test(line)) || aliasCaps.some((r) => r.test(line)));
   return i >= 0 ? items[i][1] : null;
 }

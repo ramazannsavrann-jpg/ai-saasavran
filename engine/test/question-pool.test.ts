@@ -35,3 +35,23 @@ test("ücretsiz dene: önerilen sorular işin türüne uyar (22 Aralık: \"diş 
   }
   assert.equal(q("diş hekimi", "İzmir")[0], "İzmir'de iyi bir diş hekimi önerir misin?");
 });
+
+test("ilk sorular boşa gitmez: 'nelere dikkat edilmeli' eklenmez, beş soru da öneri ister (22 Aralık)", () => {
+  for (const [o, c] of [["diş kliniği", "Kumluca"], ["avukatlık", "Antalya"], ["döner", "Antalya"], ["CRM yazılımı", null], ["köklendirici gübre", null], ["halı yıkama", "İzmir"]]) {
+    const q = m.starterQuestions(null, c, "Örnek", 5, o);
+    assert.equal(q.length, 5, o); assert.ok(q.every((x: { intent: string }) => x.intent !== "informational"), o);
+  }
+});
+test("meslek ve yaptırılan iş doğru sorulur", () => {
+  const ilk = (o: string, c: string | null) => m.productTemplates(o, c, false)[0].text;
+  assert.equal(ilk("avukatlık", "Antalya"), "Antalya'da iyi bir avukat önerir misin?");
+  assert.equal(ilk("mobil uygulama geliştirme", null), "Mobil uygulama geliştirme için hangi firmayı önerirsin?");
+  assert.equal(ilk("gözlük", null), "Gözlük için hangi firmayı önerirsin?");
+});
+test("Türkçe yazılan iş, telefon İngilizce olsa da Türkçe sorulur", () => {
+  for (const x of ["diş kliniği Kumluca", "gübre", "avukat Antalya", "kahve"]) assert.equal(m.looksTurkish(x), true, x);
+  for (const x of ["dental clinic Austin", "coffee and breakfast", "CRM software", "Bäckerei München"]) assert.equal(m.looksTurkish(x), false, x);
+});
+test("tarif, iptal ve müşteri hizmetleri soruları havuzdan çıkar", () => {
+  for (const x of ["Evde tavada et Döner nasıl yapılır", "Türk Telekom internet abonelik iptali", "Türk Telekom ev internet Müşteri Hizmetleri"]) assert.equal(m.classifyPoolQuestion(x, "informational"), null, x);
+});

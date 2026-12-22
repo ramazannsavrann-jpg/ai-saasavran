@@ -14,18 +14,18 @@ concurrency:
 
 jobs:
   build:
-    # Xcode 27 / iOS 27 SDK (sahip kararı 22 Aralık; Apple Nisan 2027'den sonra zorunlu tutuyor). Sunucuda varsayılan Xcode 27.1
-    runs-on: xcode-27
-    timeout-minutes: 60
+    # Davranış testi: Intel sunucuda sıra hemen geliyor (Xcode 26). Yüklenen sürüm mobil-ios.yml'de Xcode 27 ile derlenir.
+    runs-on: macos-26-intel
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Xcode sürümü (en az 27)
+      - name: Xcode sürümü (en az 26)
         run: |
           xcodebuild -version
-          test "$(xcodebuild -version | sed -n 's/^Xcode \([0-9]*\).*/\1/p')" -ge 27
+          test "$(xcodebuild -version | sed -n 's/^Xcode \([0-9]*\).*/\1/p')" -ge 26
       - run: npm ci --prefix web
       - name: Ekranları derle ve iOS projesine kopyala
         working-directory: web
