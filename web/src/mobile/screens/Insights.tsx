@@ -300,7 +300,7 @@ function SourcesBody({ brand }: { brand: Brand }) {
   if (live.loading) return <Spinner />;
   if (!live.last || live.answers.length === 0) return <p className="card" style={{ margin: 0 }}>{L("Kaynaklar, yapay zekâların internette arama yaparak cevap verdiği ölçümlerden çıkar (ChatGPT, Gemini, Claude, Perplexity; ücretli paketler). Ücretsiz pakette Gemini aramasız ölçtüğü için bu bölüm boş kalır.", "Sources come from measurements where the AIs search the web (ChatGPT, Gemini, Claude, Perplexity; paid plans). The free plan measures Gemini without search, so this section stays empty.")}</p>;
   const net = sourceNetwork(live.answers, live.ments, live.brands, 10);
-  const opps = sourceOpportunities(live.answers, live.ments, brand.id, live.brands.map((b) => host(b.website)).filter(Boolean)).filter((o) => !o.own).slice(0, 8);
+  const opps = sourceOpportunities(live.answers, live.ments, brand.id, live.brands.map((b) => host(b.website)).filter(Boolean), live.brands.map((b) => b.name)).filter((o) => !o.own).slice(0, 8);
   const mix = sourceMix(live.answers, live.ments, live.brands);
   const fan = fanoutQueries(live.answers, 10);
   const role = (r: string) => r === "rival" ? L("Yalnız rakipler önerildi", "Only rivals recommended") : r === "yours" ? L("Siz önerildiniz", "You were recommended") : r === "shared" ? L("Ortak kaynak", "Shared source") : "";

@@ -353,12 +353,77 @@ export function analyzeResponse(resp: AIResponse, brands: BrandRef[], opts: { qu
 
   // Sıralama: cevaptaki GERÇEK liste sırası (izlenmeyen markalar da sayılır).
   // Numaralı liste varsa o esas alınır; yoksa girintisiz madde işaretleri. Alt maddeler (özellik açıklamaları) sayılmaz.
-  const items = listItems(resp.answerText);
-  for (const h of hits) {
-    if (!h.recommended) continue;
-    h.rank = rankInItems(items, brands.find((x) => x.id === h.brandId)!);
-  }
+  const pick = firstPick(resp.answerText, brands);
+  const p = hits.find((h) => h.brandId === pick);
+  // "Tefal'i ilk sırada değerlendirin" / "ilk tercihim X olur": açık öneridir (22 Aralık)
+  if (p?.ambiguous) { p.recommended = true; p.ambiguous = false; }
+  assignRanks(resp.answerText, hits, brands);
   return hits;
+}
+
+/** Önerilen markaların sırası: listedeki yeri; cevap açıkça bir ilk seçim söylüyorsa ("Tek model söylemem gerekirse Bosch")
+ *  o marka 1. sıradır, listede önünde duranlar bir geri kayar (22 Aralık). Önerilmeyen markanın sırası yoktur. */
+export function assignRanks(answerText: string, hits: { brandId: string; recommended: boolean; rank: number | null }[], brands: BrandRef[]): void {
+  const items = listItems(answerText);
+  for (const h of hits) h.rank = h.recommended ? rankInItems(items, brands.find((x) => x.id === h.brandId)!) : null;
+  const first = hits.find((h) => h.brandId === firstPick(answerText, brands));
+  if (!first?.recommended || first.rank === 1) return;
+  const old = first.rank ?? Infinity;
+  for (const h of hits) if (h !== first && h.rank !== null && h.rank < old) h.rank++;
+  first.rank = 1;
+}
+
+/** Yalnız liste sırası (açık ilk seçim hariç) */
+export const listRank = (answerText: string, brand: BrandRef): number | null => rankInItems(listItems(answerText), brand);
+
+const PICK_NOUN = "(?:model|marka|öneri|seçenek|isim|firma|tercih|banka|ürün|site|mağaza|araç|uygulama|yer|otel|restoran)";
+// Yalnız koşulsuz ve kesin seçim kalıpları; "tek model seçmek zor", "söylerseniz tek model önerebilirim" bunlara girmez
+const PICK = new RegExp([
+  `tek (?:bir )?${PICK_NOUN}\\S* (?:söylemem|önermem|seçmem|vermem) gerek\\S*`,
+  `tek (?:bir )?${PICK_NOUN}\\S* (?:söyleyecek|önerecek|seçecek|verecek)(?:sem| olsam)`,
+  "ilk (?:tercihim|önerim|seçimim|bakacağım \\S+)",
+  "genel olarak en iyi(?: (?:tercih|seçenek|seçim|marka|model))(?=\\s*(?:[:：]|\\*\\*|\\p{Lu}))",
+  "genel olarak en iyi(?: (?!fiyat|bütçe|değer)[\\p{L}]+){0,3}(?=\\s*[:：])",
+  "if i (?:had|have) to (?:pick|choose|recommend|name)(?: (?:just|only))?(?: one)?",
+  "my (?:top|first|number one|overall)? ?(?:pick|choice|recommendation)(?: is| would be)",
+  "best overall(?: (?!value|budget|camera|battery)[a-z]+)?(?=\\s*[:：])",
+].join("|"), "iu");
+// Marka kalıptan önce: "X'i ilk tercih olarak öneririm", "X'i ilk sırada değerlendirin"
+const PICK_AFTER = /ilk (?:tercih|seçenek|seçim) olarak (?:öner|düşün|seç)|ilk sırada (?:değerlendir|öner|düşün|tercih ed(?:in|er(?:im|dim)))/iu;
+// Koşula bağlı seçim yalnız o koşul için geçerlidir: "aidat istemiyorsan ilk bakacağım…"
+const CONDITIONAL = /(?:s[ae]n|s[ae]n[iı]z|vars[ae]|isteyen|arayan)(?=[\s,*]|$)|\bif you/iu;
+/** Cevabın açıkça söylediği ilk seçim (izlenen markalardan); yoksa null. Seçilen marka izlenmiyorsa da null. */
+export function firstPick(answerText: string, brands: BrandRef[]): string | null {
+  const at = (text: string) => brands.map((b) => ({ id: b.id, i: brandIndex(text, b) })).filter((x) => x.i >= 0).sort((a, b) => a.i - b.i);
+  for (const line of answerText.split(/\n+/)) {
+    // Alt madde ("   - Best overall: …") bir seçeneğin açıklamasıdır
+    if (/^\s{2,}/.test(line)) continue;
+    const m = PICK.exec(line);
+    if (m) {
+      const before = line.slice(0, m.index).split(/[.!?]\s/).pop() ?? "";
+      if (CONDITIONAL.test(before)) continue;
+      // Seçim, kalıptan hemen sonraki (varsa kalın yazılan) parçadadır
+      const rest = line.slice(m.index + m[0].length).replace(/^(?:[\s,:：*–—-]|ise\b|olarak\b)+/iu, "");
+      const zone = rest.split(/\*\*|[.;:：(]\s|\s[–—-]\s/)[0].slice(0, 90);
+      const found = at(zone);
+      if (found.length) return found[0].id;
+      continue;
+    }
+    for (const sn of line.split(/(?<=[.!?;])\s+/)) {
+      const a = PICK_AFTER.exec(sn);
+      if (!a) continue;
+      const head = sn.slice(0, a.index), found = at(head);
+      if (found.length === 1 && !CONDITIONAL.test(head) && !isNegative(normalize(sn))) return found[0].id;
+    }
+  }
+  return null;
+}
+/** Markanın metinde ilk geçtiği yer (kelime sırası); geçmiyorsa -1. */
+function brandIndex(text: string, b: BrandRef): number {
+  if (rankInItems([[text, 1]], b) === null) return -1;
+  const words = text.split(/\s+/);
+  for (let i = 1; i <= words.length; i++) if (rankInItems([[words.slice(0, i).join(" "), 1]], b) !== null) return i;
+  return words.length;
 }
 
 const NUMBERED = /^\s{0,1}(#{2,4}\s+)?(\*\*)?(\d+)(?:[.)]\s+|、\s*)/;
@@ -383,10 +448,6 @@ function rankInItems(items: Array<[string, number]>, b: BrandRef): number | null
   const n = [...(caps ? [] : [b.name]), ...countableAliases(b.aliases).filter((a) => !commonWordCaps(a))].flatMap(nameForms).filter((x) => x.length >= 2);
   const i = items.findIndex(([line]) => n.some((x) => hasName(normalize(line), x)) || (!!caps && caps.test(line)) || aliasCaps.some((r) => r.test(line)));
   return i >= 0 ? items[i][1] : null;
-}
-/** Cevaptaki liste sırası: LLM bir markayı sonradan "önerildi" yaptığında sırası da hesaplansın (18 Kasım denetimi). */
-export function listRank(answerText: string, brand: BrandRef): number | null {
-  return rankInItems(listItems(answerText), brand);
 }
 
 // Wilson güven aralığı — tek cevaba bakıp kesin sonuç çıkarmamak için

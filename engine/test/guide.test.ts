@@ -27,9 +27,13 @@ test("İyileştirme rehberi: motor tutarsızlığı, kaynak siteleri, yanlış �
 
 test("İyileştirme rehberi: önceki ölçüme göre ilerleme (iyileşti / kötüleşti / aynı)", () => {
   const now = [q("S1", 2, 1), q("S2", 0), q("S3", 0)];
-  const better = buildRecommendations({ ...base, prompts: now, previousPrompts: [q("S1", 0), q("S2", 0), q("S3", 0)] }).find((r) => r.id === "absent_prompts")!;
+  const many = (men: number, k = 8) => Array.from({ length: k }, (_, i) => q(`M${i}`, men));
+  const better = buildRecommendations({ ...base, prompts: [...now, ...many(1)], previousPrompts: [q("S1", 0), q("S2", 0), q("S3", 0), ...many(0)] }).find((r) => r.id === "absent_prompts")!;
   assert.equal(better.progress!.status, "improved");
-  const worse = buildRecommendations({ ...base, prompts: now, previousPrompts: [q("S1", 1), q("S2", 1), q("S3", 0)] }).find((r) => r.id === "absent_prompts")!;
+  // 22 Aralık: tek soruluk fark şans payının içinde
+  const luck = buildRecommendations({ ...base, prompts: now, previousPrompts: [q("S1", 0), q("S2", 0), q("S3", 0)] }).find((r) => r.id === "absent_prompts")!;
+  assert.equal(luck.progress!.status, "same"); assert.match(luck.progress!.text, /1 soruda daha çok anılıyorsunuz.*şans olabilir/);
+  const worse = buildRecommendations({ ...base, prompts: [...now, ...many(0)], previousPrompts: [q("S1", 1), q("S2", 1), q("S3", 0), ...many(1)] }).find((r) => r.id === "absent_prompts")!;
   assert.equal(worse.progress!.status, "worse");
   const same = buildRecommendations({ ...base, prompts: now, previousPrompts: now }).find((r) => r.id === "absent_prompts")!;
   assert.equal(same.progress!.status, "same");
@@ -44,10 +48,10 @@ test("İyileştirme rehberi: veri yoksa yeni maddeler çıkmaz; İngilizce metin
   assert.equal(en.find((r) => r.id === "engine_gap")!.priority, "yüksek");
 });
 
-test("İyileştirme rehberi: kendi site payı düşükse madde çıkar; az veride ya da sitesizse çıkmaz", () => {
-  const r = buildRecommendations({ ...base, ownShare: { own: 0, total: 12, competitor: 4 } }).find((x) => x.id === "own_source_low")!;
-  assert.equal(r.priority, "yüksek"); assert.match(r.why, /%0'i sizin siteniz; rakiplerin kendi siteleri: %33/);
+test("İyileştirme rehberi: rakibin sitesi belirgin çok kaynak gösterilirse madde çıkar; az veride, sitesizse ya da kimse gösterilmiyorsa çıkmaz", () => {
+  const r = buildRecommendations({ ...base, ownShare: { own: 0, total: 12, competitor: 4, topRival: { name: "Rakip C", n: 4 } } }).find((x) => x.id === "own_source_low")!;
+  assert.equal(r.priority, "yüksek"); assert.match(r.why, /Rakip C sitesi 4 kez, sizin siteniz 0 kez/);
   assert.ok(!buildRecommendations({ ...base, ownShare: { own: 0, total: 3, competitor: 0 } }).some((x) => x.id === "own_source_low"));
   assert.ok(!buildRecommendations({ ...base, website: null, ownShare: { own: 0, total: 12, competitor: 0 } }).some((x) => x.id === "own_source_low"));
-  assert.ok(!buildRecommendations({ ...base, ownShare: { own: 3, total: 12, competitor: 0 } }).some((x) => x.id === "own_source_low"));
+  assert.ok(!buildRecommendations({ ...base, ownShare: { own: 3, total: 12, competitor: 4, topRival: { name: "Rakip C", n: 4 } } }).some((x) => x.id === "own_source_low"));
 });

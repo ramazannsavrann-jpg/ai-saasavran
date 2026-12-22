@@ -536,6 +536,8 @@ export function visibilityForecast(pts: ForecastInput[], days = 30, minPoints = 
 
 // ---------------- Kendi site payı (owned-source share) ----------------
 export interface OwnedShare {
+  /** Kendi sitesi en çok kaynak gösterilen rakip */
+  topRival?: { name: string; n: number } | null;
   /** Kaynak gösterimi toplamı (her cevapta her site bir kez) */
   total: number; own: number; competitor: number; thirdParty: number;
   /** Sitenizin kaynak gösterildiği cevap sayısı ve kaynak gösteren toplam cevap */
@@ -544,6 +546,7 @@ export interface OwnedShare {
 }
 /** Yapay zekânın gösterdiği kaynakların ne kadarı sizin siteniz, rakiplerin siteleri ve üçüncü taraf siteler. Yalnız canlı aramada anlamlı. */
 export function ownedSourceShare(answers: (InsightAnswer & { provider?: string })[], brands: InsightBrand[]): OwnedShare {
+  const byRival = new Map<string, number>();
   const out: OwnedShare = { total: 0, own: 0, competitor: 0, thirdParty: 0, answersCitingOwn: 0, answersWithSources: 0, byEngine: [] };
   const eng = new Map<string, OwnedShare["byEngine"][number]>();
   for (const a of answers) {
@@ -553,7 +556,8 @@ export function ownedSourceShare(answers: (InsightAnswer & { provider?: string }
     const e = eng.get(a.provider ?? "") ?? { provider: a.provider ?? "", total: 0, own: 0, competitor: 0, thirdParty: 0 };
     let citesOwn = false;
     for (const k of keys) {
-      const o = ownerOf(k, brands).owner;
+      const { owner: o, ownerName } = ownerOf(k, brands);
+      if (o === "competitor" && ownerName) byRival.set(ownerName, (byRival.get(ownerName) ?? 0) + 1);
       out.total++; e.total++;
       if (o === "target") { out.own++; e.own++; citesOwn = true; } else if (o === "competitor") { out.competitor++; e.competitor++; } else { out.thirdParty++; e.thirdParty++; }
     }
@@ -561,6 +565,8 @@ export function ownedSourceShare(answers: (InsightAnswer & { provider?: string }
     eng.set(e.provider, e);
   }
   out.byEngine = [...eng.values()].sort((x, y) => x.provider.localeCompare(y.provider));
+  const top = [...byRival.entries()].sort((a, b) => b[1] - a[1])[0];
+  out.topRival = top ? { name: top[0], n: top[1] } : null;
   return out;
 }
 
@@ -863,4 +869,30 @@ export function weeklyTodo(i: {
         : `${name(hi.provider)} sizi cevapların %${Math.round(hi.rate * 100)}'inde öneriyor, ${name(lo.provider)} %${Math.round(lo.rate * 100)}'inde. ${name(lo.provider)}'nin bunun yerine hangi kaynaklara baktığına bakın.` });
   }
   return out.slice(0, max);
+}
+
+// ---------------- "Şu sitede yer alın" süzgeci (22 Aralık) ----------------
+// Resmî kurum, ansiklopedi ve arama motoru: işletme kendini listeye aldıramaz
+const UNLISTABLE = /(?:^|\.)(?:gov|mil|edu|gob|gouv)(?:\.[a-z]{2})?$|(?:^|\.)(?:europa\.eu|who\.int|un\.org|wikipedia\.org|wikimedia\.org|google\.[a-z.]+|bing\.com|duckduckgo\.com|nih\.gov)$/i;
+const flat = (s: string) => s.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]/g, "");
+/** Alan adının adı: "shop.usmobile.com" → "usmobile", "arcelik.com.tr" → "arcelik" */
+export function domainStem(domain: string): string {
+  const p = domain.toLowerCase().replace(/^www\./, "").split(".");
+  while (p.length > 1 && (p[p.length - 1].length <= 3 || /^(info|store|shop|online|site|tech|club|cloud)$/.test(p[p.length - 1]))) p.pop();
+  return flat(p[p.length - 1] ?? "");
+}
+export const isUnlistable = (domain: string) => UNLISTABLE.test(domain);
+/** Cevaplarda SEÇENEK olarak listelenen (yani müşteriye rakip olan) adların bitişik yazımı: "1. **US Mobile** – …" → "usmobile" */
+export function listedNames(answerTexts: string[], minAnswers = 2): Set<string> {
+  // En az 2 ayrı cevapta seçenek olmalı: tek cevapta madde başında geçen inceleme sitesi ("Tom's Guide: …") rakip sanılmasın
+  const seen = new Map<string, number>();
+  for (const t of answerTexts) { const out = new Set<string>(); for (const line of (t ?? "").split(/\n+/)) {
+    const m = line.match(/^\s{0,3}(?:#{2,4}\s+)?(?:\d+[.)]|[-*•])\s+(.+)$/) ?? line.match(/^\s{0,1}#{2,4}\s+(.+)$/) ?? line.match(/^\|\s*([^|]+)\|/);
+    if (!m) continue;
+    const head = m[1].replace(/\*\*/g, "").split(/\s[-–—]\s|[:：(\[,|]/)[0].trim();
+    const words = head.split(/\s+/).slice(0, 5);
+    for (let i = 1; i <= Math.min(3, words.length); i++) { const f = flat(words.slice(0, i).join("")); if (f.length >= 4) out.add(f); }
+  }
+  for (const f of out) seen.set(f, (seen.get(f) ?? 0) + 1); }
+  return new Set([...seen].filter(([, c]) => c >= minAnswers).map(([f]) => f));
 }

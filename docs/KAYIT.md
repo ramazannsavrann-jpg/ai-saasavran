@@ -32,3 +32,4 @@ Kodlar: `EN-S-001` (İngilizce Short), `EN-U-001` (İngilizce uzun), `TR-S-001` 
 | MAGAZA-SATIN-ALMA-002 (iPhone geri yükleme, mağaza sayfasından abonelik, toplu satış kapalı; derleme 5; dal magaza-disi-satis) | hesap (Opus, 21-22 Ara sohbeti) | bitti: birleştirildi; gerçek iPhone denemesi ve SIWA anahtarı bekliyor | 2026-12-22 |
 | IOS-KURAL-003 (App Store kural taraması, Xcode 27, çökme testi, TestFlight dış test; dal xcode-27) | hesap (Opus, 21-22 Ara sohbeti) | devam: TestFlight Apple deneme incelemesi | 2026-12-22 |
 | OLCUM-BULGU-004 (dış inceleme 6 bulgu: tahmin, ilk sorular, ad yazılışı, dil, havuz) + IOS-GUNCELLEME-005 (uygulama içi güncelleme); dal uygulama-ici-guncelleme | hesap (Opus, 21-22 Ara sohbeti) | devam | 2026-12-22 |
+| OLCUM-BULGU-006 (1. sıra hesabı, site tavsiyesi süzgeci, kaynak uyarısı, şans payı; iPhone derlemesi 1.0/Xcode 27; dal birinci-sira-tavsiyeler) | hesap (Opus, 21-22 Ara sohbeti) | devam: TestFlight | 2026-12-22 |

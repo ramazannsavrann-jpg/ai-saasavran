@@ -1,6 +1,6 @@
 // Ham sayımlardan rapor metrikleri. Güven aralığı motorla aynı fonksiyondan gelir.
 import { isLowSample, questionInterval, type QuestionStats } from "../../../engine/src/metrics.ts";
-import { visStats } from "../../../engine/src/insights.ts";
+import { domainStem, isUnlistable, listedNames, visStats } from "../../../engine/src/insights.ts";
 import { L, isEn } from "./i18n";
 import type { VisRow } from "./data";
 
@@ -85,10 +85,11 @@ export const providerLabel = (p: string) => p.split(",").filter(Boolean).map(one
  * Rakiplerin kendi siteleri ayrı tutulur (orada yer alamazsınız); geri kalanı içerik/tanıtım fırsatıdır.
  */
 export function sourceOpportunities(
-  answers: { id: string; cited_urls: string[] }[],
+  answers: { id: string; cited_urls: string[]; answer_text?: string }[],
   mentions: { response_id: string; brand_id: string; recommended: boolean }[],
   targetId: string,
   brandDomains: string[],
+  brandNames: string[] = [],
 ): { domain: string; count: number; own: boolean }[] {
   const byResp = new Map<string, { target: boolean; comp: boolean }>();
   for (const m of mentions) {
@@ -97,7 +98,10 @@ export function sourceOpportunities(
     byResp.set(m.response_id, v);
   }
   const urls = answers.filter((a) => { const v = byResp.get(a.id); return v && v.comp && !v.target; }).flatMap((a) => a.cited_urls ?? []);
-  return topDomains(urls, 12).map((d) => ({ ...d, own: brandDomains.some((b) => d.domain === b || d.domain.endsWith("." + b)) }));
+  // Rakip sitesi: kayıtlı adresi, adı alan adında geçen rakip ya da cevaplarda seçenek olarak listelenen (izlenmeyen) satıcı (22 Aralık)
+  const listed = new Set([...listedNames(answers.map((a) => a.answer_text ?? "")), ...listedNames(brandNames.map((n) => `- ${n}`), 1)]);
+  return topDomains(urls, 200).filter((d) => !isUnlistable(d.domain)).slice(0, 12)
+    .map((d) => ({ ...d, own: brandDomains.some((b) => d.domain === b || d.domain.endsWith("." + b)) || listed.has(domainStem(d.domain)) }));
 }
 
 /** Cevaplarda kaynak gösterilen alan adları, en çok gösterilenden aza. */
