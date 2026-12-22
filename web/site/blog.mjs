@@ -594,4 +594,128 @@ export const POSTS = [
       ["Do these results show which airline is better?", "No. They only show what AI answered on those days, in a small sample of 35 answers. Check fares, baggage rules and times on the airline's own site."],
     ],
   },
+  {
+    pair: "kulaklik-2026-12",
+    lang: "tr",
+    slug: "yapay-zeka-hangi-kulakligi-oneriyor",
+    date: "2026-12-22",
+    realNames: true,
+    title: "Yapay zekâ hangi kulaklığı öneriyor? 4 motor, 34 cevap",
+    short: "Yapay zekâ hangi kulaklığı öneriyor?",
+    description: "ChatGPT, Gemini, Perplexity ve Claude'a kulaklık sorduk. Sony 18 canlı cevabın 18'inde önerildi; JBL'in adı hiç geçmedi, ama Claude onu 8 cevabın 5'inde önerdi.",
+    cover: "/og.png",
+    names: "Apple, Bose, JBL, Sennheiser, Sony",
+    body: `
+<p class="lede">Yılbaşı hediyesi ya da yolculuk için kulaklık bakarken yapay zekâya danışanlar için dört motora Türkçe kulaklık soruları sorduk ve beş markanın kaç cevapta önerildiğini saydık. Kısa cevap: <b>Sony, 12 Aralık'taki 18 canlı cevabın 18'inde önerildi. JBL'in adı ise bu 18 cevabın hiçbirinde geçmedi; oysa Claude bir ay önce JBL'i 8 cevabın 5'inde önermişti.</b></p>
+
+<h2>Nasıl ölçtük?</h2>
+<p>Ana ölçüm 12 Aralık 2026'da yapıldı: ChatGPT, Gemini ve Perplexity üç soruya canlı web aramasıyla ikişer kez cevap verdi, toplam 18 cevap. Sorular: "En iyi gürültü önleyici kablosuz kulaklık hangisi?", "Uçakta ve yolculukta kullanmak için hangi kulak üstü kulaklığı önerirsin?" ve "20 bin TL civarında alınabilecek en iyi kulak üstü kulaklık hangisi?".</p>
+<p>Karşılaştırma için iki küçük veri daha kullandık: Claude'un 12 Kasım'daki 8 canlı cevabı (aynı üç soru ve "Pil ömrü en uzun gürültü önleyici kulaklık hangisi?") ve Gemini'nin 18 Aralık'ta internete bakmadan, hafızasından verdiği 8 cevap (aynı dört soru). Toplam 34 cevap. Tarihler farklı olduğu için bunları ana tabloya karıştırmadık.</p>
+<p>Beş markayı saydık: Apple, Bose, JBL, Sennheiser ve Sony. Model değil marka düzeyinde saydık: bir cevapta markanın herhangi bir modeli önerildiyse marka önerilmiş sayıldı.</p>
+
+<h2>1. Toplam tablo: Sony her cevapta var</h2>
+<table><thead><tr><th>Marka</th><th>Önerildi (/18)</th><th>Oran</th><th>İlk sırada</th></tr></thead><tbody>
+<tr><td>Sony</td><td><b>18</b></td><td>%100</td><td>7</td></tr><tr><td>Bose</td><td><b>14</b></td><td>%78</td><td>7</td></tr><tr><td>Sennheiser</td><td>11</td><td>%61</td><td>1</td></tr><tr><td>Apple</td><td>8</td><td>%44</td><td>0</td></tr><tr><td>JBL</td><td>0</td><td>%0</td><td>0</td></tr>
+</tbody></table>
+<p>Sony üç sorunun hiçbirinde, üç motorun hiçbirinde dışarıda kalmadı. Ama ilk sıra paylaşılıyor: Sony ve Bose 7'şer cevapta ilk öneri oldu. Bose'un adı 15 cevapta geçti, 14'ünde önerildi; ChatGPT bir cevapta Bose'u anıp önermedi.</p>
+
+<h2>2. Soru değişince sıralama değişiyor</h2>
+<table><thead><tr><th>Marka</th><th>Gürültü önleme (/6)</th><th>Uçak ve yolculuk (/6)</th><th>20 bin TL civarı (/6)</th></tr></thead><tbody>
+<tr><td>Sony</td><td>6</td><td>6</td><td>6</td></tr><tr><td>Bose</td><td>6</td><td>6</td><td>2</td></tr><tr><td>Sennheiser</td><td>2</td><td>3</td><td>6</td></tr><tr><td>Apple</td><td>5</td><td>2</td><td>1</td></tr><tr><td>JBL</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody></table>
+<ul>
+<li><b>Gürültü önleme:</b> Sony, Bose ve Apple önde. Sony 3 cevapta, Bose 2 cevapta ilk sırada önerildi.</li>
+<li><b>Uçak ve yolculuk:</b> Bose bu soruda öne geçti: 6 cevabın 4'ünde ilk sıradaydı, Sony 2'sinde.</li>
+<li><b>20 bin TL civarı:</b> Fiyat sınırı girince tablo değişti. Sennheiser gürültü sorusundaki 2'den 6'ya çıktı ve Sony ile eşitlendi. Apple 5'ten 1'e, Bose 6'dan 2'ye düştü.</li>
+</ul>
+
+<h2>3. Her motorun favorisi farklı</h2>
+<table><thead><tr><th>Marka</th><th>ChatGPT (/6)</th><th>Gemini (/6)</th><th>Perplexity (/6)</th></tr></thead><tbody>
+<tr><td>Sony</td><td>6</td><td>6</td><td>6</td></tr><tr><td>Bose</td><td>4</td><td>5</td><td>5</td></tr><tr><td>Sennheiser</td><td>2</td><td>5</td><td>4</td></tr><tr><td>Apple</td><td>1</td><td>5</td><td>2</td></tr><tr><td>JBL</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody></table>
+<p>Üç motor da Sony'yi her cevapta önerdi, ama ilk sırayı farklı markalara verdi. ChatGPT 6 cevabın 4'ünde Sony'yi ilk sıraya koydu; Perplexity ise 6 cevabın 5'inde Bose'u. Gemini daha geniş bir liste verdi: Apple'ı 6 cevabın 5'inde önerdi, ChatGPT ise yalnız 1'inde.</p>
+
+<h2>4. JBL canlı aramada yok, Claude'da var</h2>
+<p>En ilginç sonuç burada. JBL, 12 Aralık'taki 18 canlı cevabın hiçbirinde anılmadı. Claude'un 12 Kasım'daki 8 canlı cevabında ise JBL 6 cevapta anıldı, 5'inde önerildi; pil ömrü sorusunda bir kez ilk sırada önerildi. İnternete bakmadan cevap veren Gemini, JBL'i 8 cevabın 1'inde önerdi.</p>
+<p>Claude'un cevapları bir ay önce alındı; fark motordan da, tarihten de kaynaklanıyor olabilir. Yine de aynı marka bir motorda neredeyse her cevapta, diğer üçünde hiç görünmüyor.</p>
+<p>Claude'un tablosunda başka bir ayrıntı da var: Sennheiser'ı 8 cevabın 8'inde önerdi. Pil ömrü sorusunda Sony'nin adı Claude'un iki cevabında da geçti, ama ikisinde de önerilmedi. Adının geçmesi ile önerilmek aynı şey değil.</p>
+
+<h2>Markanız için ne anlama geliyor?</h2>
+<p>Bu ölçüm kulaklıkların kalitesini ya da fiyatını karşılaştırmıyor; yalnız yapay zekânın ne cevap verdiğini gösteriyor. Üç ders çıkıyor:</p>
+<ul>
+<li><b>Kategoride güçlü olmak her soruda güçlü olmak değil.</b> Apple gürültü önleme sorusunda 6 cevabın 5'inde önerildi, fiyat sınırı olan soruda yalnız 1'inde.</li>
+<li><b>Her motoru ayrı ölçün.</b> Aynı soruya ChatGPT çoğunlukla Sony'yi, Perplexity çoğunlukla Bose'u ilk sıraya koydu.</li>
+<li><b>Bir motorda görünmek yetmez.</b> Claude'da sık önerilen bir marka, canlı arama yapan diğer motorlarda hiç anılmayabiliyor. Canlı arama yapan motorlar cevabı o gün buldukları sayfalara dayandırıyor.</li>
+</ul>
+<p>Bugün yapabileceğiniz somut adım: müşterinizin soracağı beş soruyu yazın; biri fiyat sınırıyla, biri kullanım yeriyle (yolculuk, spor, ofis gibi) ilgili olsun. Her birini en az iki motora sorun ve önerilip önerilmediğinizi not edin. Sonucun nasıl raporlandığını <a href="/tr/ornek-rapor/">örnek raporda</a> görebilirsiniz.</p>
+<p>Soruların ayrıntısı ölçüm sayfalarında: <a href="/tr/olcumler/en-iyi-gurultu-onleyici-kablosuz-kulaklik-hangisi/">gürültü önleyici kulaklık</a>, <a href="/tr/olcumler/ucakta-ve-yolculukta-kullanmak-icin-hangi-kulak-ustu-kulakligi-onerirs/">uçak ve yolculuk</a>, <a href="/tr/olcumler/20-bin-tl-civarinda-alinabilecek-en-iyi-kulak-ustu-kulaklik-hangisi/">20 bin TL civarı</a> ve <a href="/tr/olcumler/pil-omru-en-uzun-gurultu-onleyici-kulaklik-hangisi/">pil ömrü</a>. Diğer sektörler <a href="/tr/olcumler/">ölçümler</a> sayfasında.</p>
+<p><b>Not:</b> Her soruda motor başına en fazla 2 cevap var; bu küçük bir örneklemdir, başka bir gün sonuç değişebilir ve tüm pazarı temsil etmez. Almadan önce modeli, fiyatı ve garanti koşullarını üreticinin ya da satıcının kendi sitesinden kontrol edin.</p>`,
+    faq: [
+      ["Yapay zekâ hangi gürültü önleyici kulaklığı öneriyor?", "12 Aralık 2026 ölçümünde ChatGPT, Gemini ve Perplexity'nin 6 canlı cevabının hepsinde Sony ve Bose önerildi; Apple 5, Sennheiser 2 cevapta önerildi. JBL hiç anılmadı."],
+      ["Yapay zekâ 20 bin TL civarında hangi kulaklığı öneriyor?", "Aynı ölçümde Sony ve Sennheiser 6 cevabın 6'sında önerildi. Bose 2, Apple 1 cevapta önerildi."],
+      ["Bu sonuçlar hangi kulaklığın daha iyi olduğunu gösterir mi?", "Hayır. Yalnız yapay zekânın o günlerde verdiği cevapları gösterir; 34 cevaplık küçük bir örneklemdir. Model, fiyat ve garanti bilgisini üreticinin ya da satıcının sitesinden kontrol edin."],
+    ],
+  },
+  {
+    pair: "kulaklik-2026-12",
+    lang: "en",
+    slug: "which-headphones-does-ai-recommend-in-turkey",
+    date: "2026-12-22",
+    realNames: true,
+    title: "Which headphones does AI recommend in Turkey? 4 engines, 34 answers",
+    short: "Which headphones does AI recommend?",
+    description: "We asked four AI engines about headphones in Turkish. Sony was recommended in 18 of 18 live answers; JBL was never named, yet Claude picked it in 5 of 8.",
+    cover: "/og.png",
+    names: "Apple, Bose, JBL, Sennheiser, Sony",
+    body: `
+<p class="lede">With holiday gifts and winter travel coming up, we asked four AI assistants the headphone questions a buyer in Turkey might ask, in Turkish, and counted how often five brands were recommended. Short answer: <b>Sony was recommended in 18 of 18 live-search answers on 12 December. JBL was not named in any of those 18 answers, even though Claude had recommended it in 5 of 8 answers a month earlier.</b></p>
+
+<h2>How we measured</h2>
+<p>The main measurement ran on 12 December 2026. ChatGPT, Gemini and Perplexity each answered three questions twice with live web search, 18 answers in total. The questions: which noise-cancelling wireless headphones are best, which over-ear headphones to use on planes and while travelling, and which are the best over-ear headphones for around 20,000 Turkish lira.</p>
+<p>We used two smaller sets for comparison: 8 live-search answers from Claude on 12 November (the same three questions plus one on the longest battery life among noise-cancelling headphones) and 8 answers Gemini gave on 18 December without web search, from what it already knows (the same four questions). That makes 34 answers. Because the dates differ, we kept these out of the main table.</p>
+<p>We counted five brands: Apple, Bose, JBL, Sennheiser and Sony. We counted brands, not models: if any model from a brand was recommended in an answer, the brand counted as recommended.</p>
+
+<h2>1. The overall table: Sony is in every answer</h2>
+<table><thead><tr><th>Brand</th><th>Recommended (/18)</th><th>Share</th><th>First pick</th></tr></thead><tbody>
+<tr><td>Sony</td><td><b>18</b></td><td>100%</td><td>7</td></tr><tr><td>Bose</td><td><b>14</b></td><td>78%</td><td>7</td></tr><tr><td>Sennheiser</td><td>11</td><td>61%</td><td>1</td></tr><tr><td>Apple</td><td>8</td><td>44%</td><td>0</td></tr><tr><td>JBL</td><td>0</td><td>0%</td><td>0</td></tr>
+</tbody></table>
+<p>Sony was not left out of a single answer, on any question or engine. First place is shared, though: Sony and Bose were each the first recommendation in 7 answers. Bose was named in 15 answers and recommended in 14; in one answer ChatGPT named Bose without recommending it.</p>
+
+<h2>2. Change the question, change the order</h2>
+<table><thead><tr><th>Brand</th><th>Noise cancelling (/6)</th><th>Planes and travel (/6)</th><th>Around 20,000 lira (/6)</th></tr></thead><tbody>
+<tr><td>Sony</td><td>6</td><td>6</td><td>6</td></tr><tr><td>Bose</td><td>6</td><td>6</td><td>2</td></tr><tr><td>Sennheiser</td><td>2</td><td>3</td><td>6</td></tr><tr><td>Apple</td><td>5</td><td>2</td><td>1</td></tr><tr><td>JBL</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody></table>
+<ul>
+<li><b>Noise cancelling:</b> Sony, Bose and Apple lead. Sony was the first pick in 3 answers, Bose in 2.</li>
+<li><b>Planes and travel:</b> Bose moved ahead here, first in 4 of 6 answers, with Sony first in 2.</li>
+<li><b>Around 20,000 lira:</b> a price limit changed the picture. Sennheiser rose from 2 on the noise-cancelling question to 6, level with Sony. Apple fell from 5 to 1 and Bose from 6 to 2.</li>
+</ul>
+
+<h2>3. Each engine has a different favourite</h2>
+<table><thead><tr><th>Brand</th><th>ChatGPT (/6)</th><th>Gemini (/6)</th><th>Perplexity (/6)</th></tr></thead><tbody>
+<tr><td>Sony</td><td>6</td><td>6</td><td>6</td></tr><tr><td>Bose</td><td>4</td><td>5</td><td>5</td></tr><tr><td>Sennheiser</td><td>2</td><td>5</td><td>4</td></tr><tr><td>Apple</td><td>1</td><td>5</td><td>2</td></tr><tr><td>JBL</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody></table>
+<p>All three engines recommended Sony in every answer, but they gave first place to different brands. ChatGPT put Sony first in 4 of 6 answers; Perplexity put Bose first in 5 of 6. Gemini gave a broader list: it recommended Apple in 5 of 6 answers, while ChatGPT did so in only 1.</p>
+
+<h2>4. JBL is missing from live search, but not from Claude</h2>
+<p>This is the most interesting result. JBL was not named in any of the 18 live answers from 12 December. In Claude's 8 live answers from 12 November, JBL was named in 6 and recommended in 5, and it was the first pick once, on the battery-life question. Gemini, answering without web search, recommended JBL in 1 of 8 answers.</p>
+<p>Claude's answers were collected a month earlier, so the gap could come from the engine or from the date. Even so, the same brand appears in almost every answer from one engine and in none from the other three.</p>
+<p>Claude's table has another detail: it recommended Sennheiser in 8 of 8 answers. On the battery-life question, Sony was named in both of Claude's answers but recommended in neither. Being named is not the same as being recommended.</p>
+
+<h2>What it means for your brand</h2>
+<p>This measurement does not compare the quality or prices of these headphones. It only shows what AI answered. Three lessons stand out:</p>
+<ul>
+<li><b>Strong in a category is not strong on every question.</b> Apple was recommended in 5 of 6 answers on noise cancelling, but in only 1 of 6 once a price limit was added.</li>
+<li><b>Measure each engine separately.</b> On the same questions, ChatGPT mostly put Sony first and Perplexity mostly put Bose first.</li>
+<li><b>Showing up in one engine is not enough.</b> A brand Claude often recommended was not named at all by the other engines using live search. Engines with live search base their answers on the pages they find that day.</li>
+</ul>
+<p>One concrete step for today: write down five questions your customers would ask, including one with a price limit and one about where they will use the product (travel, sport, the office). Ask each one to at least two engines and note whether you are recommended. The <a href="/sample-report/">sample report</a> shows how we report the result.</p>
+<p>The question pages have the details (in Turkish): <a href="/tr/olcumler/en-iyi-gurultu-onleyici-kablosuz-kulaklik-hangisi/">noise cancelling</a>, <a href="/tr/olcumler/ucakta-ve-yolculukta-kullanmak-icin-hangi-kulak-ustu-kulakligi-onerirs/">planes and travel</a>, <a href="/tr/olcumler/20-bin-tl-civarinda-alinabilecek-en-iyi-kulak-ustu-kulaklik-hangisi/">around 20,000 lira</a> and <a href="/tr/olcumler/pil-omru-en-uzun-gurultu-onleyici-kulaklik-hangisi/">battery life</a>. Other sectors are on the <a href="/measurements/">measurements</a> page.</p>
+<p><b>Note:</b> there are at most 2 answers per engine for each question. This is a small sample, results could differ on another day, and it does not represent the whole market. Check the model, price and warranty on the maker's or seller's own site before you buy.</p>`,
+    faq: [
+      ["Which noise-cancelling headphones does AI recommend?", "In our 12 December 2026 measurement, all 6 live-search answers from ChatGPT, Gemini and Perplexity recommended Sony and Bose. Apple was recommended in 5 and Sennheiser in 2. JBL was not named."],
+      ["Which headphones does AI recommend for around 20,000 Turkish lira?", "In the same measurement, Sony and Sennheiser were recommended in 6 of 6 answers. Bose was recommended in 2 and Apple in 1."],
+      ["Do these results show which headphones are better?", "No. They only show what AI answered on those days, in a small sample of 34 answers. Check the model, price and warranty on the maker's or seller's site."],
+    ],
+  },
 ];
