@@ -34,7 +34,7 @@ export function Activity() {
     <div className="screen">
       <Head title={L("Bildirimler", "Alerts")} back={() => goBack(nav)} right={sel.brand ? <span className="muted small" style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "55vw", display: "inline-block" }}>{sel.brand.name}</span> : undefined} />
       <h2 className="label">{L("Düşüş uyarıları", "Drop alerts")}</h2>
-      {list.length === 0 ? <p className="muted" style={{ margin: 0 }}>{L("Şu an uyarı yok. Önerilme oranınız belirgin düşerse burada görünür ve bildirim gelir.", "No alerts. If your recommendation rate drops clearly, it shows here and you get notified.")}</p> : list.map((a) => (
+      {list.length === 0 ? <p className="muted" style={{ margin: 0 }}>{L("Şu an uyarı yok. Önerilme oranınız belirgin düşerse burada görünür.", "No alerts. If your recommendation rate drops clearly, it shows here.")}</p> : list.map((a) => (
         (a.detail?.drops ?? []).map((d, i) => (
           <article key={`${a.run_id}-${i}`} className="card" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             <span style={{ color: "var(--warn)", fontWeight: 700, fontSize: 14 }}>{L("Sonucunuz değişti", "Your result changed")} · {providerLabel(d.provider)}</span>

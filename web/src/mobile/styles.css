@@ -24,7 +24,8 @@ input:focus-visible, select:focus-visible { outline-offset: 1px; }
 .app { height: 100%; display: flex; flex-direction: column; }
 .screen > * { flex-shrink: 0; }
 .screen { flex: 1; overflow-y: auto; padding: calc(max(env(safe-area-inset-top), var(--safe-area-inset-top, 0px)) + 16px) 16px 24px; display: flex; flex-direction: column; gap: 16px; }
-.tabbar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; background: var(--nav); border-top: 1px solid var(--line); padding: 4px 4px calc(max(env(safe-area-inset-bottom), var(--safe-area-inset-bottom, 0px)) + 6px); }
+/* position + z-index: Safari kaydırılan ekranı ayrı katmana alır, menüden taşan Ölç düğmesinin üstünü keserdi */
+.tabbar { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; background: var(--nav); border-top: 1px solid var(--line); padding: 4px 4px calc(max(env(safe-area-inset-bottom), var(--safe-area-inset-bottom, 0px)) + 6px); }
 .tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; color: var(--muted); font-size: 12px; font-weight: 600; }
 .tabbar a > svg { width: 52px; height: 30px; padding: 3px 14px; border-radius: 15px; box-sizing: border-box; }
 .tabbar a.active { color: var(--accent); }
@@ -60,6 +61,7 @@ button.row, a.row { cursor: pointer; }
 .field { min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; color: var(--soft); }
 .field textarea { border-radius: 12px; border: 1px solid var(--line2); background: var(--surface); padding: 12px 14px; font-size: 16px; color: var(--text); resize: vertical; line-height: 1.45; }
 .field .hint { font-size: 13px; font-weight: 400; color: var(--muted); line-height: 1.4; }
+.field select { -webkit-appearance: none; appearance: none; padding-right: 40px !important; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23586860' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center !important; }
 .field input, .field select { height: 56px; border-radius: 14px; border: 1px solid var(--line2); background: var(--surface); padding: 0 14px; font-size: 16px; color: var(--text); min-width: 0; width: 100%; box-sizing: border-box; }
 .error { background: #FCEBE9; color: var(--danger); border-radius: 12px; padding: 12px 14px; font-size: 14px; margin: 0; }
 .ok { background: var(--tint); color: var(--on-tint); border-radius: 12px; padding: 12px 14px; font-size: 14px; margin: 0; }

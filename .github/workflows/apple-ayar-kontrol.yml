@@ -21,3 +21,5 @@ jobs:
           ASC_KEY_ID: DD87T77U63
           ASC_IAP_KEY_P8: ${{ secrets.ASC_IAP_KEY_P8 }}
           ASC_IAP_KEY_ID: ${{ secrets.ASC_IAP_KEY_ID }}
+          SIWA_KEY_P8: ${{ secrets.SIWA_KEY_P8 }}
+          SIWA_KEY_ID: QJGP4JL5W3

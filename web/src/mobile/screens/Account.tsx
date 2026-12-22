@@ -141,14 +141,14 @@ export function Account() {
           <div className="card" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {quota.data?.hybrid ? (() => { const q = quota.data!; const row = (label: string, used: number, cap: number) => (
               <>
-                <div style={{ display: "flex", justifyContent: "space-between" }}><span>{label}</span><span style={{ fontWeight: 700 }}>{used.toLocaleString("tr-TR")} / {cap.toLocaleString("tr-TR")}</span></div>
+                <div style={{ display: "flex", justifyContent: "space-between" }}><span>{label}</span><span style={{ fontWeight: 700 }}>{used.toLocaleString(L("tr-TR", "en-US"))} / {cap.toLocaleString(L("tr-TR", "en-US"))}</span></div>
                 <div className="meter"><i style={{ width: `${Math.min(100, Math.round((used / Math.max(1, cap)) * 100))}%`, background: "var(--accent)" }} /></div>
               </>);
               return <>
                 {row(L("Yanıt hakkı", "Answer credits"), q.manual_used, q.manual_cap)}
                 <span className="muted small">{CREDIT_TEXT()}</span>
               </>; })() : <>
-              <div style={{ display: "flex", justifyContent: "space-between" }}><span>{L("Yapay zekâ cevabı", "AI answers")}</span><span style={{ fontWeight: 700 }}>{u.engine_calls.toLocaleString("tr-TR")} / {u.engine_call_limit.toLocaleString("tr-TR")}</span></div>
+              <div style={{ display: "flex", justifyContent: "space-between" }}><span>{L("Yapay zekâ cevabı", "AI answers")}</span><span style={{ fontWeight: 700 }}>{u.engine_calls.toLocaleString(L("tr-TR", "en-US"))} / {u.engine_call_limit.toLocaleString(L("tr-TR", "en-US"))}</span></div>
               <div className="meter"><i style={{ width: `${Math.min(100, Math.round((u.engine_calls / Math.max(1, u.engine_call_limit)) * 100))}%`, background: "var(--accent)" }} /></div>
             </>}
             <span className="muted small">{L(`${u.brand_limit} marka · marka başına ${u.prompt_limit} soru · ${u.competitor_limit} rakip`, `${u.brand_limit} brands · ${u.prompt_limit} questions per brand · ${u.competitor_limit} competitors`)}</span>
