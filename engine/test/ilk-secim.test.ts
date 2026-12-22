@@ -44,6 +44,8 @@ test("ilk seçim 1. sıraya geçer, listede önündekiler bir geri kayar", () =>
   const h = analyzeResponse({ answerText: "Tek model söylemem gerekirse **Bosch** derim.\n\n1. **LG**: sessiz\n2. **Samsung**: akıllı\n3. **Bosch**: sağlam\n4. **Arçelik**: servis", citedUrls: [] } as never, B);
   const r = Object.fromEntries(h.filter((x) => x.recommended).map((x) => [x.brandId, x.rank]));
   assert.deepEqual(r, { Bosch: 1, LG: 2, Samsung: 3, "Arçelik": 4 });
+  const e = analyzeResponse({ answerText: "Tek model önerecek olsam Samsung derim.\n\nSessiz:\n1. **LG**: sessiz\n\nAkıllı:\n1. **Samsung**: akıllı", citedUrls: [] } as never, B);
+  assert.deepEqual(e.filter((x) => x.recommended).map((x) => [x.brandId, x.rank]), [["Samsung", 1], ["LG", 2]], "iki listede birinci olan marka açık seçimle eşit sayılmaz");
   const t = analyzeResponse({ answerText: "Tefal'i ilk sırada değerlendirin; yüzeyi iyi.", citedUrls: [] } as never, B).find((x) => x.brandId === "Tefal")!;
   assert.deepEqual([t.recommended, t.rank], [true, 1]);
 });
