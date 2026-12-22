@@ -53,6 +53,15 @@ test("TruthGuard: ücretli pakette bilgi kartı, yanlış iddialar, kaynak türl
     { response_id: resp[2].id, workspace_id: ws, brand_id: brand.id, mentioned: false, recommended: false, cited: false, rank: null, classifier: "llm:test" },
     { response_id: resp[2].id, workspace_id: ws, brand_id: comp.id, mentioned: true, recommended: true, cited: true, rank: 1, classifier: "llm:test" },
   ]));
+  // 22 Aralık: düzelme takibi (15 gün önce de vardı / iki temiz kontrol), yanındaki kaynak, boşluk sorusu
+  const once = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
+  must(await db.from("brands").update({ fact_card_updated_at: once(60) }).eq("id", brand.id));
+  must(await db.from("truth_checks").insert([
+    { workspace_id: ws, brand_id: brand.id, prompt_id: prompts[0].id, provider: "openai", created_at: once(15), claims: [{ claim: "2015 yılında kuruldu", status: "wrong", fact: "Kuruluş: 2009", quote: "2015 yılında kuruldu", src: "https://kafemavi.com/hakkimizda" }, { claim: "Moda şubesi kapalı", status: "wrong", fact: "Şube: Kadıköy ve Moda", quote: "Moda şubesi kapalı" }] },
+    { workspace_id: ws, brand_id: brand.id, prompt_id: prompts[0].id, provider: "openai", created_at: once(8), claims: [] },
+    { workspace_id: ws, brand_id: brand.id, prompt_id: prompts[1].id, provider: "gemini", created_at: once(1), claims: [{ claim: "Kahve makinelerine 2 yıl garanti veriyor", status: "unverifiable", fact: "", quote: "2 yıl garanti", topic: "support" }] },
+    { workspace_id: ws, brand_id: brand.id, prompt_id: prompts[0].id, provider: "gemini", created_at: once(1), claims: [{ claim: "Garanti süresi üç yıldır", status: "unverifiable", fact: "", quote: "üç yıl", topic: "support" }] },
+  ]));
   must(await db.from("truth_checks").insert([
     { workspace_id: ws, brand_id: brand.id, run_id: run.id, response_id: resp[0].id, prompt_id: prompts[0].id, provider: "openai", claims: [
       { claim: "2015 yılında kuruldu", status: "wrong", fact: "Kuruluş: 2009", quote: "2015 yılında kuruldu" },
@@ -90,14 +99,24 @@ test("TruthGuard: ücretli pakette bilgi kartı, yanlış iddialar, kaynak türl
   // Ücretli paket
   must(await db.from("workspaces").update({ plan: "pro" }).eq("id", ws));
   await page.reload();
-  await expect(tg.getByText("Yanlış", { exact: true })).toBeVisible();
+  await expect(tg.getByText("Yanlış", { exact: true }).first()).toBeVisible();
   await expect(tg).toContainText("Doğrusu: Kuruluş: 2009");
   await expect(tg).toContainText("Paket servis yok");
+  await expect(tg).toContainText("2 haftadır sürüyor.");
+  await expect(tg).toContainText("Yanındaki bağlantı sizin siteniz. Önce o sayfayı");
+  await expect(tg).toContainText("✓ Moda şubesi kapalı");
+  await expect(tg).toContainText("Düzeldi: son 2 kontrolde görülmedi.");
+  await expect(tg).toContainText("Yapay zekâlar garantinizi 2 kez anlattı. Doğrusu nedir?");
   await expect(tg).toContainText("Forum / sözlük");
   await expect(tg).toContainText("Kaynaksız istatistik: %72");
   await expect(page.locator("#marka-algisi")).toContainText("Kaliteli");
   await page.addStyleTag({ content: ".bottomnav{display:none!important}.topbar{position:static!important}" });
   await tg.screenshot({ path: `${SHOTS}/30-truthguard.png` });
+  await tg.getByPlaceholder("Doğrusunu yazın").fill("3 yıl");
+  await tg.locator(".truth-gap").getByRole("button", { name: "Kaydet" }).click();
+  await expect(tg).toContainText("Doğru bilgilerinize eklendi");
+  expect((must(await db.from("brands").select("fact_card").eq("id", brand.id).single()) as { fact_card: string }).fact_card).toContain("- Garanti: 3 yıl.");
+  must(await db.from("brands").update({ fact_card_updated_at: once(60) }).eq("id", brand.id));
   await page.locator("#marka-algisi").getByRole("button", { name: "Alıntıyı göster" }).first().click();
   await page.locator("#marka-algisi").screenshot({ path: `${SHOTS}/31-marka-algisi.png` });
   await page.locator("#gorunurluk-skoru").screenshot({ path: `${SHOTS}/32-gorunurluk-skoru.png` });

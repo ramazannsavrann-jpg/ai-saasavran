@@ -13,6 +13,7 @@ import { appendToFactCard, sourceMix, statSummary, truthSummary, type SourceType
 import { botSummary, snippet, trafficSummary, workerCode, SOURCE_PROVIDER, type AiSource, type BotKind } from "../../../../engine/src/traffic.ts";
 import { hasExtras } from "../../lib/plans";
 import { Head, Icon, LoadError, SendToDev, Sheet, Spinner, goBack, haptic, isPaid, shareText } from "../ui";
+import { ClaimFollowUp, FixedClaims, GapQuestions, notAsked, recentChecks, tracksOf } from "../../components/TruthExtras";
 import { useSelectedBrand, NoBrand } from "./Home";
 import { Term, type TermKey } from "../../components/Term";
 
@@ -79,13 +80,14 @@ function AccuracyBody({ brand }: { brand: Brand }) {
   const nav = useNavigate();
   const { current } = useApp();
   const paid = hasExtras(current);
-  const checks = useLoad(() => (paid && brand.fact_card ? api.truthChecks(brand.id) : Promise.resolve([])), [brand.id, paid, brand.fact_card ?? ""]);
+  const checks = useLoad(() => (paid && brand.fact_card ? api.truthChecks(brand.id, 90) : Promise.resolve([])), [brand.id, paid, brand.fact_card ?? ""]);
   const confl = useLoad(() => (paid ? api.engineConflicts(brand.id) : Promise.resolve([])), [brand.id, paid]);
   const live = useLastLive(brand);
   const [open, setOpen] = useState<string | null>(null);
   if (checks.error || confl.error || live.error) return <LoadError retry={() => { checks.reload(); confl.reload(); live.retry(); }} />;
   if (!checks.data || !confl.data || live.loading) return <Spinner />;
-  const s = truthSummary(checks.data ?? [], { cardUpdatedAt: brand.fact_card_updated_at });
+  const s = truthSummary(recentChecks(checks.data), { cardUpdatedAt: brand.fact_card_updated_at });
+  const tracks = tracksOf(checks.data, brand.fact_card);
   const total = s.correct + s.wrong + s.outdated + s.unverifiable;
   const okConfl = (confl.data ?? []).filter((c) => !c.failed);
   const conflicts = okConfl.flatMap((c) => c.conflicts).slice(0, 6);
@@ -116,6 +118,7 @@ function AccuracyBody({ brand }: { brand: Brand }) {
                 <article key={w.claim + w.at} className="card" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><b>{w.claim}</b><span className="muted small">{providerLabel(w.provider)}</span></div>
                   <span className="small">{L("Doğrusu: ", "Correct: ")}{w.fact || "–"}</span>
+                  <ClaimFollowUp claim={w} tracks={tracks} website={brand.website} />
                   <Quote text={w.quote} />
                 </article>
               ))}
@@ -123,6 +126,7 @@ function AccuracyBody({ brand }: { brand: Brand }) {
                 <article key={"o" + w.claim + w.at} className="card" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><b>{w.claim}</b><span className="muted small">{L("Eski bilgi", "Outdated")} · {providerLabel(w.provider)}</span></div>
                   <span className="small">{L("Güncel olan: ", "Current: ")}{w.fact || "–"}</span>
+                  <ClaimFollowUp claim={w} tracks={tracks} website={brand.website} />
                   <Quote text={w.quote} />
                 </article>
               ))}
@@ -131,7 +135,9 @@ function AccuracyBody({ brand }: { brand: Brand }) {
                 "", ...[...s.wrongClaims, ...s.outdatedClaims].slice(0, 10).map((w, i) => `${i + 1}. ${L("Yanlış", "Wrong")}: "${w.claim}"${w.fact ? ` → ${L("Doğrusu", "Correct")}: ${w.fact}` : ""}`),
                 "", L("(AI SaaSavran TruthGuard)", "(AI SaaSavran TruthGuard)"),
               ].join("\n")} />}
-              {s.unverifiedClaims.length > 0 && <ConfirmClaims brand={brand} items={s.unverifiedClaims.slice(0, 5)} />}
+              <FixedClaims tracks={tracks} />
+              <GapQuestions brand={brand} items={s.unverifiedClaims} />
+              {s.unverifiedClaims.length > 0 && <ConfirmClaims brand={brand} items={notAsked(s.unverifiedClaims).slice(0, 5)} />}
               <Note>{L("Karşılaştırmayı küçük bir yapay zekâ modeli yapar ve yanılabilir; \"yanlış\" ve \"eski\" kararları ikinci, bağımsız bir kontrolden geçer. Her iddia cevaptan birebir alıntıyla gösterilir.", "A small AI model does the comparison and can make mistakes; \"wrong\" and \"outdated\" verdicts pass a second, independent check. Every claim comes with an exact quote.")}</Note>
             </>
           )}
