@@ -35,6 +35,11 @@ const AD = "Testçiler", gs = (await asc("GET", `apps/${app.id}/betaGroups`)).da
 let g = gs.find((x) => !x.attributes.isInternalGroup && x.attributes.name === AD);
 if (!g) { g = (await asc("POST", "betaGroups", res("betaGroups", { name: AD, publicLinkEnabled: true, publicLinkLimitEnabled: true, publicLinkLimit: 100, feedbackEnabled: true }, { app: ["apps", app.id] }))).data; ok("test grubu"); }
 await asc("POST", `betaGroups/${g.id}/relationships/builds`, { data: [{ type: "builds", id: b.id }] }, { soft: true });
+// Aynı anda tek derleme deneme incelemesinde olabilir: sırada bekleyen eski derleme süresi bitmiş sayılarak geri çekilir (onaylanmışa dokunulmaz)
+for (const e of (await asc("GET", `builds?filter[app]=${app.id}&sort=-uploadedDate&limit=10`)).data.filter((x) => x.id !== b.id && !x.attributes.expired && +x.attributes.version < +b.attributes.version)) {
+  const s = (await asc("GET", `builds/${e.id}/buildBetaDetail`)).data.attributes.externalBuildState;
+  if (s === "WAITING_FOR_BETA_REVIEW") { await asc("PATCH", `builds/${e.id}`, res("builds", { expired: true }, null, e.id)); ok(`derleme ${e.attributes.version} sıradan çekildi`); }
+}
 const once = (await asc("GET", `builds/${b.id}/betaAppReviewSubmission`, null, { soft: true }))?.data;
 if (!once) { await asc("POST", "betaAppReviewSubmissions", res("betaAppReviewSubmissions", null, { build: ["builds", b.id] })); ok("Apple deneme incelemesine gönderildi"); }
 const d = (await asc("GET", `builds/${b.id}/buildBetaDetail`)).data.attributes;
