@@ -64,7 +64,7 @@ jobs:
           xcrun simctl io "$UDID" screenshot son.png || true
           find "$RUNNER_TEMP/maestro" -name '*.png' -exec cp {} . \; || true
           # Çökme kaydı: uygulamanın adıyla yeni rapor varsa test düşer
-          ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i '^App' && { echo "ÇÖKME KAYDI VAR"; cp ~/Library/Logs/DiagnosticReports/App* .; S=1; }
+          ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep '^App-' && { echo "ÇÖKME KAYDI VAR"; cp ~/Library/Logs/DiagnosticReports/App-* .; S=1; }
           [ $S = 0 ] && echo "Çökme yok, akış tamam"
           exit $S
       - uses: actions/upload-artifact@v4

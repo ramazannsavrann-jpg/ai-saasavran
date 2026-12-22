@@ -329,15 +329,16 @@ test("Paylaşılan rapor: giriş yapmadan açılır, logolu başlık ve PDF dü�
   await expect(page.getByText("Bu rapor bağlantısı geçersiz ya da süresi dolmuş")).toBeVisible();
 });
 
-test("Gizlilik ve koşullar sayfaları herkese açık, iletişim adresi ve taslak uyarısı var", async ({ page }) => {
+test("Gizlilik ve koşullar sayfaları herkese açık, iletişim adresi var, "taslak" yazmaz", async ({ page }) => {
   for (const [path, title] of [["/gizlilik", "Gizlilik politikası ve aydınlatma metni"], ["/kosullar", "Kullanım koşulları"]]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { name: title, level: 1 })).toBeVisible();
-    await expect(page.getByText("Taslak metin")).toBeVisible();
+    await expect(page.getByText("Taslak metin")).toHaveCount(0);
     await expect(page.getByRole("link", { name: "info@aisaasavran.com" }).first()).toBeVisible();
   }
   await page.goto("/gizlilik");
   await expect(page.getByText("Google bu içerikleri kendi ürünlerini geliştirmek için kullanabilir")).toBeVisible();
+  await expect(page.getByText("Onayınızı istediğiniz zaman geri alabilirsiniz")).toBeVisible();
   await shot(page, "16-gizlilik");
 });
 
