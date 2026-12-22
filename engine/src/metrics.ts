@@ -367,9 +367,10 @@ export function assignRanks(answerText: string, hits: { brandId: string; recomme
   const items = listItems(answerText);
   for (const h of hits) h.rank = h.recommended ? rankInItems(items, brands.find((x) => x.id === h.brandId)!) : null;
   const first = hits.find((h) => h.brandId === firstPick(answerText, brands));
-  if (!first?.recommended || first.rank === 1) return;
+  if (!first?.recommended) return;
+  // Aynı sırayı paylaşan (liste yeniden başlayan cevap) markalar da geri kayar: açık seçimde 1. tektir
   const old = first.rank ?? Infinity;
-  for (const h of hits) if (h !== first && h.rank !== null && h.rank < old) h.rank++;
+  for (const h of hits) if (h !== first && h.rank !== null && h.rank <= old) h.rank++;
   first.rank = 1;
 }
 
