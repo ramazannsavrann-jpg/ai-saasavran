@@ -78,7 +78,9 @@ test("2. Giriş → çalışma alanı → marka → soru → rakip → rapor sek
 
   await page.getByRole("tab", { name: "Rapor" }).click();
   await expect(page.getByText("Henüz tamamlanmış ölçüm yok")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Ölçüm başlat" })).toBeVisible(); // basılmaz: yapay zekâ maliyeti yok
+  // 0089: ücretsiz ölçüm yok; paketsiz hesap ölçüm düğmesi değil paketleri görür
+  await expect(page.getByRole("link", { name: "Paketleri gör" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Ölçüm başlat|Şimdi ölç/ })).toHaveCount(0);
 });
 
 test("3. Hesap sayfası açılıyor (şifre değiştirme, paket)", async ({ page }) => {
