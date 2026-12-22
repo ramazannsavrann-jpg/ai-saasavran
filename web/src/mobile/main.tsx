@@ -32,7 +32,6 @@ import { initPush } from "./push";
 import { DEVICE_STORE, restore } from "./store";
 import { initOAuthReturn } from "./oauth";
 import { initBackButton } from "./back";
-import { guncellemeBaslat } from "./guncelle";
 
 function Private({ children }: { children: ReactNode }) {
   const { session, loading } = useApp();
@@ -128,7 +127,6 @@ function Offline({ retry }: { retry: () => void }) {
 }
 
 const root = createRoot(document.getElementById("root")!);
-guncellemeBaslat();
 function boot() {
   root.render(<Spinner />);
   initSupabase().then(

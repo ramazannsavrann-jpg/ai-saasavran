@@ -67,8 +67,6 @@ jobs:
           ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep '^App-' && { echo "ÇÖKME KAYDI VAR"; cp ~/Library/Logs/DiagnosticReports/App-* .; S=1; }
           [ $S = 0 ] && echo "Çökme yok, akış tamam"
           exit $S
-      - name: Uygulama içi güncelleme testi (iyi paket uygulanır, bozuk paket geri döner)
-        run: bash web/ios/maestro/guncelleme-test.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:

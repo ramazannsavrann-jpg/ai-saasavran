@@ -22,15 +22,6 @@
     },
     "SystemBars": {
       "style": "LIGHT"
-    },
-    "CapacitorUpdater": {
-      "autoUpdate": "off",
-      "statsUrl": "",
-      "channelUrl": "",
-      "updateUrl": "",
-      "stripShakeMenu": true,
-      "resetWhenUpdate": true,
-      "appReadyTimeout": 10000
     }
   }
 }
