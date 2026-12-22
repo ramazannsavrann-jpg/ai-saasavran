@@ -10,6 +10,7 @@ import { competitorsInRun, formatDate, formatDateTime, lowSample, numLoc, provid
 import { confidenceScore } from "../../../../engine/src/metrics.ts";
 import { lossCards } from "../../../../engine/src/insights.ts";
 import { L, isEn } from "../../lib/i18n";
+import { guessIntent } from "../../lib/sectors";
 import { Confirm, Err, Head, Icon, LoadError, Sheet, Spinner, shownType } from "../ui";
 import { Dots, NoBrand, outOfTen, useSelectedBrand } from "./Home";
 import { RivalsBody } from "./Rivals";
@@ -284,7 +285,7 @@ function Questions({ brandId, workspaceId, lastRunId }: { brandId: string; works
     const text = String(new FormData(form).get("q") ?? "").trim();
     if (text.length < 8) { setErr(L("Soruyu bir müşterinin yazacağı gibi tam cümle yazın.", "Write the question as a full sentence, the way a customer would.")); return; }
     setBusy(true); setErr(null);
-    try { await api.addPrompt({ workspace_id: workspaceId, brand_id: brandId, text, intent: "informational" }); setAdding(false); prompts.reload(); setOk(L("Soru eklendi. Bir sonraki ölçümde sorulacak.", "Question added. It will be asked in the next measurement.")); }
+    try { await api.addPrompt({ workspace_id: workspaceId, brand_id: brandId, text, intent: guessIntent(text) }); setAdding(false); prompts.reload(); setOk(L("Soru eklendi. Bir sonraki ölçümde sorulacak.", "Question added. It will be asked in the next measurement.")); }
     catch (e2) { setErr(friendlyError(e2)); } finally { setBusy(false); }
   }
   async function toggle(id: string, on: boolean) {

@@ -763,7 +763,7 @@ function RunControl({ brand, runs, onChange, paidAllowed, workspaceId }: { brand
           {b && !quota.data?.hybrid && <p className="muted paid-note">{isEn()
             ? <>Paid trial budget: {usd(Number(b.spent_usd))} of {usd(Number(b.cap_usd))} used. One measurement costs about {usd(0.019 * 2 * Math.max(runs[0]?.prompts_total ?? 10, 1))}. It stops automatically at the cap.</>
             : <>Ücretli deneme bütçesi: {usd(Number(b.spent_usd))} / {usd(Number(b.cap_usd))} kullanıldı. Bir ölçüm yaklaşık {usd(0.019 * 2 * Math.max(runs[0]?.prompts_total ?? 10, 1))} tutar. Tavana gelince kendiliğinden durur.</>}</p>}
-          {quota.data?.hybrid && <p className="muted paid-note">{L(`Bu ay ${quota.data.manual_left} yanıt hakkınız kaldı.`, `${quota.data.manual_left} answer credits left this month.`)}{need > quota.data.manual_left && need > 0 ? L(` Bir ölçüm ${need} hak kullanır; ölçümler ay başında yeniden başlar.`, ` One measurement uses ${need}; measurements resume next month.`) : need * 5 > quota.data.total ? L(` Bu soru sayısıyla hakkınız ayda yaklaşık ${Math.floor(quota.data.total / need)} ölçüme yeter.`, ` With this many questions your credits cover about ${Math.floor(quota.data.total / need)} measurements a month.`) : ""} <Link to="/hesap#paket">{L("Yapay zekâları seç", "Choose AIs")}</Link></p>}
+          {quota.data?.hybrid && <p className="muted paid-note">{L(`${quota.data.manual_left} yanıt hakkınız kaldı.`, `${quota.data.manual_left} answer credits left.`)}{need > quota.data.manual_left && need > 0 ? L(` Bir ölçüm ${need} hak kullanır; ölçümler abonelik gününüzde yeniden başlar.`, ` One measurement uses ${need}; measurements resume on your subscription day.`) : need * 5 > quota.data.total ? L(` Bu soru sayısıyla hakkınız ayda yaklaşık ${Math.floor(quota.data.total / need)} ölçüme yeter.`, ` With this many questions your credits cover about ${Math.floor(quota.data.total / need)} measurements a month.`) : ""} <Link to="/hesap#paket">{L("Yapay zekâları seç", "Choose AIs")}</Link></p>}
         </div>
       ) : needsPlan ? <><Link className="btn btn-primary" to="/hesap#paket">{L("Paketleri gör", "See plans")}</Link><p className="muted paid-note">{L("Ölçüm için bir paket gerekir. Sorularınız hazır; paketinizi seçince ölçümü başlatabilirsiniz.", "Measuring needs a plan. Your questions are ready; choose a plan and start.")}</p></>
           : <Button busy={busy === "free"} onClick={() => start(false)}>{L("Ölçüm başlat", "Start measurement")}</Button>}
@@ -985,8 +985,11 @@ function Report({ brand, type, onBrandChange, paid = false, runs = [] }: { brand
                 {L(". Bu tarihten önceki ve sonraki ölçümleri doğrudan karşılaştırmayın.", ". Don't compare measurements before and after this date directly.")}</p>;
             })()}
             {type !== "simulated" && (() => {
-              const f = visibilityForecast(pts.map((p) => ({ at: p.at, k: p.recommend.k, n: p.recommend.n })));
-              if (!f) return <p className="muted forecast-note">{L("Tahmin için en az 4 ölçüm ve 14 günlük süre gerekir.", "A forecast needs at least 4 measurements over 14 days.")}</p>;
+              // Yalnız son ölçümle aynı yöntem, soru seti ve motorlarla yapılanlar (22 Aralık): farklı olanları karıştırmak sahte eğilim üretir
+              const imza = new Map(runs.map((r) => [r.id, `${r.method_version ?? ""}|${r.prompt_set_hash ?? ""}|${(r.engines ?? []).join(",")}`]));
+              const sonImza = pts.length ? imza.get(pts[pts.length - 1].runId) : undefined;
+              const f = visibilityForecast(pts.filter((p) => imza.get(p.runId) === sonImza).map((p) => ({ at: p.at, k: p.recommend.k, n: p.recommend.n })));
+              if (!f) return <p className="muted forecast-note">{L("Tahmin için aynı sorular ve yapay zekâlarla en az 4 ölçüm ve 14 günlük süre gerekir.", "A forecast needs at least 4 measurements with the same questions and AIs over 14 days.")}</p>;
               return (
                 <div className="forecast">
                   <p className="forecast-title"><span className="badge-forecast">{L("Tahmin", "Forecast")}</span> {L("gerçek ölçüm değildir", "not a measurement")}</p>

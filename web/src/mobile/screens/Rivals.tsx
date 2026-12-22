@@ -7,6 +7,7 @@ import { competitorsInRun, series } from "../../lib/report";
 import { L } from "../../lib/i18n";
 import { Confirm, Err, LoadError, Spinner, shownType } from "../ui";
 import { useSelectedBrand, NoBrand } from "./Home";
+import { splitAliases } from "./BrandEdit";
 import { RivalTraits } from "./Insights";
 
 export function RivalsBody() {
@@ -40,7 +41,7 @@ export function RivalsBody() {
     const name = String(new FormData(form).get("name") ?? "").trim();
     if (!name) return;
     setBusy(true); setErr(null);
-    try { await api.addBrand({ workspace_id: b!.workspace_id, name, is_competitor: true, owner_brand_id: b!.id, aliases: [] }); form.reset(); comps.reload(); }
+    try { await api.addBrand({ workspace_id: b!.workspace_id, name, is_competitor: true, owner_brand_id: b!.id, aliases: splitAliases(new FormData(form).get("aliases")) }); form.reset(); comps.reload(); }
     catch (e2) { setErr(friendlyError(e2)); } finally { setBusy(false); }
   }
   async function remove(id: string) {
@@ -81,9 +82,12 @@ export function RivalsBody() {
         </div>
       )}
       {(!limit || list.length < limit) && (
-        <form onSubmit={add} style={{ display: "flex", gap: 8 }}>
+        <form onSubmit={add} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <div style={{ display: "flex", gap: 8 }}>
           <label className="field" style={{ flex: 1 }}><span className="sr-only" style={{ position: "absolute", left: -9999 }}>{L("Rakip adı", "Competitor name")}</span><input name="name" placeholder={L("Rakip adı ekleyin", "Add a competitor")} maxLength={120} /></label>
           <button className="btn btn-primary" style={{ width: "auto" }} disabled={busy}>{L("Ekle", "Add")}</button>
+          </div>
+          <label className="field">{L("Diğer yazılışlar (isteğe bağlı)", "Other spellings (optional)")}<input name="aliases" placeholder={L("Örn. DenizBank, Deniz Bank", "e.g. Joe's, Joes Pizza")} maxLength={300} /></label>
         </form>
       )}
       <Err msg={err} />

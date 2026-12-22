@@ -11,7 +11,7 @@ import { hasExtras } from "../../lib/plans";
 import { Confirm, Err, Head, Spinner, goBack, haptic } from "../ui";
 import { useSelectedBrand, NoBrand } from "./Home";
 
-const splitAliases = (v: FormDataEntryValue | null) => String(v || "").split(",").map((x) => x.trim()).filter(Boolean).slice(0, 20);
+export const splitAliases = (v: FormDataEntryValue | null) => String(v || "").split(",").map((x) => x.trim()).filter(Boolean).slice(0, 20);
 
 export function BrandEdit() {
   const nav = useNavigate();

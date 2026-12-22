@@ -114,8 +114,8 @@ function WorkspaceView() {
               <p className="src-sup muted">{CREDIT_TEXT()} <Link to="/hesap#paket">{L("Yapay zekâları seç", "Choose AIs")}</Link></p>
               {q.manual_left < q.manual_cap * 0.2 && (
                 <p className="caution">{q.manual_left === 0
-                  ? L("Bu ayki yanıt hakkınız bitti. Ölçümler ay başında kendiliğinden yeniden başlar. ", "This month's answer credits are used up. Measurements resume automatically next month. ")
-                  : L(`Bu ay ${q.manual_left} yanıt hakkınız kaldı. `, `${q.manual_left} answer credits left this month. `)}
+                  ? L("Bu ayki yanıt hakkınız bitti. Ölçümler abonelik gününüzde kendiliğinden yeniden başlar. ", "This month's answer credits are used up. Measurements resume automatically on your subscription day. ")
+                  : L(`${q.manual_left} yanıt hakkınız kaldı. `, `${q.manual_left} answer credits left. `)}
                   <Link to="/hesap#paket">{L("Paketleri gör", "See plans")}</Link>
                 </p>
               )}
@@ -123,7 +123,7 @@ function WorkspaceView() {
           ) : <Meter label={L("Yapay zekâ sorgusu", "AI queries")} used={u.engine_calls} limit={u.engine_call_limit} />}
           {!q?.hybrid && u.engine_call_limit > 0 && u.engine_calls >= u.engine_call_limit * 0.8 && (
             <p className="caution">{u.engine_calls >= u.engine_call_limit
-              ? L("Bu ayki sorgu kotanız doldu. Ölçümler ay başında kendiliğinden yeniden başlar; beklemek istemezseniz paketinizi yükseltebilirsiniz. ", "You've used this month's query quota. Measurements resume automatically next month; upgrade if you'd rather not wait. ")
+              ? L("Bu ayki sorgu kotanız doldu. Ölçümler abonelik gününüzde kendiliğinden yeniden başlar; beklemek istemezseniz paketinizi yükseltebilirsiniz. ", "You've used this month's query quota. Measurements resume automatically on your subscription day; upgrade if you'd rather not wait. ")
               : (isEn() ? `You've used ${Math.round((100 * u.engine_calls) / u.engine_call_limit)}% of this month's query quota. ` : `Bu ayki sorgu kotanızın %${Math.round((100 * u.engine_calls) / u.engine_call_limit)} kadarını kullandınız. `)}
               <Link to="/hesap#paket">{L("Paketleri gör", "See plans")}</Link>
             </p>

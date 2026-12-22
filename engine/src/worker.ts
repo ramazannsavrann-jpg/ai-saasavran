@@ -9,7 +9,7 @@ import { allRows, allRowsIn, ID_CHUNK } from "./paging.ts";
 import { analyzeResponse, listRank, type BrandRef } from "./metrics.ts";
 
 /** Ölçüm yöntemi sürümü: güven aralığı, başa baş, marka tespiti ya da arama sayısı değişince artırılır (runs.method_version). */
-export const METHOD_VERSION = "2026-12-21";
+export const METHOD_VERSION = "2026-12-22";
 import { runPrompts, type StopReason } from "./pipeline.ts";
 import { buildProviders } from "./providers/registry.ts";
 import { SimulatedProvider } from "./providers/simulated.ts";

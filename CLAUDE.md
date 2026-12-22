@@ -33,6 +33,7 @@ Güncel durum: `docs/STATUS.md` · Mimari: `docs/ARCHITECTURE.md` · Fiyat: `doc
   (telefonda "Run workflow" menüsü bulunamıyor).
 
 - Paketler (22 Aralık, sahip kararı): tek kaynak `web/src/lib/plans.json`. Bronz 40 $ / Gümüş 130 $ / Altın 250 $ / Platin 400 $ (Elmas yalnız site).
+  Haklar abonelik gününde yenilenir, ayın 1'inde değil (0091).
   Hak birimi "yanıt" (1 soru × 1 yapay zekâ); motoru müşteri seçer (Bronz 2, Gümüş 3, diğerleri 4). **Ücretsiz ölçüm ve deneme yok**; hiçbir metinde söz verilmez.
   Sitede rakiplerin ücretsiz planı ya da denemesi hakkında bilgi yazılmaz; "ücretsizi yok" da denmez.
 

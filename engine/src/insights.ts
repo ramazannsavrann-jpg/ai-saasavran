@@ -131,12 +131,14 @@ export function lossCards(answers: InsightAnswer[], mentions: InsightMention[], 
     for (const r of rows) for (const d of r.domains) counts.set(d, (counts.get(d) ?? 0) + 1);
     const sources = [...counts.entries()].map(([domain, count]) => ({ domain, count, ...ownerOf(domain, brands) }))
       .sort((x, y) => y.count - x.count || x.domain.localeCompare(y.domain)).slice(0, 8);
-    const targetSiteCited = rows.filter((r) => r.domains.some((d) => sameSite(d, domainOf(target.website)))).length;
+    // Kanal/profil adresi de karşılaştırılır (youtube.com/@ad). Videonun kanalı adresten anlaşılmaz: o zaman "gösterilmedi" denmez.
+    const own = siteKey(target.website), belirsiz = own.includes("/") && rows.some((r) => r.domains.includes(own.split("/")[0]));
+    const targetSiteCited = rows.filter((r) => r.domains.some((d) => sameSite(d, own))).length;
     const evidence: LossEvidence[] = [];
     if (sources.length === 0) evidence.push("no_sources");
     else {
       if (sources.some((s) => s.owner === "competitor")) evidence.push("competitor_own_site_cited");
-      if (target.website) evidence.push(targetSiteCited > 0 ? "target_site_cited_anyway" : "target_site_not_cited");
+      if (target.website && (targetSiteCited > 0 || !belirsiz)) evidence.push(targetSiteCited > 0 ? "target_site_cited_anyway" : "target_site_not_cited");
       if (sources.some((s) => s.owner === "third_party")) evidence.push("third_party_sources");
     }
     evidence.push(targetMentioned > 0 ? "mentioned_not_recommended" : "absent");
@@ -153,7 +155,7 @@ export interface ConditionRow {
   topCompetitor: string | null;
   lowSample: boolean;                   // 20'den az cevap: yorum yapılmaz
 }
-import { questionInterval, questionStats, type QuestionStats } from "./metrics.ts";
+import { questionInterval, questionStats, t975, type QuestionStats } from "./metrics.ts";
 
 /** Soruları bir koşula (bugün: soru niyeti) göre gruplar; birden çok ölçüm verilirse cevapları toplar. */
 export function conditionMap(runs: ConditionInput[][], minSample = 20): ConditionRow[] {
@@ -515,17 +517,19 @@ export function visibilityForecast(pts: ForecastInput[], days = 30, minPoints = 
   const sxx = xs.reduce((a, p) => a + p.w * (p.t - t0 - mt) ** 2, 0);
   const sxy = xs.reduce((a, p) => a + p.w * (p.t - t0 - mt) * (p.y - my), 0);
   const b = sxx > 0 ? sxy / sxx : 0, a = my - b * mt;
-  const resid = xs.reduce((acc, p) => acc + p.w * (p.y - (a + b * (p.t - t0))) ** 2, 0) / Math.max(1, W * (xs.length - 2) / xs.length);
-  const seB = sxx > 0 ? Math.sqrt(resid / sxx) : Infinity;
+  // Ağırlıklı en küçük kareler: s2 = Σw·r²/(m−2) birim ağırlık varyansıdır, sxx ve W ağırlıkları zaten içerir.
+  // 22 Aralık: s2 yerine s2/(ortalama ağırlık) kullanılıyordu; hata payı √n kat küçük çıkıyor, değişmeyen oranda da eğilim yazıyordu.
+  const df = xs.length - 2, s2 = xs.reduce((acc, p) => acc + p.w * (p.y - (a + b * (p.t - t0))) ** 2, 0) / df;
+  const seB = sxx > 0 ? Math.sqrt(s2 / sxx) : Infinity, t95 = t975(df);
   const tf = xs[xs.length - 1].t - t0 + days;
   const yf = a + b * tf;
   // Tahmin aralığı: model belirsizliği + son ölçümün örneklem belirsizliği
   const last = xs[xs.length - 1];
-  const seFit = Math.sqrt(resid * (1 / W + (tf - mt) ** 2 / (sxx || 1)));
-  const seSample = Math.sqrt(Math.max(last.y * (1 - last.y), 0.01) / last.w);
-  const half = 1.96 * Math.sqrt(seFit ** 2 + seSample ** 2);
+  const seFit = Math.sqrt(s2 * (1 / W + (tf - mt) ** 2 / (sxx || 1)));
+  const seSample = Math.sqrt(Math.max(last.y * (1 - last.y), 0.01, s2) / last.w);
+  const half = t95 * Math.sqrt(seFit ** 2 + seSample ** 2);
   const clamp = (v: number) => Math.min(1, Math.max(0, v));
-  const trend: Forecast["trend"] = b - 1.96 * seB > 0 ? "up" : b + 1.96 * seB < 0 ? "down" : "flat";
+  const trend: Forecast["trend"] = b - t95 * seB > 0 ? "up" : b + t95 * seB < 0 ? "down" : "flat";
   return { value: clamp(yf), low: clamp(yf - half), high: clamp(yf + half), days, perWeek: b * 7, trend, points: xs.length, spanDays: Math.round(span) };
 }
 

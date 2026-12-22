@@ -4,7 +4,14 @@
   "webDir": "dist-mobile",
   "android": {
     "allowMixedContent": false,
-    "backgroundColor": "#F4F7F5"
+    "backgroundColor": "#F4F7F5",
+    "includePlugins": [
+      "@capacitor/app",
+      "@capacitor/browser",
+      "@capacitor/haptics",
+      "@capacitor/push-notifications",
+      "@capgo/native-purchases"
+    ]
   },
   "plugins": {
     "CapacitorHttp": {
@@ -15,6 +22,15 @@
     },
     "SystemBars": {
       "style": "LIGHT"
+    },
+    "CapacitorUpdater": {
+      "autoUpdate": "off",
+      "statsUrl": "",
+      "channelUrl": "",
+      "updateUrl": "",
+      "stripShakeMenu": true,
+      "resetWhenUpdate": true,
+      "appReadyTimeout": 10000
     }
   }
 }

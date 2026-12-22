@@ -31,7 +31,7 @@ export const METHOD_PAGES = [
 <h2>Run model</h2>
 <ul>
 <li>Measurements run automatically once a week. On paid plans you can also start a full measurement any time with "Measure now".</li>
-<li>Paid plans have a monthly number of answer credits. One credit is one question asked to one AI once. In each measurement every question is asked once to each AI you selected (2 on Bronze, 3 on Silver, up to 4 on the others), with live web search. Measurements run automatically every week; you can start extra ones while you have credits. The AI selection can change once a month, so weeks stay comparable.</li>
+<li>Paid plans have a monthly number of answer credits. One credit is one question asked to one AI once. In each measurement every question is asked once to each AI you selected (2 on Bronze, 3 on Silver, up to 4 on the others), with live web search. Measurements run automatically every week; you can start extra ones while you have credits. Credits renew every month on your subscription day. The AI selection can change once a month, so weeks stay comparable.</li>
 <li>Answers are requested through the official APIs, without a logged-in user, so there is no personal history or personalisation.</li>
 </ul>
 
@@ -104,7 +104,7 @@ export const METHOD_PAGES = [
 <h2>Çalıştırma modeli</h2>
 <ul>
 <li>Ölçümler haftada bir otomatik çalışır. Ücretli paketlerde ayrıca istediğiniz zaman "Şimdi ölç" ile tam ölçüm başlatabilirsiniz.</li>
-<li>Ücretli paketlerde aylık yanıt hakkı vardır. 1 yanıt hakkı, bir sorunun bir yapay zekâya bir kez sorulmasıdır. Her ölçümde her soru, seçtiğiniz yapay zekâların her birine (Bronz'da 2, Gümüş'te 3, diğerlerinde 4'e kadar) canlı web aramasıyla bir kez sorulur. Ölçüm her hafta kendiliğinden yapılır; hakkınız varsa istediğiniz zaman ek ölçüm başlatabilirsiniz. Yapay zekâ seçimi ayda 1 kez değiştirilebilir; böylece haftalar karşılaştırılabilir kalır.</li>
+<li>Ücretli paketlerde aylık yanıt hakkı vardır. 1 yanıt hakkı, bir sorunun bir yapay zekâya bir kez sorulmasıdır. Her ölçümde her soru, seçtiğiniz yapay zekâların her birine (Bronz'da 2, Gümüş'te 3, diğerlerinde 4'e kadar) canlı web aramasıyla bir kez sorulur. Ölçüm her hafta kendiliğinden yapılır; hakkınız varsa istediğiniz zaman ek ölçüm başlatabilirsiniz. Haklar her ay abonelik gününüzde yenilenir. Yapay zekâ seçimi ayda 1 kez değiştirilebilir; böylece haftalar karşılaştırılabilir kalır.</li>
 <li>Cevaplar resmî API'ler üzerinden, oturum açmış bir kullanıcı olmadan alınır; kişisel geçmiş veya kişiselleştirme yoktur.</li>
 </ul>
 
