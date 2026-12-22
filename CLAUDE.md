@@ -72,6 +72,14 @@ npm run pricing         # paket maliyet tablosu
 - Veritabanı değişikliklerini sahibine yaptırma; migration veya araçla kendin uygula.
 - Önemli değişiklikte `docs/STATUS.md`'yi güncelle.
 
+## İş kapsamı ve test kuralları (22 Aralık, sahibin kararı)
+- **Araştırma:** Aşağıdaki AR-GE protokolünün geniş araştırması (en az 5 yaklaşım, uzman ekibi) yalnız yeni projede veya zor hedefte
+  uygulanır. Küçük düzeltme doğrudan yapılır.
+- **Test:** Değişen kısım bir kez test edilir, tüm testler iş sonunda bir kez çalıştırılır. Geçen test sebepsiz tekrarlanmaz.
+  Ödeme ve veritabanı işlerinde gerektiği kadar kontrol edilir.
+- **Ek iş:** İstenmeyen ama faydalı bir iş fark edilirse yapılmaz, iş sonunda listelenir. Yukarıdaki ve aşağıdaki zorunlu
+  kontrol listeleri ek iş sayılmaz.
+
 ## İki Claude hesabı çalışma kuralı (20 Kasım)
 Aynı işi iki hesap yapar; biri limite takılınca diğeri kaldığı yerden devam eder. Çıktı tek kalem görünmeli.
 - Her hesap işe başlamadan bu dosyayı ve `video/README.md`'yi okur. Kural değişirse önce bu dosya güncellenir.
