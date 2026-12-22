@@ -173,7 +173,7 @@ export function Account() {
       <h2 className="label">{L("Ayarlar", "Settings")}</h2>
       <div className="list">
         <label className="row">{L("Dil", "Language")}
-          <select value={getLang()} onChange={(e) => switchLang(e.target.value as "tr" | "en")} style={{ background: "transparent", border: 0, color: "var(--muted)", fontSize: 15, minHeight: 48 }}>
+          <select value={getLang()} onChange={(e) => switchLang(e.target.value as "tr" | "en")} style={{ background: "transparent", border: 0, color: "var(--muted)", fontSize: 15, minHeight: 48, WebkitAppearance: "none", appearance: "none", textAlign: "right" }}>
             <option value="tr">Türkçe</option><option value="en">English</option>
           </select>
         </label>
@@ -202,7 +202,7 @@ export function Account() {
       {pwMsg && <p className="ok" role="status">{pwMsg}</p>}
       <Err msg={err} />
       <button className="btn btn-ghost" onClick={signOut} disabled={outBusy}>{outBusy ? L("Çıkış yapılıyor…", "Signing out…") : L("Çıkış yap", "Sign out")}</button>
-      <button className="btn btn-text" style={{ alignSelf: "center", color: "var(--muted)" }} onClick={() => setDel(true)}>{L("Hesap ve veriler", "Account and data")}</button>
+      <button className="btn btn-text" style={{ alignSelf: "center", color: "var(--muted)" }} onClick={() => setDel(true)}>{L("Hesabı sil", "Delete account")}</button>
       <Sheet open={del} onClose={appleManual ? () => void finishDelete() : closeDelete} title={appleManual ? L("Hesabınız silindi", "Your account was deleted") : L("Hesabı silmek", "Deleting your account")}>
         {appleManual ? <>
           <p style={{ margin: 0 }}>{L("Apple ile giriş iznini de kaldırmak için iPhone'da Ayarlar → adınız → Apple ile Giriş bölümünden SaaSavran'ı silin.", "To remove the Sign in with Apple permission too, open Settings → your name → Sign in with Apple on your iPhone and delete SaaSavran.")}</p>

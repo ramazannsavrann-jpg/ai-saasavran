@@ -1,6 +1,6 @@
 name: Apple mağaza sayfası
 # App Store Connect sayfalarını hazırlar. Derleme yüklemez, incelemeye göndermez, yayınlamaz.
-# Hangi adımın çalışacağı scripts/ios/MAGAZA_ADIM dosyasında: durum (yalnız okur), yaz, ulke, satis.
+# Hangi adımın çalışacağı scripts/ios/MAGAZA_ADIM dosyasında: durum (yalnız okur), yaz, ulke, satis, testflight:<en az derleme no> (TestFlight deneme incelemesi).
 on:
   push:
     paths: ["scripts/ios/MAGAZA_ADIM"]
@@ -13,7 +13,7 @@ concurrency:
 jobs:
   magaza:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     env:
       ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
       ASC_KEY_ID: DD87T77U63
@@ -30,5 +30,7 @@ jobs:
         run: node scripts/ios/magaza-ulke.mjs
       - if: contains(steps.adim.outputs.a, 'satis')
         run: node scripts/ios/magaza-satis.mjs
+      - if: contains(steps.adim.outputs.a, 'testflight')
+        run: EN_AZ_DERLEME=$(sed -n 's/.*testflight:\([0-9]*\).*/\1/p' scripts/ios/MAGAZA_ADIM) node scripts/ios/magaza-testflight.mjs
       - if: contains(steps.adim.outputs.a, 'durum')
         run: node scripts/ios/magaza-durum.mjs
