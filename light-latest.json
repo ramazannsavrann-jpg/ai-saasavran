@@ -3,12 +3,12 @@
   "mode": "light",
   "costUsd": 0,
   "capUsd": 0.4,
-  "pages": 275,
-  "pagesWithIssues": 3,
+  "pages": 277,
+  "pagesWithIssues": 0,
   "auditPassed": 13,
   "auditTotal": 13,
   "indexnow": {
-    "sent": 16,
+    "sent": 45,
     "status": 200,
     "note": "kabul edildi"
   },
@@ -16,33 +16,9 @@
   "engineStatus": {},
   "competitorCount": 0,
   "topSources": [],
-  "forClaude": [
-    "Sayfa /refund/: yapılandırılmış veri (JSON-LD) yok",
-    "Sayfa /tr/fiyatlar/: açıklama uzun (177)",
-    "Sayfa /iade/: yapılandırılmış veri (JSON-LD) yok, az metin (~221 kelime)"
-  ],
+  "forClaude": [],
   "forUser": [],
-  "pageIssues": [
-    {
-      "url": "https://aisaasavran.com/refund/",
-      "issues": [
-        "yapılandırılmış veri (JSON-LD) yok"
-      ]
-    },
-    {
-      "url": "https://aisaasavran.com/tr/fiyatlar/",
-      "issues": [
-        "açıklama uzun (177)"
-      ]
-    },
-    {
-      "url": "https://aisaasavran.com/iade/",
-      "issues": [
-        "yapılandırılmış veri (JSON-LD) yok",
-        "az metin (~221 kelime)"
-      ]
-    }
-  ],
+  "pageIssues": [],
   "answers": [],
   "questions": [
     {
