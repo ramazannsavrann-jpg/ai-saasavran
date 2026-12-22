@@ -83,6 +83,12 @@ jobs:
           plutil -p "$RUNNER_TEMP/son.plist"
           grep -q "com.apple.developer.applesignin" "$RUNNER_TEMP/son.plist" || { echo "Apple ile giriş yetkisi eksik"; exit 1; }
           ls "$RUNNER_TEMP/ipa/Payload/App.app" | grep -i AppIcon
+      - name: Uzaktan kod güncelleyici kalmadı (Apple 2.5.2)
+        run: |
+          A="$RUNNER_TEMP/ipa/Payload/App.app"; test -s "$A/App"; test -s "$A/public/index.html"
+          if grep -rliaE "CapacitorUpdater|capacitor-updater|api/app-update" "$A"; then echo "Güncelleyici izi var, yüklenmez"; exit 1; fi
+          ls "$A/Frameworks" 2>/dev/null || true
+          echo "Güncelleyici izi yok"
       - name: TestFlight'a yükle
         run: |
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportOptionsPlist .github/ios/ExportOptions.plist \
