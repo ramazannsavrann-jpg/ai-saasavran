@@ -24,6 +24,7 @@ Güncel durum: `docs/STATUS.md` · Mimari: `docs/ARCHITECTURE.md` · Fiyat: `doc
 - API anahtarları yalnız GitHub Secrets'ta. Sohbete, koda, commit'e asla yazılmaz.
 - `ALLOW_PAID_API=true` olmadan ücretli API çağrılmaz. Google faturalandırması kapalı kalır; tek istisna (24 Kasım, sahip onayı): ayrı "aisaasavran-canli" projesi, önden ödemeli (250 TL yüklendi), aylık 5 $ harcama sınırı, otomatik yükleme kapalı, anahtar `GEMINI_CANLI_API_KEY`. Canlı aramalı Gemini için kullanılır; 24 Kasım'dan beri varsayılan canlı sırada (müşteri ve Growth Lab ölçümleri dahil; sınır dolarsa Gemini çağrıları düşer, diğer motorlar devam eder); site, ücretsiz kontrol ve ses üretimi ücretsiz `GEMINI_API_KEY` ile kalır.
 - Uydurma veri asla gerçek gibi gösterilmez; simüle sonuç yalnız Demo Lab'de, "SİMÜLASYON" etiketiyle.
+- iPhone uygulamasına uzaktan kod indiren/güncelleyen eklenti (capacitor-updater vb.) eklenmez: Apple 22 Aralık'ta 2.5.2 ile reddetti. iPhone değişikliği yalnız App Store sürümüyle gider.
 - İletişim adresi `info@aisaasavran.com`. Kişisel e-posta kodda/sitede yer almaz.
 - Şirket kurma, ödeme, başvuru: sahibinin onayı olmadan yapılmaz. Kimlik/banka bilgisi istenmez.
 - Çalışan sistemi baştan yazma; dokuz ayrı özellik (marka görünürlüğü, ürün görünürlüğü, ürün
