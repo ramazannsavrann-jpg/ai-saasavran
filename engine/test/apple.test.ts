@@ -16,12 +16,13 @@ const tx = (over: Record<string, unknown> = {}) => ({ transactionId: "2000000002
 const statuses = (status: number, auto = 1, t = tx()) => ({ bundleId: "com.aisaasavran.app", data: [{ subscriptionGroupIdentifier: "g",
   lastTransactions: [{ originalTransactionId: "2000000001", status, signedTransactionInfo: jws(t), signedRenewalInfo: jws({ autoRenewStatus: auto }) }] }] });
 
-function fake(o: { tx?: unknown; st?: unknown; sandbox?: boolean; db?: string }) {
+function fake(o: { tx?: unknown; st?: unknown; sandbox?: boolean; live401?: boolean; db?: string }) {
   const calls: string[] = [];
   const fetchFn = async (url: string, init?: RequestInit) => {
     calls.push(`${init?.method ?? "GET"} ${url}${init?.body ? " " + init.body : ""}`);
     if (url.includes("/rpc/")) return new Response(JSON.stringify(o.db ?? "ok"));
     const sandbox = url.includes("storekit-sandbox");
+    if (o.live401 && !sandbox) return new Response("", { status: 401 });
     if (!!o.sandbox !== sandbox) return new Response("", { status: 404 });
     if (url.includes("/inApps/v1/transactions/")) return o.tx ? new Response(JSON.stringify({ signedTransactionInfo: jws(o.tx) })) : new Response("", { status: 404 });
     if (url.includes("/inApps/v1/subscriptions/")) return o.st ? new Response(JSON.stringify(o.st)) : new Response("", { status: 404 });
@@ -53,6 +54,19 @@ test("deneme ortamı (TestFlight, App Review): canlıda bulunamazsa sandbox'a so
   const f = fake({ tx: tx(), st: statuses(1), sandbox: true });
   assert.deepEqual(await verifyApplePurchase({ env, user: USER, input: input(), fetchFn: f.fetchFn }), { result: "ok" });
   assert.ok(f.calls.some((c) => c.includes("api.storekit-sandbox.itunes.apple.com/inApps/v1/subscriptions/2000000001")));
+});
+
+test("uygulama App Store'da yayınlanmadan önce canlı ortam 401 döner: yine deneme ortamına sorulur", async () => {
+  const f = fake({ tx: tx(), st: statuses(1), sandbox: true, live401: true });
+  assert.deepEqual(await verifyApplePurchase({ env, user: USER, input: input(), fetchFn: f.fetchFn }), { result: "ok" });
+  assert.ok(f.calls.some((c) => c.includes("apply_store_subscription")));
+});
+
+test("canlı 401 ve deneme ortamında da yoksa hata kalır: abonelik bitmiş sayılmaz, veritabanına dokunulmaz", async () => {
+  const f = fake({ live401: true });
+  await assert.rejects(verifyApplePurchase({ env, user: USER, input: input(), fetchFn: f.fetchFn }), /apple_401/);
+  await assert.rejects(refreshAppleSubscription({ env, original: "2000000001", workspace: WS, product: "altin", at: "AT", fetchFn: f.fetchFn }), /apple_401/);
+  assert.ok(!f.calls.some((c) => c.includes("/rpc/")));
 });
 
 test("başka alan adına alınmış, başka uygulamanın ya da başka ürünün işlemi reddedilir; veritabanına dokunulmaz", async () => {
