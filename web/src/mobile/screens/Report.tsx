@@ -396,6 +396,7 @@ function WhyBlock({ brandId, runId, promptId }: { brandId: string; runId: string
             <span className="small" style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><b>{providerLabel(a.provider)}</b><span className={`badge ${rec ? "b-rec" : "b-no"}`}>{rec ? L("Önerildiniz", "Recommended") : L("Önerilmediniz", "Not recommended")}</span></span>
             <span className="small" style={{ whiteSpace: "pre-wrap", lineHeight: 1.5 }}>{long && !isOpen ? a.answer_text.slice(0, 280) + "…" : a.answer_text}</span>
             {long && <button className="btn btn-text" style={{ alignSelf: "flex-start", padding: 0, minHeight: 48 }} onClick={() => setOpen(isOpen ? null : a.id)}>{isOpen ? L("Kısalt", "Show less") : L("Devamını oku", "Read more")}</button>}
+            <a className="muted small" style={{ alignSelf: "flex-start", minHeight: 44, display: "inline-flex", alignItems: "center" }} href={`mailto:info@aisaasavran.com?subject=${encodeURIComponent(L("Cevap bildirimi", "Report an answer"))}&body=${encodeURIComponent(`${providerLabel(a.provider)} · ${a.id}\n\n`)}`}>{L("Bu cevabı bildir", "Report this answer")}</a>
           </div>
         );
       })}

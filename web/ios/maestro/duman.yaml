@@ -1,0 +1,43 @@
+# iPhone çökme/duman testi: uygulamaya simülatörde gerçekten dokunur. Hesap açmaz, giriş yapmaz, ölçüm başlatmaz.
+appId: com.aisaasavran.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil: { visible: "About measuring with AI", timeout: 90000 }
+- takeScreenshot: 01-onay
+- tapOn: "I agree, continue"
+- extendedWaitUntil: { visible: "Get started", timeout: 30000 }
+- takeScreenshot: 02-karsilama
+# Arka plana alıp geri dönme (bellekten atılmadan)
+- pressKey: home
+- launchApp: { stopApp: false }
+- extendedWaitUntil: { visible: "Get started", timeout: 30000 }
+- tapOn: "Get started"
+- extendedWaitUntil: { visible: "Tell us about your business", timeout: 20000 }
+# Boş gönderme hata vermeli, çökmemeli
+- tapOn: "Continue"
+- extendedWaitUntil: { visible: "Enter your business name.*", timeout: 10000 }
+- tapOn: { text: "Business name.*", index: 0 }
+- inputText: "Harbor Cafe"
+- tapOn: { text: "What do you sell.*", index: 0 }
+- inputText: "coffee and breakfast"
+- hideKeyboard: { optional: true }
+- takeScreenshot: 03-isletme
+- tapOn: "Continue"
+- extendedWaitUntil: { visible: "Where are you.*", timeout: 20000 }
+- tapOn: "Skip"
+- extendedWaitUntil: { visible: "Your customers may be asking these", timeout: 60000 }
+- takeScreenshot: 04-sorular
+- scrollUntilVisible: { element: "Continue", direction: DOWN, timeout: 20000 }
+- tapOn: "Continue"
+- extendedWaitUntil: { visible: "Let's create your account", timeout: 20000 }
+- assertVisible: ".*Apple.*"
+- takeScreenshot: 05-hesap
+- tapOn: "I have an account, sign in"
+- waitForAnimationToEnd
+- takeScreenshot: 06-giris
+# Tamamen kapatıp yeniden açma: onay tekrar sorulmamalı
+- stopApp
+- launchApp
+- extendedWaitUntil: { visible: "Get started", timeout: 60000 }
+- takeScreenshot: 07-yeniden

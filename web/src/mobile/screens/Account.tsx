@@ -5,6 +5,8 @@ import { useNavigate } from "react-router-dom";
 import { useApp, useLoad } from "../../lib/app";
 import { api } from "../../lib/data";
 import { sb, friendlyError } from "../../lib/supabase";
+import { SITE_ORIGIN } from "../../lib/env";
+import { withdrawAiConsent } from "./AiConsent";
 import { CREDIT_TEXT } from "../../lib/plans";
 import { L, getLang, switchLang } from "../../lib/i18n";
 import { Err, Head, Icon, LoadError, Sheet, goBack } from "../ui";
@@ -39,6 +41,12 @@ export function Account() {
   const [err, setErr] = useState<string | null>(null);
   const [del, setDel] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [aiOff, setAiOff] = useState(false);
+  async function withdrawAi() {
+    setBusy(true); setErr(null);
+    try { await withdrawAiConsent(spaces.map((w) => w.id)); window.location.reload(); }
+    catch (e) { setErr(friendlyError(e)); setBusy(false); }
+  }
   const [pwOpen, setPwOpen] = useState(false);
   const [pwMsg, setPwMsg] = useState<string | null>(null);
   async function changePassword(e: FormEvent<HTMLFormElement>) {
@@ -178,6 +186,19 @@ export function Account() {
           </form>
         )}
       </div>
+      <h2 className="label">{L("Gizlilik ve yardım", "Privacy and help")}</h2>
+      <div className="list">
+        <button className="row" onClick={() => setAiOff(true)}>{L("Yapay zekâya gönderme onayı", "Consent to send to AI")}<span className="muted">{Icon.chevron}</span></button>
+        <a className="row" href={`${SITE_ORIGIN}${L("/gizlilik", "/privacy/")}`} target="_blank" rel="noreferrer">{L("Gizlilik Bildirimi", "Privacy Notice")}<span className="muted">{Icon.chevron}</span></a>
+        <a className="row" href={`${SITE_ORIGIN}${L("/kosullar", "/terms/")}`} target="_blank" rel="noreferrer">{L("Kullanım Koşulları", "Terms of Use")}<span className="muted">{Icon.chevron}</span></a>
+        <a className="row" href="mailto:info@aisaasavran.com">{L("Bize yazın", "Contact us")}<span className="muted small">info@aisaasavran.com</span></a>
+      </div>
+      <Sheet open={aiOff} onClose={() => setAiOff(false)} title={L("Onayı geri almak", "Withdrawing consent")}>
+        <p style={{ margin: 0 }}>{L("Onay verdiğiniz için işletme bilgileriniz ve sorularınız ChatGPT, Gemini, Claude ve Perplexity'ye gönderiliyor. Onayı geri alırsanız haftalık otomatik ölçüm kapanır ve yeniden onay verene kadar ölçüm yapılmaz. Hesabınız ve eski sonuçlarınız durur; aboneliğiniz varsa ayrıca iptal etmeniz gerekir.", "Because you agreed, your business details and questions are sent to ChatGPT, Gemini, Claude and Perplexity. If you withdraw, weekly automatic measurements turn off and nothing is measured until you agree again. Your account and past results stay; a subscription must be cancelled separately.")}</p>
+        <Err msg={err} />
+        <button className="btn btn-danger-solid" disabled={busy} onClick={() => void withdrawAi()}>{L("Onayı geri al", "Withdraw consent")}</button>
+        <button className="btn btn-ghost" onClick={() => setAiOff(false)}>{L("Vazgeç", "Cancel")}</button>
+      </Sheet>
       {pwMsg && <p className="ok" role="status">{pwMsg}</p>}
       <Err msg={err} />
       <button className="btn btn-ghost" onClick={signOut} disabled={outBusy}>{outBusy ? L("Çıkış yapılıyor…", "Signing out…") : L("Çıkış yap", "Sign out")}</button>

@@ -1,22 +1,20 @@
-// Gizlilik politikası ve kullanım koşulları — TASLAK. Gerçek müşteri kullanımından önce hukuki inceleme gerekir.
+// Gizlilik politikası ve kullanım koşulları (yürürlükte). Hukukçu incelemesi yapılmadı.
 import { Link } from "react-router-dom";
 import { isEn } from "../lib/i18n";
 
 export const CONTACT_EMAIL = "info@aisaasavran.com";
-const UPDATED = "21 Aralık 2026";
-const UPDATED_EN = "21 December 2026";
+const UPDATED = "22 Aralık 2026";
+const UPDATED_EN = "22 December 2026";
 
 function DraftNotice() {
   if (isEn()) return (
     <aside className="notice notice-sim" role="note">
-      <strong>Draft</strong>
-      <p>This text was written by the founder and has not yet been reviewed by a lawyer. If anything is unclear, email us and we will answer.</p>
+      <p>If anything is unclear, email us and we will answer.</p>
     </aside>
   );
   return (
     <aside className="notice notice-sim" role="note">
-      <strong>Taslak metin</strong>
-      <p>Bu metin kurucu tarafından hazırlanmıştır ve henüz bir hukukçu tarafından incelenmemiştir. Anlaşılmayan bir yer olursa bize yazın, cevaplarız.</p>
+      <p>Anlaşılmayan bir yer olursa bize yazın, cevaplarız.</p>
     </aside>
   );
 }
@@ -43,11 +41,11 @@ export function Privacy() {
   return (
     <LegalShell title="Gizlilik politikası ve aydınlatma metni">
       <h2>Biz kimiz</h2>
-      <p>AI SaaSavran, markaların yapay zekâ asistanlarının cevaplarında ne kadar görünür olduğunu ölçen bir web ve mobil (Android) uygulamasıdır. Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında hangi verileri neden işlediğimizi açıklar. Sorularınız ve talepleriniz için: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+      <p>AI SaaSavran, markaların yapay zekâ asistanlarının cevaplarında ne kadar görünür olduğunu ölçen bir web ve mobil (iPhone ve Android) uygulamasıdır. Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında hangi verileri neden işlediğimizi açıklar. Sorularınız ve talepleriniz için: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
 
       <h2>Hangi verileri işliyoruz</h2>
       <ul className="plain">
-        <li><strong>Hesap bilgileri:</strong> e-posta adresiniz ve şifrenizin şifrelenmiş hali. Google ile giriş yaparsanız Google'ın paylaştığı ad, e-posta ve profil resmi bağlantısı.</li>
+        <li><strong>Hesap bilgileri:</strong> e-posta adresiniz ve şifrenizin şifrelenmiş hali. Google ile giriş yaparsanız Google'ın paylaştığı ad, e-posta ve profil resmi bağlantısı; Apple ile giriş yaparsanız Apple'ın paylaştığı ad ve e-posta (gizlediyseniz Apple'ın yönlendirme adresi).</li>
         <li><strong>Çalışma alanı içeriği:</strong> eklediğiniz marka ve rakip adları, web siteleri, sektör, şehir ve yazdığınız sorular.</li>
         <li><strong>Ölçüm sonuçları:</strong> sorularınıza yapay zekâ servislerinden gelen cevaplar ve bunlardan hesaplanan oranlar.</li>
         <li><strong>Kullanım kayıtları:</strong> ölçüm sayısı, hata kayıtları ve maliyet hesapları (kota ve güvenlik için).</li>
@@ -73,12 +71,15 @@ export function Privacy() {
         <li><strong>Anthropic</strong> (ücretli paketlerde Claude ile canlı web aramalı ölçüm).</li>
         <li><strong>Perplexity</strong> (ücretli paketlerde Perplexity ile canlı web aramalı ölçüm).</li>
         <li><strong>Paddle</strong> (sitede ücretli paketlerde ödeme, fatura ve vergi; kart bilginizi biz görmeyiz).</li>
-        <li><strong>Google Play</strong> (mobil uygulamada abonelik ve ek paket ödemesi; ödeme bilginizi biz görmeyiz, yalnız satın almanın geçerli olup olmadığını Google'dan doğrularız).</li>
+        <li><strong>Google Play</strong> (Android uygulamasında abonelik ve ek paket ödemesi; ödeme bilginizi biz görmeyiz, yalnız satın almanın geçerli olup olmadığını Google'dan doğrularız).</li>
         <li><strong>Apple</strong> (iPhone uygulamasında Apple ile giriş ve App Store abonelik ödemesi; ödeme bilginizi biz görmeyiz, yalnız satın almanın geçerli olup olmadığını Apple'dan doğrularız. Apple ile girişte e-posta adresinizi gizlemeyi seçebilirsiniz).</li>
         <li><strong>Firebase Cloud Messaging</strong> (mobil uygulamada, izin verirseniz ölçüm bitince telefon bildirimi; telefonunuzun bildirim anahtarını saklarız, bildirimleri kapatınca ya da çıkış yapınca sileriz).</li>
         <li><strong>Resend</strong> (haftalık özet e-postasının gönderimi; hesap sayfanızdan ya da e-postadaki bağlantıyla kapatabilirsiniz).</li>
         <li><strong>GitHub</strong> (ölçümleri çalıştıran otomasyon altyapısı).</li>
       </ul>
+      <p>Servislere yalnız ölçüm için gereken bilgiyi göndeririz; e-posta adresinizi ve şifrenizi göndermeyiz. Her sağlayıcı bu veriyi kendi hizmet ve veri koruma koşullarıyla korumakla yükümlüdür.</p>
+      <h3>Onayınız</h3>
+      <p>Uygulamayı ilk açtığınızda, yazdığınız işletme bilgisi ve soruların bu yapay zekâ servislerine gönderilmesi için onayınızı isteriz. Onayınızı istediğiniz zaman geri alabilirsiniz: Hesabım sayfasından hesabınızı silin ya da {CONTACT_EMAIL} adresine yazın. Onayı geri alınca yeni soru gönderilmez; ölçüm onaysız yapılamaz.</p>
       <p>Verilerinizi satmıyoruz ve reklam amacıyla kimseyle paylaşmıyoruz.</p>
 
       <h2>Ne kadar süre saklıyoruz</h2>
@@ -101,7 +102,7 @@ export function Terms() {
   return (
     <LegalShell title="Kullanım koşulları">
       <h2>Hizmet</h2>
-      <p>AI SaaSavran, yapay zekâ asistanlarına sizin belirlediğiniz soruları sorar ve markanızın cevaplarda anılıp anılmadığını ölçer. Hizmet şu an <strong>test aşamasındadır</strong>; özellikler değişebilir, kesintiler olabilir.</p>
+      <p>AI SaaSavran, yapay zekâ asistanlarına sizin belirlediğiniz soruları sorar ve markanızın cevaplarda anılıp anılmadığını ölçer. Hizmeti geliştirmeyi sürdürüyoruz; özellikler değişebilir, kesintiler olabilir.</p>
 
       <h2>Ölçümlerin anlamı</h2>
       <ul className="plain">
@@ -143,11 +144,11 @@ function PrivacyEn() {
   return (
     <LegalShell title="Privacy policy">
       <h2>Who we are</h2>
-      <p>AI SaaSavran is a web app that measures how visible brands are in AI assistants' answers. It is operated by an individual founder based in Turkey. This policy explains what data we process and why. Questions and requests: {CONTACT_EMAIL}</p>
+      <p>AI SaaSavran is a web app and mobile app (iPhone and Android) that measures how visible brands are in AI assistants' answers. It is operated by an individual founder based in Turkey. This policy explains what data we process and why. Questions and requests: {CONTACT_EMAIL}</p>
 
       <h2>What we process</h2>
       <ul className="plain">
-        <li><strong>Account data:</strong> your email address and a hashed password. If you sign in with Google: the name, email and profile picture link Google shares.</li>
+        <li><strong>Account data:</strong> your email address and a hashed password. If you sign in with Google: the name, email and profile picture link Google shares. With Apple: the name and email Apple shares (or Apple's relay address if you hide yours).</li>
         <li><strong>Workspace content:</strong> brand and competitor names, websites, sector, city and the questions you write.</li>
         <li><strong>Measurement results:</strong> answers returned by AI services to your questions, and the rates calculated from them.</li>
         <li><strong>Usage records:</strong> number of measurements, error logs and cost records (for quotas and security).</li>
@@ -173,12 +174,15 @@ function PrivacyEn() {
         <li><strong>Anthropic</strong>: Claude live web-search measurement on paid plans.</li>
         <li><strong>Perplexity</strong>: Perplexity live web-search measurement on paid plans.</li>
         <li><strong>Paddle</strong>: payments, invoicing and tax for paid plans on the website. We never see your card details.</li>
-        <li><strong>Google Play</strong>: subscription and extra-pack payments in the mobile app. We never see your payment details; we only verify with Google that the purchase is valid.</li>
+        <li><strong>Google Play</strong>: subscription and extra-pack payments in the Android app. We never see your payment details; we only verify with Google that the purchase is valid.</li>
         <li><strong>Apple</strong>: Sign in with Apple and App Store subscription payments in the iPhone app. We never see your payment details; we only verify with Apple that the purchase is valid. With Sign in with Apple you can choose to hide your email address.</li>
         <li><strong>Firebase Cloud Messaging</strong>: phone notifications in the mobile app when a measurement is done, if you allow them. We store your phone's notification token and delete it when you turn notifications off or sign out.</li>
         <li><strong>Resend</strong>: sending the weekly summary email (turn it off from your account page or with one click in the email).</li>
         <li><strong>GitHub</strong>: the automation that runs measurements.</li>
       </ul>
+      <p>We send these services only what a measurement needs; your email address and password are not sent. Each provider must protect this data under its own service and data protection terms.</p>
+      <h3>Your consent</h3>
+      <p>When you first open the app, we ask for your consent to send the business details and questions you write to these AI services. You can withdraw it at any time: delete your account from My account, or email {CONTACT_EMAIL}. After that no new questions are sent; measurements can't run without consent.</p>
       <p>We don't sell your data or share it for advertising.</p>
 
       <h2>How long we keep it</h2>
@@ -200,7 +204,7 @@ function TermsEn() {
   return (
     <LegalShell title="Terms of use">
       <h2>The service</h2>
-      <p>AI SaaSavran asks AI assistants the questions you define and measures whether your brand appears in the answers. The service is in <strong>early access</strong>: features may change and outages can happen.</p>
+      <p>AI SaaSavran asks AI assistants the questions you define and measures whether your brand appears in the answers. We keep developing the service: features may change and outages can happen.</p>
 
       <h2>What measurements mean</h2>
       <ul className="plain">

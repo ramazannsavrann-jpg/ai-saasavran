@@ -1,15 +1,15 @@
 // Statik yasal sayfalar (JavaScript'siz okunabilir; ödeme sağlayıcısı incelemesi için). Uygulamadaki Legal.tsx ile aynı içerik.
 const E = "info@aisaasavran.com";
 const mail = `<a href="mailto:${E}">${E}</a>`;
-const UPDATED_EN = "21 December 2026", UPDATED_TR = "21 Aralık 2026";
-const draftEn = `<p class="small"><b>Draft:</b> written by the founder and not yet reviewed by a lawyer. If anything is unclear, email us and we will answer.</p>`;
-const draftTr = `<p class="small"><b>Taslak:</b> kurucu tarafından yazıldı, henüz bir avukat tarafından incelenmedi. Anlaşılmayan bir yer olursa bize yazın, cevaplarız.</p>`;
+const UPDATED_EN = "22 December 2026", UPDATED_TR = "22 Aralık 2026";
+const draftEn = `<p class="small">If anything is unclear, email us and we will answer.</p>`;
+const draftTr = `<p class="small">Anlaşılmayan bir yer olursa bize yazın, cevaplarız.</p>`;
 const wrap = (h1, updated, draft, body) => `<section class="article legal"><h1>${h1}</h1><p class="small">${updated}</p>${draft}${body}</section>`;
 
 export const LEGAL = {
   terms: { lang: "en", path: "/terms/", title: "Terms of service | AI SaaSavran", description: "Terms of service for AI SaaSavran.", body: wrap("Terms of service", `Last updated: ${UPDATED_EN}`, draftEn, `
 <h2>The service</h2>
-<p>AI SaaSavran asks AI assistants the questions you define and measures whether your brand appears in the answers. The service is in early access: features may change and outages can happen. The service is operated by an individual founder based in Turkey. Contact: ${mail}</p>
+<p>AI SaaSavran asks AI assistants the questions you define and measures whether your brand appears in the answers. We keep developing the service: features may change and outages can happen. The service is operated by an individual founder based in Turkey. Contact: ${mail}</p>
 <h2>What measurements mean</h2>
 <ul><li>Measurements use the AI providers' developer services (APIs). Results may differ from the answers shown in the same provider's consumer app.</li>
 <li>Measurements without live web search show what the model learned in training; they don't represent current web results.</li>
@@ -31,14 +31,14 @@ export const LEGAL = {
 
   privacy: { lang: "en", path: "/privacy/", title: "Privacy policy | AI SaaSavran", description: "How AI SaaSavran processes your data.", body: wrap("Privacy policy", `Last updated: ${UPDATED_EN}`, draftEn, `
 <h2>Who we are</h2>
-<p>AI SaaSavran is a web app and mobile app (Android) that measures how visible brands are in AI assistants' answers, operated by an individual founder based in Turkey. Questions and requests: ${mail}</p>
+<p>AI SaaSavran is a web app and mobile app (iPhone and Android) that measures how visible brands are in AI assistants' answers, operated by an individual founder based in Turkey. Questions and requests: ${mail}</p>
 <h2>What we process</h2>
-<ul><li><b>Account data:</b> your email address and a hashed password; with Google sign-in, the name, email and picture link Google shares.</li>
+<ul><li><b>Account data:</b> your email address and a hashed password; with Google sign-in, the name, email and picture link Google shares; with Sign in with Apple, the name and email Apple shares (or Apple's relay address if you hide yours).</li>
 <li><b>Workspace content:</b> brand and competitor names, websites, sector, city and the questions you write.</li>
 <li><b>Measurement results:</b> answers returned by AI services to your questions, and the rates calculated from them.</li>
 <li><b>Usage records:</b> number of measurements, error logs and cost records (for quotas and security).</li>
 <li><b>Check without sign-up (offered until 22 December 2026):</b> the business name, category and city that were entered, the result counts, the visitor's country, a guess of the visitor type from the browser's user agent and a one-way hash of the IP address (to enforce 2 checks a month); the plain IP address is not stored.</li>
-<li><b>Payments:</b> handled by Paddle as merchant of record. We don't see or store your card details.</li></ul>
+<li><b>Payments:</b> on the website handled by Paddle as merchant of record; in the apps by Apple or Google Play. We don't see or store your card details.</li></ul>
 <p>We don't use advertising or tracking cookies. Cloudflare Web Analytics counts page views without cookies.</p>
 <h2>Why</h2>
 <ul><li>To provide the service (performance of a contract).</li><li>To prevent abuse, enforce quotas and keep the service secure (legitimate interest).</li><li>To meet legal obligations.</li></ul>
@@ -50,11 +50,14 @@ export const LEGAL = {
 <li><b>Anthropic</b>: Claude live web-search measurement on paid plans.</li>
 <li><b>Perplexity</b>: Perplexity live web-search measurement on paid plans.</li>
 <li><b>Paddle</b>: payments, invoicing and tax for paid plans on the website.</li>
-<li><b>Google Play</b>: subscription and extra-pack payments in the mobile app. We never see your payment details; we only verify with Google that the purchase is valid.</li>
+<li><b>Google Play</b>: subscription and extra-pack payments in the Android app. We never see your payment details; we only verify with Google that the purchase is valid.</li>
 <li><b>Apple</b>: Sign in with Apple and App Store subscription payments in the iPhone app. We never see your payment details; we only verify with Apple that the purchase is valid. With Sign in with Apple you can choose to hide your email address.</li>
 <li><b>Firebase Cloud Messaging</b>: phone notifications in the mobile app when a measurement is done, if you allow them. We store your phone's notification token and delete it when you turn notifications off or sign out.</li>
 <li><b>Resend</b>: sending the weekly summary email (you can turn it off from your account page or with one click in the email).</li>
 <li><b>GitHub</b>: the automation that runs measurements.</li></ul>
+<p>We send these services only what a measurement needs; your email address and password are not sent. Each provider must protect this data under its own service and data protection terms.</p>
+<h2>Your consent</h2>
+<p>When you first open the app, we ask for your consent to send the business details and questions you write to these AI services. You can withdraw it at any time: delete your account from My account, or email ${mail}. After that no new questions are sent; measurements can't run without consent.</p>
 <p>We don't sell your data or share it for advertising.</p>
 <h2>Retention and your rights</h2>
 <p>We keep your data while your account is open and delete it within 30 days of a deletion request, except records we must keep by law. You can ask to access, correct, export or delete your data, or object to processing. If you are in the EU/EEA or UK you also have rights under the GDPR, including complaining to your data protection authority. Email ${mail}; we reply within 30 days.</p>
