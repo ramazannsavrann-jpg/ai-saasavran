@@ -2,6 +2,8 @@
 
 **Son güncelleme:** 2026-12-20 · SSS sayfası (kendi raporumuzun önerileri) · ürün doğruluğu eski kontrol düzeltmesi + zor kelimelere "?" açıklaması · önce 2026-12-13 · mobil tasarım yenilemesi 1. adım · önce 2026-12-09 · haftalık blog (banka) · önce 2026-12-01 · Site + mobil tam denetim (2 bağımsız inceleyici + tartışma masası), kart taslağı, 0080–0083
 
+> **22 Aralık (rapor paylaşma ve günlük test, `paylasim-baglantisi`, sahip onayıyla):** Uygulamada her "Raporu paylaş" yeni bağlantı açıyordu; marka başına 10 sınırı dolunca paylaşma duruyordu (Google inceleme hesabında 13 kez canlıda görüldü). Artık en az 7 günü kalan bağlantı yeniden kullanılır. Günlük sahte müşteri testi, kaldırılan ücretsiz ölçüm düğmesi yerine "Paketleri gör"ü bekler. `/durum` sayfasındaki "ücretsiz ölçümler" cümlesi kaldırıldı. iPhone için derleme 10 bu birleştirmeyle başlar; App Store incelemesine gönderilmez.
+>
 > **22 Aralık (çalışma protokolü, `protokol-kisalt`, sahibin kararı):** `CLAUDE.md` içindeki uzun AR-GE protokolü kısa sürümüyle değiştirildi. Koda ve siteye dokunulmadı.
 >
 > **22 Aralık (iPhone uygulama içi güncelleme son hâli + TestFlight, `testflight-ac`):** İndirilen paket kullanım sırasında uygulanmaz; yalnız açılışta ya da en az 10 dakika uzak kalınıp dönünce. Bağlantı kesilirse uygulamaya dönüşte yeniden denenir. iOS 26.5 simülatöründe geçti: iyi paket açılışta uygulandı, bozuk paketten önceki sürüme dönüldü. Derleme 9 (Xcode 27.1, derleme 8 yerine) TestFlight dış testte Apple deneme incelemesine gönderildi. Açık ilk seçimde 1. sıra tektir (iki ayrı listede 1. olan marka geri kayar). App Store incelemesine gönderilmedi. Gerçek iPhone'da denenmedi.

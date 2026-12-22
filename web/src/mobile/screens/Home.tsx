@@ -104,10 +104,19 @@ function plainVerdict(k: number, n: number, engines: string[]): string {
   return L(`${who} her 10 cevabın yaklaşık ${ten} tanesinde sizi öneriyor.`, `${who} ${one ? "recommends" : "recommend"} you in about ${ten} of every 10 answers.`);
 }
 
+/** Geçerli bağlantı varsa (en az 7 günü kalan) o kullanılır: her paylaşımda yenisi açılınca marka başına 10 bağlantı sınırı
+ *  doluyor ve paylaşma duruyordu. Yenisi açılamazsa süresi en geç bitecek bağlantıyla devam edilir. */
+async function shareToken(brandId: string): Promise<string> {
+  const best = (await api.reportShares(brandId)).sort((a, b) => Date.parse(b.expires_at) - Date.parse(a.expires_at))[0];
+  if (best && Date.parse(best.expires_at) - Date.now() > 7 * 86_400_000) return best.token;
+  try { return await api.createReportShare(brandId, 30); }
+  catch (e) { if (best) return best.token; throw e; }
+}
+
 /** Rapor bağlantısını telefonun paylaş menüsüyle paylaşır. Menü yoksa panoya kopyalar; "kopyalandı" yalnız
  *  kopyalama gerçekten başarılıysa döner, olmazsa adres elle kopyalansın diye "manual" döner. */
 export async function shareReport(brand: Brand): Promise<{ kind: "shared" | "copied" | "manual"; url: string }> {
-  const token = await api.createReportShare(brand.id, 30);
+  const token = await shareToken(brand.id);
   const url = `${SITE_ORIGIN}/rapor/${token}`;
   const text = L(`${brand.name} yapay zekâ görünürlük raporu`, `${brand.name} AI visibility report`);
   if (navigator.share) {

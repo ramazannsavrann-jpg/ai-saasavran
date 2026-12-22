@@ -119,6 +119,21 @@ test("Mobil: kayıt → işletme kurulumu → ölçüm → rakip → bildirimler
   await page.keyboard.press("Escape");
   await expect(page.locator(".term-tip")).toHaveCount(0);
 
+  // Raporu paylaş (22 Aralık): geçerli bağlantı yeniden kullanılır; 10 bağlantı dolu ve hepsi bitmek üzereyken de çalışır
+  await page.evaluate(() => {
+    const w = window as unknown as { paylasilan: string[] }; w.paylasilan = [];
+    Object.defineProperty(navigator, "share", { configurable: true, value: async (d: ShareData) => { w.paylasilan.push(d.url!); } });
+  });
+  const shared = () => page.evaluate(() => (window as unknown as { paylasilan: string[] }).paylasilan);
+  const paylas = page.getByRole("button", { name: "Raporu paylaş" });
+  for (let i = 1; i <= 3; i++) { await paylas.click(); await expect.poll(async () => (await shared()).length).toBe(i); await expect(paylas).toBeEnabled(); }
+  expect(new Set(await shared()).size).toBe(1);
+  expect(stack.sql("select count(*) from report_shares").trim()).toBe("1");
+  stack.sql("update report_shares set expires_at = now() + interval '2 days'; insert into report_shares (workspace_id, brand_id, created_by, expires_at) select workspace_id, brand_id, created_by, now() + interval '1 day' from report_shares, generate_series(1, 9);");
+  await paylas.click(); await expect.poll(async () => (await shared()).length).toBe(4);
+  expect(new Set(await shared()).size).toBe(1); // sınır dolu: süresi en geç bitecek olan kullanılır
+  stack.sql("delete from report_shares;");
+
   // Ölç (alt menünün ortası): sorular görünür, tek büyük düğme
   await page.getByRole("navigation", { name: "Alt menü" }).getByRole("link", { name: "Ölç" }).click();
   await expect(page.getByRole("heading", { name: "Yapay zekâya bunları soracağız" })).toBeVisible();
