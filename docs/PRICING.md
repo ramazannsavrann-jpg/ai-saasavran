@@ -10,7 +10,7 @@
 | Platin | 400 $ | 2.800 | 4 | toplam 160 soru | 5 | 95 $ |
 | Elmas (yalnız site) | 1500 $ | 12.600 | 4 | toplam ~700 soru | 15 | 750 $ |
 
-1 yanıt = 1 sorunun 1 yapay zekâya 1 kez sorulması. Otomatik ve elle ölçümler aynı haktan düşer. Bronz'da TruthGuard, ürün doğruluğu ve Google Shopping yok.
+1 yanıt = 1 sorunun 1 yapay zekâya 1 kez sorulması. Otomatik ve elle ölçümler aynı haktan düşer. Haklar abonelik gününde yenilenir (0091, 22 Aralık; ayın 1'inde değil): ödenen dönemin sonundan geriye bir ay sayılır, ödeme gecikirse yeni hak açılmaz, dönem ortasında yükseltmede eski dönemin harcaması düşülür. Bronz'da TruthGuard, ürün doğruluğu ve Google Shopping yok.
 Yanıt başına gerçek maliyet (son 30 gün, ortalama): ChatGPT 0,0163 $, Gemini 0,0128 $, Claude 0,0123 $, Perplexity 0,0050 $. 22 Aralık canlı deneme: 1 soru × 4 motor = 0,0442 $, 9 sn.
 Mağaza %15 + vergi %20 kesintisinden ve bu maliyetlerden sonra, gelir vergisi öncesi kalan: Bronz 19,1 · Gümüş 67,1 · Altın 133,6 · Platin 211,6 $ (Google Shopping, reklam ve destek hariç).
 

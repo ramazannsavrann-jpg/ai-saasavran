@@ -56,7 +56,7 @@ export function useMeasure(b: Brand | null) {
     setBusy(true); setErr(null); haptic.tap();
     if (q?.hybrid && need > q.manual_left) {
       setBusy(false);
-      setErr(L(`Yanıt hakkınız yetmiyor: bu ölçüm ${need} hak kullanır, bu ay ${q.manual_left} hakkınız kaldı. Hakkınız yeni ay başında yenilenir.`, `Not enough answer credits: this measurement uses ${need}, you have ${q.manual_left} left this month. Credits renew next month.`));
+      setErr(L(`Yanıt hakkınız yetmiyor: bu ölçüm ${need} hak kullanır, ${q.manual_left} hakkınız kaldı. Hakkınız abonelik gününüzde yenilenir.`, `Not enough answer credits: this measurement uses ${need}, you have ${q.manual_left} left. Credits renew on your subscription day.`));
       return false;
     }
     try { await api.requestRun(b.id, willLive); runs.reload(); usage.reload(); quota.reload(); return true; }
@@ -66,7 +66,7 @@ export function useMeasure(b: Brand | null) {
 
   /** Kullanım satırı: hak sistemi (0072) varsa kalan hak, yoksa bu ayki cevap sayısı. */
   const usageLine = q?.hybrid
-    ? L(`Bu ay ${q.manual_left.toLocaleString("tr-TR")} yanıt hakkınız kaldı.`, `${q.manual_left.toLocaleString("en-US")} answer credits left this month.`) + (!sim && need > 0 ? L(` Bir ölçüm ${need} hak kullanır.`, ` One measurement uses ${need}.`) : "")
+    ? L(`${q.manual_left.toLocaleString("tr-TR")} yanıt hakkınız kaldı.`, `${q.manual_left.toLocaleString("en-US")} answer credits left.`) + (!sim && need > 0 ? L(` Bir ölçüm ${need} hak kullanır.`, ` One measurement uses ${need}.`) : "")
     : u ? L(`Bu ay ${u.engine_calls.toLocaleString("tr-TR")} / ${u.engine_call_limit.toLocaleString("tr-TR")} yapay zekâ cevabı kullanıldı.`, `${u.engine_calls.toLocaleString("en-US")} / ${u.engine_call_limit.toLocaleString("en-US")} AI answers used this month.`) : null;
 
   return { runs, runsReady, runList, pending, lastFailed, prompts, activePrompts, quota, budget, usage, free, needsPlan, sim, start, busy, err, setErr, usageLine };

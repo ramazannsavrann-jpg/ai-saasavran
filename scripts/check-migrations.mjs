@@ -475,7 +475,7 @@ console.log("ok tanımsız paket atanamıyor");
   assert.deepEqual([...(await db.query(`select engines from runs where id=$1`, [m])).rows[0].engines].sort(), ["claude", "perplexity"]);
   await db.query(`update runs set status='done', created_at = now() - interval '8 days' where id=$1`, [m]);
   await spend(m, 140); // 160/175 kullanıldı
-  await assert.rejects(as(U1, `select request_run('${own.id}', true)`), /Yanıt hakkınız yetmiyor: bu ölçüm 20 yanıt hakkı kullanır, bu ay 15/);
+  await assert.rejects(as(U1, `select request_run('${own.id}', true)`), /Yanıt hakkınız yetmiyor: bu ölçüm 20 yanıt hakkı kullanır, 15 hakkınız kaldı. Hakkınız abonelik gününüzde yenilenir/);
   await db.query(`select schedule_weekly_runs(50)`);
   assert.equal((await db.query(`select count(*)::int n from runs where workspace_id=$1 and status='queued'`, [A])).rows[0].n, 0, "hak yetmezse yarım haftalık ölçüm açılmaz");
   // Ek paket motor çağrısında da geçerli (eski hata: satın alınan hak kullanılamıyordu)
@@ -804,5 +804,46 @@ console.log("ok tanımsız paket atanamıyor");
   await db.query(`update workspaces set kind=$2, plan=$3, subscription_status=$4, paid_live_allowed=$5, status=$6 where id=$1`, [A, w.kind, w.plan, w.subscription_status, w.paid_live_allowed, w.status]);
   assert.equal(real, 0, "0089: Free ayda 0 ölçüm");
   console.log("ok 0089: ücretsiz ölçüm ve üye olmadan kontrol kapalı");
+}
+// 0091: hak abonelik gününde yenilenir; tek ödemeyle iki aylık hak çıkmaz
+{
+  const C = "33333333-3333-3333-3333-333333333391";
+  await db.query(`insert into workspaces (id, name, kind, plan, subscription_status, paid_live_allowed) values ($1, 'Dönem testi', 'business', 'bronz', 'active', true)`, [C]);
+  const bitis = (iv) => db.query(`update workspaces set current_period_end = now() + $2::interval where id=$1`, [C, iv]);
+  const gun = async () => (await db.query(`select round(extract(epoch from now() - credit_period_start($1)) / 86400)::int g, round(extract(epoch from credit_period_end($1) - now()) / 86400)::int k`, [C])).rows[0];
+  const temiz = () => db.query(`update workspaces set credit_prev_start=null, credit_prev_end=null where id=$1`, [C]);
+  const kalan = async () => (await db.query(`select manual_left n from quota_status($1)`, [C])).rows[0].n;
+  // Dönem sonu bilinmiyorsa takvim ayı
+  assert.ok((await db.query(`select credit_period_start($1) = date_trunc('month', now()) t`, [C])).rows[0].t);
+  // Yeni abone: dönemin tamamı tek hak; takvim ayı değişse de önceki harcama sayılır
+  await bitis("3 days"); await temiz();
+  assert.equal((await gun()).k, 3);
+  await db.query(`insert into cost_ledger (workspace_id, task, provider, model, billing, cost_usd, created_at) select $1, 'query_engine', 'openai', 'test', 'free', 0, now() - interval '20 days' from generate_series(1, 175)`, [C]);
+  assert.equal(await kalan(), 0, "20 gün önceki harcama aynı döneme yazılır (ay başı geçse de)");
+  assert.equal((await db.query(`select engine_calls n from workspace_usage($1)`, [C])).rows.length <= 1, true);
+  // Ödeme gecikirse yeni hak açılmaz
+  await bitis("-2 days"); await temiz();
+  assert.ok((await gun()).g >= 29); assert.equal((await gun()).k, 1);
+  // Yenileme günü gelince eski harcama düşer
+  await bitis("1 month"); await temiz();
+  assert.equal(await kalan(), 175, "yenilenen dönemde hak tam");
+  // Mağaza yenilemeyi 1 gün erken bildirirse hak erken açılmaz
+  await bitis("1 day"); await temiz(); await bitis("1 month 1 day");
+  assert.equal(await kalan(), 0, "erken yenileme bildirimi hakkı erken açmaz");
+  // Dönem ortasında yükseltme (mağaza yeni dönem başlatır): eski dönemin harcaması düşülür
+  await bitis("10 days"); await temiz();
+  await db.query(`update workspaces set plan='starter', current_period_end = now() + interval '1 month' where id=$1`, [C]);
+  assert.equal(await kalan(), 800 - 175, "yükseltmede harcanan hak bedavaya dönmez");
+  await db.query(`update workspaces set credit_prev_end = now() - interval '1 minute', credit_prev_start = now() - interval '31 days' where id=$1`, [C]);
+  assert.equal(await kalan(), 800, "eski dönem bitince yalnız yeni dönemin harcaması sayılır");
+  // Kotadan duran alan yeni dönemde açılır, aynı dönemde açılmaz
+  await db.query(`update workspaces set status='paused', paused_reason='monthly_call_quota', paused_at=now() - interval '5 days', current_period_end = now() + interval '10 days' where id=$1`, [C]); await temiz();
+  await db.query(`select resume_quota_paused()`);
+  assert.equal((await db.query(`select status s from workspaces where id=$1`, [C])).rows[0].s, "paused");
+  await bitis("1 month"); await temiz(); await db.query(`select resume_quota_paused()`);
+  assert.equal((await db.query(`select status s from workspaces where id=$1`, [C])).rows[0].s, "active");
+  const izin = (await db.query(`select has_function_privilege('authenticated', 'credit_period_start(uuid)', 'execute') a`)).rows[0].a;
+  console.log("ok 0091: hak abonelik gününde yenilenir; gecikme, erken bildirim, yükseltme ve duraklatma doğru", izin ? "(yetki notu: test rolü)" : "");
+  await db.query(`delete from workspaces where id=$1`, [C]);
 }
 console.log("TÜM DB TESTLERİ GEÇTİ");

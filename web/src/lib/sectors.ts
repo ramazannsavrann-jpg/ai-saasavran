@@ -767,13 +767,26 @@ export function questionTemplates(sector: string | null, city: string | null, br
 
 }
 
+/** Türkçe ayrılma eki: Ülker'den, Pegasus'tan, Migros'tan. */
+export function ablative(name: string): string {
+  return `${locative(name)}n`;
+}
+
+/** Elle yazılan sorunun türü (22 Aralık): uygulamada her soru "bilgi" kaydediliyordu, koşul tablosu yanlış gruplanıyordu. */
+export function guessIntent(text: string): Intent {
+  if (/garanti(?! bbva)|iade|müşteri hizmet|servis merkez|\bwarranty|\brefund|\breturn\b|customer support/iu.test(text)) return "post_purchase";
+  if (/['’][dt][ae](?![\p{L}])|[Yy]akın(ım|lar|da)|[Nn]ear me|[Nn]earby|\bin [A-Z]\p{L}+/u.test(text)) return "local";
+  if (/nereden al|satın al|fiyat[ıi]? ne|kaç (tl|lira|para)|ne kadar|where (can|to|do) (i )?buy|\bbuy\b|how much|price of/iu.test(text)) return "purchase";
+  return RECOMMEND_ASK.test(text) ? "comparison" : "informational";
+}
+
 /** Satın alma sonrası sorular (garanti, iade, destek): her sektörde geçerli, marka adını içerir (raporda "markalı" sayılır). */
 export function postPurchaseTemplates(brand: string, en: boolean): { text: string; intent: Intent }[] {
   const b = brand.trim();
   if (!b) return [];
   return (en
     ? [`How does the ${b} warranty work?`, `How do I return or exchange something I bought from ${b}?`, `How can I reach ${b} customer support?`]
-    : [`${b} garantisi nasıl işliyor?`, `${b}'dan aldığım ürünü nasıl iade ederim?`, `${b} müşteri hizmetlerine nasıl ulaşırım?`]
+    : [`${b} garantisi nasıl işliyor?`, `${ablative(b)} aldığım ürünü nasıl iade ederim?`, `${b} müşteri hizmetlerine nasıl ulaşırım?`]
   ).map((text) => ({ text, intent: "post_purchase" as Intent }));
 }
 
@@ -788,7 +801,7 @@ export function competitorSuggestions(sector: string | null, brandName: string, 
 
 // 20 Kasım denetimi: Google sorularının bir kısmı marka ölçümüne yaramaz (meslek, iş kurma, tanım, maaş).
 // Bu sorularda yapay zekâ hiçbir markayı önermez; ölçüm hakkı boşa gider. Fikir listesinden de çıkarılır.
-const OFF_TOPIC = /(nasıl olunur|nasil olunur|açmak|acmak|açılır|acilir|tarif(i|leri|ler)?\b|nasıl yapılır|iptal|müşteri hizmetleri|ayarları|başvurus|kim denetler|maaş|maas|ne kadar kazanır|kaç para kazan|bayilik|franchise|iş ilanı|ne iş yapar|hangi belgeler|ne demek|nedir\?$|arasındaki fark|podcast|how to (open|start|become)|salary|what does .* do|what is an? |difference between)/i;
+const OFF_TOPIC = /(nasıl olunur|nasil olunur|olmak için|hangi bölüm|başvurus$|aboneli$|bağlatm$|açmak|acmak|açılır|acilir|tarif(i|leri|ler)?\b|nasıl yapılır|iptal|müşteri hizmetleri|ayarları|başvurus|kim denetler|maaş|maas|ne kadar kazanır|kaç para kazan|bayilik|franchise|iş ilanı|ne iş yapar|hangi belgeler|ne demek|nedir\?$|arasındaki fark|podcast|how to (open|start|become)|salary|what does .* do|what is an? |difference between)/i;
 // Öneri isteyen kalıp: "en iyi / en kaliteli / hangisi / öner / tavsiye / best / recommend" → karşılaştırma sorusu sayılır
 // (kelime başında aranır: "Döner" içindeki "öner" öneri değildir)
 const RECOMMEND_ASK = /(^|[\s'"(])(en iyi|en kaliteli|en güvenilir|en uygun|hangisi|hangi marka|hangi firma|öner|tavsiye|best|top \d|recommend|which (brand|company)|vs\.?\s|mi daha iyi|mı daha iyi)/iu;

@@ -420,7 +420,7 @@ test("Ücretli canlı ölçüm: müşteri alanında imkânsız, Growth Lab'de ç
   assert.equal(calls[0].body.max_tool_calls, 1);
   // Yöntem kaydı (0051)
   const meta = ok(await svc.from("runs").select("method_version,classifier_version,prompt_set_hash,engines").eq("id", runId).single()) as any;
-  assert.equal(meta.method_version, "2026-12-21"); assert.ok(meta.prompt_set_hash?.length === 16); assert.deepEqual(meta.engines, ["openai"]);
+  assert.equal(meta.method_version, "2026-12-22"); assert.ok(meta.prompt_set_hash?.length === 16); assert.deepEqual(meta.engines, ["openai"]);
   const resp = ok(await G.c.from("responses").select("provider,cited_urls,measurement_type,billing").eq("run_id", runId)) as any[];
   assert.ok(resp.length >= 1 && resp.every((x) => x.provider === "openai" && x.billing === "paid" && x.measurement_type === "live_search"));
   assert.equal(resp[0].cited_urls.length, 2);

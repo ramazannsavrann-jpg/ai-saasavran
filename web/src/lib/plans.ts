@@ -18,5 +18,5 @@ export function planText(p: PlanSpec): string {
     `${p.brands} marka, marka başına ${p.rivals} rakip. ${engTr}, canlı web aramasıyla. Ayda ${num(p.answers)} yanıt: her hafta otomatik ölçümle toplam yaklaşık ${num(p.weeklyQuestions)} soruya yeter.${p.extras ? " TruthGuard, ürün kontrolü ve Google Shopping sırası dahil." : ""}`,
     `${p.brands} brand${p.brands > 1 ? "s" : ""}, ${p.rivals} competitors per brand. ${engEn}, with live web search. ${num(p.answers)} answers a month: enough for about ${num(p.weeklyQuestions)} questions in total, measured automatically every week.${p.extras ? " Includes TruthGuard, product checks and Google Shopping position." : ""}`);
 }
-export const CREDIT_TEXT = () => L("1 yanıt hakkı, bir sorunun bir yapay zekâya bir kez sorulmasıdır. Otomatik ve sizin başlattığınız ölçümler aynı haktan düşer. Haklar her ay başında yenilenir.",
-  "One answer credit is one question asked to one AI once. Automatic measurements and the ones you start use the same credits. Credits renew at the start of each month.");
+export const CREDIT_TEXT = () => L("1 yanıt hakkı, bir sorunun bir yapay zekâya bir kez sorulmasıdır. Otomatik ve sizin başlattığınız ölçümler aynı haktan düşer. Haklar her ay abonelik gününüzde yenilenir.",
+  "One answer credit is one question asked to one AI once. Automatic measurements and the ones you start use the same credits. Credits renew every month on your subscription day.");

@@ -71,6 +71,9 @@ const NEGATIVE = [
   // 19 Kasım (pilot): güven sorusuna "dolandırıcılık şüphesi" cevabı önerildi sayılıyordu
   "dolandiricilik", "dolandirici", "supheli", "suphesi", "sahte", "guvenilir degil", "dikkatli olun", "dikkatli olmaniz", "dikkatli olunmasi",
   "scam", "fraud", "be careful", "not trustworthy", "untrustworthy",
+  // 22 Aralık: kapanmış ya da hakkında bilgi bulunamayan marka listede geçse de önerilmiş sayılmaz
+  "kapanmis", "faaliyetini durdur", "faaliyetine son", "faaliyet gostermiyor", "hizmet vermiyor", "bilgi bulamadim", "bilgi bulunamadi", "bilgiye ulasamadim", "bilgim yok",
+  "no longer in business", "out of business", "ceased operations", "no longer operat", "couldn t find any information", "could not find any information", "couldn t find information", "no information available",
   // 1 Aralık denetimi: "pek tavsiye edilmez", "not a good choice" kaçıyordu
   "tavsiye edilmez", "tavsiye etmeyiz", "not a good choice", "not a good option", "isn t recommended",
 ];
@@ -250,6 +253,9 @@ function sentences(line: string): string[] {
  *  Yalnız büyük harf ya da harf/rakam sınırından ayrılır; gündelik kelimeyle başlayan ("OnePlus" → "one plus") ayrılmaz. */
 function nameForms(name: string): string[] {
   const raw = name.trim(), out = [normalize(raw)];
+  // Kesme işareti: "McDonald's" ↔ "McDonalds", "Domino's Pizza" ↔ "Dominos Pizza"
+  if (/['’`´]/.test(raw)) out.push(normalize(raw.replace(/['’`´]/g, "")));
+  else if (/^\p{L}{5,}s$/u.test(raw)) out.push(normalize(`${raw.slice(0, -1)}'s`));
   const camel = raw.match(/^(\p{Lu}\p{Ll}{2,})(\p{Lu}\p{L}{2,})$/u), digit = raw.match(/^(\p{L}+)(\d{2,})$/u), two = raw.match(/^(\p{L}{3,})[ -](\p{L}{3,})$/u), dig2 = raw.match(/^(\p{L}+)[ -](\d{2,})$/u);
   const p = camel ?? digit;
   if (p && !COMMON_WORD_NAMES.has(p[1].toLocaleLowerCase("tr-TR"))) out.push(normalize(`${p[1]} ${p[2]}`));

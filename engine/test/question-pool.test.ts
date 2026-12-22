@@ -55,3 +55,8 @@ test("Türkçe yazılan iş, telefon İngilizce olsa da Türkçe sorulur", () =>
 test("tarif, iptal ve müşteri hizmetleri soruları havuzdan çıkar", () => {
   for (const x of ["Evde tavada et Döner nasıl yapılır", "Türk Telekom internet abonelik iptali", "Türk Telekom ev internet Müşteri Hizmetleri"]) assert.equal(m.classifyPoolQuestion(x, "informational"), null, x);
 });
+test("Türkçe ek ses uyumuna uyar; elle yazılan sorunun türü doğru bulunur (22 Aralık)", () => {
+  assert.deepEqual(["Ülker", "Pegasus", "Migros", "Arçelik", "Karaca"].map(m.ablative), ["Ülker'den", "Pegasus'tan", "Migros'tan", "Arçelik'ten", "Karaca'dan"]);
+  for (const [t, i] of [["En iyi kahve makinesi hangisi?", "comparison"], ["Antalya'da en iyi dişçi kim?", "local"], ["Yakınımda iyi bir kuaför var mı?", "local"], ["Kahve makinesi nereden alınır?", "purchase"], ["Arçelik garanti süresi kaç yıl?", "post_purchase"], ["Kahve nasıl demlenir?", "informational"], ["Which coffee machine is best?", "comparison"], ["Garanti BBVA kredi kartı en iyisi mi?", "comparison"]]) assert.equal(m.guessIntent(t), i, t);
+  for (const t of ["Finansçı olmak için hangi bölüm okunmalı?", "Kredi kartı başvurus"]) assert.equal(m.classifyPoolQuestion(t, "informational"), null, t);
+});

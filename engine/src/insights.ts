@@ -131,12 +131,14 @@ export function lossCards(answers: InsightAnswer[], mentions: InsightMention[], 
     for (const r of rows) for (const d of r.domains) counts.set(d, (counts.get(d) ?? 0) + 1);
     const sources = [...counts.entries()].map(([domain, count]) => ({ domain, count, ...ownerOf(domain, brands) }))
       .sort((x, y) => y.count - x.count || x.domain.localeCompare(y.domain)).slice(0, 8);
-    const targetSiteCited = rows.filter((r) => r.domains.some((d) => sameSite(d, domainOf(target.website)))).length;
+    // Kanal/profil adresi de karşılaştırılır (youtube.com/@ad). Videonun kanalı adresten anlaşılmaz: o zaman "gösterilmedi" denmez.
+    const own = siteKey(target.website), belirsiz = own.includes("/") && rows.some((r) => r.domains.includes(own.split("/")[0]));
+    const targetSiteCited = rows.filter((r) => r.domains.some((d) => sameSite(d, own))).length;
     const evidence: LossEvidence[] = [];
     if (sources.length === 0) evidence.push("no_sources");
     else {
       if (sources.some((s) => s.owner === "competitor")) evidence.push("competitor_own_site_cited");
-      if (target.website) evidence.push(targetSiteCited > 0 ? "target_site_cited_anyway" : "target_site_not_cited");
+      if (target.website && (targetSiteCited > 0 || !belirsiz)) evidence.push(targetSiteCited > 0 ? "target_site_cited_anyway" : "target_site_not_cited");
       if (sources.some((s) => s.owner === "third_party")) evidence.push("third_party_sources");
     }
     evidence.push(targetMentioned > 0 ? "mentioned_not_recommended" : "absent");

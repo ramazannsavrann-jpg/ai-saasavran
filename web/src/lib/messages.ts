@@ -55,6 +55,6 @@ export function runStatusText(r: Run): string {
 }
 
 export const PAUSE_TEXT: Record<string, string> = {
-  monthly_call_quota: L("Bu ayki ölçüm kotanız doldu. Yeni ölçümler gelecek ay başında açılır.", "You've used this month's measurement quota. New measurements open at the start of next month."),
-  monthly_cost_cap: L("Bu ayki maliyet tavanına ulaşıldı. Yeni ölçümler gelecek ay başında açılır.", "This month's cost cap was reached. New measurements open at the start of next month."),
+  monthly_call_quota: L("Bu dönemki ölçüm hakkınız doldu. Yeni ölçümler abonelik gününüzde açılır.", "You've used this month's measurement quota. New measurements open on your subscription day."),
+  monthly_cost_cap: L("Bu dönemki kullanım tavanına ulaşıldı. Yeni ölçümler abonelik gününüzde açılır.", "This period's usage cap was reached. New measurements open on your subscription day."),
 };
