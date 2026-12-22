@@ -37,14 +37,22 @@ export function jwsPayload(jws) {
   try { return JSON.parse(decodeURIComponent(escape(atob(part.replace(/-/g, "+").replace(/_/g, "/"))))); } catch { return null; }
 }
 
-/** Önce canlı ortam, bulunamazsa deneme (sandbox: TestFlight ve App Review) ortamı. Dönen: { env, body } ya da null. */
+/**
+ * Önce canlı ortam, bulunamazsa deneme (sandbox: TestFlight ve App Review) ortamı. Dönen: { env, body } ya da null.
+ * Uygulama App Store'da ilk kez yayınlanana kadar canlı adres 404 değil 401 döner (22 Aralık, TestFlight denemesi: Apple satışı
+ * onayladı, paket açılmadı). Bu yüzden canlıdaki 401'de de deneme ortamına sorulur. Deneme ortamı da bulamazsa 401 hata olarak
+ * kalır: anahtar sorunu "abonelik yok" sanılıp etkin abonelik kapatılmaz.
+ */
 async function appleGet(at, path, fetchFn) {
+  let denied = false;
   for (const env of ["Production", "Sandbox"]) {
     const r = await fetchFn(`${HOSTS[env]}${path}`, { headers: { Authorization: `Bearer ${at}` } });
     if (r.status === 404) continue;
+    if (r.status === 401 && env === "Production") { denied = true; continue; }
     if (!r.ok) throw new Error(`apple_${r.status}`);
     return { env, body: await r.json() };
   }
+  if (denied) throw new Error("apple_401");
   return null;
 }
 
