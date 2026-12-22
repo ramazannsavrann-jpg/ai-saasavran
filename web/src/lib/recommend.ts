@@ -27,14 +27,14 @@ export function useRecommendations(brand: Brand, type: MeasurementType, runs: Ru
     const me = engineComparison(rows).find((c) => c.isTarget);
     const engineGap = me && me.high ? { ignoredBy: me.ignoredBy, high: me.high, highK: me.byEngine[me.high].k, highN: me.byEngine[me.high].n, level: me.level } : null;
     let opportunitySites: { domain: string; count: number }[] = [];
-    let ownShare: { own: number; total: number; competitor: number } | null = null;
+    let ownShare: RecInput["ownShare"] = null;
     if (live) {
       const ans = await api.answers(lastRun.id);
       const ments = ans.length ? await api.mentionsFor(ans.map((a) => a.id)) : [];
       const host = (w: string | null) => (w ? w.replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0].toLowerCase() : "");
-      opportunitySites = sourceOpportunities(ans, ments, brand.id, [brand.website, ...comps.map((c) => c.website)].map(host).filter(Boolean)).filter((d) => !d.own);
+      opportunitySites = sourceOpportunities(ans, ments, brand.id, [brand.website, ...comps.map((c) => c.website)].map(host).filter(Boolean), [brand.name, ...comps.map((c) => c.name)]).filter((d) => !d.own);
       const o = ownedSourceShare(ans, [{ id: brand.id, name: brand.name, website: brand.website, isTarget: true }, ...comps.map((c) => ({ id: c.id, name: c.name, website: c.website, isTarget: false }))]);
-      ownShare = { own: o.own, total: o.total, competitor: o.competitor };
+      ownShare = { own: o.own, total: o.total, competitor: o.competitor, topRival: o.topRival };
     }
     const own = prods.filter((p) => !p.rival_of);
     const ids = prods.map((p) => p.id);

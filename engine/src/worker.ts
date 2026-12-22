@@ -6,7 +6,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { BudgetGuard, ResponseCache } from "./budget.ts";
 import { createHash } from "node:crypto";
 import { allRows, allRowsIn, ID_CHUNK } from "./paging.ts";
-import { analyzeResponse, listRank, type BrandRef } from "./metrics.ts";
+import { analyzeResponse, assignRanks, type BrandRef } from "./metrics.ts";
 
 /** Ölçüm yöntemi sürümü: güven aralığı, başa baş, marka tespiti ya da arama sayısı değişince artırılır (runs.method_version). */
 export const METHOD_VERSION = "2026-12-22";
@@ -218,9 +218,9 @@ export async function processNextRun(deps: WorkerDeps): Promise<WorkerResult | n
                 const label = c.labels[b.name]; const h = hits.find((x) => x.brandId === b.id)!;
                 if (!label) continue;
                 h.recommended = label === "recommended";
-                h.rank = h.recommended ? (h.rank ?? listRank(result.answerText, b)) : null;
                 classifier.set(b.id, `llm:${c.model}`);
               }
+              assignRanks(result.answerText, hits, brands); // sıra, son "önerildi" kararlarına göre
             } catch { /* kural sonucu geçerli kalır */ }
           }
           must(await db.from("mentions").insert(hits.map((h) => ({
@@ -396,15 +396,21 @@ export async function reanalyzeBrand(db: SupabaseClient, brandId: string): Promi
     type Prev = { response_id: string; brand_id: string; recommended: boolean; classifier: string; perception: unknown };
     const prev = new Map((await allRowsIn<Prev>(resp.map((r) => r.id), (c, a, z) => db.from("mentions").select("response_id,brand_id,recommended,classifier,perception", { count: "exact" })
       .in("response_id", c).order("response_id").order("brand_id").range(a, z))).map((x) => [`${x.response_id}|${x.brand_id}`, x]));
-    const rows = resp.flatMap((r) => analyzeResponse({ promptId: r.prompt_id, provider: r.provider, answerText: r.answer_text, citedUrls: r.cited_urls ?? [] }, brands, { question: qText.get(r.prompt_id) }).map((h) => {
-      const p = h.mentioned ? prev.get(`${r.id}|${h.brandId}`) : undefined;
+    const rows = resp.flatMap((r) => {
+      const hits = analyzeResponse({ promptId: r.prompt_id, provider: r.provider, answerText: r.answer_text, citedUrls: r.cited_urls ?? [] }, brands, { question: qText.get(r.prompt_id) });
+      const old = (h: { brandId: string; mentioned: boolean }) => (h.mentioned ? prev.get(`${r.id}|${h.brandId}`) : undefined);
+      for (const h of hits) { const p = old(h); if (p?.classifier?.startsWith("llm:")) h.recommended = p.recommended; }
+      assignRanks(r.answer_text, hits, brands);
+      return hits.map((h) => {
+      const p = old(h);
       const k = p?.classifier?.startsWith("llm:") ? p : undefined;
       return {
         response_id: r.id, workspace_id: run.workspace_id, brand_id: h.brandId, mentioned: h.mentioned,
-        recommended: k ? k.recommended : h.recommended, cited: h.cited, rank: k && !k.recommended ? null : h.rank, classifier: k ? k.classifier : "rules_v3",
+        recommended: h.recommended, cited: h.cited, rank: h.rank, classifier: k ? k.classifier : "rules_v3",
         perception: p?.perception ?? null,
       };
-    }));
+      });
+    });
     // Önce yazılır, sonra artık izlenmeyen markaların satırları silinir: iş yarıda kesilse de cevap boş kalmaz (21 Aralık).
     for (let i = 0; i < rows.length; i += 500) must(await db.from("mentions").upsert(rows.slice(i, i + 500), { onConflict: "response_id,brand_id" }), "anılma");
     const current = new Set(brands.map((b) => b.id));

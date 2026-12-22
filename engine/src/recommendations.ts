@@ -33,7 +33,7 @@ export interface RecInput {
   /** Ürün doğruluk kontrolünde yanlış bulunan iddialar */
   wrongClaims?: { product: string; claim: string; fact: string }[];
   /** Kendi site payı (canlı arama): kaynak gösterimlerinin kaçı sizin siteniz */
-  ownShare?: { own: number; total: number; competitor: number } | null;
+  ownShare?: { own: number; total: number; competitor: number; topRival?: { name: string; n: number } | null } | null;
   /** TruthGuard: yapay zekânın marka hakkında söylediği, bilgi kartıyla çelişen iddialar */
   wrongBrandClaims?: { claim: string; fact: string }[];
   /** Google Shopping: kendi ürününüz rakip üründen geride */
@@ -220,13 +220,16 @@ export function buildRecommendations(i: RecInput): Recommendation[] {
     });
   }
 
-  if (i.ownShare && i.website && i.ownShare.total >= 5 && i.ownShare.own / i.ownShare.total < 0.1) {
-    const o = i.ownShare, p = Math.round((o.own / o.total) * 100), pc = Math.round((o.competitor / o.total) * 100);
+  // 22 Aralık: sabit %10 sınırı neredeyse herkese uyarı veriyordu (gerçek ortalama %2,4). Artık yalnız bir rakibin sitesi
+  // sizinkinden belirgin çok kaynak gösterildiyse yazılır (en az 3 kaynak ve en az 2 kat).
+  const tr = i.ownShare?.topRival;
+  if (i.ownShare && i.website && i.ownShare.total >= 5 && tr && tr.n >= 3 && tr.n >= 2 * Math.max(1, i.ownShare.own)) {
+    const o = i.ownShare;
     add({
-      id: "own_source_low", priority: pc > p ? "yüksek" : "orta",
-      title: en ? "AI rarely cites your own site" : "Yapay zekâ kendi sitenizi neredeyse hiç kaynak göstermiyor",
-      why: en ? `Only ${p}% of cited sources were your site${pc > 0 ? `; competitors' own sites: ${pc}%` : ""} (${o.total} citations).`
-        : `Kaynak gösterimlerinin yalnız %${p}'i sizin siteniz${pc > 0 ? `; rakiplerin kendi siteleri: %${pc}` : ""} (${o.total} kaynak).`,
+      id: "own_source_low", priority: o.own === 0 ? "yüksek" : "orta",
+      title: en ? `AI cites ${tr.name}'s site more than yours` : `Yapay zekâ rakibinizin sitesini sizinkinden çok kaynak gösteriyor`,
+      why: en ? `In this measurement ${tr.name}'s own site was cited ${tr.n} times, yours ${o.own} (${o.total} citations in total).`
+        : `Bu ölçümde ${tr.name} sitesi ${tr.n} kez, sizin siteniz ${o.own} kez kaynak gösterildi (toplam ${o.total} kaynak).`,
       action: en ? "Add pages that directly answer your customers' questions (FAQ, comparison, pricing, 'best for…' pages), with clear headings and structured data; make sure AI crawlers are allowed."
         : "Müşterilerinizin sorularını doğrudan cevaplayan sayfalar ekleyin (SSS, karşılaştırma, fiyat, \"… için en iyisi\" sayfaları); net başlıklar ve yapılandırılmış veri kullanın; yapay zekâ botlarına izin verildiğinden emin olun.",
       check: en ? "Next measurement: did your own-site share rise?" : "Sonraki ölçüm: kendi site payınız arttı mı?",
@@ -249,7 +252,12 @@ export function buildRecommendations(i: RecInput): Recommendation[] {
         const both = fixed > 0 && newly > 0
           ? (en ? ` (gained ${fixed}, lost ${newly})` : ` (${fixed} soru kazanıldı, ${newly} soru kaybedildi)`)
           : "";
-        r.progress = fixed > newly
+        // Aynı soru tekrar sorulunca anılma ~%13 kendiliğinden değişir (22 Aralık, gerçek tekrar verisi); bu payın içindeki fark ilerleme sayılmaz
+        const net = Math.abs(fixed - newly), chance = net > 0 && net <= 1.96 * Math.sqrt(0.13 * overlap);
+        r.progress = chance
+          ? { status: "same", text: en ? `Since the previous measurement you appear in ${net} ${fixed > newly ? "more" : "fewer"} question${net > 1 ? "s" : ""}${both}. A change this small can be chance; AI answers vary on their own. Confirm with the next measurement.`
+            : `Önceki ölçüme göre ${net} soruda daha ${fixed > newly ? "çok" : "az"} anılıyorsunuz${both}. Bu kadar küçük fark şans olabilir; yapay zekâ cevapları kendiliğinden de değişir. Sonraki ölçümle doğrulayın.` }
+          : fixed > newly
           ? { status: "improved", text: en ? `Since the previous measurement you appear in ${fixed - newly} more question${fixed - newly > 1 ? "s" : ""}${both}.` : `Önceki ölçüme göre ${fixed - newly} soruda daha anılıyorsunuz${both}.` }
           : newly > fixed
             ? { status: "worse", text: en ? `You dropped out of ${newly - fixed} more question${newly - fixed > 1 ? "s" : ""} than you gained since the previous measurement${both}.` : `Önceki ölçüme göre ${newly - fixed} soruda daha az anılıyorsunuz${both}.` }
