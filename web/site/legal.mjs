@@ -4,6 +4,20 @@ const mail = `<a href="mailto:${E}">${E}</a>`;
 const UPDATED_EN = "22 December 2026", UPDATED_TR = "22 Aralık 2026";
 const draftEn = `<p class="small">If anything is unclear, email us and we will answer.</p>`;
 const draftTr = `<p class="small">Anlaşılmayan bir yer olursa bize yazın, cevaplarız.</p>`;
+const faqHtml = (h2, faq) => `<h2>${h2}</h2>` + faq.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join("");
+const REFUND_FAQ = [
+  ["Can I get a refund on AI SaaSavran?", "Yes. Within 14 days of your first payment for a paid plan bought on the website, you can ask for a full refund, no questions asked."],
+  ["What if I forgot to cancel and my plan renewed?", "Write to us within 7 days of the renewal charge. If you haven't used the service since the renewal, we refund it."],
+  ["How do I cancel?", "You can cancel at any time. You keep access until the end of the period you've paid for. Plans bought in the iPhone or Android app are cancelled in that store's subscriptions section."],
+  ["How long does a refund take?", "Refunds go back to the original payment method, usually within 5–10 business days. Website payments are handled by Paddle, our merchant of record."],
+];
+const IADE_FAQ = [
+  ["AI SaaSavran'da para iadesi var mı?", "Evet. Web sitesinden aldığınız ücretli pakette, ilk ödemenizden sonraki 14 gün içinde sebep sormadan tam iade isteyebilirsiniz."],
+  ["İptal etmeyi unuttum, paketim yenilendi. Ne olur?", "Yenileme ödemesinden sonraki 7 gün içinde bize yazın. O dönemde hizmeti kullanmadıysanız ödemeyi iade ederiz."],
+  ["Aboneliği nasıl iptal ederim?", "İstediğiniz zaman iptal edebilirsiniz; ödediğiniz dönemin sonuna kadar kullanmaya devam edersiniz. iPhone ya da Android uygulamasından aldığınız abonelik, o mağazanın abonelikler bölümünden iptal edilir."],
+  ["İade ne kadar sürede yapılır?", "İade, ödeme yaptığınız yönteme genelde 5–10 iş günü içinde yapılır. Web sitesindeki ödemeleri yetkili satıcımız Paddle alır."],
+  ["İade için kime yazmalıyım?", `Hesabınızdaki e-posta adresinden ${E} adresine yazın ya da makbuzunuzdaki bağlantıdan Paddle'a başvurun.`],
+];
 const wrap = (h1, updated, draft, body) => `<section class="article legal"><h1>${h1}</h1><p class="small">${updated}</p>${draft}${body}</section>`;
 
 export const LEGAL = {
@@ -63,7 +77,7 @@ export const LEGAL = {
 <p>We keep your data while your account is open and delete it within 30 days of a deletion request, except records we must keep by law. You can ask to access, correct, export or delete your data, or object to processing. If you are in the EU/EEA or UK you also have rights under the GDPR, including complaining to your data protection authority. Email ${mail}; we reply within 30 days.</p>
 <h2>Children</h2><p>The service is not intended for anyone under 18.</p>`) },
 
-  refund: { lang: "en", path: "/refund/", title: "Refund policy | AI SaaSavran", description: "Refund and cancellation policy for AI SaaSavran paid plans.", body: wrap("Refund policy", `Last updated: ${UPDATED_EN}`, "", `
+  refund: { lang: "en", path: "/refund/", title: "Refund policy | AI SaaSavran", description: "AI SaaSavran refund policy: full refund within 14 days of your first payment, cancel anytime, and a 7-day rule for unused renewals.", body: wrap("Refund policy", `Last updated: ${UPDATED_EN}`, "", `
 <p>We want you to be happy with AI SaaSavran. Orders on our website are conducted by our online reseller Paddle.com, the merchant of record for all website orders. This page covers plans bought on the website.</p>
 <h2>Bought in the mobile app</h2>
 <p>Subscriptions bought in the iPhone app are charged and renewed monthly by Apple, and those bought in the Android app by Google Play; the store shows the price before you buy. Cancel in the subscriptions section of the store you bought from. Refund requests go to Apple (reportaproblem.apple.com) or Google Play, and the store decides.</p>
@@ -73,9 +87,10 @@ export const LEGAL = {
 <p>Paid plans renew monthly. You can cancel at any time and keep access until the end of the period you've paid for. If you forgot to cancel, contact us within 7 days of a renewal charge and we'll refund it if you haven't used the service since.</p>
 <h2>How to request a refund</h2>
 <p>Email ${mail} from the address on your account, or contact Paddle through the link on your receipt. Refunds go back to the original payment method, usually within 5–10 business days.</p>
-<p>Your legal rights as a consumer in your country are not affected by this policy.</p>`) },
+<p>Your legal rights as a consumer in your country are not affected by this policy.</p>
+${faqHtml("Frequently asked questions", REFUND_FAQ)}`), faq: REFUND_FAQ, crumb: "Refund policy" },
 
-  iade: { lang: "tr", path: "/iade/", title: "İade politikası | AI SaaSavran", description: "AI SaaSavran ücretli paketleri için iade ve iptal kuralları.", body: wrap("İade politikası", `Son güncelleme: ${UPDATED_TR}`, "", `
+  iade: { lang: "tr", path: "/iade/", title: "İade politikası | AI SaaSavran", description: "AI SaaSavran iade politikası: ilk ödemeden sonra 14 gün içinde koşulsuz tam iade, istediğiniz zaman iptal, yenilemede 7 gün kuralı.", body: wrap("İade politikası", `Son güncelleme: ${UPDATED_TR}`, "", `
 <p>Web sitesindeki siparişler, bu siparişlerin tümünde yetkili satıcı (merchant of record) olan çevrim içi satıcımız Paddle.com üzerinden alınır. Bu sayfa web sitesinden alınan paketler içindir.</p>
 <h2>Mobil uygulamadan aldıysanız</h2>
 <p>iPhone uygulamasında aldığınız abonelikte ödemeyi Apple, Android uygulamasında aldığınızda Google Play alır ve her ay yeniler; fiyatı satın almadan önce mağaza gösterir. İptal, aboneliği aldığınız mağazanın abonelikler bölümünden yapılır. İade isteği Apple'a (reportaproblem.apple.com) ya da Google Play'e yapılır; kararı mağaza verir.</p>
@@ -85,5 +100,6 @@ export const LEGAL = {
 <p>Ücretli paketler aylık yenilenir. İstediğiniz zaman iptal edebilirsiniz; ödediğiniz dönemin sonuna kadar kullanmaya devam edersiniz. İptal etmeyi unuttuysanız, yenileme ödemesinden sonraki 7 gün içinde yazın; o dönemde hizmeti kullanmadıysanız iade ederiz.</p>
 <h2>Nasıl istenir?</h2>
 <p>Hesabınızdaki e-posta adresinden ${mail} adresine yazın ya da makbuzunuzdaki bağlantıdan Paddle'a başvurun. İade, ödeme yaptığınız yönteme genelde 5–10 iş günü içinde yapılır.</p>
-<p>Bu politika, yasal tüketici haklarınızı kısıtlamaz.</p>`) },
+<p>Bu politika, yasal tüketici haklarınızı kısıtlamaz.</p>
+${faqHtml("Sık sorulan sorular", IADE_FAQ)}`), faq: IADE_FAQ, crumb: "İade politikası" },
 };
