@@ -29,6 +29,7 @@ import { Report } from "./screens/Report";
 import { Activity } from "./screens/Activity";
 import { Account } from "./screens/Account";
 import { initPush } from "./push";
+import { DEVICE_STORE, restore } from "./store";
 import { initOAuthReturn } from "./oauth";
 import { initBackButton } from "./back";
 
@@ -47,11 +48,17 @@ function Tabs() {
   // useNavigate her sayfa değişiminde yeni fonksiyon döner: dinleyici bir kez kurulur, güncel nav ref'ten okunur
   const navRef = useRef(nav);
   navRef.current = nav;
-  const { select } = useApp();
+  const { select, current, reload } = useApp();
   const selectRef = useRef(select);
   selectRef.current = select;
   useEffect(() => initPush((p) => navRef.current(p), (id) => selectRef.current(id)), []);
   const [gen, setGen] = useState(0);
+  // iPhone: sunucuya ulaşmamış satın alma (ağ kesildi ya da mağaza sayfasından alındı) uygulama açılınca hesaba işlenir
+  const wsId = current?.id;
+  useEffect(() => {
+    if (DEVICE_STORE !== "app_store" || !wsId) return;
+    void restore(wsId, true).then(async (n) => { if (n > 0) { await reload(); setGen((g) => g + 1); } }).catch(() => undefined);
+  }, [wsId, reload]);
   const pull = usePullToRefresh(() => setGen((g) => g + 1));
   return (
     <div className="app" {...pull.handlers}>
