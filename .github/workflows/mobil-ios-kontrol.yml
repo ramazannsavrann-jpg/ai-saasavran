@@ -14,18 +14,18 @@ concurrency:
 
 jobs:
   build:
-    # Apple 28 Nisan 2026'dan beri yalnız Xcode 26+ / iOS 26 SDK ile derlenen yüklemeyi kabul ediyor (macos-15 varsayılanı 16.4)
-    runs-on: macos-26
-    timeout-minutes: 40
+    # Xcode 27 / iOS 27 SDK (sahip kararı 22 Aralık; Apple Nisan 2027'den sonra zorunlu tutuyor). Sunucuda varsayılan Xcode 27.1
+    runs-on: xcode-27
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Xcode sürümü (en az 26)
+      - name: Xcode sürümü (en az 27)
         run: |
           xcodebuild -version
-          test "$(xcodebuild -version | sed -n 's/^Xcode \([0-9]*\).*/\1/p')" -ge 26
+          test "$(xcodebuild -version | sed -n 's/^Xcode \([0-9]*\).*/\1/p')" -ge 27
       - run: npm ci --prefix web
       - name: Ekranları derle ve iOS projesine kopyala
         working-directory: web
@@ -50,7 +50,25 @@ jobs:
           mkdir -p ekran; xcrun simctl io "$UDID" screenshot ekran/acilis.png
           xcrun simctl spawn "$UDID" launchctl list | grep com.aisaasavran.app || { echo "Uygulama açılışta kapandı"; cat "$RUNNER_TEMP/app.log"; exit 1; }
           cat "$RUNNER_TEMP/app.log" | tail -40
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Dokunarak çökme testi (Maestro)
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          export PATH="$PATH:$HOME/.maestro/bin" MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_DRIVER_STARTUP_TIMEOUT=300000
+          UDID=$(xcrun simctl list devices booted -j | python3 -c "import json,sys;print([x['udid'] for v in json.load(sys.stdin)['devices'].values() for x in v][0])")
+          cp web/ios/maestro/duman.yaml ekran/ && cd ekran
+          S=0; maestro --device "$UDID" test duman.yaml --debug-output "$RUNNER_TEMP/maestro" --flatten-debug-output || S=1
+          xcrun simctl io "$UDID" screenshot son.png || true
+          find "$RUNNER_TEMP/maestro" -name '*.png' -exec cp {} . \; || true
+          # Çökme kaydı: uygulamanın adıyla yeni rapor varsa test düşer
+          ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep '^App-' && { echo "ÇÖKME KAYDI VAR"; cp ~/Library/Logs/DiagnosticReports/App-* .; S=1; }
+          [ $S = 0 ] && echo "Çökme yok, akış tamam"
+          exit $S
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: ios-ekran
           path: ekran

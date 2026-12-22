@@ -54,3 +54,16 @@ else {
     say(`ASC_IAP_KEY: ${r.status === 401 ? "HATA (Apple kabul etmedi: HTTP 401)" : `Apple kabul etti (HTTP ${r.status})`}`);
   } catch { say("ASC_IAP_KEY: HATA (geçerli .p8 değil)"); }
 }
+// Apple ile giriş anahtarı (hesap silinince izin iptali): uydurma kod gönderilir. invalid_grant = anahtar kabul edildi, kod geçersiz
+// (beklenen); invalid_client = anahtar, kimlik ya da uygulama eşleşmiyor.
+const { SIWA_KEY_P8, SIWA_KEY_ID } = process.env;
+if (!SIWA_KEY_P8 || !SIWA_KEY_ID) say("SIWA_KEY: YOK (hesap silinince Apple izni otomatik iptal edilmez)");
+else {
+  try {
+    const { siwaSecret } = await import("../../functions/api/apple-revoke.js");
+    const r = await fetch("https://appleid.apple.com/auth/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ client_id: BUNDLE, client_secret: await siwaSecret({ SIWA_KEY_P8, SIWA_KEY_ID }), grant_type: "authorization_code", code: "gecersiz-deneme-kodu" }).toString() });
+    const e = (await r.json().catch(() => ({}))).error ?? `HTTP ${r.status}`;
+    say(`SIWA_KEY: ${e === "invalid_grant" ? "Apple kabul etti" : `HATA (${e})`}`);
+  } catch { say("SIWA_KEY: HATA (geçerli .p8 değil)"); }
+}

@@ -83,7 +83,7 @@ export function Measure() {
                 <button className="btn btn-primary btn-lg" onClick={() => nav("/paket")}>{L("Paketleri gör", "See plans")}</button>
               </div>
             ) : (
-              <button className="btn btn-primary btn-lg" onClick={() => void m.start()} disabled={m.busy || !qs.length}>{Icon.play}{m.busy ? L("Başlatılıyor…", "Starting…") : L("Ölçümü başlat", "Start measuring")}</button>
+              <button className="btn btn-primary btn-lg" style={{ position: "sticky", bottom: 28, zIndex: 1 }} onClick={() => void m.start()} disabled={m.busy || !qs.length}>{Icon.play}{m.busy ? L("Başlatılıyor…", "Starting…") : L("Ölçümü başlat", "Start measuring")}</button>
             )}
           <Err msg={m.err} />
           <p className="muted small m0 center-t">

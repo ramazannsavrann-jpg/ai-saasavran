@@ -285,7 +285,7 @@ test("Mobil: kayıt → işletme kurulumu → ölçüm → rakip → bildirimler
   await page.getByRole("button", { name: "Şifreyi kaydet" }).click();
   await expect(page.getByText("Şifreniz değiştirildi.")).toBeVisible();
   await shot(page, "07-hesap");
-  await page.getByRole("button", { name: "Hesap ve veriler" }).click();
+  await page.getByRole("button", { name: "Hesabı sil" }).click();
   await page.getByRole("button", { name: "Hesabımı kalıcı olarak sil" }).click();
   await expect(page.getByRole("link", { name: "Başla" })).toBeVisible(); // silinen hesap hatırlanmaz
   expect(stack.sql(`select count(*) from auth.users where email = 'mobil@ornek.test'`).trim()).toBe("0");

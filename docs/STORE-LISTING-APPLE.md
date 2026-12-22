@@ -56,7 +56,7 @@ Sign in with the demo account below (Sign-In → email and password). It already
 - Third-party AI consent (5.1.2(i)): shown on first launch before any data is entered.
 - Sign in with Apple: shown above Google on the sign-in screen.
 - Subscriptions: More → Plan (Diğer → Paket). Four monthly plans: Bronze, Silver, Gold, Platinum. Restore Purchases is at the bottom.
-- Account deletion: More → My account → Account and data (Diğer → Hesabım → Hesap ve veriler).
+- Account deletion: More → My account → Delete account (Diğer → Hesabım → Hesabı sil).
 - Language can be switched to English in More → My account → Language.
 ```
 İnceleme hesabı Apple'a özel açılır: mevcut `inceleme@` alanının adı "Google Play inceleme" ve ekranda görünür (2.3.10). Alan **işletme** türünde ve

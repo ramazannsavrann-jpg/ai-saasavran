@@ -58,6 +58,9 @@ export function Plans() {
   const lockedByStore = st ? st.renewing || !!hold : b.billing_source !== "paddle";
   const heldOn: StorePlatform = st?.on ?? billStore ?? DEVICE_STORE ?? "google_play";
 
+  // Mağazanın abonelik penceresi kapanınca yapılan değişiklik (paket yükseltme, iptal) mağazaya yeniden sorulur
+  const openManage = () => void manage().then(() => refreshStoreSubs(current!.id, renewing.data?.rows ?? [])).catch(() => 0).then(reload);
+
   async function run(key: string, f: () => Promise<string>) {
     setBusy(key); setErr(null); setMsg(null); haptic.tap();
     try { const r = await f(); setMsg(resultText(r, L)); if (["ok", "pack_ok", "restored", "already_granted"].includes(r)) haptic.done(); reload(); }
@@ -88,7 +91,7 @@ export function Plans() {
           <b>{SUBS.find((s) => s.plan === b.plan) ? L(SUBS.find((s) => s.plan === b.plan)!.tr, SUBS.find((s) => s.plan === b.plan)!.en) : b.plan}</b>
           {until && <span className="muted">{b.subscription_status === "past_due" ? L(`Ödeme alınamadı; ${storeName(billStore)} ödeme yönteminizi kontrol edin.`, `Payment failed; check your ${storeName(billStore)} payment method.`) : L(`Sonraki yenileme ya da bitiş: ${until}`, `Next renewal or end: ${until}`)}</span>}
           {billStore === DEVICE_STORE
-            ? <button className="btn btn-ghost" onClick={() => void manage()}>{L(`${storeIn(billStore)} yönet`, `Manage in ${storeName(billStore)}`)}</button>
+            ? <button className="btn btn-ghost" onClick={openManage}>{billStore === "app_store" ? L("Paketi değiştir ya da iptal et", "Change or cancel plan") : L(`${storeIn(billStore)} yönet`, `Manage in ${storeName(billStore)}`)}</button>
             : <span className="muted">{manageHint(billStore!, L)}</span>}
           <span className="muted small">{L("İptal ederseniz ödediğiniz dönemin sonuna kadar kullanmaya devam edersiniz.", "If you cancel, you keep using it until the end of the period you paid for.")}</span>
         </div>
@@ -126,7 +129,8 @@ export function Plans() {
       {!onWeb && (
         <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <h2 className="label">{onStore ? L("Diğer paketler", "Other plans") : L("Paketler", "Plans")}</h2>
-          {lockedByStore && !hold && <p className="muted small" style={{ margin: 0 }}>{L(`Paket değiştirmek için önce mevcut aboneliğinizi ${storeIn(heldOn)} iptal edin. İptal ettiğiniz paket dönem sonuna kadar açık kalır. Yeni paketi şimdi alırsanız hemen başlar ve ücreti hemen alınır.`, `To switch plans, first cancel your current subscription in ${storeName(heldOn)}. The canceled plan stays active until its period ends. A new plan bought now starts right away and is charged right away.`)}</p>}
+          {lockedByStore && !hold && heldOn === "app_store" && DEVICE_STORE === "app_store" && <p className="muted small" style={{ margin: 0 }}>{L("Paket değiştirmek için yukarıdaki \"Paketi değiştir ya da iptal et\"e dokunun. Üst pakete hemen geçersiniz, kalan günlerinizin bedelini Apple iade eder. Alt pakete dönem bitince geçersiniz. İki paket için birden ücret alınmaz.", "To switch plans, tap \"Change or cancel plan\" above. Upgrades start right away and Apple refunds your remaining days. Downgrades start when the current period ends. You're never charged for two plans at once.")}</p>}
+          {lockedByStore && !hold && !(heldOn === "app_store" && DEVICE_STORE === "app_store") && <p className="muted small" style={{ margin: 0 }}>{L(`Paket değiştirmek için önce mevcut aboneliğinizi ${storeIn(heldOn)} iptal edin. İptal ettiğiniz paket dönem sonuna kadar açık kalır. Yeni paketi şimdi alırsanız hemen başlar ve ücreti hemen alınır.`, `To switch plans, first cancel your current subscription in ${storeName(heldOn)}. The canceled plan stays active until its period ends. A new plan bought now starts right away and is charged right away.`)}</p>}
           {!STORE_AVAILABLE || prices === null ? (
             <div className="card" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               <span>{L("Paketler şu an yüklenemedi. Biraz sonra tekrar deneyin.", "Plans couldn't be loaded right now. Please try again later.")}</span>

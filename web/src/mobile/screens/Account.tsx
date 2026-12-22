@@ -5,6 +5,8 @@ import { useNavigate } from "react-router-dom";
 import { useApp, useLoad } from "../../lib/app";
 import { api } from "../../lib/data";
 import { sb, friendlyError } from "../../lib/supabase";
+import { SITE_ORIGIN } from "../../lib/env";
+import { withdrawAiConsent } from "./AiConsent";
 import { CREDIT_TEXT } from "../../lib/plans";
 import { L, getLang, switchLang } from "../../lib/i18n";
 import { Err, Head, Icon, LoadError, Sheet, goBack } from "../ui";
@@ -39,6 +41,12 @@ export function Account() {
   const [err, setErr] = useState<string | null>(null);
   const [del, setDel] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [aiOff, setAiOff] = useState(false);
+  async function withdrawAi() {
+    setBusy(true); setErr(null);
+    try { await withdrawAiConsent(spaces.map((w) => w.id)); window.location.reload(); }
+    catch (e) { setErr(friendlyError(e)); setBusy(false); }
+  }
   const [pwOpen, setPwOpen] = useState(false);
   const [pwMsg, setPwMsg] = useState<string | null>(null);
   async function changePassword(e: FormEvent<HTMLFormElement>) {
@@ -141,14 +149,14 @@ export function Account() {
           <div className="card" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {quota.data?.hybrid ? (() => { const q = quota.data!; const row = (label: string, used: number, cap: number) => (
               <>
-                <div style={{ display: "flex", justifyContent: "space-between" }}><span>{label}</span><span style={{ fontWeight: 700 }}>{used.toLocaleString("tr-TR")} / {cap.toLocaleString("tr-TR")}</span></div>
+                <div style={{ display: "flex", justifyContent: "space-between" }}><span>{label}</span><span style={{ fontWeight: 700 }}>{used.toLocaleString(L("tr-TR", "en-US"))} / {cap.toLocaleString(L("tr-TR", "en-US"))}</span></div>
                 <div className="meter"><i style={{ width: `${Math.min(100, Math.round((used / Math.max(1, cap)) * 100))}%`, background: "var(--accent)" }} /></div>
               </>);
               return <>
                 {row(L("Yanıt hakkı", "Answer credits"), q.manual_used, q.manual_cap)}
                 <span className="muted small">{CREDIT_TEXT()}</span>
               </>; })() : <>
-              <div style={{ display: "flex", justifyContent: "space-between" }}><span>{L("Yapay zekâ cevabı", "AI answers")}</span><span style={{ fontWeight: 700 }}>{u.engine_calls.toLocaleString("tr-TR")} / {u.engine_call_limit.toLocaleString("tr-TR")}</span></div>
+              <div style={{ display: "flex", justifyContent: "space-between" }}><span>{L("Yapay zekâ cevabı", "AI answers")}</span><span style={{ fontWeight: 700 }}>{u.engine_calls.toLocaleString(L("tr-TR", "en-US"))} / {u.engine_call_limit.toLocaleString(L("tr-TR", "en-US"))}</span></div>
               <div className="meter"><i style={{ width: `${Math.min(100, Math.round((u.engine_calls / Math.max(1, u.engine_call_limit)) * 100))}%`, background: "var(--accent)" }} /></div>
             </>}
             <span className="muted small">{L(`${u.brand_limit} marka · marka başına ${u.prompt_limit} soru · ${u.competitor_limit} rakip`, `${u.brand_limit} brands · ${u.prompt_limit} questions per brand · ${u.competitor_limit} competitors`)}</span>
@@ -165,7 +173,7 @@ export function Account() {
       <h2 className="label">{L("Ayarlar", "Settings")}</h2>
       <div className="list">
         <label className="row">{L("Dil", "Language")}
-          <select value={getLang()} onChange={(e) => switchLang(e.target.value as "tr" | "en")} style={{ background: "transparent", border: 0, color: "var(--muted)", fontSize: 15, minHeight: 48 }}>
+          <select value={getLang()} onChange={(e) => switchLang(e.target.value as "tr" | "en")} style={{ background: "transparent", border: 0, color: "var(--muted)", fontSize: 15, minHeight: 48, WebkitAppearance: "none", appearance: "none", textAlign: "right" }}>
             <option value="tr">Türkçe</option><option value="en">English</option>
           </select>
         </label>
@@ -178,10 +186,23 @@ export function Account() {
           </form>
         )}
       </div>
+      <h2 className="label">{L("Gizlilik ve yardım", "Privacy and help")}</h2>
+      <div className="list">
+        <button className="row" onClick={() => setAiOff(true)}>{L("Yapay zekâya gönderme onayı", "Consent to send to AI")}<span className="muted">{Icon.chevron}</span></button>
+        <a className="row" href={`${SITE_ORIGIN}${L("/gizlilik", "/privacy/")}`} target="_blank" rel="noreferrer">{L("Gizlilik Bildirimi", "Privacy Notice")}<span className="muted">{Icon.chevron}</span></a>
+        <a className="row" href={`${SITE_ORIGIN}${L("/kosullar", "/terms/")}`} target="_blank" rel="noreferrer">{L("Kullanım Koşulları", "Terms of Use")}<span className="muted">{Icon.chevron}</span></a>
+        <a className="row" href="mailto:info@aisaasavran.com">{L("Bize yazın", "Contact us")}<span className="muted small">info@aisaasavran.com</span></a>
+      </div>
+      <Sheet open={aiOff} onClose={() => setAiOff(false)} title={L("Onayı geri almak", "Withdrawing consent")}>
+        <p style={{ margin: 0 }}>{L("Onay verdiğiniz için işletme bilgileriniz ve sorularınız ChatGPT, Gemini, Claude ve Perplexity'ye gönderiliyor. Onayı geri alırsanız haftalık otomatik ölçüm kapanır ve yeniden onay verene kadar ölçüm yapılmaz. Hesabınız ve eski sonuçlarınız durur; aboneliğiniz varsa ayrıca iptal etmeniz gerekir.", "Because you agreed, your business details and questions are sent to ChatGPT, Gemini, Claude and Perplexity. If you withdraw, weekly automatic measurements turn off and nothing is measured until you agree again. Your account and past results stay; a subscription must be cancelled separately.")}</p>
+        <Err msg={err} />
+        <button className="btn btn-danger-solid" disabled={busy} onClick={() => void withdrawAi()}>{L("Onayı geri al", "Withdraw consent")}</button>
+        <button className="btn btn-ghost" onClick={() => setAiOff(false)}>{L("Vazgeç", "Cancel")}</button>
+      </Sheet>
       {pwMsg && <p className="ok" role="status">{pwMsg}</p>}
       <Err msg={err} />
       <button className="btn btn-ghost" onClick={signOut} disabled={outBusy}>{outBusy ? L("Çıkış yapılıyor…", "Signing out…") : L("Çıkış yap", "Sign out")}</button>
-      <button className="btn btn-text" style={{ alignSelf: "center", color: "var(--muted)" }} onClick={() => setDel(true)}>{L("Hesap ve veriler", "Account and data")}</button>
+      <button className="btn btn-text" style={{ alignSelf: "center", color: "var(--muted)" }} onClick={() => setDel(true)}>{L("Hesabı sil", "Delete account")}</button>
       <Sheet open={del} onClose={appleManual ? () => void finishDelete() : closeDelete} title={appleManual ? L("Hesabınız silindi", "Your account was deleted") : L("Hesabı silmek", "Deleting your account")}>
         {appleManual ? <>
           <p style={{ margin: 0 }}>{L("Apple ile giriş iznini de kaldırmak için iPhone'da Ayarlar → adınız → Apple ile Giriş bölümünden SaaSavran'ı silin.", "To remove the Sign in with Apple permission too, open Settings → your name → Sign in with Apple on your iPhone and delete SaaSavran.")}</p>

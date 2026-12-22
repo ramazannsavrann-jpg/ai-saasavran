@@ -11,6 +11,17 @@ import { L } from "../../lib/i18n";
 const KEY = "yz-onay-v1";
 const given = () => { try { return localStorage.getItem(KEY) === "1"; } catch { return false; } };
 
+/** Onayı geri alma (5.1.1(ii)): önce haftalık otomatik ölçüm kapanır, sonra onay kaydı hesaptan ve telefondan silinir. */
+export async function withdrawAiConsent(workspaces: string[]) {
+  if (workspaces.length) {
+    const { error } = await sb().from("brands").update({ auto_weekly: false }).in("workspace_id", workspaces).eq("auto_weekly", true);
+    if (error) throw error;
+  }
+  const { error } = await sb().auth.updateUser({ data: { ai_consent_at: null } });
+  if (error) throw error;
+  try { localStorage.removeItem(KEY); } catch { /* yok say */ }
+}
+
 export function AiConsentGate({ children }: { children: ReactNode }) {
   const { session } = useApp();
   const [ok, setOk] = useState(given);
