@@ -10,6 +10,8 @@ PAKET_NO=5 npm run build:mobile >/dev/null; grep -rl "Do AIs recommend your busi
 rm -rf "$T/b"; mkdir "$T/b"; echo '<!doctype html><html><body>bozuk paket</body></html>' > "$T/b/index.html"; (cd "$T/b" && zip -qr "$T/6.zip" .)
 PAKET_NO=0 npm run build:mobile >/dev/null; npx cap sync ios >/dev/null
 /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity:NSAllowsLocalNetworking bool true" ios/App/App/Info.plist # yalnız bu test derlemesinde
+# Eklenti http adresini reddeder (httpsOnly; gerçek uygulamada açık kalır). Yerel test sunucusu http olduğu için yalnız burada kapatılır.
+python3 -c "import json;p='ios/App/App/capacitor.config.json';c=json.load(open(p));c['plugins']['CapacitorUpdater']['httpsOnly']=False;json.dump(c,open(p,'w'))"
 cd ios/App; xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build | tail -3; cd "$K"
 echo 5 > "$T/aktif"; python3 web/ios/maestro/guncelleme-sunucu.py "$T" > "$T/sunucu.log" 2>&1 & S=$!; trap 'cat "$T/sunucu.log"; kill $S' EXIT
 xcrun simctl terminate "$UDID" com.aisaasavran.app || true; xcrun simctl uninstall "$UDID" com.aisaasavran.app; xcrun simctl install "$UDID" "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app"
