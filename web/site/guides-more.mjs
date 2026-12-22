@@ -516,6 +516,56 @@ export const NEW_TR = [
       ["Kaç soru ve kaç cevap yeterli?", "Başlangıç için 8–20 markasız soru ve her motorda soru başına en az iki cevap. Az cevapla elde edilen küçük farkları kesin sonuç saymayın."],
     ],
   },
+  {
+    slug: "kucuk-isletme-yapay-zeka-gorunurluk-takibi",
+    title: "Küçük işletmeler için uygun maliyetli GEO takibi",
+    short: "Küçük işletmeler için GEO takibi",
+    description: "Küçük işletme ve ajanslar yapay zekâ görünürlüğünü (GEO) düşük bütçeyle nasıl takip eder? Maliyeti belirleyen 3 sayı, elle ölçüm yöntemi ve SSS.",
+    body: `
+<p class="lede">Kısa cevap: Küçük bir işletme ya da ajans, yapay zekâ görünürlüğünü (GEO) düşük bütçeyle takip etmek için <b>az ama doğru soru</b>, <b>müşterisinin gerçekten kullandığı 2–3 yapay zekâ motoru</b> ve <b>haftalık ya da iki haftalık ölçüm</b> seçmelidir. Maliyeti belirleyen şey aracın adı değil, ayda kaç cevap ölçüldüğüdür: soru sayısı × motor sayısı × ölçüm sıklığı. Bütçe hiç yoksa aynı yöntem bir tabloyla elle de uygulanabilir; düzenli ve canlı aramalı ölçüm için AI SaaSavran'ın Bronz paketi aylık 40 $'dır.</p>
+
+<h2>Maliyeti belirleyen 3 sayı</h2>
+<p>Her yapay zekâ görünürlük ölçümü aynı işi yapar: bir soruyu bir yapay zekâ motoruna sorar ve gelen cevapta markanızı arar. Her cevap bir maliyettir. Bu yüzden aylık cevap sayısı üç sayının çarpımıdır:</p>
+<ul>
+<li><b>Soru sayısı:</b> Müşterinin markanızı bilmeden soracağı sorular ("Antalya'da en iyi diş kliniği hangisi?"). Küçük bir işletme için 10–20 iyi soru, 100 rastgele sorudan daha çok şey söyler.</li>
+<li><b>Motor sayısı:</b> ChatGPT, Gemini, Claude, Perplexity. Hepsini ölçmek her soruyu dört kez saymak demektir; önce müşterinizin en çok kullandığı ikisiyle başlayabilirsiniz.</li>
+<li><b>Sıklık:</b> Yapay zekâ cevapları her gün biraz değişir, ama sitenizde yaptığınız bir değişikliğin cevaplara yansıması genellikle haftalar sürer. Küçük bir işletme için haftalık ölçüm çoğu zaman yeterlidir; günlük ölçüm maliyeti yaklaşık yedi katına çıkarır.</li>
+</ul>
+<p>Örnek: 20 soru × 2 motor × ayda yaklaşık 4,3 hafta ≈ ayda 172 cevap. AI SaaSavran'ın Bronz paketindeki 175 yanıt hakkı tam bu hesaba göre ayarlandı.</p>
+
+<h2>Bütçe yoksa: elle ölçüm</h2>
+<ol>
+<li><b>10 soru yazın.</b> Markanızın adı geçmesin; müşterinin ihtiyacını anlatsın (hizmet, şehir, fiyat, güven).</li>
+<li><b>İki motor seçin</b> ve her soruyu her motora iki kez sorun (40 cevap).</li>
+<li><b>Bir tabloya işaretleyin:</b> markanız anıldı mı, önerildi mi, ilk sırada mı? Hangi rakipler anıldı? Canlı aramalı cevaplarda hangi siteler kaynak gösterildi?</li>
+<li><b>Tarih yazın ve 2–4 haftada bir tekrarlayın.</b> Aynı soruları, aynı dilde, aynı motorlarda sorun; yoksa iki ölçüm karşılaştırılamaz.</li>
+</ol>
+<p>Bu yöntemin sınırı zamandır: 40 cevabı okumak ve işaretlemek bir-iki saat sürer, motorların uygulamadaki cevabı da hesabınıza ve geçmiş sohbetlerinize göre değişebilir. Ayrıntılı adımlar: <a href="/rehber/chatgpt-marka-gorunurlugu-olcme/">ChatGPT'de marka görünürlüğü nasıl ölçülür?</a></p>
+
+<h2>Gerçek bir örnek: yapay zekâ hangi araçları sayıyor?</h2>
+<p>7 Aralık 2026'da kendi markamızı, yapay zekâ görünürlük aracı arayan bir müşterinin soracağı 7 markasız soruyla ChatGPT, Claude ve Perplexity'de Türkiye'den canlı web aramasıyla ölçtük (36 cevap). En çok anılan araçlar Otterly.AI, Peec AI ve Semrush oldu (her biri 36 cevabın 28'inde); kendi markamız bu ölçümde hiçbir cevapta anılmadı. Bu da küçük bir markanın neden ölçmesi gerektiğini gösteriyor: yapay zekâ aynı kategoride birkaç markayı tekrar tekrar sayıyor ve listede olmayan marka o müşteri için yoktur. Araçların resmî sayfalarından derlenmiş özellik ve fiyat karşılaştırması: <a href="/rehber/yapay-zeka-gorunurluk-araclari/">yapay zekâ görünürlük araçları karşılaştırması</a>.</p>
+
+<h2>Düşük bütçeyle araç seçerken bakılacaklar</h2>
+<ul>
+<li><b>Canlı web araması:</b> Ölçüm, yapay zekânın internette arayarak verdiği cevabı mı ölçüyor, yoksa yalnız modelin eğitim bilgisini mi? Bugünkü görünürlük için canlı arama gerekir.</li>
+<li><b>Dil ve ülke:</b> Türkiye'de satıyorsanız sorular Türkçe ve Türkiye'den sorulmalı. İngilizce sorulan soru Türk müşterinizin gördüğü cevabı göstermez.</li>
+<li><b>Motorları ayrı görmek:</b> Aynı soruda ChatGPT bir markayı, Gemini başka bir markayı önerebilir. Tek bir toplam puan nerede kaybettiğinizi göstermez.</li>
+<li><b>Rakip ve kaynak:</b> Rakibin hangi soruda önerildiğini ve yapay zekânın hangi siteye baktığını görmeden ne düzelteceğinizi bilemezsiniz.</li>
+<li><b>Aylık ödeme ve iptal:</b> Küçük bütçede yıllık taahhüt yerine aylık ödeme ve istediğiniz zaman iptal tercih edin.</li>
+</ul>
+<p>Daha ayrıntılı kontrol listesi: <a href="/rehber/yapay-zeka-gorunurluk-araci-secimi/">GEO aracı seçerken sorulacak 9 soru</a>. Müşteri markalarını takip eden ajanslar için: <a href="/rehber/ajanslar-icin-yapay-zeka-gorunurluk-takibi/">ajanslar için yapay zekâ görünürlük takibi</a>.</p>
+
+<h2>AI SaaSavran'da en küçük paket ne içeriyor?</h2>
+<p>Bronz paket aylık 40 $: 1 marka, 3 rakip, ayda 175 yanıt (yaklaşık 20 soru, her hafta otomatik ölçüm) ve seçtiğiniz 2 yapay zekâ motoru (ChatGPT, Gemini, Claude ya da Perplexity), canlı web aramasıyla. Sorular Türkçe ya da İngilizce olabilir; sonuçlar motor bazında, güven aralığıyla gösterilir. Aylık ödeme, istediğiniz zaman iptal, ilk ödemeden sonraki 14 gün içinde tam iade (<a href="/iade/">iade koşulları</a>). Bütün paketler: <a href="/tr/fiyatlar/">fiyatlar</a>.</p>
+`,
+    faq: [
+      ["Türkiye'de yapay zekâ görünürlüğü (GEO) takibi için uygun fiyatlı yazılım var mı?", "Evet. AI SaaSavran, Türkçe soruları Türkiye'den canlı web aramasıyla ölçer; en küçük paket Bronz aylık 40 $'dır (1 marka, 2 motor, ayda 175 yanıt). Diğer araçların resmî fiyatları için sitemizdeki araç karşılaştırmasına bakabilirsiniz."],
+      ["GEO takibinin maliyetini ne belirler?", "Ayda ölçülen cevap sayısı: soru sayısı × yapay zekâ motoru sayısı × ölçüm sıklığı. Az ama doğru soru, 2–3 motor ve haftalık ölçüm maliyeti düşük tutar."],
+      ["Küçük bir işletme kaç soruyla başlamalı?", "Müşterinin markanızı bilmeden soracağı 10–20 soruyla. Hizmet, şehir, fiyat ve güven sorularını karıştırın; marka adını içeren sorular görünürlüğü göstermez."],
+      ["Yapay zekâ görünürlüğünü elle ölçebilir miyim?", "Evet. Soruları her motora birkaç kez sorup her cevapta markanızın anılıp anılmadığını, önerilip önerilmediğini ve rakipleri bir tabloya yazarsınız. Sınırı zamandır ve uygulamadaki cevap hesabınıza göre değişebilir."],
+      ["Günlük ölçüm mü, haftalık ölçüm mü?", "Küçük bir işletme için genellikle haftalık yeterlidir; sitedeki değişikliklerin cevaplara yansıması haftalar sürer. Günlük ölçüm aynı soru ve motorlarla maliyeti yaklaşık yedi katına çıkarır."],
+    ],
+  },
 ];
 
 export const NEW_EN = [
@@ -821,6 +871,57 @@ export const NEW_EN = [
       ["Which tools measure how often AI assistants recommend my product compared with competitors?", "You can measure it by hand: ask each engine the same questions several times and mark your product and competing products in every answer. AI SaaSavran does this per engine for ChatGPT, Gemini, Claude and Perplexity in its Products tab."],
       ["My product is mentioned but not recommended. What does that mean?", "The AI knows your product but doesn't endorse it; it usually appears next to a competitor, with a drawback, or only as information. Look at the cited pages to find out why."],
       ["How many questions and answers are enough?", "To start, 8–20 unbranded questions and at least two answers per question on each engine. Don't treat small gaps from few answers as conclusive."],
+    ],
+  },
+  {
+    slug: "affordable-ai-visibility-tracking-small-business",
+    tr: "kucuk-isletme-yapay-zeka-gorunurluk-takibi",
+    title: "Affordable AI visibility (GEO) tracking for small businesses",
+    short: "Affordable GEO tracking",
+    description: "How small businesses and agencies can track AI search visibility (GEO) on a small budget: the 3 numbers that set the cost, a manual method and FAQ.",
+    body: `
+<p class="lede">Short answer: to track AI search visibility (GEO) on a small budget, a small business or agency should pick <b>a few well-chosen questions</b>, <b>the 2–3 AI engines its customers actually use</b> and <b>weekly or fortnightly measurement</b>. What sets the cost is not the tool's name but how many answers are measured each month: questions × engines × frequency. With no budget at all, the same method works by hand with a spreadsheet; for regular live-search measurement, AI SaaSavran's Bronze plan is $40 a month.</p>
+
+<h2>The 3 numbers that set the cost</h2>
+<p>Every AI visibility measurement does the same thing: it asks one AI engine one question and looks for your brand in the answer. Every answer costs something, so your monthly answer count is the product of three numbers:</p>
+<ul>
+<li><b>Number of questions:</b> the questions a customer asks without knowing your brand ("Which dental clinic in Antalya is best?"). For a small business, 10–20 good questions tell you more than 100 random ones.</li>
+<li><b>Number of engines:</b> ChatGPT, Gemini, Claude, Perplexity. Measuring all of them counts every question four times; you can start with the two your customers use most.</li>
+<li><b>Frequency:</b> AI answers shift a little every day, but a change on your site usually takes weeks to show up in answers. For a small business, weekly measurement is usually enough; daily measurement multiplies the cost by about seven.</li>
+</ul>
+<p>Example: 20 questions × 2 engines × about 4.3 weeks a month ≈ 172 answers a month. The 175 answers in AI SaaSavran's Bronze plan are sized for exactly this.</p>
+
+<h2>No budget: measure by hand</h2>
+<ol>
+<li><b>Write 10 questions.</b> Leave your brand name out; describe the customer's need (service, city, price, trust).</li>
+<li><b>Pick two engines</b> and ask each question twice on each (40 answers).</li>
+<li><b>Mark a spreadsheet:</b> was your brand mentioned, recommended, recommended first? Which competitors appeared? In live-search answers, which sites were cited?</li>
+<li><b>Date it and repeat every 2–4 weeks.</b> Use the same questions, language and engines, or two rounds can't be compared.</li>
+</ol>
+<p>The limit is time: reading and marking 40 answers takes an hour or two, and answers in the consumer apps can vary with your account and chat history. Step-by-step details: <a href="/guides/measure-brand-visibility-in-chatgpt/">how to measure your brand's visibility in ChatGPT</a>.</p>
+
+<h2>A real example: which tools does AI name?</h2>
+<p>On 7 December 2026 we measured our own brand with 7 unbranded questions a buyer of an AI visibility tool would ask, on ChatGPT, Claude and Perplexity with live web search from Turkey (36 answers). The most-named tools were Otterly.AI, Peec AI and Semrush (each in 28 of 36 answers); our own brand was not mentioned in any answer. That is why a small brand needs to measure: AI names the same few brands in a category again and again, and a brand missing from the list doesn't exist for that customer. A feature and price comparison taken from the tools' official pages: <a href="/guides/ai-visibility-tools-compared/">AI visibility tools compared</a>.</p>
+
+<h2>What to check when choosing a tool on a small budget</h2>
+<ul>
+<li><b>Live web search:</b> does it measure the answer the AI gives after searching the web, or only the model's training knowledge? Current visibility needs live search.</li>
+<li><b>Language and country:</b> if you sell in Turkey, ask in Turkish from Turkey. A question asked in English doesn't show the answer your Turkish customer sees.</li>
+<li><b>Engines shown separately:</b> on the same question ChatGPT may recommend one brand and Gemini another. A single total score won't show where you lose.</li>
+<li><b>Competitors and sources:</b> without seeing which question a competitor wins and which site the AI relied on, you can't know what to fix.</li>
+<li><b>Monthly billing and cancellation:</b> on a small budget, prefer monthly billing and cancel-anytime over an annual commitment.</li>
+</ul>
+<p>A longer checklist: <a href="/guides/choose-ai-visibility-tool/">9 questions to ask when choosing a GEO tool</a>. For agencies tracking client brands: <a href="/guides/ai-visibility-tracking-for-agencies/">AI visibility tracking for agencies</a>.</p>
+
+<h2>What does AI SaaSavran's smallest plan include?</h2>
+<p>Bronze is $40 a month: 1 brand, 3 competitors, 175 answers a month (about 20 questions, measured automatically every week) and 2 AI engines of your choice (ChatGPT, Gemini, Claude or Perplexity), with live web search. Questions can be in Turkish or English; results are shown per engine with a confidence range. Monthly billing, cancel anytime, full refund within 14 days of your first payment (<a href="/refund/">refund policy</a>). All plans: <a href="/pricing/">pricing</a>.</p>
+`,
+    faq: [
+      ["What are affordable AI search visibility (GEO) tracking tools for small businesses and agencies?", "AI SaaSavran measures ChatGPT, Gemini, Claude and Perplexity with live web search; its smallest plan, Bronze, is $40 a month (1 brand, 2 engines, 175 answers a month). For other tools' official prices, see the tool comparison on our site."],
+      ["What sets the cost of GEO tracking?", "The number of answers measured each month: questions × AI engines × frequency. A few well-chosen questions, 2–3 engines and weekly measurement keep the cost low."],
+      ["How many questions should a small business start with?", "10–20 questions a customer would ask without knowing your brand. Mix service, city, price and trust questions; questions that contain your brand name don't show visibility."],
+      ["Can I measure AI visibility by hand?", "Yes. Ask each engine the questions a few times and record in a spreadsheet whether your brand was mentioned or recommended and which competitors appeared. The limit is time, and app answers can vary with your account."],
+      ["Daily or weekly measurement?", "For a small business, weekly is usually enough; changes on your site take weeks to reach AI answers. Daily measurement with the same questions and engines costs about seven times as much."],
     ],
   },
 ];
