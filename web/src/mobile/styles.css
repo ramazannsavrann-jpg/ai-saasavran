@@ -246,3 +246,11 @@ svg .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s ease
 
 /* "?" açıklaması rozetin yanında (20 Aralık) */
 .badge-q { display: inline-flex; align-items: center; gap: 4px; }
+
+/* TruthGuard ekleri (22 Aralık): boşluk soruları, kaynak tavsiyesi, düzelme takibi */
+.truth-follow { margin: 0; font-size: 14px; line-height: 20px; }
+.truth-follow a { display: inline-block; padding: 12px 0; margin: -12px 0; font-weight: 600; }
+.truth-gaps { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+.truth-gap { display: flex; flex-direction: column; gap: 10px; overflow-wrap: anywhere; }
+.truth-fixed-row { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

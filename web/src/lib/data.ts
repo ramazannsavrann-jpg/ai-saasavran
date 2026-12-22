@@ -152,9 +152,10 @@ export const api = {
   async updateBrand(id: string, patch: Partial<Brand>) {
     must(await sb().from("brands").update(patch).eq("id", id));
   },
-  async truthChecks(brandId: string): Promise<{ provider: string; created_at: string; failed: boolean; prompt_id: string | null; claims: { claim: string; status: "correct" | "wrong" | "outdated" | "unverifiable"; fact: string; quote: string; topic?: "company" | "lineup" | "spec" | "support" | "price" | "availability" | "other" }[] }[]> {
-    const since = new Date(Date.now() - 30 * 86_400_000).toISOString();
-    return must(await sb().from("truth_checks").select("provider,created_at,failed,claims,prompt_id").eq("brand_id", brandId).gte("created_at", since).order("created_at", { ascending: false }).limit(200));
+  /** days: 30 = güncel özet; düzelme takibi için 90 */
+  async truthChecks(brandId: string, days = 30): Promise<{ provider: string; created_at: string; failed: boolean; prompt_id: string | null; claims: { claim: string; status: "correct" | "wrong" | "outdated" | "unverifiable"; fact: string; quote: string; topic?: "company" | "lineup" | "spec" | "support" | "price" | "availability" | "other"; src?: string }[] }[]> {
+    const since = new Date(Date.now() - days * 86_400_000).toISOString();
+    return allRows((a, z) => sb().from("truth_checks").select("provider,created_at,failed,claims,prompt_id", { count: "exact" }).eq("brand_id", brandId).gte("created_at", since).order("created_at", { ascending: false }).order("id").range(a, z));
   },
   async engineConflicts(brandId: string): Promise<{ created_at: string; failed: boolean; conflicts: { topic: string; sides: { provider: string; quote: string }[] }[] }[]> {
     const since = new Date(Date.now() - 30 * 86_400_000).toISOString();

@@ -25,6 +25,7 @@ import { useRecommendations } from "../lib/recommend";
 import { guessIntent } from "../../../engine/src/discovery.ts";
 import { sourceNetwork } from "../../../engine/src/network.ts";
 import { botSummary, snippet, SOURCE_PROVIDER, trafficSummary, visibilityVsVisits, workerCode, type AiSource, type BotKind } from "../../../engine/src/traffic.ts";
+import { ClaimFollowUp, FixedClaims, GapQuestions, notAsked, recentChecks, tracksOf } from "../components/TruthExtras";
 import { appendToFactCard, sourceMix, statSummary, truthSummary, type SourceMix, type SourceType, type TruthClaim } from "../../../engine/src/truth.ts";
 import { Term } from "../components/Term";
 
@@ -1605,7 +1606,7 @@ function ConfirmClaimsWeb({ brand, items }: { brand: Brand; items: (TruthClaim &
 }
 
 function TruthGuardPanel({ brand, paid, mix, stats }: { brand: Brand; paid: boolean; mix: SourceMix | null; stats: ReturnType<typeof statSummary> | null }) {
-  const checks = useLoad(() => (paid && brand.fact_card ? api.truthChecks(brand.id) : Promise.resolve([])), [brand.id, paid, brand.fact_card ?? ""]);
+  const checks = useLoad(() => (paid && brand.fact_card ? api.truthChecks(brand.id, 90) : Promise.resolve([])), [brand.id, paid, brand.fact_card ?? ""]);
   const confl = useLoad(() => (paid ? api.engineConflicts(brand.id) : Promise.resolve([])), [brand.id, paid]);
   const conflicts = (confl.data ?? []).filter((c) => !c.failed).flatMap((c) => c.conflicts).slice(0, 6);
   const checked = (confl.data ?? []).filter((c) => !c.failed).length;
@@ -1616,7 +1617,8 @@ function TruthGuardPanel({ brand, paid, mix, stats }: { brand: Brand; paid: bool
       <p className="muted">{L("Yapay zekâ markanız hakkında yanlış bilgi veriyor mu? Fiyat, adres, kuruluş yılı, hizmetler gibi iddialar sizin bilgilerinizle karşılaştırılır; kaynakların güvenilirliği gösterilir. Ücretli paketlerde.", "Is the AI saying wrong things about your brand? Claims about prices, address, founding year and services are checked against your facts, and source reliability is shown. On paid plans.")} <Link to="/hesap#paket">{L("Paketler", "Plans")}</Link></p>
     </section>
   );
-  const s = truthSummary(checks.data ?? [], { cardUpdatedAt: brand.fact_card_updated_at });
+  const s = truthSummary(recentChecks(checks.data), { cardUpdatedAt: brand.fact_card_updated_at });
+  const tracks = tracksOf(checks.data, brand.fact_card);
   const total = s.correct + s.wrong + s.outdated + s.unverifiable;
   return (
     <section className="panel" id="truthguard">
@@ -1650,6 +1652,7 @@ function TruthGuardPanel({ brand, paid, mix, stats }: { brand: Brand; paid: bool
                 <li key={w.claim + w.at} className="truth-item">
                   <p className="src-head"><strong>{w.claim}</strong> <span className="muted">{providerLabel(w.provider)}</span></p>
                   <p className="src-sup">{L("Doğrusu: ", "Correct: ")}{w.fact || "–"}</p>
+                  <ClaimFollowUp claim={w} tracks={tracks} website={brand.website} />
                   <blockquote className="answer"><p>“{w.quote}”</p></blockquote>
                 </li>
               ))}
@@ -1661,13 +1664,16 @@ function TruthGuardPanel({ brand, paid, mix, stats }: { brand: Brand; paid: bool
                 <li key={w.claim + w.at} className="truth-item">
                   <p className="src-head"><strong>{w.claim}</strong> <span className="muted">{L("Eski bilgi", "Outdated")} · {providerLabel(w.provider)}</span></p>
                   <p className="src-sup">{L("Güncel olan: ", "Current: ")}{w.fact || "–"}</p>
+                  <ClaimFollowUp claim={w} tracks={tracks} website={brand.website} />
                   <blockquote className="answer"><p>“{w.quote}”</p></blockquote>
                 </li>
               ))}
             </ul>
           )}
           {s.unverifiable > 0 && <p className="src-sup muted">{L("\"Doğrulanamadı\" iddiaları azaltmak için bilgi kartınıza o konuları ekleyin", "Add those topics to your fact card to reduce \"can't verify\" claims")}{s.gaps.length ? `${L(". En çok eksik kalan konular: ", ". Most missing topics: ")}${s.gaps.slice(0, 3).map((g) => `${topicLabel(g.topic)} (${g.count})`).join(", ")}` : ""}.</p>}
-          {s.unverifiedClaims.length > 0 && <ConfirmClaimsWeb brand={brand} items={s.unverifiedClaims.slice(0, 5)} />}
+          <FixedClaims tracks={tracks} />
+          <GapQuestions brand={brand} items={s.unverifiedClaims} />
+          {s.unverifiedClaims.length > 0 && <ConfirmClaimsWeb brand={brand} items={notAsked(s.unverifiedClaims).slice(0, 5)} />}
           <p className="src-sup muted">{L("Karşılaştırmayı küçük bir yapay zekâ modeli yapar ve yanılabilir; \"yanlış\" ve \"eski bilgi\" kararları ikinci, bağımsız bir kontrolden geçer. Her iddia cevaptan birebir alıntıyla gösterilir.", "A small AI model does the comparison and can make mistakes; \"wrong\" and \"outdated\" verdicts pass a second, independent check. Every claim is shown with an exact quote from the answer.")}</p>
         </>
       )}
