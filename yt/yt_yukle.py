@@ -13,7 +13,7 @@ Kurallar (video/README.md): çocuklara özel değil, ücretli tanıtım yok, yap
 kapak s1 karesi, yayın saati prime'dan 1 saat önce, kanal dili dışında metin yok.
 Anahtarlar: TR -> YT_REFRESH_TOKEN (secret). EN -> Supabase yt_channel_tokens (youtube-yetki işi yazar).
 """
-import json, os, sys, urllib.parse, urllib.request, urllib.error
+import json, os, sys, time, urllib.parse, urllib.request, urllib.error
 from datetime import datetime, timezone
 
 RAW = "https://raw.githubusercontent.com/ramazannsavrann-jpg/ai-saasavran/videolar/"
@@ -77,10 +77,15 @@ def gizle(tok, kanal, vid):
         sys.exit(f"HATA: {vid} zaten herkese açık, dokunulmadı")
     yeni = {k: st[k] for k in ("license", "embeddable", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia") if k in st}
     # YouTube, publishAt boş gönderilince eski zamanı koruyor; "liste dışı"na alıp gizliye dönmek zamanlamayı siler
-    for g in ("unlisted", "private"):
-        istek(tok, "PUT", f"{API}/videos?part=status", {"id": vid, "status": {**yeni, "privacyStatus": g}})
-    son = istek(tok, "GET", url)[1]["items"][0]["status"]
-    print(f"GİZLENDİ {vid}: {son['privacyStatus']}, yayın zamanı: {son.get('publishAt', 'yok')}")
+    # her adımdan sonra durum okunup doğrulanır: YouTube değişikliği birkaç saniye geç gösterebiliyor
+    for g in (("unlisted", "private") if st.get("publishAt") else ("private",)):
+        for _ in range(6):
+            istek(tok, "PUT", f"{API}/videos?part=status", {"id": vid, "status": {**yeni, "privacyStatus": g}})
+            time.sleep(8)
+            son = istek(tok, "GET", url)[1]["items"][0]["status"]
+            if son["privacyStatus"] == g and not son.get("publishAt"):
+                break
+    print(f"SONUÇ {vid}: {son['privacyStatus']}, yayın zamanı: {son.get('publishAt', 'yok')}")
     if son["privacyStatus"] != "private" or son.get("publishAt"):
         sys.exit("HATA: zamanlama kalkmadı")
 
