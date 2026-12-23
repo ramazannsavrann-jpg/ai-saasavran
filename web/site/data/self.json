@@ -1,33 +1,31 @@
 {
- "at": "2026-12-07",
- "questions": 7,
- "answers": 36,
+ "at": "2026-12-21",
+ "questions": 6,
+ "answers": 11,
  "engines": [
-  "ChatGPT",
-  "Claude",
-  "Perplexity"
+  "ChatGPT"
  ],
  "ours": 0,
  "brands": [
   [
-   "Otterly.AI",
-   28
-  ],
-  [
-   "Peec AI",
-   28
-  ],
-  [
    "Semrush",
-   28
-  ],
-  [
-   "Profound",
-   23
+   8
   ],
   [
    "Ahrefs",
-   21
+   7
+  ],
+  [
+   "Peec AI",
+   7
+  ],
+  [
+   "Otterly.AI",
+   6
+  ],
+  [
+   "Profound",
+   6
   ]
  ]
 }
