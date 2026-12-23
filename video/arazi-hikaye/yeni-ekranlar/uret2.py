@@ -12,6 +12,7 @@ r=json.load(open(('/home/claude/v/s/' if L=='tr' else src)+'r.json'))
 W=lambda k:[b for b in r[k] if b[0]==20 and b[2]==370]
 zi=[b[:4] for b in W('ziyaret') if b[1]>380 and 80<b[3]-b[1]<130][:3]
 dz=[b[:4] for b in r['doz'] if b[0]==36 and b[3]-b[1]>150][0]
+gb=[b[:4] for b in r['gubre'] if b[0]==20 and b[2]==370 and '16-8-24' in b[4]][0]
 gp=[b[:4] for b in W('gonder') if '20-20-20' in b[4]][0]
 g1=[b[:4] for b in r['gonder'] if b[1]>750 and b[2]<200][0];g2=[b[:4] for b in r['gonder'] if b[1]>750 and b[0]>190][0]
 cw=[b for b in r['c-planlar'] if b[0]==34][0];cp=[24,cw[3]+7,366,cw[3]+155]
@@ -24,7 +25,7 @@ if L!='tr':
     P['ka']=W('katalog')[0][:4];P['kr']=[b[:4] for b in W('katalog') if b[1]>P['ka'][3]+60 and 50<b[3]-b[1]<75][:4]
     P['sg']=[b[:4] for b in W('secim') if 60<b[3]-b[1]<120][0];P['sr']=[b[:4] for b in W('secim') if b[1]>P['sg'][3]][:3]
 print(P)
-X=dict(tr=dict(q=['Bugün önce','hangi araziye?'],l=['Yenilenen','<b>ekranlarıyla</b>'],ad='Savran Arazi Takip',al='Gübre bayileri ve<br>zirai danışmanlar için',never='Hiç',z=['Önce gidilecekler','en üstte'],h=['Kaç gündür gidilmedi,','haritada görün'],veri='Veri',d=['Gübreyi seçin,','dekara miktarını yazın'],g=['Uygulamadan ya da','WhatsApp’tan gönderin'],t=['Plan, çiftçinizin','telefonunda'],p=['Kim, kime, ne yazdı,','tek bakışta görün'],e=['Çalışanınızı,','ortağınızı ekleyin'],r=['Kim araziye gitti,','raporda görün'],rn=['plan yazıldı','plan gönderildi','araziye gidildi'],i=['İlaç bilgisi ve','gübre karışımı','elinizin altında'],s=['Hepsi tek','uygulamada'],and_='Android çok yakında',n=['Yeşil Vadi Tarım','şimdi','Yeni gübreleme planlamanız hazır.','Domates Serası'],saat='14:20'),
+X=dict(tr=dict(q=['Bugün önce','hangi araziye?'],l=['Karşınızda','<b>Savran</b> <b>Arazi</b> <b>Takip</b>'],ad='Savran Arazi Takip',al='Gübre bayileri ve<br>zirai danışmanlar için',never='Hiç',z=['Önce gidilecekler','en üstte'],h=['Kaç gündür gidilmedi,','haritada görün'],veri='Veri',d=['Gübreyi seçin,','dekara miktarını yazın'],g=['Uygulamadan ya da','WhatsApp’tan gönderin'],t=['Plan, çiftçinizin','telefonunda'],p=['Kim, kime, ne yazdı,','tek bakışta görün'],e=['Çalışanınızı,','ortağınızı ekleyin'],r=['Kim araziye gitti,','raporda görün'],rn=['plan yazıldı','plan gönderildi','araziye gidildi'],i=['İlaç bilgisi ve','gübre karışımı','elinizin altında'],s=['Hepsi tek','uygulamada'],and_='Android çok yakında',n=['Yeşil Vadi Tarım','şimdi','Yeni gübreleme planlamanız hazır.','Domates Serası'],saat='14:20'),
 en=dict(q=['Which field','first today?'],l=['Meet','<b>Savran</b> <b>Field</b>'],ad='Savran Field',al='For fertilizer dealers<br>and agronomists',never='Never',z=['Visit first,','right at the top'],h=['Days since each visit,','on the map'],veri='Data',d=['Pick the fertilizer,','enter the rate per acre'],g=['Send it in the app','or on WhatsApp'],t=['The plan is on your','farmer’s phone'],u=['Farmer not registered?','Write the plan anyway'],p=['Who wrote what,','at a glance'],e=['Add your employees','and your partner'],r=['Who visited which field,','in your reports'],rn=['plans written','plans sent','fields visited'],k=['Know what never','shares a tank'],c=['Add your','own products'],s=['All in','one app'],and_='Android coming soon',n=['Green Valley Farm Supply','now','Your new fertilization plan is ready.','Tomato Greenhouse'],saat='2:20'),
 es=dict(q=['¿Qué parcela','primero hoy?'],l=['Le presentamos','<b>Savran</b> <b>Field</b>'],ad='Savran Field',al='Para distribuidores de<br>fertilizantes y asesores',never='Nunca',z=['Las más urgentes,','arriba del todo'],h=['Días sin visita,','en el mapa'],veri='Datos',d=['Elija el fertilizante,','escriba la dosis'],g=['Envíelo por la app','o por WhatsApp'],t=['El plan, en el teléfono','de su agricultor'],u=['¿Agricultor sin registrar?','Escriba el plan igualmente'],p=['Quién escribió qué,','de un vistazo'],e=['Añada a sus empleados','y a su socio'],r=['Quién visitó cada','parcela, en informes'],rn=['planes escritos','planes enviados','visitas hechas'],k=['Qué no debe ir en','el mismo tanque'],c=['Añada sus','propios productos'],s=['Todo en una','sola app'],and_='Android, muy pronto',n=['Agro Valle Verde','ahora','Su nuevo plan de fertilización está listo.','Invernadero de tomate'],saat='14:20'))[L]
 j=lambda v:json.dumps(v,ensure_ascii=False)
@@ -33,7 +34,7 @@ def R(a,b,c=1):
     global s
     assert s.count(a)>=1,a; s=s.replace(a,b)
 # metinler
-R("['Bugün önce','hangi araziye?']",j(X['q']));R("['Yenilenen','<b>ekranlarıyla</b>']",j(X['l']));R("Savran Arazi Takip</div>`,S.e);\nconst K",X['ad']+"</div>`,S.e);\nconst K")
+R("['Bugün önce','hangi araziye?']",j(X['q']));R("['Karşınızda','<b>Savran</b> <b>Arazi</b> <b>Takip</b>']",j(X['l']));R("Savran Arazi Takip</div>`,S.e);\nconst K",X['ad']+"</div>`,S.e);\nconst K")
 R('Gübre bayileri ve<br>zirai danışmanlar için',X['al']);R("'Hiç'",j(X['never']));R('>Savran Arazi Takip</div><div class=a',f">{X['ad']}</div><div class=a")
 R("['Önce gidilecekler','en üstte']",j(X['z']));R("['Kaç gündür gidilmedi,','haritada görün']",j(X['h']));R('Veri: OpenStreetMap',X['veri']+': OpenStreetMap');R("['Gübreyi seçin,','dekara miktarını yazın']",j(X['d']));R("['Uygulamadan ya da','WhatsApp’tan gönderin']",j(X['g']));R("['Plan, çiftçinizin','telefonunda']",j(X['t']));R("['Kim, kime, ne yazdı,','tek bakışta görün']",j(X['p']));R("['Çalışanınızı,','ortağınızı ekleyin']",j(X['e']));R("['Kim yazdı, kim gitti','raporda görün']",j(X['r']));R("['Hepsi tek','uygulamada']",j(X['s']));R('Android çok yakında',X['and_'])
 for a,b in zip(['plan yazıldı','plan gönderildi','araziye gidildi'],X['rn']):R(a,b)
@@ -41,7 +42,7 @@ for a,b in zip(['Yeşil Vadi Tarım','>şimdi<','Yeni gübreleme planlamanız ha
 R('<br>Domates Serası','<br>'+X['n'][3]);R('>14:20<',f">{X['saat']}<")
 if L!='tr': R("font-size:32px;letter-spacing:-.02em;white-space:nowrap","font-size:%dpx;letter-spacing:-.03em;white-space:nowrap"%(29 if L=='en' else 27))
 # kutular
-R("[[20,410,370,498],[20,510,370,608],[20,620,370,718]]",j(P['zi']));R("[36,208,358,426]",j(P['dz']));R("[20,344,370,464]",j(P['gp']));R("[16,768,190,832]",j(P['g1']));R("[200,768,374,832]",j(P['g2']));R("[20,334,370,480]",j(P['cp']));R("[20,104,370,300]",j(P['pt']));R("[[20,508,370,610],[20,622,370,724]]",j(P['pc']));R("[20,297,370,353]",j(P['cb']));R("[20,371,370,448]",j(P['ce'][0]));R("[20,466,370,591]",j(P['ce'][1]));R("[20,348,370,552]",j(P['ra'][0]));R("[20,566,370,770]",j(P['ra'][1]));R("[20,420,370,640]",j(P['kk']))
+R("[[20,410,370,498],[20,510,370,608],[20,620,370,718]]",j(P['zi']));R("[20,177,370,267]",j(gb));R("[36,208,358,426]",j(P['dz']));R("[20,344,370,464]",j(P['gp']));R("[16,768,190,832]",j(P['g1']));R("[200,768,374,832]",j(P['g2']));R("[20,334,370,480]",j(P['cp']));R("[20,104,370,300]",j(P['pt']));R("[[20,508,370,610],[20,622,370,724]]",j(P['pc']));R("[20,297,370,353]",j(P['cb']));R("[20,371,370,448]",j(P['ce'][0]));R("[20,466,370,591]",j(P['ce'][1]));R("[20,348,370,552]",j(P['ra'][0]));R("[20,566,370,770]",j(P['ra'][1]));R("[20,420,370,640]",j(P['kk']))
 y=P['gp'];pb=s.index("t=tap(P,150,1085)");s=s.replace("t=tap(P,150,1085)",f"t=tap(P,150,{16+(P['ce'][1][3]-46)*2+46*1})")
 bg={'z':'#C9DFF9','h':'#EAF3EA','d':'#1769D2','g':'#C0E5F8','t':'#0E7A4F','u':'#E2602F','p':'#F5BE2B','e':'#0F6E7A','r':'#F0F5FA','i':'#6D3FC0','k':'#6D3FC0','c':'#1259B8'}
 order='zhdgtperi'
@@ -61,7 +62,7 @@ const P=phone(S,'karisim'),k=P.pop('karisim',__KT__,16),p=P.pop('karisim',__KK__
 S.f.push(u=>{const a=q(U(u,0,.65));P.set(540,L(1700,1330,a)-u*8,.95,L(20,7,a),L(28,10,a)-u*3,0);k.lift(o(U(u,.25,.35)),70,1.05,0,-10);p.lift(bk(U(u,.6,.45)),200,1.18,0,10,1)});}
 /* katalog */
 {const S=scene('radial-gradient(1200px 1200px at 70% 55%,#3C8CEB,#1769D2 60%,#1259B8)');head(S,__C__,'b',.03,.06);const P=phone(S,'katalog');const b=P.pop('katalog',__KA__,14),t=tap(P,406,__KY__);const rs=__KR__.map(x=>P.pop('katalog',x,14));
-S.f.push(u=>{const a=q(U(u,-.05,.6));P.set(540,L(1700,1330,a),.98,L(34,12,a),-12+u*6,3);b.lift(o(U(u,.2,.35)),190,1.16);t.go(u,1.0);rs.forEach((r,i)=>r.lift(o(U(u,.35+i*.07,.35)),60+i*26,1.02,i%2?26:-26))});}
+S.f.push(u=>{const a=q(U(u,-.05,.6));P.set(540,L(1700,1330,a),.98,L(34,12,a),-12+u*6,3);b.lift(o(U(u,.2,.35)),90,1.09,0,20);t.go(u,1.0);rs.forEach((r,i)=>r.lift(o(U(u,.35+i*.07,.35)),60+i*26,1.02,i%2?26:-26))});}
 
 '''.replace('__K__',j(X['k'])).replace('__KT__',j(kt[:4])).replace('__KK__',j(P['kk'])).replace('__C__',j(X['c'])).replace('__KA__',j(P['ka'])).replace('__KY__',str(16+P['ka'][1]+P['ka'][3])).replace('__KR__',j(P['kr']))+s[b:]
 else: R("['İlaç bilgisi ve','gübre karışımı','elinizin altında']",j(X['i']))
@@ -76,10 +77,10 @@ s=s.replace('n.length>2?.34:.5','n.length>3?1.15/n.length:n.length>2?.34:.5').re
 if L!='tr': s=s.replace('top:1440px;left:0;right:0','top:1405px;left:0;right:0')
 # zaman
 import subprocess
-SIL=dict(tr=[(2.401,2.916),(8.033,8.581),(10.122,10.635),(12.517,12.982),(14.972,15.462),(17.202,17.61),(19.158,19.69),(21.837,22.229),(24.05,24.498),(26.348,26.88),(29.239,29.652),(30.742,31.239)],
+SIL=dict(tr=[(2.553,3.110),(8.378,9.293),(10.816,11.649),(13.589,14.459),(16.681,17.471),(19.346,20.116),(21.638,22.545),(24.747,25.658),(27.493,28.178),(30.078,30.891),(33.449,34.086),(35.293,35.923)],
 en=[(2.077,2.845),(6.462,7.198),(9.588,10.502),(12.862,13.728),(16.044,16.908),(18.748,19.673),(21.383,22.273),(24.62,25.516),(27.876,28.715),(30.365,31.264),(33.36,34.247),(36.53,37.444),(38.953,39.866),(40.851,41.739)],
 es=[(1.985,2.499),(7.812,8.359),(10.658,11.534),(13.96,14.717),(17.618,18.178),(20.326,21.112),(23.111,23.81),(26.575,27.344),(29.917,30.574),(32.459,33.185),(35.602,36.318),(39.031,39.754),(41.617,42.318),(43.756,44.42)])[L]
-end=dict(tr=33.4,en=44.4,es=47.2)[L];TE=1.24 if L=='tr' else 1.2
+end=dict(tr=38.45,en=44.4,es=47.2)[L];TE=1.24 if L=='tr' else 1.2
 seg=[];a=0
 for x,y_ in SIL: seg.append((a,x));a=y_
 seg.append((a,end));N=len(seg)
