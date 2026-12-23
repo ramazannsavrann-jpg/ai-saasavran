@@ -95,6 +95,17 @@ def main(is_dosyasi):
     kanal = j["kanal"]
     if j.get("gizle"):  # hatalı/eski video: zamanlaması kalkar, gizli kalır (silinmez); herkese açık videoya dokunmaz
         gizle(access_token(kanal), kanal, j["gizle"]); return
+    if j.get("ertele"):  # birden çok video: yayın zamanını ileri tarihe alır (gizli kalır, silinmez)
+        tok = access_token(kanal)
+        for vid in j["ertele"]:
+            url = f"{API}/videos?part=status&id={vid}"
+            st = istek(tok, "GET", url)[1]["items"][0]["status"]
+            yeni = {k: st[k] for k in ("license", "embeddable", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia") if k in st}
+            istek(tok, "PUT", f"{API}/videos?part=status", {"id": vid, "status": {**yeni, "privacyStatus": "private", "publishAt": j["zaman"]}}, zorunlu=False)
+            time.sleep(3)
+            son = istek(tok, "GET", url)[1]["items"][0]["status"]
+            print(f"SONUÇ {vid}: {son['privacyStatus']}, yayın zamanı: {son.get('publishAt', 'yok')}")
+        return
     for k in ("video", "kapak", "baslik", "aciklama", "dil", "yayin"):
         if not j.get(k):
             sys.exit(f"HATA: iş dosyasında '{k}' yok")
