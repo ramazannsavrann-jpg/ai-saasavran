@@ -14,8 +14,9 @@ d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
 const week = Math.ceil(((d.getTime() - Date.UTC(d.getUTCFullYear(), 0, 1)) / 86400_000 + 1) / 7);
 if (week % 2 !== 0) { console.log(`Tek hafta (${week}); kendi ölçümümüz gelecek hafta.`); process.exit(0); }
 
-const b = await db.from("brands").select("id,workspace_id").eq("id", BRAND).single();
+const b = await db.from("brands").select("id,workspace_id,auto_weekly").eq("id", BRAND).single();
 if (b.error || !b.data) { console.log("Marka bulunamadı; atlandı."); process.exit(0); }
+if (!b.data.auto_weekly) { console.log("Kendi markamızın otomatik ölçümü kapalı (auto_weekly); atlandı."); process.exit(0); }
 const recent = await db.from("runs").select("id,status,created_at").eq("brand_id", BRAND).eq("measurement_type", "live_search")
   .gte("created_at", new Date(Date.now() - 10 * 86400_000).toISOString());
 if ((recent.data ?? []).length) { console.log("Son 10 günde ölçüm var; yenisi konmadı."); process.exit(0); }

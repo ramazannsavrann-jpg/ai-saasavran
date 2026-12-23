@@ -249,15 +249,16 @@ export async function seedLabs(db: SupabaseClient, adminEmail: string, log: (m: 
     must(await db.from("brands").update({ website: GROWTH.brand.website }).eq("id", g.id).neq("website", GROWTH.brand.website), "web sitesi güncelle");
     log("Growth Lab: zaten var.");
   }
+  // Otomatik ölçüm ayarı yalnız marka ilk oluşurken yazılır: sonradan kapatılan tekrar işçi her çalıştığında geri açılmasın (23 Aralık)
   // Kendi markamız: 10 günde bir ücretsiz ölçüm; otomatik canlı (ücretli) ölçümde kendimizi aramayız
-  must(await db.from("brands").update({ auto_weekly: true, measure_every_days: 10, live_every_days: null }).eq("id", g.id), "kendi marka aralığı");
+  if (g.created) must(await db.from("brands").update({ auto_weekly: true, measure_every_days: 10, live_every_days: null }).eq("id", g.id), "kendi marka aralığı");
   const gt = await ensureBrand(db, growth, GROWTH_TEST.brand, "live_api", GROWTH_TEST.competitors, GROWTH_TEST.prompts);
   if (gt.created) log("Growth Lab: banka kategorisi (Garanti BBVA ve rakipleri) eklendi.");
   // Video/içerik konuları: haftada bir ücretsiz, ayda bir canlı aramalı ölçüm (banka kategorisi de dahil)
-  must(await db.from("brands").update({ auto_weekly: true, measure_every_days: 7, live_every_days: 30 }).eq("id", gt.id), "banka aralığı");
+  if (gt.created) must(await db.from("brands").update({ auto_weekly: true, measure_every_days: 7, live_every_days: 30 }).eq("id", gt.id), "banka aralığı");
   for (const v of VIDEO_TOPICS) {
     const r = await ensureBrand(db, growth, v.brand, "live_api", v.competitors, v.prompts);
-    must(await db.from("brands").update({ auto_weekly: true, measure_every_days: 7, live_every_days: 30 }).eq("id", r.id), "video konusu aralığı");
+    if (r.created) must(await db.from("brands").update({ auto_weekly: true, measure_every_days: 7, live_every_days: 30 }).eq("id", r.id), "video konusu aralığı");
     if (r.created) log(`Growth Lab: video konusu eklendi (${v.brand.sector}).`);
   }
   // İlk canlı aramalı (ücretli) deneme ölçümü: Growth Lab'de hiç yoksa iki marka için birer kez sıraya alınır.

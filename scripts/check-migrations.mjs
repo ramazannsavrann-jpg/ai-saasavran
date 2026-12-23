@@ -260,7 +260,16 @@ console.log("ok tanımsız paket atanamıyor");
     // 0046: müşteri elle isteyemez; ürünü haftalık otomatik kontrole girer
     await assert.rejects(as(U1, `select request_shopping_check('${pr.id}')`), "müşteride elle Shopping kontrolü kapalı");
     assert.equal((await db.query(`select count(*)::int n from pending_shopping_checks(20) where product_id=$1 and not requested`, [pr.id])).rows[0].n, 1, "müşteri ürünü haftalık otomatik kontrolde");
+    // 0092: otomatik tekrar kapalıysa Growth Lab ürünü haftalık kontrole girmez; müşteri ürünü girer; elle istek çalışır
+    const prevAuto = (await db.query(`select auto_weekly from brands where id=$1`, [own.id])).rows[0].auto_weekly;
+    const autoShop = async () => (await db.query(`select count(*)::int n from pending_shopping_checks(20) where product_id=$1 and not requested`, [pr.id])).rows[0].n;
+    await db.query(`update brands set auto_weekly=false where id=$1`, [own.id]);
+    assert.equal(await autoShop(), 1, "müşteri ürününde davranış değişmez");
     await db.query(`update workspaces set kind='growth_lab' where id=$1`, [A]);
+    assert.equal(await autoShop(), 0, "Growth Lab'de tekrar kapalıyken haftalık Shopping yok");
+    await db.query(`update brands set auto_weekly=true where id=$1`, [own.id]);
+    assert.equal(await autoShop(), 1, "Growth Lab'de tekrar açıkken haftalık Shopping var");
+    await db.query(`update brands set auto_weekly=$2 where id=$1`, [own.id, prevAuto]);
     await as(U1, `select request_shopping_check('${pr.id}')`);
     // Ürün doğruluğu da abone (ücretli paket) alanında açık: yalnız Growth Lab'e özel değil
     await db.exec(`grant execute on function request_product_check(uuid) to authenticated`);

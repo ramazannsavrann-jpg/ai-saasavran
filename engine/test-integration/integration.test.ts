@@ -368,8 +368,12 @@ test("Laboratuvarlar: yönetici atanır, Demo Lab 10 hayali marka + 6 haftalık 
   assert.deepEqual([pws.kind, pws.plan, pws.paid_live_allowed], ["agency", "agency_plus", false], "pilot alanı: ajans, geniş kota, ücretli kapalı");
   const gws = ok(await L.c.from("workspaces").select("paid_live_allowed").eq("id", r.growth).single()) as any;
   assert.equal(gws.paid_live_allowed, true);
+  // Yeni laboratuvar markasında otomatik tekrar açık gelir; sonradan kapatılırsa işçi geri açmaz (23 Aralık)
+  assert.equal(stack.sql(`select count(*) from brands where workspace_id='${r.growth}' and not is_competitor and not auto_weekly`), "0");
+  stack.sql(`update brands set auto_weekly=false where workspace_id='${r.growth}' and not is_competitor`);
   // Tekrar çalıştır: çoğaltma yok
   await seedLabs(svc, "kurucu@test.local", () => {});
+  assert.equal(stack.sql(`select count(*) from brands where workspace_id='${r.growth}' and not is_competitor and auto_weekly`), "0", "kapatılan tekrar kapalı kalır");
   assert.equal((ok(await L.c.from("brands").select("id").eq("workspace_id", r.demo).eq("is_competitor", false).in("name", names)) as any[]).length, 10);
   assert.equal(stack.sql(`select count(*) from runs where workspace_id='${r.growth}'`), "2", "tekrar çalışınca yeni ölçüm eklenmemeli");
   // Müşteri Demo Lab'i ve Growth Lab'i göremez
