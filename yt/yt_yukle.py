@@ -76,9 +76,13 @@ def gizle(tok, kanal, vid):
     if st["privacyStatus"] == "public":
         sys.exit(f"HATA: {vid} zaten herkese açık, dokunulmadı")
     yeni = {k: st[k] for k in ("license", "embeddable", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia") if k in st}
-    istek(tok, "PUT", f"{API}/videos?part=status", {"id": vid, "status": {**yeni, "privacyStatus": "private"}})
+    # YouTube, publishAt boş gönderilince eski zamanı koruyor; "liste dışı"na alıp gizliye dönmek zamanlamayı siler
+    for g in ("unlisted", "private"):
+        istek(tok, "PUT", f"{API}/videos?part=status", {"id": vid, "status": {**yeni, "privacyStatus": g}})
     son = istek(tok, "GET", url)[1]["items"][0]["status"]
     print(f"GİZLENDİ {vid}: {son['privacyStatus']}, yayın zamanı: {son.get('publishAt', 'yok')}")
+    if son["privacyStatus"] != "private" or son.get("publishAt"):
+        sys.exit("HATA: zamanlama kalkmadı")
 
 
 def main(is_dosyasi):
