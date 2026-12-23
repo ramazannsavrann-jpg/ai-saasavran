@@ -1,0 +1,110 @@
+import json,sys,os,re,shutil,glob
+L=sys.argv[1];B='/home/claude/film/';O=B+L+'/';os.makedirs(O,exist_ok=True)
+src=B if L=='tr' else f'/home/claude/v/s-{L}/'
+for n in ['planlar','gonder','ziyaret','rapor','calisan','karisim','doz','gubre','c-planlar','mapc']+(['ilac'] if L=='tr' else ['katalog','secim','harita']):
+    if os.path.exists(src+n+'.png'): shutil.copy(src+n+'.png',O)
+for f in ['a1.woff2','a2.woff2','bitki.png','icon.jpg','ding.wav']: shutil.copy(B+f,O)
+shutil.copy(B+'rozet.svg' if L=='tr' else ('/tmp/b-en-us.svg' if L=='en' else '/tmp/b-es-es.svg'),O+'rozet.svg')
+if L!='tr':
+    from PIL import Image
+    Image.open(O+'harita.png').convert('RGB').crop((0,297*3,1170,684*3)).resize((1560,1548),Image.LANCZOS).save(O+'mapc.png')
+r=json.load(open(('/home/claude/v/s/' if L=='tr' else src)+'r.json'))
+W=lambda k:[b for b in r[k] if b[0]==20 and b[2]==370]
+zi=[b[:4] for b in W('ziyaret') if b[1]>380 and 80<b[3]-b[1]<130][:3]
+dz=[b[:4] for b in r['doz'] if b[0]==36 and b[3]-b[1]>150][0]
+gp=[b[:4] for b in W('gonder') if '20-20-20' in b[4]][0]
+g1=[b[:4] for b in r['gonder'] if b[1]>750 and b[2]<200][0];g2=[b[:4] for b in r['gonder'] if b[1]>750 and b[0]>190][0]
+cw=[b for b in r['c-planlar'] if b[0]==34][0];cp=[20,cw[3]+4,370,cw[3]+150]
+pt=W('planlar')[0][:4];pc=[b[:4] for b in W('planlar') if b[1]>470 and b[3]-b[1]<130][:2]
+cb=[b[:4] for b in W('calisan') if b[3]-b[1]<60][-1];ce=[b[:4] for b in W('calisan') if b[1]>cb[3]][:2]
+ra=[b[:4] for b in W('rapor') if b[3]-b[1]>180][:2]
+kt=[b for b in W('karisim') if b[1]>250][0];kk=[20,kt[3]+15,370,kt[3]+235]
+P=dict(zi=zi,dz=dz,gp=gp,g1=g1,g2=g2,cp=cp,pt=pt,pc=pc,cb=cb,ce=ce,ra=ra,kk=kk)
+if L!='tr':
+    P['ka']=W('katalog')[0][:4];P['kr']=[b[:4] for b in W('katalog') if b[1]>P['ka'][3]+60 and 50<b[3]-b[1]<75][:4]
+    P['sg']=[b[:4] for b in W('secim') if 60<b[3]-b[1]<120][0];P['sr']=[b[:4] for b in W('secim') if b[1]>P['sg'][3]][:3]
+print(P)
+X=dict(tr=dict(q=['Bugün önce','hangi araziye?'],l=['Yenilenen','<b>ekranlarıyla</b>'],ad='Savran Arazi Takip',al='Gübre bayileri ve<br>zirai danışmanlar için',never='Hiç',z=['Önce gidilecekler','en üstte'],h=['Kaç gündür gidilmedi,','haritada görün'],veri='Veri',d=['Gübreyi seçin,','dekara miktarını yazın'],g=['Uygulamadan ya da','WhatsApp’tan gönderin'],t=['Plan, çiftçinizin','telefonunda'],p=['Kim, kime, ne yazdı,','tek bakışta görün'],e=['Çalışanınızı,','ortağınızı ekleyin'],r=['Kim araziye gitti,','raporda görün'],rn=['plan yazıldı','plan gönderildi','araziye gidildi'],i=['İlaç bilgisi ve','gübre karışımı','elinizin altında'],s=['Hepsi tek','uygulamada'],and_='Android çok yakında',n=['Yeşil Vadi Tarım','şimdi','Yeni gübreleme planlamanız hazır.','Domates Serası'],saat='14:20'),
+en=dict(q=['Which field','first today?'],l=['Meet','<b>Savran</b> <b>Field</b>'],ad='Savran Field',al='For fertilizer dealers<br>and agronomists',never='Never',z=['Visit first,','right at the top'],h=['Days since each visit,','on the map'],veri='Data',d=['Pick the fertilizer,','enter the rate per acre'],g=['Send it in the app','or on WhatsApp'],t=['The plan is on your','farmer’s phone'],u=['Farmer not registered?','Write the plan anyway'],p=['Who wrote what,','at a glance'],e=['Add your employees','and your partner'],r=['Who visited which field,','in your reports'],rn=['plans written','plans sent','fields visited'],k=['Know what never','shares a tank'],c=['Add your','own products'],s=['All in','one app'],and_='Android coming soon',n=['Green Valley Farm Supply','now','Your new fertilization plan is ready.','Tomato Greenhouse'],saat='2:20'),
+es=dict(q=['¿Qué parcela','primero hoy?'],l=['Le presentamos','<b>Savran</b> <b>Field</b>'],ad='Savran Field',al='Para distribuidores de<br>fertilizantes y asesores',never='Nunca',z=['Las más urgentes,','arriba del todo'],h=['Días sin visita,','en el mapa'],veri='Datos',d=['Elija el fertilizante,','escriba la dosis'],g=['Envíelo por la app','o por WhatsApp'],t=['El plan, en el teléfono','de su agricultor'],u=['¿Agricultor sin registrar?','Escriba el plan igualmente'],p=['Quién escribió qué,','de un vistazo'],e=['Añada a sus empleados','y a su socio'],r=['Quién visitó cada','parcela, en informes'],rn=['planes escritos','planes enviados','visitas hechas'],k=['Qué no debe ir en','el mismo tanque'],c=['Añada sus','propios productos'],s=['Todo en una','sola app'],and_='Android, muy pronto',n=['Agro Valle Verde','ahora','Su nuevo plan de fertilización está listo.','Invernadero de tomate'],saat='14:20'))[L]
+j=lambda v:json.dumps(v,ensure_ascii=False)
+s=open(B+'film2.html').read()
+def R(a,b,c=1):
+    global s
+    assert s.count(a)>=1,a; s=s.replace(a,b)
+# metinler
+R("['Bugün önce','hangi araziye?']",j(X['q']));R("['Yenilenen','<b>ekranlarıyla</b>']",j(X['l']));R("Savran Arazi Takip</div>`,S.e);\nconst K",X['ad']+"</div>`,S.e);\nconst K")
+R('Gübre bayileri ve<br>zirai danışmanlar için',X['al']);R("'Hiç'",j(X['never']));R('>Savran Arazi Takip</div><div class=a',f">{X['ad']}</div><div class=a")
+R("['Önce gidilecekler','en üstte']",j(X['z']));R("['Kaç gündür gidilmedi,','haritada görün']",j(X['h']));R('Veri: OpenStreetMap',X['veri']+': OpenStreetMap');R("['Gübreyi seçin,','dekara miktarını yazın']",j(X['d']));R("['Uygulamadan ya da','WhatsApp’tan gönderin']",j(X['g']));R("['Plan, çiftçinizin','telefonunda']",j(X['t']));R("['Kim, kime, ne yazdı,','tek bakışta görün']",j(X['p']));R("['Çalışanınızı,','ortağınızı ekleyin']",j(X['e']));R("['Kim yazdı, kim gitti','raporda görün']",j(X['r']));R("['Hepsi tek','uygulamada']",j(X['s']));R('Android çok yakında',X['and_'])
+for a,b in zip(['plan yazıldı','plan gönderildi','araziye gidildi'],X['rn']):R(a,b)
+for a,b in zip(['Yeşil Vadi Tarım','>şimdi<','Yeni gübreleme planlamanız hazır.'],[X['n'][0],'>'+X['n'][1]+'<',X['n'][2]]):R(a,b)
+R('<br>Domates Serası','<br>'+X['n'][3]);R('>14:20<',f">{X['saat']}<")
+if L!='tr': R("font-size:32px;letter-spacing:-.02em;white-space:nowrap","font-size:%dpx;letter-spacing:-.03em;white-space:nowrap"%(29 if L=='en' else 27))
+# kutular
+R("[[20,410,370,498],[20,510,370,608],[20,620,370,718]]",j(P['zi']));R("[36,208,358,426]",j(P['dz']));R("[20,344,370,464]",j(P['gp']));R("[16,768,190,832]",j(P['g1']));R("[200,768,374,832]",j(P['g2']));R("[20,334,370,480]",j(P['cp']));R("[20,104,370,300]",j(P['pt']));R("[[20,508,370,610],[20,622,370,724]]",j(P['pc']));R("[20,297,370,353]",j(P['cb']));R("[20,371,370,448]",j(P['ce'][0]));R("[20,466,370,591]",j(P['ce'][1]));R("[20,348,370,552]",j(P['ra'][0]));R("[20,566,370,770]",j(P['ra'][1]));R("[20,420,370,640]",j(P['kk']))
+y=P['gp'];pb=s.index("t=tap(P,150,1085)");s=s.replace("t=tap(P,150,1085)",f"t=tap(P,150,{16+(P['ce'][1][3]-46)*2+46*1})")
+bg={'z':'#C9DFF9','h':'#EAF3EA','d':'#1769D2','g':'#C0E5F8','t':'#0E7A4F','u':'#E2602F','p':'#F5BE2B','e':'#0F6E7A','r':'#F0F5FA','i':'#6D3FC0','k':'#6D3FC0','c':'#1259B8'}
+order='zhdgtperi'
+if L!='tr':
+    order='zhdgtuperkc'
+    guest=r'''/* kayıtsız çiftçi */
+{const S=scene('radial-gradient(1200px 1200px at 40% 60%,#F58A5C,#E2602F 65%,#C94E20)');head(S,__U__,'b',.04,.06);
+const P=phone(S,'secim'),g=P.pop('secim',__SG__,16),c=__SR__.map(b=>P.pop('secim',b,16)),t=tap(P,406,__TY__);
+S.f.push(u=>{const a=q(U(u,0,.65));P.set(540,L(1700,1340,a)-u*8,.95,L(20,7,a),L(-26,-10,a)+u*3,0);g.lift(bk(U(u,.4,.42)),190,1.17,0,-10,-1);c.forEach((m,i)=>m.lift(o(U(u,.6+i*.1,.35)),40+i*12,1.02,i%2?14:-14));t.go(u,1.35)});}
+
+'''.replace('__U__',j(X['u'])).replace('__SG__',j(P['sg'])).replace('__SR__',j(P['sr'])).replace('__TY__',str(16+(P['sg'][1]+P['sg'][3])))
+    i=s.index('/* 8 — planlar');s=s[:i]+guest+s[i:]
+    a=s.index('/* 11 — ilaç');b=s.index('/* 12 —')
+    s=s[:a]+r'''/* karışım */
+{const S=scene('radial-gradient(1200px 1300px at 30% 55%,#8A5BDB,#6D3FC0 60%,#5B31A8)');head(S,__K__,'b',.04,.07);
+const P=phone(S,'karisim'),k=P.pop('karisim',__KT__,16),p=P.pop('karisim',__KK__,16);
+S.f.push(u=>{const a=q(U(u,0,.65));P.set(540,L(1700,1330,a)-u*8,.95,L(20,7,a),L(28,10,a)-u*3,0);k.lift(o(U(u,.25,.35)),70,1.05,0,-10);p.lift(bk(U(u,.6,.45)),200,1.18,0,10,1)});}
+/* katalog */
+{const S=scene('radial-gradient(1200px 1200px at 70% 55%,#3C8CEB,#1769D2 60%,#1259B8)');head(S,__C__,'b',.03,.06);const P=phone(S,'katalog');const b=P.pop('katalog',__KA__,14),t=tap(P,406,__KY__);const rs=__KR__.map(x=>P.pop('katalog',x,14));
+S.f.push(u=>{const a=q(U(u,-.05,.6));P.set(540,L(1700,1330,a),.98,L(34,12,a),-12+u*6,3);b.lift(o(U(u,.2,.35)),190,1.16);t.go(u,1.0);rs.forEach((r,i)=>r.lift(o(U(u,.35+i*.07,.35)),60+i*26,1.02,i%2?26:-26))});}
+
+'''.replace('__K__',j(X['k'])).replace('__KT__',j(kt[:4])).replace('__KK__',j(P['kk'])).replace('__C__',j(X['c'])).replace('__KA__',j(P['ka'])).replace('__KY__',str(16+P['ka'][1]+P['ka'][3])).replace('__KR__',j(P['kr']))+s[b:]
+else: R("['İlaç bilgisi ve','gübre karışımı','elinizin altında']",j(X['i']))
+# geçişler: "hepsi" sahnesi sondan bir önceki
+R("n!=11","n!=H");R("i+1!=11","i+1!=H");R("i!=11","i!=H");R("const IR=","const H=SC.length-2,IR=")
+# sahne hızı: kısa cümlede hareket sahneye sığsın
+R("s.f.forEach(f=>f(t-T[n]))","s.f.forEach(f=>f((t-T[n])*KZ[n]))");R("const J=__KOK__","const KZ=__KZ__,J=__KOK__")
+R("seek(0)</script>","""seek(0);window.fit=()=>document.querySelectorAll('.h').forEach(h=>{const ls=[...h.querySelectorAll('.l')];if(!ls.length)return;const sc=h.closest('.s'),od=sc.style.display;sc.style.display='block';let f=parseFloat(getComputedStyle(h).fontSize);const w=()=>Math.max(...ls.map(l=>{const k=[...l.children];return k[k.length-1].offsetLeft+k[k.length-1].offsetWidth-k[0].offsetLeft}));while(w()>(h.style.textAlign=='center'?900:925)&&f>60){f-=2;h.style.fontSize=f+'px'}sc.style.display=od});</script>""")
+if L!='tr': s=s.replace("font-size:118px\">"+X['ad'],"font-size:150px\">"+X['ad']).replace("font:850 118px/1 A;font-stretch:84%;letter-spacing:-.022em;color:#102A43\">"+X['ad'],"font:850 150px/1 A;font-stretch:84%;letter-spacing:-.022em;color:#102A43\">"+X['ad'])
+s=re.sub(r'@font-face\{font-family:K[^}]*\}\n?','',s)
+s=s.replace('n.length>2?.34:.5','n.length>3?1.15/n.length:n.length>2?.34:.5').replace('p[2].length>2?60:86','p[2].length>3?(p[2].length>4?46:50):p[2].length>2?60:86').replace('translate3d(-240px,${L(330','translate3d(-212px,${L(330')
+if L!='tr': s=s.replace('top:1440px;left:0;right:0','top:1405px;left:0;right:0')
+# zaman
+import subprocess
+SIL=dict(tr=[(2.401,2.916),(8.033,8.581),(10.122,10.635),(12.517,12.982),(14.972,15.462),(17.202,17.61),(19.158,19.69),(21.837,22.229),(24.05,24.498),(26.348,26.88),(29.239,29.652),(30.742,31.239)],
+en=[(2.077,2.845),(6.462,7.198),(9.588,10.502),(12.862,13.728),(16.044,16.908),(18.748,19.673),(21.383,22.273),(24.62,25.516),(27.876,28.715),(30.365,31.264),(33.36,34.247),(36.53,37.444),(38.953,39.866),(40.851,41.739)],
+es=[(1.985,2.499),(7.812,8.359),(10.658,11.534),(13.96,14.717),(17.618,18.178),(20.326,21.112),(23.111,23.81),(26.575,27.344),(29.917,30.574),(32.459,33.185),(35.602,36.318),(39.031,39.754),(41.617,42.318),(43.756,44.42)])[L]
+end=dict(tr=33.4,en=44.4,es=47.2)[L];TE=1.24 if L=='tr' else 1.2
+seg=[];a=0
+for x,y_ in SIL: seg.append((a,x));a=y_
+seg.append((a,end));N=len(seg)
+T=[0];V=[];t=0
+for i,(a,b) in enumerate(seg):
+    st=t+(.1 if i else .15);V.append(round(st,3));d=(b-a+.1)/TE+(.1 if i else .15)+.16
+    m={0:2.5,1:3.3,N-2:2.75}.get(i,2.05)
+    t=round(t+max(d,m),3);T.append(t)
+END=round(max(T[-1],T[-2]+3.3)+.5,3);T=T[:-1]
+KZ=[1]*N
+for i in range(2,N-2):KZ[i]=round(max(1,2.45/(T[i+1]-T[i])),3)
+json.dump({'T':T,'V':V,'END':END,'seg':seg,'TE':TE,'KZ':KZ,'N':N,'ding':order.index('t')+2},open(O+'z.json','w'))
+print('END',END,T)
+v=s.replace('__KOK__',open(B+'kok.json').read()).replace('__KZ__',j(KZ)).replace('__T__',j(T)).replace('__IR__','{}').replace('__BG__',j([bg[c] for c in order][-9:]))
+open(O+'v.html','w').write(v)
+# küçük resimler + kontrol kareleri
+from playwright.sync_api import sync_playwright
+from PIL import Image
+with sync_playwright() as p:
+    g=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--allow-file-access-from-files']).new_page(viewport={'width':1080,'height':1920});g.on('pageerror',lambda e:print('ERR',e));g.goto('file://'+O+'v.html');g.wait_for_timeout(1500);g.evaluate('fit()')
+    for i in range(9):
+        k=N-11+i;g.evaluate(f'seek({T[k+1]-(.36 if i<8 else .0005)})');g.screenshot(path=O+f'mini{i}.jpg',type='jpeg',quality=95)
+    g.reload();g.wait_for_timeout(1500);g.evaluate('fit()')
+    ts=[T[1]-.6]+[T[i+1]-.4 for i in range(1,N-1)]+[END-.3]+[T[N-2]+1.3]
+    c=8;Z=Image.new('RGB',(c*246,-(-len(ts)//c)*436),'#888')
+    for i,t in enumerate(ts):
+        g.evaluate(f'seek({t})');g.screenshot(path=O+'q.jpg',type='jpeg',quality=90);Z.paste(Image.open(O+'q.jpg').resize((240,427),Image.LANCZOS),(i%c*246,i//c*436))
+    Z.save(f'/home/claude/v/k-{L}.jpg',quality=90)
