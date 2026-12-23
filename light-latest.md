@@ -1,14 +1,15 @@
-# GEO Otopilot raporu — 2026-12-22
+# GEO Otopilot raporu — 2026-12-23
 
 Mod: **ücretsiz kontrol** · Harcanan: **0 $** (tavan 0.4 $)
 
 ## Otomatik yapılanlar
-- IndexNow (Bing + Yandex): 0 sayfa bildirildi — değişen sayfa yok
-- 277 sayfa kontrol edildi, 0 sayfada sorun var
+- IndexNow (Bing + Yandex): 26 sayfa bildirildi — kabul edildi
+- 279 sayfa kontrol edildi, 2 sayfada sorun var
 - Site denetimi: 13/13 kontrol geçti
 
 ## Claude'un sitede yapacakları (sonraki zamanlanmış görev, PR olarak)
-- Sorun yok
+- Sayfa /blog/which-sneakers-does-ai-recommend-in-turkey/: açıklama uzun (197)
+- Sayfa /tr/blog/yapay-zeka-hangi-spor-ayakkabiyi-oneriyor/: açıklama uzun (188)
 
 ## Senin yapacakların (akşam, toplu)
 - Bu sefer yok
