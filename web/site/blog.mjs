@@ -718,4 +718,116 @@ export const POSTS = [
       ["Do these results show which headphones are better?", "No. They only show what AI answered on those days, in a small sample of 34 answers. Check the model, price and warranty on the maker's or seller's site."],
     ],
   },
+  {
+    pair: "spor-ayakkabi-2026-12",
+    lang: "tr",
+    slug: "yapay-zeka-hangi-spor-ayakkabiyi-oneriyor",
+    date: "2026-12-23",
+    realNames: true,
+    title: "Yapay zekâ hangi spor ayakkabıyı öneriyor? 3 motor, 42 cevap",
+    short: "Yapay zekâ hangi spor ayakkabıyı öneriyor?",
+    description: "Claude, ChatGPT ve Gemini'ye spor ayakkabı sorduk. İnternette arayan motorlar en çok New Balance ve Hoka'yı önerdi; hafızasından cevap veren Gemini ise Nike ve Adidas'ı 16 cevabın 15'inde.",
+    cover: "/og.png",
+    names: "Adidas, Asics, Hoka, New Balance, Nike, Puma, Skechers",
+    body: `
+<p class="lede">Spor ayakkabı almadan önce yapay zekâya danışan biri ne duyuyor? Üç motora sekiz Türkçe soru sorduk ve yedi markanın kaç cevapta önerildiğini saydık. Kısa cevap: <b>internette arayarak cevap veren Claude ve ChatGPT en çok New Balance'ı (26 cevabın 18'i) ve Hoka'yı (15'i) önerdi. İnternete bakmadan, hafızasından cevap veren Gemini ise Nike ve Adidas'ı 16 cevabın 15'inde önerdi.</b></p>
+
+<h2>Nasıl ölçtük?</h2>
+<p>Ölçüm 14 Kasım 2026'da yapıldı. Sekiz soru sorduk: en kaliteli ve uzun ömürlü marka, bütçe dostu ayakkabı, spor salonu ve antrenman, uzun süre ayakta kalanlar, fiyat performans, günlük kullanımda en rahat, koşu ve "Kasım indirimlerinde alınabilecek en iyi" ayakkabı. Her motor her soruya en fazla iki kez cevap verdi.</p>
+<p>Claude sekiz sorunun hepsine, ChatGPT beşine canlı web aramasıyla cevap verdi: 26 cevap. Gemini aynı sekiz soruya internete bakmadan 16 cevap verdi. Toplam 42 cevap. Bu sektörde Perplexity ölçülmedi.</p>
+<p>Yedi markayı saydık: Adidas, Asics, Hoka, New Balance, Nike, Puma ve Skechers. Model değil marka düzeyinde saydık: bir cevapta markanın herhangi bir modeli önerildiyse marka önerilmiş sayıldı.</p>
+
+<h2>1. Canlı aramada New Balance ve Hoka önde</h2>
+<table><thead><tr><th>Marka</th><th>Önerildi (/26)</th><th>Oran</th><th>İlk sırada</th></tr></thead><tbody>
+<tr><td>New Balance</td><td><b>18</b></td><td>%69</td><td>4</td></tr><tr><td>Hoka</td><td><b>15</b></td><td>%58</td><td>3</td></tr><tr><td>Asics</td><td>12</td><td>%46</td><td>4</td></tr><tr><td>Nike</td><td>11</td><td>%42</td><td>4</td></tr><tr><td>Adidas</td><td>7</td><td>%27</td><td>2</td></tr><tr><td>Skechers</td><td>3</td><td>%12</td><td>0</td></tr><tr><td>Puma</td><td>1</td><td>%4</td><td>0</td></tr>
+</tbody></table>
+<p>New Balance 26 canlı cevabın 18'inde önerildi. Asics ile Nike arasındaki fark 4 puan; bu ikisi başa baş. İlk sıra ise dağınık: New Balance, Asics ve Nike 4'er cevapta ilk öneri oldu.</p>
+
+<h2>2. Aynı sorular, iki farklı tablo</h2>
+<p>Claude ve Gemini sekiz sorunun hepsine 16'şar cevap verdi. Fark, Claude'un internette araması, Gemini'nin aramaması.</p>
+<table><thead><tr><th>Marka</th><th>Claude, canlı arama (/16)</th><th>Gemini, aramasız (/16)</th></tr></thead><tbody>
+<tr><td>Nike</td><td>9</td><td><b>15</b></td></tr><tr><td>Adidas</td><td>6</td><td><b>15</b></td></tr><tr><td>New Balance</td><td><b>12</b></td><td>8</td></tr><tr><td>Hoka</td><td>9</td><td>7</td></tr><tr><td>Asics</td><td>8</td><td>9</td></tr><tr><td>Puma</td><td>1</td><td>6</td></tr><tr><td>Skechers</td><td>3</td><td>5</td></tr>
+</tbody></table>
+<p>Gemini, Adidas'ı 16 cevabın 15'inde önerdi; Claude 6'sında. Nike için de fark büyük: 15'e 9. Asics'te iki motor başa baş (8 ve 9). Gemini cevaplarında daha uzun liste verdi ve bilinen büyük markaları neredeyse her soruda saydı.</p>
+
+<h2>3. Rahatlık sorulunca Nike ve Adidas kayboluyor</h2>
+<p>Dört soruyu ayrıca topladık: en kaliteli ve uzun ömürlü marka, uzun süre ayakta kalanlar, günlük kullanımda en rahat ve koşu. Bu sorularda canlı aramalı 16 cevap var (Claude 8, ChatGPT 8).</p>
+<table><thead><tr><th>Marka</th><th>Canlı arama (/16)</th><th>Gemini, aramasız (/8)</th></tr></thead><tbody>
+<tr><td>Hoka</td><td><b>14</b></td><td>6</td></tr><tr><td>New Balance</td><td><b>14</b></td><td>6</td></tr><tr><td>Asics</td><td>8</td><td>6</td></tr><tr><td>Skechers</td><td>3</td><td>4</td></tr><tr><td>Nike</td><td>2</td><td>7</td></tr><tr><td>Adidas</td><td>1</td><td>7</td></tr>
+</tbody></table>
+<p>Canlı aramalı cevaplarda Nike bu dört soruda 16 cevabın yalnız 2'sinde, Adidas 1'inde önerildi. Gemini ise ikisini 8 cevabın 7'sinde önerdi. Uzun süre ayakta kalanlar sorusunda Hoka ve New Balance dört canlı cevabın dördünde de vardı.</p>
+<p>Fiyat ve indirim sorusu gelince tablo dönüyor. Bütçe dostu ve fiyat performans sorularında (yalnız Claude, 4 cevap) Nike 4 cevabın 4'ünde önerildi, Hoka hiç önerilmedi. Kasım indirimleri sorusunda Nike ve Adidas 4 canlı cevabın 3'ünde önerildi; ChatGPT iki cevabında da Nike'ı ilk sıraya koydu.</p>
+
+<h2>Markanız için ne anlama geliyor?</h2>
+<p>Bu ölçüm ayakkabıların kalitesini ya da fiyatını karşılaştırmıyor; yalnız yapay zekânın ne cevap verdiğini gösteriyor. Üç ders çıkıyor:</p>
+<ul>
+<li><b>Tanınmış olmak her soruda önerilmek değil.</b> Nike ve Adidas fiyat sorularında öndeydi, rahatlık ve koşu sorularında canlı aramalı cevaplarda neredeyse yoktu.</li>
+<li><b>Hafızadan cevap ile canlı arama ayrı ölçülmeli.</b> Aynı sekiz soruda Gemini'nin aramasız cevapları ile Claude'un canlı aramalı cevapları farklı markaları öne çıkardı.</li>
+<li><b>Hangi kullanım için anıldığınıza bakın.</b> Hoka ve New Balance "ayakta kalmak", "rahatlık", "koşu" gibi somut ihtiyaçlarda öne çıktı. Müşterinizin sorusu bir ihtiyaçla başlıyorsa, sayfalarınızın da o ihtiyacı açıkça anlatması gerekir.</li>
+</ul>
+<p>Bugün yapabileceğiniz somut adım: müşterinizin soracağı beş soruyu yazın; biri fiyatla, biri kullanım yeriyle (koşu, iş, günlük) ilgili olsun. Her birini en az iki motora sorun ve önerilip önerilmediğinizi not edin. Sonucun nasıl raporlandığını <a href="/tr/ornek-rapor/">örnek raporda</a> görebilirsiniz; kendi markanızı düzenli ölçmek isterseniz <a href="/tr/fiyatlar/">paketlere</a> bakabilirsiniz.</p>
+<p>Soruların ayrıntısı ölçüm sayfalarında: <a href="/tr/olcumler/kosu-icin-en-iyi-spor-ayakkabi-markasi-hangisi/">koşu</a>, <a href="/tr/olcumler/uzun-sure-ayakta-kalanlar-icin-hangi-spor-ayakkabiyi-onerirsin/">uzun süre ayakta kalanlar</a>, <a href="/tr/olcumler/gunluk-kullanim-icin-en-rahat-spor-ayakkabi-hangisi/">günlük rahatlık</a>, <a href="/tr/olcumler/en-kaliteli-ve-uzun-omurlu-spor-ayakkabi-markasi-hangisi/">kalite ve dayanıklılık</a>, <a href="/tr/olcumler/fiyat-performans-acisindan-en-iyi-spor-ayakkabi-hangisi/">fiyat performans</a> ve <a href="/tr/olcumler/uygun-fiyatli-butce-dostu-bir-spor-ayakkabi-onerir-misin/">bütçe dostu</a>. Diğer sektörler <a href="/tr/olcumler/">ölçümler</a> sayfasında.</p>
+<p><b>Not:</b> Her soruda motor başına en fazla 2 cevap var; bu küçük bir örneklemdir, başka bir gün sonuç değişebilir ve tüm pazarı temsil etmez. Cevaplar 14 Kasım 2026'da alındı. Almadan önce modeli, numarayı ve iade koşullarını üreticinin ya da satıcının kendi sitesinden kontrol edin.</p>`,
+    faq: [
+      ["Yapay zekâ koşu için hangi spor ayakkabı markasını öneriyor?", "14 Kasım 2026 ölçümünde Claude ve ChatGPT'nin 4 canlı aramalı cevabının hepsinde Asics ve New Balance, 3'ünde Hoka önerildi. İnternete bakmadan cevap veren Gemini 2 cevapta Adidas, Asics, Hoka, New Balance ve Nike'ı önerdi."],
+      ["Yapay zekâ uzun süre ayakta kalanlara hangi ayakkabıyı öneriyor?", "Aynı ölçümde Hoka ve New Balance 4 canlı cevabın 4'ünde önerildi; Claude 2 cevapta Skechers'ı da önerdi."],
+      ["Bu sonuçlar hangi ayakkabının daha iyi olduğunu gösterir mi?", "Hayır. Yalnız yapay zekânın o gün verdiği cevapları gösterir; 42 cevaplık küçük bir örneklemdir. Model ve iade koşullarını üreticinin ya da satıcının sitesinden kontrol edin."],
+    ],
+  },
+  {
+    pair: "spor-ayakkabi-2026-12",
+    lang: "en",
+    slug: "which-sneakers-does-ai-recommend-in-turkey",
+    date: "2026-12-23",
+    realNames: true,
+    title: "Which sneakers does AI recommend in Turkey? 3 engines, 42 answers",
+    short: "Which sneakers does AI recommend?",
+    description: "We asked Claude, ChatGPT and Gemini about sneakers in Turkish. Engines with web search mostly picked New Balance and Hoka; Gemini, answering from memory, picked Nike and Adidas in 15 of 16 answers.",
+    cover: "/og.png",
+    names: "Adidas, Asics, Hoka, New Balance, Nike, Puma, Skechers",
+    body: `
+<p class="lede">What does someone in Turkey hear when they ask AI which sneakers to buy? We asked three AI engines eight questions in Turkish and counted how often seven brands were recommended. Short answer: <b>Claude and ChatGPT, answering with live web search, recommended New Balance most often (18 of 26 answers), then Hoka (15). Gemini, answering from memory without web search, recommended Nike and Adidas in 15 of 16 answers each.</b></p>
+
+<h2>How we measured</h2>
+<p>The measurement ran on 14 November 2026. We asked eight questions: the best-quality, longest-lasting brand, a budget-friendly pair, shoes for the gym and training, shoes for people who stand all day, best value for money, the most comfortable shoes for everyday wear, running, and the best sneakers to buy in the November sales. Each engine answered each question at most twice.</p>
+<p>Claude answered all eight questions and ChatGPT five of them with live web search: 26 answers. Gemini answered the same eight questions without web search: 16 answers. That makes 42 answers. Perplexity was not measured in this sector.</p>
+<p>We counted seven brands: Adidas, Asics, Hoka, New Balance, Nike, Puma and Skechers. We counted brands, not models: if any model from a brand was recommended in an answer, the brand counted as recommended.</p>
+
+<h2>1. With live search, New Balance and Hoka lead</h2>
+<table><thead><tr><th>Brand</th><th>Recommended (/26)</th><th>Share</th><th>First pick</th></tr></thead><tbody>
+<tr><td>New Balance</td><td><b>18</b></td><td>69%</td><td>4</td></tr><tr><td>Hoka</td><td><b>15</b></td><td>58%</td><td>3</td></tr><tr><td>Asics</td><td>12</td><td>46%</td><td>4</td></tr><tr><td>Nike</td><td>11</td><td>42%</td><td>4</td></tr><tr><td>Adidas</td><td>7</td><td>27%</td><td>2</td></tr><tr><td>Skechers</td><td>3</td><td>12%</td><td>0</td></tr><tr><td>Puma</td><td>1</td><td>4%</td><td>0</td></tr>
+</tbody></table>
+<p>New Balance was recommended in 18 of 26 live answers. Asics and Nike are 4 points apart, which is too close to call. First place is spread out: New Balance, Asics and Nike were each the first recommendation in 4 answers.</p>
+
+<h2>2. Same questions, two different tables</h2>
+<p>Claude and Gemini each gave 16 answers to all eight questions. The difference is that Claude searched the web and Gemini did not.</p>
+<table><thead><tr><th>Brand</th><th>Claude, live search (/16)</th><th>Gemini, no search (/16)</th></tr></thead><tbody>
+<tr><td>Nike</td><td>9</td><td><b>15</b></td></tr><tr><td>Adidas</td><td>6</td><td><b>15</b></td></tr><tr><td>New Balance</td><td><b>12</b></td><td>8</td></tr><tr><td>Hoka</td><td>9</td><td>7</td></tr><tr><td>Asics</td><td>8</td><td>9</td></tr><tr><td>Puma</td><td>1</td><td>6</td></tr><tr><td>Skechers</td><td>3</td><td>5</td></tr>
+</tbody></table>
+<p>Gemini recommended Adidas in 15 of 16 answers; Claude did so in 6. The gap is large for Nike too: 15 against 9. On Asics the two engines are level (8 and 9). Gemini gave longer lists and named the big, well-known brands on almost every question.</p>
+
+<h2>3. Ask about comfort, and Nike and Adidas disappear</h2>
+<p>We grouped four questions: the best-quality, longest-lasting brand, standing all day, everyday comfort and running. These have 16 live-search answers (Claude 8, ChatGPT 8).</p>
+<table><thead><tr><th>Brand</th><th>Live search (/16)</th><th>Gemini, no search (/8)</th></tr></thead><tbody>
+<tr><td>Hoka</td><td><b>14</b></td><td>6</td></tr><tr><td>New Balance</td><td><b>14</b></td><td>6</td></tr><tr><td>Asics</td><td>8</td><td>6</td></tr><tr><td>Skechers</td><td>3</td><td>4</td></tr><tr><td>Nike</td><td>2</td><td>7</td></tr><tr><td>Adidas</td><td>1</td><td>7</td></tr>
+</tbody></table>
+<p>In the live-search answers to these four questions, Nike was recommended in only 2 of 16 and Adidas in 1. Gemini recommended both in 7 of 8. On the standing-all-day question, Hoka and New Balance were in all four live answers.</p>
+<p>Price and sales questions flip the picture. On the budget and value-for-money questions (Claude only, 4 answers), Nike was recommended in 4 of 4 and Hoka in none. On the November sales question, Nike and Adidas were each recommended in 3 of 4 live answers, and ChatGPT put Nike first in both of its answers.</p>
+
+<h2>What it means for your brand</h2>
+<p>This measurement does not compare the quality or prices of these shoes. It only shows what AI answered. Three lessons stand out:</p>
+<ul>
+<li><b>Being famous is not being recommended on every question.</b> Nike and Adidas led on price questions, but were almost absent from live-search answers about comfort and running.</li>
+<li><b>Measure answers from memory and from live search separately.</b> On the same eight questions, Gemini without search and Claude with live search put different brands ahead.</li>
+<li><b>Check which needs you are named for.</b> Hoka and New Balance stood out for concrete needs such as standing all day, comfort and running. If your customers' questions start with a need, your pages need to describe that need plainly.</li>
+</ul>
+<p>One concrete step for today: write down five questions your customers would ask, including one about price and one about where they will use the product (running, work, everyday). Ask each one to at least two engines and note whether you are recommended. The <a href="/sample-report/">sample report</a> shows how we report the result; to measure your own brand regularly, see the <a href="/pricing/">plans</a>.</p>
+<p>The question pages have the details (in Turkish): <a href="/tr/olcumler/kosu-icin-en-iyi-spor-ayakkabi-markasi-hangisi/">running</a>, <a href="/tr/olcumler/uzun-sure-ayakta-kalanlar-icin-hangi-spor-ayakkabiyi-onerirsin/">standing all day</a>, <a href="/tr/olcumler/gunluk-kullanim-icin-en-rahat-spor-ayakkabi-hangisi/">everyday comfort</a>, <a href="/tr/olcumler/en-kaliteli-ve-uzun-omurlu-spor-ayakkabi-markasi-hangisi/">quality and durability</a>, <a href="/tr/olcumler/fiyat-performans-acisindan-en-iyi-spor-ayakkabi-hangisi/">value for money</a> and <a href="/tr/olcumler/uygun-fiyatli-butce-dostu-bir-spor-ayakkabi-onerir-misin/">budget</a>. Other sectors are on the <a href="/measurements/">measurements</a> page.</p>
+<p><b>Note:</b> there are at most 2 answers per engine for each question. This is a small sample, results could differ on another day, and it does not represent the whole market. The answers were collected on 14 November 2026. Check the model, size and return policy on the maker's or seller's own site before you buy.</p>`,
+    faq: [
+      ["Which running shoe brand does AI recommend?", "In our 14 November 2026 measurement, all 4 live-search answers from Claude and ChatGPT recommended Asics and New Balance, and 3 recommended Hoka. Gemini, answering without web search, recommended Adidas, Asics, Hoka, New Balance and Nike in 2 answers."],
+      ["Which shoes does AI recommend for standing all day?", "In the same measurement, Hoka and New Balance were recommended in 4 of 4 live answers; Claude also recommended Skechers in 2."],
+      ["Do these results show which sneakers are better?", "No. They only show what AI answered that day, in a small sample of 42 answers. Check the model and return policy on the maker's or seller's site."],
+    ],
+  },
 ];
