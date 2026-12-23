@@ -62,6 +62,7 @@ Sahibi yalnız Android telefon kullanıyor: her adımı tek tek, kopyala-yapış
 - Bulunan hata: Hesap → Paketler'de fiyatlar bazen yüklenmiyordu (fiyat yükleme ile sessiz geri yükleme aynı anda başlıyordu). Düzeltme 1.0.7'de: Google işlemleri sırayla, 3 deneme, "Tekrar dene" düğmesi.
 - Play Console doğrudan linkler: geliştirici `5791632814804133447`, uygulama `4974474551224946811`. Örnek: `https://play.google.com/console/u/0/developers/5791632814804133447/app/4974474551224946811/tracks/internal-testing`
 - Otomatik Play yüklemesi (27 Kas): `mobil-android.yml` main'de her sürümü dahili teste yükler (`scripts/android/play-upload.mjs`); eldeki sürümü tekrar yüklemek için `play-yukle.yml`. Üretim kanalına yüklemez.
+- **23 Aralık (sahip onayı): otomatik Play yüklemesi KAPALI.** `mobil-android.yml` main'de sürümü yine üretir ama Play'e yalnız elle başlatılınca yükler. "Google Play inceleme" alanında ücretli ölçüm de kapalı (`workspaces.paid_live_allowed = false`). Android yeniden incelemeye gönderilmeden önce ikisi de açılmalı. `play-yukle.yml` dosyasını main'de değiştirmek yükleme başlatır.
 - Gerekli izin: hizmet hesabına "Test kanallarına sürüm yayınlama" izni → .aab dahili teste otomatik yüklenir.
 
 ## Açık işler (sırayla)

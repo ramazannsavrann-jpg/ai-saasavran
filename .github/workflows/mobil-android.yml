@@ -68,9 +68,10 @@ jobs:
           cp app/build/outputs/bundle/release/*.aab "$RUNNER_TEMP/out/AI-SaaSavran-${{ github.run_number }}.aab"
           cp app/build/outputs/apk/release/*.apk "$RUNNER_TEMP/out/AI-SaaSavran-${{ github.run_number }}.apk"
           rm -f "$RUNNER_TEMP/upload.keystore" "$RUNNER_TEMP/signing.env"
-      - name: Google Play dahili teste yükle (main)
+      - name: Google Play dahili teste yükle (yalnız elle başlatılınca)
+        # 23 Aralık (sahip onayı): otomatik yükleme kapalı. Yüklemelerin ardından Google inceleme hesabıyla girip ücretli ölçüm başlatıyordu.
         # Hizmet hesabının "Test kanallarına sürüm yayınlama" izni gerekir; izin yoksa sürüm yine GitHub'a çıkar
-        if: github.ref == 'refs/heads/main'
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         continue-on-error: true
         env:
           GOOGLE_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_SERVICE_ACCOUNT }}
