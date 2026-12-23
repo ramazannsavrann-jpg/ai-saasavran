@@ -8,6 +8,7 @@ Kullanım: python3 yt/yt_yukle.py yt/yukle/<ad>.json
   baslik, aciklama, etiketler[], kategori (28), dil ("tr"|"en")
   yayin       ISO tarih (+03:00 ile), ör. 2026-11-23T02:00:00+03:00 — gelecekte olmalı
   listeler    oynatma listesi kimlikleri
+  gizle       video kimliği: yükleme yapmaz, o videonun zamanlamasını kaldırıp gizli bırakır (yalnız kanal + gizle yeter)
 Kurallar (video/README.md): çocuklara özel değil, ücretli tanıtım yok, yapay içerik Evet,
 kapak s1 karesi, yayın saati prime'dan 1 saat önce, kanal dili dışında metin yok.
 Anahtarlar: TR -> YT_REFRESH_TOKEN (secret). EN -> Supabase yt_channel_tokens (youtube-yetki işi yazar).
@@ -66,9 +67,25 @@ def kapak_koy(tok, vid, kapak):
     print("kapak yüklendi")
 
 
+def gizle(tok, kanal, vid):
+    url = f"{API}/videos?part=snippet,status&id={vid}"
+    v = (istek(tok, "GET", url)[1].get("items") or [None])[0]
+    if not v or v["snippet"]["channelId"] != KANAL[kanal]:
+        sys.exit(f"HATA: {vid} {kanal} kanalında bulunamadı")
+    st = v["status"]
+    if st["privacyStatus"] == "public":
+        sys.exit(f"HATA: {vid} zaten herkese açık, dokunulmadı")
+    yeni = {k: st[k] for k in ("license", "embeddable", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia") if k in st}
+    istek(tok, "PUT", f"{API}/videos?part=status", {"id": vid, "status": {**yeni, "privacyStatus": "private"}})
+    son = istek(tok, "GET", url)[1]["items"][0]["status"]
+    print(f"GİZLENDİ {vid}: {son['privacyStatus']}, yayın zamanı: {son.get('publishAt', 'yok')}")
+
+
 def main(is_dosyasi):
     j = json.load(open(is_dosyasi, encoding="utf-8"))
     kanal = j["kanal"]
+    if j.get("gizle"):  # hatalı/eski video: zamanlaması kalkar, gizli kalır (silinmez); herkese açık videoya dokunmaz
+        gizle(access_token(kanal), kanal, j["gizle"]); return
     for k in ("video", "kapak", "baslik", "aciklama", "dil", "yayin"):
         if not j.get(k):
             sys.exit(f"HATA: iş dosyasında '{k}' yok")
