@@ -11,6 +11,7 @@ Kullanım: python3 yt/yt_yukle.py yt/yukle/<ad>.json
   gizle       video kimliği: yükleme yapmaz, o videonun zamanlamasını kaldırıp gizli bırakır (yalnız kanal + gizle yeter)
   linkler     yükleme yapmaz; yayındaki açıklamalarda uygulama adresini günceller:
               {"satir": {video kimliği: yeni satır}, "aranan": eski adres, "kanal_ekle": kanal açıklamasının sonuna eklenecek metin}
+  kanal_gorunumu  yükleme yapmaz; {"aciklama": tam metin, "afis": depodaki jpg}: kanal açıklaması ve afişi değişir
 Kurallar (video/README.md): çocuklara özel değil, ücretli tanıtım yok, yapay içerik Evet,
 kapak s1 karesi, yayın saati prime'dan 1 saat önce, kanal dili dışında metin yok.
 Anahtarlar: TR -> YT_REFRESH_TOKEN (secret). EN -> Supabase yt_channel_tokens (youtube-yetki işi yazar).
@@ -128,11 +129,34 @@ def linkler(tok, kanal, j):
         sys.exit("HATA: " + "; ".join(hata))
 
 
+def kanal_gorunumu(tok, kanal, j):
+    """Kanal açıklamasını (tam metin) ve afişini (depodaki jpg, 2560x1440) değiştirir."""
+    k = istek(tok, "GET", f"{API}/channels?part=brandingSettings&mine=true")[1]["items"][0]
+    if k["id"] != KANAL[kanal]:
+        sys.exit(f"HATA: anahtar {k['id']} kanalına ait, beklenen {KANAL[kanal]}")
+    bs = {x: v for x, v in k["brandingSettings"].items() if x in ("channel", "image")}
+    if len(j["aciklama"]) > 1000:
+        sys.exit("HATA: kanal açıklaması 1000 karakteri aşıyor")
+    print("ESKİ AÇIKLAMA: " + json.dumps(bs["channel"].get("description", ""), ensure_ascii=False))
+    print("ESKİ AFİŞ: " + bs.get("image", {}).get("bannerExternalUrl", "yok"))
+    bs["channel"]["description"] = j["aciklama"]
+    afis = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), j["afis"]), "rb").read()
+    _, b = istek(tok, "POST", "https://www.googleapis.com/upload/youtube/v3/channelBanners/insert?uploadType=media", raw=afis, ctype="image/jpeg")
+    bs.setdefault("image", {})["bannerExternalUrl"] = b["url"]
+    istek(tok, "PUT", f"{API}/channels?part=brandingSettings", {"id": k["id"], "brandingSettings": bs})
+    time.sleep(5)
+    y = istek(tok, "GET", f"{API}/channels?part=brandingSettings&mine=true")[1]["items"][0]["brandingSettings"]
+    tamam = y["channel"].get("description", "").strip() == j["aciklama"].strip()
+    print(f"SONUÇ {kanal}: açıklama {'TAMAM' if tamam else 'FARKLI'}, afiş {y.get('image', {}).get('bannerExternalUrl', 'yok')}")
+
+
 def main(is_dosyasi):
     j = json.load(open(is_dosyasi, encoding="utf-8"))
     kanal = j["kanal"]
     if j.get("gizle"):  # hatalı/eski video: zamanlaması kalkar, gizli kalır (silinmez); herkese açık videoya dokunmaz
         gizle(access_token(kanal), kanal, j["gizle"]); return
+    if j.get("kanal_gorunumu"):
+        kanal_gorunumu(access_token(kanal), kanal, j["kanal_gorunumu"]); return
     if j.get("linkler"):
         linkler(access_token(kanal), kanal, j["linkler"]); return
     if j.get("ertele"):  # birden çok video: yayın zamanını ileri tarihe alır (gizli kalır, silinmez)

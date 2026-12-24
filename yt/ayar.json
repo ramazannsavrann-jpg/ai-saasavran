@@ -1,8 +1,8 @@
 {
   "_not": "Her video: dil (tr/en) ve oynatma listeleri. Listede olmayan videolar baslik kuralina gore islenir (bkz. yt_ayar.py).",
   "channel": {
-    "description": "Yapay zekâ markanızı öneriyor mu?\n\nAI SaaSavran, markaların ve ürünlerin ChatGPT, Gemini, Claude ve Perplexity'de nasıl göründüğünü ölçer. Bu kanalda gerçek ölçümlerden çıkan sonuçları paylaşıyoruz: hangi marka öneriliyor, hangisi hiç geçmiyor, yapay zekâ hangi sitelere bakıyor ve motorlar neden farklı cevap veriyor.\n\nKısa videolar, karşılaştırmalar, araştırmalar ve kullanım rehberleri.\n\nBağımsız ölçümdür; hiçbir markayla reklam veya iş birliğimiz yoktur.\nMarkanızı ölçün: https://aisaasavran.com\n\nUygulamamız Savran Arazi Takip: gübre bayileri ve zirai danışmanlar için gübreleme planı, harita ve ziyaret takibi\nhttps://arazi.aisaasavran.com/uygulama",
-    "banner": "yt/banner.jpg",
+    "description": "SaaSavran: yapay zekâ ve uygulama ekosistemi.\n\nAI SaaSavran\nYapay zekâ markanızı öneriyor mu? Markaların ve ürünlerin ChatGPT, Gemini, Claude ve Perplexity'de nasıl göründüğünü ölçüyor, gerçek ölçümlerden çıkan sonuçları burada paylaşıyoruz.\nhttps://aisaasavran.com\n\nSavran Arazi Takip\nGübre bayileri ve zirai danışmanlar için gübreleme planı, harita ve ziyaret takibi uygulaması.\nhttps://arazi.aisaasavran.com/uygulama\n\nÖlçüm videolarımız bağımsızdır; gösterilen markalarla reklam veya iş birliğimiz yoktur.",
+    "banner": "yt/afis-tr.jpg",
     "banner_apply": false
   },
   "create_playlists": {
