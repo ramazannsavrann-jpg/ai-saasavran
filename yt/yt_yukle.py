@@ -9,6 +9,8 @@ Kullanım: python3 yt/yt_yukle.py yt/yukle/<ad>.json
   yayin       ISO tarih (+03:00 ile), ör. 2026-11-23T02:00:00+03:00 — gelecekte olmalı
   listeler    oynatma listesi kimlikleri
   gizle       video kimliği: yükleme yapmaz, o videonun zamanlamasını kaldırıp gizli bırakır (yalnız kanal + gizle yeter)
+  linkler     yükleme yapmaz; yayındaki açıklamalarda uygulama adresini günceller:
+              {"satir": {video kimliği: yeni satır}, "aranan": eski adres, "kanal_ekle": kanal açıklamasının sonuna eklenecek metin}
 Kurallar (video/README.md): çocuklara özel değil, ücretli tanıtım yok, yapay içerik Evet,
 kapak s1 karesi, yayın saati prime'dan 1 saat önce, kanal dili dışında metin yok.
 Anahtarlar: TR -> YT_REFRESH_TOKEN (secret). EN -> Supabase yt_channel_tokens (youtube-yetki işi yazar).
@@ -90,11 +92,49 @@ def gizle(tok, kanal, vid):
         sys.exit("HATA: zamanlama kalkmadı")
 
 
+def linkler(tok, kanal, j):
+    """Açıklamada 'aranan' geçen tek satırı yenisiyle değiştirir; kanal açıklamasına metin ekler. Yeniden çalıştırmak zararsız."""
+    hata = []
+    for vid, satir in j.get("satir", {}).items():
+        v = (istek(tok, "GET", f"{API}/videos?part=snippet&id={vid}")[1].get("items") or [None])[0]
+        if not v or v["snippet"]["channelId"] != KANAL[kanal]:
+            hata.append(f"{vid}: {kanal} kanalında yok"); continue
+        sn = v["snippet"]; ls = sn["description"].split("\n"); yer = [i for i, x in enumerate(ls) if j["aranan"] in x]
+        if len(yer) != 1:
+            hata.append(f"{vid}: '{j['aranan']}' {len(yer)} satırda"); continue
+        if ls[yer[0]] == satir:
+            print(f"{vid}: zaten güncel"); continue
+        ls[yer[0]] = satir
+        yeni = {k: sn[k] for k in ("title", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if k in sn}
+        istek(tok, "PUT", f"{API}/videos?part=snippet", {"id": vid, "snippet": {**yeni, "description": "\n".join(ls)}})
+        time.sleep(4)
+        son = istek(tok, "GET", f"{API}/videos?part=snippet&id={vid}")[1]["items"][0]["snippet"]
+        print(f"SONUÇ {vid}: {'TAMAM' if satir in son['description'] else 'GÖRÜNMÜYOR'} | {son['title'][:60]}")
+        if satir not in son["description"]: hata.append(f"{vid}: doğrulanamadı")
+    if j.get("kanal_ekle"):
+        k = istek(tok, "GET", f"{API}/channels?part=brandingSettings&mine=true")[1]["items"][0]
+        if k["id"] != KANAL[kanal]:
+            sys.exit(f"HATA: anahtar {k['id']} kanalına ait, beklenen {KANAL[kanal]}")
+        bs = k["brandingSettings"]; ac = bs["channel"].get("description", "")
+        if j["kanal_ekle"] in ac:
+            print("kanal açıklaması zaten güncel")
+        elif len(ac) + len(j["kanal_ekle"]) + 2 > 1000:
+            hata.append(f"kanal açıklaması 1000 karakteri aşıyor ({len(ac)})")
+        else:
+            bs["channel"]["description"] = ac.rstrip() + "\n\n" + j["kanal_ekle"]
+            istek(tok, "PUT", f"{API}/channels?part=brandingSettings", {"id": k["id"], "brandingSettings": {"channel": bs["channel"]}})
+            print("SONUÇ kanal açıklaması güncellendi")
+    if hata:
+        sys.exit("HATA: " + "; ".join(hata))
+
+
 def main(is_dosyasi):
     j = json.load(open(is_dosyasi, encoding="utf-8"))
     kanal = j["kanal"]
     if j.get("gizle"):  # hatalı/eski video: zamanlaması kalkar, gizli kalır (silinmez); herkese açık videoya dokunmaz
         gizle(access_token(kanal), kanal, j["gizle"]); return
+    if j.get("linkler"):
+        linkler(access_token(kanal), kanal, j["linkler"]); return
     if j.get("ertele"):  # birden çok video: yayın zamanını ileri tarihe alır (gizli kalır, silinmez)
         tok = access_token(kanal)
         for vid in j["ertele"]:
