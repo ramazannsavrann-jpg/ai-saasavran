@@ -67,6 +67,6 @@ B=[
 ("a3-yazi","Büyük ya da Çok büyük","Büyük ya da Çok büyük'ü seçin."),
 ("a5-yardim","Takılırsanız: Yardım","Takıldığınız yerde Yardım'a basın. En çok sorulanlar adım adım yazıyor."),
 ("a6-yardim@son","Artık hazırsınız","Artık hazırsınız. Bayinizden ya da zirai danışmanınızdan kodunuzu isteyin, planlarınız telefonunuza gelsin."),
-("p1-ilk@kapanis","iPhone ve Android uygulamamız var","Uygulamamız iPhone'da ve Android'de var. Tarayıcıdan da kullanabilirsiniz, adreslerimiz ekranda. Bereketli hasatlar."),
+("p1-ilk@kapanis","Ücretsiz indirin","Uygulamamız çiftçiler için ücretsizdir. iPhone'unuza ya da Android telefonunuza ücretsiz indirin. Tarayıcıdan da kullanabilirsiniz, adreslerimiz ekranda. Bereketli hasatlar."),
 ]),
 ]
