@@ -2,7 +2,7 @@ name: Seslendirme (yurt dışı kullanım videoları, ücretli Gemini)
 on:
   push:
     branches: [seslendirme]
-    paths: ["video/narration-arazidil-*.txt"]
+    paths: ["video/narration-arazidil-*.txt", "video/ses_dil.py"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,7 +19,7 @@ jobs:
         env:
           GEMINI_CANLI_API_KEY: ${{ secrets.GEMINI_CANLI_API_KEY }}
           USD_TAVAN: "3"
-        run: python3 video/ses_dil.py $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'video/narration-arazidil-*.txt')
+        run: python3 video/ses_dil.py
       - name: Sesi dala kaydet
         if: always()
         run: |
