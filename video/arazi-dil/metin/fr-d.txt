@@ -1,0 +1,84 @@
+#Introduction
+n1-planlar@giris|Comment utiliser Savran Field|Bonjour. Dans cette vidéo, nous allons parcourir ensemble l'application Savran Field, du début à la fin.
+k1-roller|Quel bouton est le vôtre ?|En ouvrant l'application, vous voyez trois boutons. Si vous avez votre propre entreprise, le bleu est le vôtre. Si vous travaillez pour un distributeur ou un conseiller, choisissez le violet. Le vert est pour les agriculteurs.
+#Créer un compte
+k2-bayi|Touchez Distributeur/Conseiller|Si vous êtes distributeur ou conseiller, touchez le bouton bleu.
+k3-giris|Touchez Créer un compte|La première fois, touchez Créer un compte, tout en bas. Vous pouvez aussi vous connecter avec Apple ou Google.
+k4-form|Saisissez vos informations|Saisissez votre nom, votre adresse e-mail et un mot de passe, puis touchez Créer un compte.
+k5-kod|Saisissez le code reçu par e-mail|Vous recevez un code à six chiffres par e-mail. Saisissez-le et touchez Vérifier. S'il n'arrive pas, regardez dans les courriers indésirables.
+k6-hangisi|Distributeur ou conseiller ?|Choisissez si vous êtes distributeur ou conseiller agricole.
+k7-basvuru|Présentez votre entreprise|Saisissez le nom de votre entreprise, le téléphone et la ville, puis envoyez la demande.
+k8-ilk|Trois étapes pour commencer|Votre écran s'ouvre et vous montre les trois premières étapes : ajouter un agriculteur, ajouter sa parcelle, écrire le plan.
+#Ajouter des employés et des associés|Responsable / associé
+c1-numara|Employé : son numéro de membre|L'employé crée son propre compte avec le bouton violet. Un numéro de membre s'affiche. Il le donne à son responsable.
+c2-kutu|Plus → Employés|Le responsable touche Plus, en bas, puis Employés.
+c3-numara-yaz|Saisir le numéro, Ajouter un employé|Il saisit le numéro et touche Ajouter un employé. L'invitation est valable sept jours.
+c5-onayla|L'employé touche Accepter|L'employé rouvre l'application et touche Accepter. Il voit maintenant, lui aussi, les agriculteurs et les plans.
+c6b-menu|Le menu de l'employé|Le menu de l'employé ne contient ni Employés ni les informations de l'entreprise. Seuls le responsable et ses associés les voient. Tout le reste est identique.
+c7-ortak|Nommer associé|Si vous avez un associé, ajoutez-le d'abord comme employé, puis touchez Nommer associé sous son nom.
+#Ajouter des agriculteurs et des parcelles
+f1-sekme|Touchez Agriculteurs|Ajoutons notre premier agriculteur. Touchez Agriculteurs, en bas.
+f2-ekle|Ajouter un agriculteur|Puis Ajouter un agriculteur.
+f3-form|Le nom et le téléphone suffisent|Le nom et le téléphone suffisent. Le reste est facultatif. Touchez Enregistrer.
+f4-ciftci|Ajouter une parcelle|La page de l'agriculteur s'ouvre. Touchez ici Ajouter une parcelle.
+f5-arazi|Nom, surface et culture|Donnez un nom à la parcelle, indiquez sa surface en hectares et choisissez la culture. S'il y en a plusieurs, vous pouvez toutes les choisir. Puis enregistrez.
+g1-konum|Sur place : Définir l'emplacement|L'emplacement se définit quand vous êtes sur la parcelle. Ouvrez la parcelle et touchez Définir l'emplacement.
+g2-harita|Enregistrer cet emplacement|La carte s'ouvre là où vous êtes. Si le repère bleu est mal placé, déplacez-le, puis touchez Enregistrer cet emplacement.
+g4-pasif|Vous ne travaillez plus ensemble ? Rendre inactif|Si vous ne travaillez plus avec un agriculteur, touchez Rendre inactif en bas de sa page. Il quitte la liste, mais ses données ne sont pas effacées. Vous le retrouvez dans Agriculteurs inactifs, dans le menu Plus.
+#Connecter l'agriculteur à l'application
+b1-kod-olustur|Créer un code de connexion|Si vous voulez que l'agriculteur voie ses plans sur son téléphone, touchez Créer un code de connexion sur sa page.
+b2-kod|Donnez le code, le QR ou envoyez-le par WhatsApp|Vous pouvez lui dire le code à quatre chiffres, lui faire scanner le carré avec son téléphone ou l'envoyer par WhatsApp. Le code est valable trente minutes et ne sert qu'une fois.
+b5-kod-yaz|L'agriculteur saisit le code et touche Connecter|L'agriculteur crée son compte avec le bouton vert, saisit le code et touche Connecter.
+b7-bagli|Connecté à l'app|Quand vous voyez Connecté à l'app sur votre écran, c'est terminé.
+#Écrire un plan de fertilisation
+p1-yeni|Le bouton + Nouveau plan|Passons à ce que vous ferez le plus souvent. Touchez le bouton bleu au milieu, Nouveau plan.
+p2-ciftci|Choisissez l'agriculteur|Choisissez l'agriculteur pour qui vous écrivez le plan.
+p2b-arazi|Plusieurs parcelles ? Choisissez-en une|Si l'agriculteur a plusieurs parcelles, choisissez celle du plan.
+p4-gubre-ekle|Ajouter un engrais|La première irrigation est déjà prête. Touchez Ajouter un engrais.
+p5-kategori|Cherchez ou choisissez dans la liste|Vous pouvez chercher l'engrais par son nom ou le choisir dans les rubriques. Ceux que vous utilisez le plus sont en haut, dans Les plus utilisés.
+p6-secildi|Cochez plusieurs engrais|Cochez les engrais voulus et ajoutez-les à l'irrigation avec le bouton bleu, en bas.
+p7-miktar|Saisissez la dose par hectare|Saisissez la dose par hectare de chaque engrais et choisissez l'unité.
+p8-sulama-ekle|Ajouter une irrigation|Pour la deuxième irrigation, touchez Ajouter une irrigation et ajoutez son engrais de la même façon.
+p10-listede-yok|Pas dans la liste ? Écrivez-le|Si l'engrais n'est pas dans la liste, écrivez son nom vous-même. Il vous sera proposé dans les prochains plans.
+p12-kaydet|Ajoutez une note et enregistrez|Si vous avez une note pour l'agriculteur, écrivez-la tout en bas, puis touchez Enregistrer.
+#Envoyer le plan à l'agriculteur
+s2-gonder|Envoyer à l'agriculteur|Le plan est enregistré, mais pas encore envoyé. Si l'agriculteur est connecté à l'application, touchez Envoyer à l'agriculteur.
+s4-ciftci-plan@bildirim|Sur le téléphone de l'agriculteur|L'agriculteur reçoit une notification. Il ouvre le plan dans Mes plans et voit chaque irrigation, une par une.
+s1b-whatsapp|Partager sur WhatsApp|Si l'agriculteur n'a pas l'application, touchez Partager sur WhatsApp et choisissez la personne. Le plan part sous forme de texte.
+s5-kayitsiz|Agriculteur non enregistré|Si vous ne voulez pas enregistrer l'agriculteur, touchez Nouveau plan, puis en haut Agriculteur non enregistré. Ce plan s'envoie uniquement par WhatsApp.
+#Retrouver un plan
+n1-planlar|Touchez Plans, en bas|Vous cherchez un plan déjà écrit ? Touchez Plans, en bas. Tous les plans écrits par vous et vos collègues sont ici.
+n3-ara|Chercher par nom d'agriculteur|Le plus rapide est d'écrire le nom de l'agriculteur dans la recherche.
+n5-ac|Les anciens plans apparaissent aussi|Tous les plans de cet agriculteur s'affichent, même les anciens. Quelle parcelle, qui l'a écrit, s'il a été envoyé : tout est indiqué. Touchez pour l'ouvrir.
+n6-plan|Le plan complet|Dans le plan, vous voyez chaque irrigation, les engrais et la note.
+n8-aralik-acik|Aujourd'hui, Hier ou Période|Si le nom ne vous revient pas, touchez Aujourd'hui, Hier ou Période. Choisissez le premier et le dernier jour.
+n9-bekleyen|Non envoyés : plans en attente|Pour les plans écrits mais pas envoyés, touchez la case jaune Non envoyés. Ainsi, aucun n'est oublié.
+n11-calisan|Le nom d'un collègue : ses plans du jour|Pour voir ce qu'un collègue a écrit aujourd'hui, touchez son nom.
+n14-arazi-planlari|Page de la parcelle : tous ses plans|Tous les plans d'une parcelle se trouvent aussi sur sa page, sous Plans de fertilisation.
+#Modifier et annuler un plan
+d1-plan|Modifier|Pour changer quelque chose dans un plan envoyé, ouvrez le plan et touchez Modifier.
+d2-duzenle|Modifiez, puis enregistrez|Changez la dose, puis enregistrez tout en bas.
+d4-tekrar-gonder|Envoyez-le de nouveau|Attention : vous devez envoyer le plan de nouveau. Sinon, l'agriculteur continue de voir l'ancienne version.
+d5-kopya|Nouveau plan à partir de celui-ci|N'écrivez pas deux fois le même plan. Touchez en bas Nouveau plan à partir de celui-ci : les engrais sont déjà remplis.
+d7-iptal-evet|Annuler le plan|Si un plan est faux, touchez Annuler le plan. C'est définitif.
+d9-iptaller|Plus → Annulés|Un plan annulé n'est pas effacé. Il reste dans Annulés, dans le menu Plus.
+#Visites et carte
+z2-liste|À visiter d'abord|L'écran Visites vous dit sur quelles parcelles aller. Celles qui attendent depuis le plus longtemps sont en haut.
+z3-gecmis|Historique des visites|Pas besoin de noter la visite à part. Quand vous écrivez un plan pour une parcelle, cela compte comme une visite. La page de la parcelle indique qui est venu et quand.
+z4-kutu|Plus → Carte|Vous retrouvez ces informations sur la carte. Touchez Plus, puis Carte.
+z5-harita|Que veulent dire les couleurs ?|Bleu : visitée récemment. Jaune : le délai de visite est dépassé. Rouge : pas de visite depuis longtemps. Noir : jamais visitée. Le responsable ou un associé peut changer les délais et les couleurs.
+z6-pin|Itinéraire et trajet|En touchant un repère, vous pouvez obtenir l'itinéraire ou ajouter la parcelle à votre trajet.
+#Rapports
+r2-rapor|Plus → Rapports|Dans Rapports, dans le menu Plus, vous voyez combien d'agriculteurs ont été visités aux dates choisies et quelles parcelles ne l'ont pas été.
+r4-kisi|Qui a écrit combien de plans|Vous voyez aussi combien de plans chacun a écrits et les engrais les plus utilisés. Choisissez une personne en haut pour ne voir que les siens.
+r5-paylas|Partager sur WhatsApp|Tout en bas, vous pouvez partager le rapport sur WhatsApp.
+#Catalogue et mélange d'engrais
+q3-ekle|Catalogue : ajoutez votre produit|Le Catalogue d'engrais est classé par rubriques. Avec Ajouter mon produit, vous pouvez ajouter un produit que vous vendez. Seule votre entreprise le voit.
+q6-sec|Mélange d'engrais : choisissez-en un|Mélange d'engrais vous dit lesquels ne vont pas dans la même cuve. Touchez un engrais.
+q7-sonuc|Ne pas mélanger, Attention, Mélange possible|Vous voyez avec lesquels il ne se mélange pas, et pourquoi. Par exemple, le nitrate de calcium ne va pas dans la même cuve que les engrais phosphatés.
+#Réglages et aide
+a3-yazi|Agrandir le texte|Si le texte est trop petit, allez dans Plus, Réglages, Taille du texte.
+a4-sik|Les plus utilisés|Vous pouvez aussi choisir combien d'engrais apparaissent dans Les plus utilisés.
+a5-yardim|Une question ? Touchez Aide|Si vous êtes bloqué, touchez Aide, en haut du menu Plus. Les questions les plus fréquentes y sont expliquées étape par étape.
+a6-yardim@son|Vous êtes prêt|Vous êtes prêt. Ajoutez votre premier agriculteur et écrivez votre premier plan.
+n1-planlar@kapanis|Téléchargez gratuitement|Téléchargez gratuitement l'application sur votre iPhone ou votre téléphone Android. Vous pouvez aussi l'utiliser dans votre navigateur. Les adresses sont à l'écran. Bon travail.

@@ -1,0 +1,48 @@
+#Introducción
+p1-ilk@giris|Savran Field para agricultores|Hola. En este vídeo vamos a recorrer la aplicación Savran Field para agricultores, de principio a fin.
+k1-roller|El botón verde es el suyo|Al abrir la aplicación verá tres botones. El verde, Agricultor, es el suyo.
+#Crear la cuenta
+k2-ciftci|Pulse Agricultor|Pulse Agricultor.
+k3-giris|Pulse Crear cuenta|Si es la primera vez, pulse Crear cuenta, abajo del todo. También puede entrar con Apple o con Google.
+k4-form|Escriba sus datos|Escriba su nombre, su correo y una contraseña, y pulse Crear cuenta.
+k5-kod|Escriba el código del correo|Recibirá un código de seis cifras por correo. Escríbalo y pulse Verificar. Si no llega, mire en la carpeta de spam.
+#Conectar con su distribuidor/asesor
+b1-kodgir|Introducir código del distribuidor/asesor|Para ver sus planes tiene que conectarse con su distribuidor o asesor. Pídale un código de conexión y pulse este botón azul.
+b2-kod-yaz|Escriba el código de 4 cifras y pulse Conectar|Escriba el código de cuatro cifras que le ha dado y pulse Conectar.
+b0-bayi-kod|También puede leer el cuadro|En lugar de escribir el código, puede leer con la cámara el cuadro que aparece en su pantalla. El código vale treinta minutos y se usa una sola vez.
+b3-baglandi|Ya está conectado|Cuando vea este mensaje, ya está. Solo tiene que conectarse una vez.
+#Leer el plan
+p1-ilk@bildirim|Le llega un aviso|Cuando le envían un plan, recibe un aviso en el teléfono. Por eso, permita las notificaciones cuando la aplicación se lo pregunte.
+p1-ilk|Mis planes|Sus planes están en Mis planes. Si llegan varios el mismo día, arriba pone para qué parcelas son. Pulse el nombre de la parcela para ir a su plan.
+p2-plan|¿Qué fertilizante en cada riego?|Primero, los fertilizantes del primer riego. Debajo, el segundo riego. La cantidad de la derecha es para una hectárea.
+p3-not|Lea también la nota|Si su distribuidor o asesor le ha dejado una nota, está en el recuadro amarillo.
+p4-guncellendi|Actualizado: el plan ha cambiado|Si en el plan pone Actualizado, se ha corregido después de enviarlo. Lo que ve es la última versión.
+p6-eski|Abajo del todo: Planes anteriores|Cuando llega un plan nuevo para la misma parcela, el anterior no se borra. Pasa a Planes anteriores, abajo del todo.
+p9-iptaller|Anulados|Los planes anulados también están abajo, en Anulados. No aplique esos planes.
+#Sus parcelas
+e1-sekme|Pulse Mis parcelas|Pulse Mis parcelas, abajo.
+e2-arazi|Sus parcelas y cultivos|Aquí ve las parcelas registradas a su nombre, con el cultivo y la superficie. Si algo está mal, dígaselo a su distribuidor o asesor y él lo corrige.
+#Mis ventas
+s1-profil|Pulse Perfil|En la aplicación también puede llevar la cuenta de lo que vende. Pulse Perfil, abajo.
+s2-satislarim|Mis ventas|Pulse Mis ventas, arriba. Lo que escribe aquí solo lo ve usted. Su distribuidor o asesor no puede verlo.
+s3-sezon-ekle|Añadir campaña|Primero pulse Añadir campaña.
+s4-sezon|Nombre del cultivo y fecha final|Escriba el nombre del cultivo, elija la fecha en que termina la campaña y guarde.
+s6-satis-ekle|Añadir venta|Cuando venda, pulse Añadir venta.
+s7-miktar|Cantidad y precio|Escriba cuánto ha vendido y el precio, y elija la unidad.
+s8-komisyon|¿Con intermediario o directa?|Si ha vendido con un intermediario, escriba la comisión. Si ha vendido usted mismo, elija Venta directa.
+s9-kaydet|La aplicación descuenta la comisión|La aplicación descuenta la comisión y le muestra lo que le queda. Pulse Guardar.
+s10-toplam|Lo que ha ganado en total|Arriba ve la ganancia total de las campañas en curso.
+s12-ozet|Pulse el cultivo: todas las cuentas|Al pulsar un cultivo ve la cantidad total, el precio medio y la comisión pagada.
+s13-duzelt|¿Se ha equivocado?|Pulse la venta equivocada y corríjala o bórrela.
+s14-gecmis|Campañas anteriores|Cuando pasa la fecha final, la campaña baja a Campañas anteriores. Sus datos no se borran.
+#Mezcla de fertilizantes
+q1-sekme|Pulse Mezcla|¿Qué fertilizantes no van en el mismo depósito? Pulse Mezcla, abajo.
+q6-sec|Pulse un fertilizante|Pulse el fertilizante que tiene.
+q7-sonuc|Atención a No mezclar|Le muestra con cuáles no se mezcla y por qué. Por ejemplo, el nitrato cálcico no va en el mismo depósito que los fertilizantes con fósforo.
+#Perfil y ayuda
+a1-baska|Añadir otro distribuidor/asesor|Si trabaja con varios distribuidores o asesores, pulse en Perfil Añadir otro distribuidor o asesor. Todos los planes están en el mismo sitio.
+a2-yazi|Tamaño del texto|Si la letra le resulta pequeña, pulse Tamaño del texto, también en Perfil.
+a3-yazi|Grande o Muy grande|Elija Grande o Muy grande.
+a5-yardim|¿Dudas? Pulse Ayuda|Si se atasca, pulse Ayuda. Las preguntas más frecuentes se explican paso a paso.
+a6-yardim@son|Ya está listo|Ya está listo. Pida el código a su distribuidor o asesor y reciba sus planes en el teléfono.
+p1-ilk@kapanis|Descárguela gratis|La aplicación es gratuita para los agricultores. Descárguela gratis en su iPhone o en su teléfono Android. También puede usarla en el navegador. Tiene las direcciones en pantalla. Buena cosecha.

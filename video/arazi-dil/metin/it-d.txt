@@ -1,0 +1,84 @@
+#Introduzione
+n1-planlar@giris|Come si usa Savran Field|Ciao. In questo video vediamo insieme l'app Savran Field, dall'inizio alla fine.
+k1-roller|Qual è il tuo pulsante?|Quando apri l'app vedi tre pulsanti. Se hai una tua attività, quello blu è il tuo. Se lavori per un rivenditore o un agronomo, scegli quello viola. Quello verde è per gli agricoltori.
+#Creare l'account
+k2-bayi|Tocca Rivenditore/Agronomo|Se sei un rivenditore o un agronomo, tocca il pulsante blu.
+k3-giris|Tocca Crea account|Se è la prima volta, tocca Crea account, in fondo. Puoi accedere anche con Apple o Google.
+k4-form|Scrivi i tuoi dati|Scrivi il tuo nome, la tua e-mail e una password, poi tocca Crea account.
+k5-kod|Inserisci il codice ricevuto via e-mail|Ricevi un codice di sei cifre via e-mail. Inseriscilo e tocca Conferma. Se non arriva, guarda nella cartella spam.
+k6-hangisi|Rivenditore o agronomo?|Scegli se sei un rivenditore o un agronomo.
+k7-basvuru|Presenta la tua attività|Scrivi il nome della tua attività, il telefono e la località, poi invia la richiesta.
+k8-ilk|Tre passi per iniziare|Si apre la tua schermata e ti mostra i primi tre passi: aggiungi un agricoltore, aggiungi il suo campo, scrivi il piano.
+#Aggiungere dipendenti e soci|Responsabile / socio
+c1-numara|Dipendente: il numero di membro|Il dipendente crea il proprio account con il pulsante viola. Compare un numero di membro, che dà al suo responsabile.
+c2-kutu|Altro → Dipendenti|Il responsabile tocca Altro, in basso, e poi Dipendenti.
+c3-numara-yaz|Scrivi il numero, Aggiungi dipendente|Scrive il numero e tocca Aggiungi dipendente. L'invito vale sette giorni.
+c5-onayla|Il dipendente tocca Accetta|Il dipendente riapre l'app e tocca Accetta. Ora anche lui vede gli agricoltori e i piani.
+c6b-menu|Il menu del dipendente|Nel menu del dipendente non ci sono Dipendenti e i dati dell'attività. Li vedono solo il responsabile e i soci. Tutto il resto è uguale.
+c7-ortak|Rendi socio|Se hai un socio, aggiungilo prima come dipendente, poi tocca Rendi socio sotto il suo nome.
+#Aggiungere agricoltori e campi
+f1-sekme|Tocca Agricoltori|Aggiungiamo il primo agricoltore. Tocca Agricoltori, in basso.
+f2-ekle|Aggiungi agricoltore|Poi Aggiungi agricoltore.
+f3-form|Bastano nome e telefono|Bastano il nome e il telefono. Il resto è facoltativo. Tocca Salva.
+f4-ciftci|Aggiungi campo|Si apre la pagina dell'agricoltore. Tocca qui Aggiungi campo.
+f5-arazi|Nome, superficie e coltura|Dai un nome al campo, scrivi la superficie in ettari e scegli la coltura. Se sono più di una, puoi sceglierle tutte. Poi salva.
+g1-konum|Sul campo: Imposta posizione|La posizione si imposta quando sei sul campo. Apri il campo e tocca Imposta posizione.
+g2-harita|Salva questa posizione|La mappa si apre dove ti trovi. Se il segnaposto blu è nel punto sbagliato, trascinalo, poi tocca Salva questa posizione.
+g4-pasif|Non lavorate più insieme? Rendi inattivo|Se non lavori più con un agricoltore, tocca Rendi inattivo in fondo alla sua pagina. Esce dall'elenco, ma i suoi dati non vengono cancellati. Lo ritrovi in Agricoltori inattivi, nel menu Altro.
+#Collegare l'agricoltore all'app
+b1-kod-olustur|Crea codice di collegamento|Se vuoi che l'agricoltore veda i suoi piani sul proprio telefono, tocca Crea codice di collegamento nella sua pagina.
+b2-kod|Dai il codice, il QR o invialo su WhatsApp|Puoi dirgli il codice di quattro cifre, fargli inquadrare il riquadro con la fotocamera o inviarlo su WhatsApp. Il codice vale trenta minuti e si usa una sola volta.
+b5-kod-yaz|L'agricoltore inserisce il codice e tocca Collega|L'agricoltore crea il suo account con il pulsante verde, inserisce il codice e tocca Collega.
+b7-bagli|Collegato all'app|Quando sulla tua schermata vedi Collegato all'app, è tutto a posto.
+#Scrivere un piano di concimazione
+p1-yeni|Il pulsante + Nuovo piano|Passiamo a quello che farai più spesso. Tocca il pulsante blu al centro, Nuovo piano.
+p2-ciftci|Scegli l'agricoltore|Scegli l'agricoltore per cui scrivi il piano.
+p2b-arazi|Più campi? Scegline uno|Se l'agricoltore ha più campi, scegli per quale è il piano.
+p4-gubre-ekle|Aggiungi concime|La prima irrigazione è già pronta. Tocca Aggiungi concime.
+p5-kategori|Cerca o scegli dall'elenco|Puoi cercare il concime per nome o sceglierlo nelle sezioni. Quelli che usi di più sono in alto, in Più usati.
+p6-secildi|Seleziona più concimi|Seleziona i concimi che vuoi e aggiungili all'irrigazione con il pulsante blu in basso.
+p7-miktar|Scrivi la dose per ettaro|Scrivi la dose per ettaro di ogni concime e scegli l'unità.
+p8-sulama-ekle|Aggiungi irrigazione|Per la seconda irrigazione, tocca Aggiungi irrigazione e inserisci il concime allo stesso modo.
+p10-listede-yok|Non è nell'elenco? Scrivilo tu|Se il concime non è nell'elenco, scrivi tu il nome. Lo ritroverai anche nei prossimi piani.
+p12-kaydet|Scrivi una nota e salva|Se hai una nota per l'agricoltore, scrivila in fondo e tocca Salva.
+#Inviare il piano all'agricoltore
+s2-gonder|Invia all'agricoltore|Il piano è salvato, ma non è ancora partito. Se l'agricoltore è collegato all'app, tocca Invia all'agricoltore.
+s4-ciftci-plan@bildirim|Sul telefono dell'agricoltore|All'agricoltore arriva una notifica. Apre il piano in I miei piani e vede ogni irrigazione, una per una.
+s1b-whatsapp|Condividi su WhatsApp|Se l'agricoltore non ha l'app, tocca Condividi su WhatsApp e scegli la persona. Il piano viene inviato come testo.
+s5-kayitsiz|Agricoltore non registrato|Se non vuoi registrare l'agricoltore, tocca Nuovo piano e scegli in alto Agricoltore non registrato. Questo piano si può inviare solo su WhatsApp.
+#Trovare un piano
+n1-planlar|Tocca Piani, in basso|Cerchi un piano che hai già scritto? Tocca Piani, in basso. Qui ci sono tutti i piani scritti da te e dai tuoi colleghi.
+n3-ara|Cerca per nome dell'agricoltore|Il modo più rapido è scrivere il nome dell'agricoltore nella ricerca.
+n5-ac|Compaiono anche i piani vecchi|Vedi tutti i piani di quell'agricoltore, anche i più vecchi. Quale campo, chi l'ha scritto, se è stato inviato: c'è tutto. Tocca per aprirlo.
+n6-plan|Il piano completo|Nel piano vedi ogni irrigazione, i concimi e la nota.
+n8-aralik-acik|Oggi, Ieri o Periodo|Se non ricordi il nome, tocca Oggi, Ieri o Periodo. Scegli il primo e l'ultimo giorno.
+n9-bekleyen|Non inviati: piani in attesa|Per i piani scritti ma non inviati, tocca il riquadro giallo Non inviati. Così non ne dimentichi nessuno.
+n11-calisan|Nome del collega: i suoi piani di oggi|Per vedere che cosa ha scritto oggi un collega, tocca il suo nome.
+n14-arazi-planlari|Pagina del campo: tutti i piani|Tutti i piani di un campo sono anche nella sua pagina, sotto Piani di concimazione.
+#Modificare e annullare un piano
+d1-plan|Modifica|Se vuoi cambiare qualcosa in un piano già inviato, apri il piano e tocca Modifica.
+d2-duzenle|Cambia e salva|Cambia la dose e salva in fondo.
+d4-tekrar-gonder|Invialo di nuovo|Attenzione: devi inviare di nuovo il piano. Altrimenti l'agricoltore continua a vedere la versione vecchia.
+d5-kopya|Nuovo piano da questo|Non scrivere due volte lo stesso piano. Tocca in basso Nuovo piano da questo: i concimi sono già inseriti.
+d7-iptal-evet|Annulla piano|Se un piano è sbagliato, tocca Annulla piano. Non si può tornare indietro.
+d9-iptaller|Altro → Annullati|Un piano annullato non viene cancellato. Resta in Annullati, nel menu Altro.
+#Visite e mappa
+z2-liste|Visita prima questi|La schermata Visite ti dice in quali campi devi andare. Quelli che aspettano da più tempo sono in alto.
+z3-gecmis|Storico visite|Non serve segnare la visita a parte. Quando scrivi un piano per un campo, vale come visita. Nella pagina del campo vedi chi è andato e quando.
+z4-kutu|Altro → Mappa|Puoi vedere le stesse informazioni sulla mappa. Tocca Altro e poi Mappa.
+z5-harita|Che cosa significano i colori?|Blu: visitato da poco. Giallo: è passato il limite di visita. Rosso: non visitato da molto tempo. Nero: mai visitato. Il responsabile o un socio può cambiare i limiti e i colori.
+z6-pin|Indicazioni e percorso|Toccando un segnaposto puoi avere le indicazioni o aggiungere il campo al tuo percorso.
+#Report
+r2-rapor|Altro → Report|In Report, nel menu Altro, vedi quanti agricoltori sono stati visitati nelle date che scegli e quali campi no.
+r4-kisi|Chi ha scritto quanti piani|Mostra anche quanti piani ha scritto ognuno e i concimi più usati. Scegli una persona in alto per vedere solo i suoi.
+r5-paylas|Condividi su WhatsApp|In fondo puoi condividere il report su WhatsApp.
+#Catalogo e miscela dei concimi
+q3-ekle|Catalogo: aggiungi un tuo prodotto|Il Catalogo concimi è diviso in sezioni. Con Aggiungi un mio prodotto puoi inserire un prodotto che vendi. Lo vede solo la tua attività.
+q6-sec|Miscela concimi: scegline uno|Miscela concimi ti dice quali non vanno nella stessa vasca. Tocca un concime.
+q7-sonuc|Non miscelare, Attenzione, Miscelabile|Ti mostra con quali non si miscela e perché. Per esempio, il nitrato di calcio non va nella stessa vasca dei concimi fosfatici.
+#Impostazioni e aiuto
+a3-yazi|Ingrandisci il testo|Se il testo è troppo piccolo, vai in Altro, Impostazioni, Dimensione del testo.
+a4-sik|Più usati|Puoi anche scegliere quanti concimi compaiono in Più usati.
+a5-yardim|Dubbi? Tocca Aiuto|Se ti blocchi, tocca Aiuto, in alto nel menu Altro. Le domande più comuni sono spiegate passo per passo.
+a6-yardim@son|Sei pronto|Sei pronto. Aggiungi il tuo primo agricoltore e scrivi il tuo primo piano.
+n1-planlar@kapanis|Scaricala gratis|Scarica gratis l'app sul tuo iPhone o sul tuo telefono Android. Puoi usarla anche dal browser. Gli indirizzi sono sullo schermo. Buon lavoro.

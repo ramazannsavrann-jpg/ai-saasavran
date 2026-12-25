@@ -1,0 +1,84 @@
+#Introducción
+n1-planlar@giris|Cómo usar Savran Field|Hola. En este vídeo vamos a recorrer juntos la aplicación Savran Field, de principio a fin.
+k1-roller|¿Qué botón es el suyo?|Al abrir la aplicación verá tres botones. Si tiene su propio negocio, el azul es el suyo. Si trabaja para un distribuidor o un asesor, elija el morado. El verde es para los agricultores.
+#Crear la cuenta
+k2-bayi|Pulse Distribuidor/Asesor|Si es distribuidor o asesor, pulse el botón azul.
+k3-giris|Pulse Crear cuenta|Si es la primera vez, pulse Crear cuenta, abajo del todo. También puede entrar con Apple o con Google.
+k4-form|Escriba sus datos|Escriba su nombre, su correo y una contraseña, y pulse Crear cuenta.
+k5-kod|Escriba el código del correo|Recibirá un código de seis cifras por correo. Escríbalo y pulse Verificar. Si no llega, mire en la carpeta de spam.
+k6-hangisi|¿Distribuidor o asesor?|Elija si es distribuidor o asesor agrícola.
+k7-basvuru|Presente su negocio|Escriba el nombre de su negocio, el teléfono y la localidad, y envíe la solicitud.
+k8-ilk|Tres pasos para empezar|Se abre su pantalla y le muestra los tres primeros pasos: añadir un agricultor, añadir su parcela y escribir el plan.
+#Añadir empleados y socios|Responsable / socio
+c1-numara|Empleado: su número de miembro|El empleado crea su propia cuenta con el botón morado. Le aparece un número de miembro y se lo da a su responsable.
+c2-kutu|Más → Empleados|El responsable pulsa Más, abajo, y después Empleados.
+c3-numara-yaz|Escriba el número y pulse Añadir empleado|Escribe el número y pulsa Añadir empleado. La invitación vale siete días.
+c5-onayla|El empleado pulsa Aceptar|El empleado vuelve a abrir la aplicación y pulsa Aceptar. Ahora también ve los agricultores y los planes.
+c6b-menu|El menú del empleado|En el menú del empleado no aparecen Empleados ni los datos del negocio. Solo los ven el responsable y sus socios. Todo lo demás es igual.
+c7-ortak|Hacer socio|Si tiene un socio, añádalo primero como empleado y después pulse Hacer socio, debajo de su nombre.
+#Añadir agricultores y parcelas
+f1-sekme|Pulse Agricultores|Vamos a añadir el primer agricultor. Pulse Agricultores, abajo.
+f2-ekle|Añadir agricultor|Después, Añadir agricultor.
+f3-form|Basta con nombre y teléfono|Basta con el nombre y el teléfono. Lo demás es opcional. Pulse Guardar.
+f4-ciftci|Añadir parcela|Se abre la página del agricultor. Pulse aquí Añadir parcela.
+f5-arazi|Nombre, superficie y cultivo|Ponga un nombre a la parcela, escriba cuántas hectáreas tiene y elija el cultivo. Si hay varios, puede elegirlos todos. Después, guarde.
+g1-konum|En la parcela: Fijar ubicación|La ubicación se marca cuando está en la parcela. Abra la parcela y pulse Fijar ubicación.
+g2-harita|Guardar esta ubicación|El mapa se abre donde usted está. Si el marcador azul no está en su sitio, arrástrelo y pulse Guardar esta ubicación.
+g4-pasif|¿Ya no trabajan juntos? Desactivar|Si ya no trabaja con un agricultor, pulse Desactivar al final de su página. Sale de la lista, pero sus datos no se borran. Puede recuperarlo en Agricultores inactivos, en el menú Más.
+#Conectar al agricultor con la aplicación
+b1-kod-olustur|Crear código de conexión|Si quiere que el agricultor vea sus planes en su propio teléfono, pulse Crear código de conexión en su página.
+b2-kod|Dé el código, el QR o envíelo por WhatsApp|Puede decirle el código de cuatro cifras, dejar que lea el cuadro con la cámara o enviárselo por WhatsApp. El código vale treinta minutos y se usa una sola vez.
+b5-kod-yaz|El agricultor escribe el código y pulsa Conectar|El agricultor crea su cuenta con el botón verde, escribe el código y pulsa Conectar.
+b7-bagli|Conectado a la app|Cuando vea en su pantalla Conectado a la app, ya está.
+#Escribir un plan de fertilización
+p1-yeni|El botón + Nuevo plan|Vamos con lo que más hará. Pulse el botón azul del centro, Nuevo plan.
+p2-ciftci|Elija al agricultor|Elija al agricultor para el que escribe el plan.
+p2b-arazi|¿Varias parcelas? Elija una|Si el agricultor tiene varias parcelas, elija para cuál es el plan.
+p4-gubre-ekle|Añadir fertilizante|El primer riego ya está preparado. Pulse Añadir fertilizante.
+p5-kategori|Busque o elija de la lista|Puede buscar el fertilizante por su nombre o elegirlo en las secciones. Los que más usa están arriba, en Más usados.
+p6-secildi|Marque varios fertilizantes|Marque los fertilizantes que quiera y añádalos al riego con el botón azul de abajo.
+p7-miktar|Escriba la dosis por hectárea|Escriba la dosis por hectárea de cada fertilizante y elija la unidad.
+p8-sulama-ekle|Añadir riego|Para el segundo riego, pulse Añadir riego y ponga su fertilizante de la misma manera.
+p10-listede-yok|¿No está en la lista? Escríbalo|Si el fertilizante no está en la lista, puede escribir usted su nombre. También le saldrá en los próximos planes.
+p12-kaydet|Añada una nota y guarde|Si quiere dejar una nota al agricultor, escríbala al final y pulse Guardar.
+#Enviar el plan al agricultor
+s2-gonder|Enviar al agricultor|El plan está guardado, pero todavía no se ha enviado. Si el agricultor está conectado a la aplicación, pulse Enviar al agricultor.
+s4-ciftci-plan@bildirim|En el teléfono del agricultor|Al agricultor le llega un aviso. Abre el plan en Mis planes y ve los riegos uno a uno.
+s1b-whatsapp|Compartir por WhatsApp|Si el agricultor no tiene la aplicación, pulse Compartir por WhatsApp y elija a la persona. El plan se envía como texto.
+s5-kayitsiz|Agricultor sin registrar|Si no quiere registrar al agricultor, pulse Nuevo plan y elija arriba Agricultor sin registrar. Este plan solo se puede enviar por WhatsApp.
+#Encontrar un plan
+n1-planlar|Pulse Planes, abajo|¿Busca un plan que ya escribió? Pulse Planes, abajo. Aquí están todos los planes escritos por usted y sus compañeros.
+n3-ara|Buscar por nombre del agricultor|Lo más rápido es escribir el nombre del agricultor en el buscador.
+n5-ac|También salen los planes antiguos|Aparecen todos los planes de ese agricultor, también los antiguos. Para qué parcela es, quién lo escribió, si se envió: todo está ahí. Pulse para abrirlo.
+n6-plan|El plan completo|Dentro del plan ve cada riego, los fertilizantes y la nota.
+n8-aralik-acik|Hoy, Ayer o Rango de fechas|Si no recuerda el nombre, pulse Hoy, Ayer o Rango de fechas. Elija el primer y el último día.
+n9-bekleyen|Sin enviar: planes pendientes|Para ver los planes escritos pero no enviados, pulse el recuadro amarillo Sin enviar. Así no se olvida ninguno.
+n11-calisan|Nombre del compañero: sus planes de hoy|Para ver lo que un compañero ha escrito hoy, pulse su nombre.
+n14-arazi-planlari|Página de la parcela: todos sus planes|Todos los planes de una parcela están en su propia página, en Planes de fertilización.
+#Corregir y anular un plan
+d1-plan|Editar|Si quiere cambiar algo en un plan ya enviado, abra el plan y pulse Editar.
+d2-duzenle|Cambie y guarde|Cambie la dosis y guarde abajo.
+d4-tekrar-gonder|Envíelo otra vez|Atención: tiene que enviar el plan otra vez. Si no lo hace, el agricultor seguirá viendo la versión anterior.
+d5-kopya|Nuevo plan a partir de este|No escriba el mismo plan dos veces. Pulse abajo Nuevo plan a partir de este y los fertilizantes ya vienen puestos.
+d7-iptal-evet|Anular el plan|Si un plan está mal, pulse Anular el plan. No se puede deshacer.
+d9-iptaller|Más → Anulados|Un plan anulado no se borra. Queda en Anulados, en el menú Más.
+#Visitas y mapa
+z2-liste|Visite estas primero|La pantalla Visitas le dice a qué parcelas tiene que ir. Las que más tiempo esperan están arriba.
+z3-gecmis|Historial de visitas|No hace falta anotar la visita aparte. Cuando escribe un plan para una parcela, cuenta como visita. En la página de la parcela se ve quién fue y cuándo.
+z4-kutu|Más → Mapa|También puede ver esta información en el mapa. Pulse Más y después Mapa.
+z5-harita|¿Qué significan los colores?|Azul: visitada hace poco. Amarillo: ha pasado el límite de visita. Rojo: hace mucho que nadie va. Negro: nunca visitada. El responsable o un socio pueden cambiar los límites y los colores.
+z6-pin|Cómo llegar y ruta|Al pulsar un marcador puede ver cómo llegar o añadir la parcela a su ruta.
+#Informes
+r2-rapor|Más → Informes|En Informes, dentro de Más, ve a cuántos agricultores se ha visitado en las fechas que elija y qué parcelas no se han visitado.
+r4-kisi|Quién ha escrito cuántos planes|También muestra cuántos planes ha escrito cada persona y los fertilizantes más usados. Si elige a una persona arriba, solo salen los suyos.
+r5-paylas|Compartir por WhatsApp|Abajo del todo puede compartir el informe por WhatsApp.
+#Catálogo y mezcla de fertilizantes
+q3-ekle|Catálogo: añada su propio producto|El Catálogo de fertilizantes está ordenado por secciones. Con Añadir producto propio puede añadir lo que usted vende. Solo lo ve su negocio.
+q6-sec|Mezcla de fertilizantes: elija uno|Mezcla de fertilizantes le dice cuáles no se pueden poner en el mismo depósito. Pulse un fertilizante.
+q7-sonuc|No mezclar, Precaución, Se puede mezclar|Le muestra con cuáles no se mezcla y por qué. Por ejemplo, el nitrato cálcico no va en el mismo depósito que los fertilizantes con fósforo.
+#Ajustes y ayuda
+a3-yazi|Letra más grande|Si la letra le resulta pequeña, vaya a Más, Ajustes, Tamaño del texto.
+a4-sik|Más usados|También puede elegir cuántos fertilizantes aparecen en Más usados.
+a5-yardim|¿Dudas? Pulse Ayuda|Si se atasca, pulse Ayuda, arriba en el menú Más. Las preguntas más frecuentes se explican paso a paso.
+a6-yardim@son|Ya está listo|Ya está listo. Añada su primer agricultor y escriba su primer plan.
+n1-planlar@kapanis|Descárguela gratis|Descargue gratis la aplicación en su iPhone o en su teléfono Android. También puede usarla en el navegador. Tiene las direcciones en pantalla. Buen trabajo.

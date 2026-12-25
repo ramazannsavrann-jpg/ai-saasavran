@@ -1,0 +1,48 @@
+#Introduzione
+p1-ilk@giris|Savran Field per gli agricoltori|Ciao. In questo video vediamo l'app Savran Field per gli agricoltori, dall'inizio alla fine.
+k1-roller|Il pulsante verde è il tuo|Quando apri l'app vedi tre pulsanti. Quello verde, Agricoltore, è il tuo.
+#Creare l'account
+k2-ciftci|Tocca Agricoltore|Tocca Agricoltore.
+k3-giris|Tocca Crea account|Se è la prima volta, tocca Crea account, in fondo. Puoi accedere anche con Apple o Google.
+k4-form|Scrivi i tuoi dati|Scrivi il tuo nome, la tua e-mail e una password, poi tocca Crea account.
+k5-kod|Inserisci il codice ricevuto via e-mail|Ricevi un codice di sei cifre via e-mail. Inseriscilo e tocca Conferma. Se non arriva, guarda nella cartella spam.
+#Collegarsi al rivenditore/agronomo
+b1-kodgir|Inserisci il codice del rivenditore/agronomo|Per vedere i tuoi piani devi collegarti al tuo rivenditore o agronomo. Chiedigli un codice di collegamento, poi tocca questo pulsante blu.
+b2-kod-yaz|Inserisci il codice di 4 cifre, tocca Collega|Inserisci il codice di quattro cifre che ti ha dato e tocca Collega.
+b0-bayi-kod|Puoi anche inquadrare il riquadro|Invece di scrivere il codice, puoi inquadrare con la fotocamera il riquadro sul suo schermo. Il codice vale trenta minuti e si usa una sola volta.
+b3-baglandi|Sei collegato|Quando vedi questo messaggio, è tutto a posto. Basta collegarsi una volta.
+#Leggere il piano
+p1-ilk@bildirim|Ricevi una notifica|Quando ti inviano un piano, sul telefono arriva una notifica. Per questo, consenti le notifiche quando l'app te lo chiede.
+p1-ilk|I miei piani|I tuoi piani sono in I miei piani. Se ne arrivano più di uno nello stesso giorno, in alto vedi per quali campi sono. Tocca il nome del campo per andare al suo piano.
+p2-plan|Quale concime in quale irrigazione?|Prima i concimi della prima irrigazione. Sotto, la seconda irrigazione. La quantità a destra è per un ettaro.
+p3-not|Leggi anche la nota|Se il tuo rivenditore o agronomo ha lasciato una nota, è nel riquadro giallo.
+p4-guncellendi|Aggiornato: il piano è cambiato|Se il piano riporta Aggiornato, è stato corretto dopo l'invio. Quella che vedi è l'ultima versione.
+p6-eski|In fondo: Piani vecchi|Quando arriva un nuovo piano per lo stesso campo, il vecchio non viene cancellato. Passa in Piani vecchi, in fondo.
+p9-iptaller|Annullati|Anche i piani annullati sono in fondo, in Annullati. Non applicare questi piani.
+#I tuoi campi
+e1-sekme|Tocca I miei campi|Tocca I miei campi, in basso.
+e2-arazi|I tuoi campi e le colture|Qui vedi i campi registrati per te, con la coltura e la superficie. Se qualcosa è sbagliato, dillo al tuo rivenditore o agronomo e lui lo corregge.
+#Le mie vendite
+s1-profil|Tocca Profilo|Nell'app puoi anche tenere il conto di quello che vendi. Tocca Profilo, in basso.
+s2-satislarim|Le mie vendite|Tocca Le mie vendite, in alto. Quello che scrivi qui lo vedi solo tu. Il tuo rivenditore o agronomo non può vederlo.
+s3-sezon-ekle|Aggiungi stagione|Per prima cosa, tocca Aggiungi stagione.
+s4-sezon|Nome della coltura e data di fine|Scrivi il nome della coltura, scegli la data in cui finisce la stagione e salva.
+s6-satis-ekle|Aggiungi vendita|Quando vendi, tocca Aggiungi vendita.
+s7-miktar|Quantità e prezzo|Scrivi quanto hai venduto e il prezzo, e scegli l'unità.
+s8-komisyon|Tramite intermediario o diretta?|Se hai venduto tramite un intermediario, scrivi la commissione. Se hai venduto tu, scegli Vendita diretta.
+s9-kaydet|L'app toglie la commissione|L'app toglie la commissione e ti mostra quanto ti resta. Tocca Salva.
+s10-toplam|Il tuo guadagno totale|Il guadagno totale delle stagioni in corso è in alto.
+s12-ozet|Tocca la coltura: tutti i conti|Toccando una coltura vedi la quantità totale, il prezzo medio e la commissione pagata.
+s13-duzelt|Hai sbagliato?|Tocca la vendita sbagliata, poi correggila o eliminala.
+s14-gecmis|Stagioni passate|Dopo la data di fine, la stagione scende in Stagioni passate. I tuoi dati non vengono cancellati.
+#Miscela concimi
+q1-sekme|Tocca Miscela|Quali concimi non vanno nella stessa vasca? Tocca Miscela, in basso.
+q6-sec|Tocca un concime|Tocca il concime che hai.
+q7-sonuc|Attenzione a Non miscelare|Ti mostra con quali non si miscela e perché. Per esempio, il nitrato di calcio non va nella stessa vasca dei concimi fosfatici.
+#Profilo e aiuto
+a1-baska|Aggiungi un altro rivenditore/agronomo|Se lavori con più rivenditori o agronomi, tocca in Profilo Aggiungi un altro rivenditore, agronomo. I piani di tutti sono nello stesso posto.
+a2-yazi|Dimensione del testo|Se il testo è troppo piccolo, tocca Dimensione del testo, sempre in Profilo.
+a3-yazi|Grande o Molto grande|Scegli Grande o Molto grande.
+a5-yardim|Dubbi? Tocca Aiuto|Se ti blocchi, tocca Aiuto. Le domande più comuni sono spiegate passo per passo.
+a6-yardim@son|Sei pronto|Sei pronto. Chiedi il codice al tuo rivenditore o agronomo e ricevi i piani sul tuo telefono.
+p1-ilk@kapanis|Scaricala gratis|L'app è gratuita per gli agricoltori. Scaricala gratis sul tuo iPhone o sul tuo telefono Android. Puoi usarla anche dal browser. Gli indirizzi sono sullo schermo. Buon raccolto.

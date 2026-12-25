@@ -1,0 +1,48 @@
+#Introduction
+p1-ilk@giris|Savran Field for farmers|Hello. In this video we'll go through the Savran Field app for farmers, from start to finish.
+k1-roller|The green button is yours|When you open the app you'll see three buttons. The green one, Farmer, is yours.
+#Signing up
+k2-ciftci|Tap Farmer|Tap Farmer.
+k3-giris|Tap Create account|If this is your first time, tap Create account at the bottom. You can also sign in with Apple or Google.
+k4-form|Enter your details|Enter your name, your email and a password, then tap Create account.
+k5-kod|Enter the code from your email|You'll get a six-digit code by email. Enter it and tap Verify. If it hasn't arrived, check your spam folder.
+#Connecting to your dealer/agronomist
+b1-kodgir|Enter dealer/agronomist code|To see your plans, you need to connect to your dealer or agronomist. Ask them for a connection code, then tap this blue button.
+b2-kod-yaz|Enter the 4-digit code, tap Connect|Enter the four-digit code they gave you and tap Connect.
+b0-bayi-kod|You can also scan the square|Instead of typing the code, you can scan the square on their screen with your phone camera. The code is valid for thirty minutes and works once.
+b3-baglandi|You're connected|When you see this message, you're done. You only need to connect once.
+#Reading your plan
+p1-ilk@bildirim|You get a notification|When a plan is sent to you, your phone gets a notification. So allow notifications when the app asks.
+p1-ilk|My plans|Your plans are in My plans. If several arrived on the same day, the top shows which fields they're for. Tap a field's name to go to its plan.
+p2-plan|Which fertilizer in which irrigation?|First, the fertilizers for the first irrigation. Below that, the second irrigation. The amount on the right is for one acre.
+p3-not|Read the note too|If your dealer or agronomist left a note, it's in the yellow box.
+p4-guncellendi|Updated: the plan was changed|If a plan says Updated, it was changed after it was sent. What you see is the latest version.
+p6-eski|At the bottom: Older plans|When a new plan arrives for the same field, the old one isn't deleted. It moves to Older plans at the bottom.
+p9-iptaller|Cancelled|Cancelled plans are at the bottom too, under Cancelled. Don't follow these plans.
+#Your fields
+e1-sekme|Tap My fields|Tap My fields at the bottom.
+e2-arazi|Your fields and crops|Here you see the fields registered for you, with the crop and the area. If something is wrong, tell your dealer or agronomist and they'll correct it.
+#My sales
+s1-profil|Tap Profile|You can also keep track of what you sell in the app. Tap Profile at the bottom.
+s2-satislarim|My sales|Tap My sales at the top. Only you can see what you write here. Your dealer or agronomist can't.
+s3-sezon-ekle|Add crop season|First tap Add crop season.
+s4-sezon|Crop name and end date|Enter the crop's name, choose the date the season ends, and save.
+s6-satis-ekle|Add sale|When you sell something, tap Add sale.
+s7-miktar|Quantity and price|Enter how much you sold and the price, and choose the unit.
+s8-komisyon|Through a broker or direct?|If you sold through a broker, enter the commission rate. If you sold it yourself, choose Direct sale.
+s9-kaydet|The app deducts the commission|The app deducts the commission and shows what's left for you. Tap Save.
+s10-toplam|Your total earnings|The total earnings of your current seasons are at the top.
+s12-ozet|Tap a crop for the full picture|Tap a crop to see the total quantity, the average price and the commission you paid.
+s13-duzelt|Made a mistake?|Tap the sale you got wrong, then edit or delete it.
+s14-gecmis|Past seasons|Once its end date has passed, a season moves down to Past seasons. Your records aren't deleted.
+#Fertilizer mixing
+q1-sekme|Tap Mixing|Which fertilizers must not go in the same tank? Tap Mixing at the bottom.
+q6-sec|Tap a fertilizer|Tap the fertilizer you have.
+q7-sonuc|Watch for Do not mix|It shows which ones it can't be mixed with, and why. For example, calcium nitrate must not go in the same tank as phosphate fertilizers.
+#Profile and help
+a1-baska|Add another dealer/agronomist|If you work with more than one dealer or agronomist, tap Add another dealer/agronomist in Profile. All their plans are in one place.
+a2-yazi|Text size|If the text is too small, tap Text size, also in Profile.
+a3-yazi|Large or Very large|Choose Large or Very large.
+a5-yardim|Need help? Tap Help|If you get stuck, tap Help. The most common questions are answered step by step.
+a6-yardim@son|You're ready|You're ready. Ask your dealer or agronomist for your code, and get your plans on your phone.
+p1-ilk@kapanis|Download for free|The app is free for farmers. Download it for free on your iPhone or Android phone. You can also use it in your browser. Our addresses are on the screen. We wish you a good harvest.

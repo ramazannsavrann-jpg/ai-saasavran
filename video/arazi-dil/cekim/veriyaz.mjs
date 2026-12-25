@@ -1,0 +1,2 @@
+import fs from 'node:fs';const src=fs.readFileSync('/home/claude/savran-arazi-takip/e2e/_cek.mjs','utf8');
+for(const LG of ['en','es','de','fr','pt','it']){const EK=new Function('LG',src.slice(src.indexOf('const EK='),src.indexOf('const dolar'))+';return EK')(LG);for(const v of 'dc'){fs.mkdirSync(`/home/claude/kd/${LG}/${v}`,{recursive:true});fs.writeFileSync(`/home/claude/kd/${LG}/${v}/veri.json`,JSON.stringify(EK))}}

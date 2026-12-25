@@ -1,0 +1,84 @@
+#Introdução
+n1-planlar@giris|Como usar o Savran Field|Olá. Neste vídeo, vamos percorrer juntos o aplicativo Savran Field, do começo ao fim.
+k1-roller|Qual botão é o seu?|Ao abrir o aplicativo, você vê três botões. Se você tem o seu próprio negócio, o azul é o seu. Se trabalha para um revendedor ou agrônomo, escolha o roxo. O verde é para os agricultores.
+#Criar a conta
+k2-bayi|Toque em Revendedor/Agrônomo|Se você é revendedor ou agrônomo, toque no botão azul.
+k3-giris|Toque em Criar conta|Se for a primeira vez, toque em Criar conta, lá embaixo. Você também pode entrar com a Apple ou o Google.
+k4-form|Escreva seus dados|Escreva seu nome, seu e-mail e uma senha, e toque em Criar conta.
+k5-kod|Digite o código do e-mail|Você recebe um código de seis dígitos por e-mail. Digite o código e toque em Confirmar. Se não chegar, olhe na pasta de spam.
+k6-hangisi|Revendedor ou agrônomo?|Escolha se você é revendedor ou agrônomo.
+k7-basvuru|Apresente o seu negócio|Escreva o nome do seu negócio, o telefone e a cidade, e envie a solicitação.
+k8-ilk|Três passos para começar|Sua tela se abre e mostra os três primeiros passos: adicionar um agricultor, adicionar o talhão dele e escrever o plano.
+#Adicionar funcionários e sócios|Responsável / sócio
+c1-numara|Funcionário: número de membro|O funcionário cria a própria conta pelo botão roxo. Aparece um número de membro, e ele passa esse número ao responsável.
+c2-kutu|Mais → Funcionários|O responsável toca em Mais, embaixo, e depois em Funcionários.
+c3-numara-yaz|Digite o número, Adicionar funcionário|Ele digita o número e toca em Adicionar funcionário. O convite vale por sete dias.
+c5-onayla|O funcionário toca em Aceitar|O funcionário abre o aplicativo de novo e toca em Aceitar. Agora ele também vê os agricultores e os planos.
+c6b-menu|O menu do funcionário|No menu do funcionário não aparecem Funcionários nem os dados do negócio. Só o responsável e os sócios veem isso. Todo o resto é igual.
+c7-ortak|Tornar sócio|Se você tem um sócio, adicione primeiro como funcionário e depois toque em Tornar sócio, embaixo do nome dele.
+#Adicionar agricultores e talhões
+f1-sekme|Toque em Agricultores|Vamos adicionar o primeiro agricultor. Toque em Agricultores, embaixo.
+f2-ekle|Adicionar agricultor|Depois, em Adicionar agricultor.
+f3-form|Nome e telefone bastam|Basta o nome e o telefone. O resto é opcional. Toque em Salvar.
+f4-ciftci|Adicionar talhão|A página do agricultor se abre. Toque aqui em Adicionar talhão.
+f5-arazi|Nome, área e cultura|Dê um nome ao talhão, escreva a área em hectares e escolha a cultura. Se houver mais de uma, você pode escolher todas. Depois, salve.
+g1-konum|No talhão: Definir localização|A localização é marcada quando você está no talhão. Abra o talhão e toque em Definir localização.
+g2-harita|Salvar esta localização|O mapa abre onde você está. Se o marcador azul estiver no lugar errado, arraste e toque em Salvar esta localização.
+g4-pasif|Não trabalham mais juntos? Tornar inativo|Se você não trabalha mais com um agricultor, toque em Tornar inativo, no fim da página dele. Ele sai da lista, mas os registros não são apagados. Você pode trazê-lo de volta em Agricultores inativos, no menu Mais.
+#Conectar o agricultor ao aplicativo
+b1-kod-olustur|Criar código de conexão|Se quiser que o agricultor veja os planos no próprio celular, toque em Criar código de conexão na página dele.
+b2-kod|Passe o código, o QR ou envie pelo WhatsApp|Você pode dizer o código de quatro dígitos, deixar que ele leia o quadrado com a câmera ou enviar pelo WhatsApp. O código vale trinta minutos e só pode ser usado uma vez.
+b5-kod-yaz|O agricultor digita o código e toca em Conectar|O agricultor cria a conta pelo botão verde, digita o código e toca em Conectar.
+b7-bagli|Conectado ao app|Quando aparecer Conectado ao app na sua tela, está pronto.
+#Escrever um plano de adubação
+p1-yeni|O botão + Novo plano|Agora, o que você mais vai fazer. Toque no botão azul do meio, Novo plano.
+p2-ciftci|Escolha o agricultor|Escolha o agricultor para quem você vai escrever o plano.
+p2b-arazi|Mais de um talhão? Escolha um|Se o agricultor tem mais de um talhão, escolha para qual é o plano.
+p4-gubre-ekle|Adicionar adubo|A primeira irrigação já vem pronta. Toque em Adicionar adubo.
+p5-kategori|Busque ou escolha na lista|Você pode buscar o adubo pelo nome ou escolher nas seções. Os que você mais usa ficam no alto, em Mais usados.
+p6-secildi|Marque vários adubos|Marque os adubos que quiser e adicione à irrigação com o botão azul de baixo.
+p7-miktar|Escreva a dose por hectare|Escreva a dose por hectare de cada adubo e escolha a unidade.
+p8-sulama-ekle|Adicionar irrigação|Para a segunda irrigação, toque em Adicionar irrigação e coloque o adubo do mesmo jeito.
+p10-listede-yok|Não está na lista? Escreva você|Se o adubo não estiver na lista, escreva o nome você mesmo. Ele também vai aparecer nos próximos planos.
+p12-kaydet|Escreva uma nota e salve|Se tiver uma nota para o agricultor, escreva no final e toque em Salvar.
+#Enviar o plano ao agricultor
+s2-gonder|Enviar ao agricultor|O plano está salvo, mas ainda não foi enviado. Se o agricultor estiver conectado ao aplicativo, toque em Enviar ao agricultor.
+s4-ciftci-plan@bildirim|No celular do agricultor|O agricultor recebe uma notificação. Ele abre o plano em Meus planos e vê cada irrigação, uma por uma.
+s1b-whatsapp|Compartilhar no WhatsApp|Se o agricultor não tem o aplicativo, toque em Compartilhar no WhatsApp e escolha a pessoa. O plano vai em forma de texto.
+s5-kayitsiz|Agricultor não cadastrado|Se não quiser cadastrar o agricultor, toque em Novo plano e escolha, no alto, Agricultor não cadastrado. Esse plano só pode ser enviado pelo WhatsApp.
+#Encontrar um plano
+n1-planlar|Toque em Planos, embaixo|Está procurando um plano que já escreveu? Toque em Planos, embaixo. Todos os planos escritos por você e seus colegas estão aqui.
+n3-ara|Buscar pelo nome do agricultor|O jeito mais rápido é escrever o nome do agricultor na busca.
+n5-ac|Os planos antigos também aparecem|Aparecem todos os planos daquele agricultor, inclusive os antigos. Qual talhão, quem escreveu, se foi enviado: está tudo ali. Toque para abrir.
+n6-plan|O plano completo|Dentro do plano, você vê cada irrigação, os adubos e a nota.
+n8-aralik-acik|Hoje, Ontem ou Período|Se não lembrar o nome, toque em Hoje, Ontem ou Período. Escolha o primeiro e o último dia.
+n9-bekleyen|Não enviados: planos pendentes|Para ver os planos escritos que não foram enviados, toque no quadro amarelo Não enviados. Assim nenhum fica esquecido.
+n11-calisan|Nome do colega: planos de hoje|Para ver o que um colega escreveu hoje, toque no nome dele.
+n14-arazi-planlari|Página do talhão: todos os planos|Todos os planos de um talhão também ficam na página dele, em Planos de adubação.
+#Corrigir e cancelar um plano
+d1-plan|Editar|Se quiser mudar algo em um plano já enviado, abra o plano e toque em Editar.
+d2-duzenle|Mude e salve|Mude a dose e salve lá embaixo.
+d4-tekrar-gonder|Envie de novo|Atenção: você precisa enviar o plano de novo. Se não enviar, o agricultor continua vendo a versão antiga.
+d5-kopya|Novo plano a partir deste|Não escreva o mesmo plano duas vezes. Toque embaixo em Novo plano a partir deste, e os adubos já vêm preenchidos.
+d7-iptal-evet|Cancelar plano|Se um plano estiver errado, toque em Cancelar plano. Isso não pode ser desfeito.
+d9-iptaller|Mais → Cancelados|Um plano cancelado não é apagado. Ele fica em Cancelados, no menu Mais.
+#Visitas e mapa
+z2-liste|Visite estes primeiro|A tela Visitas mostra a quais talhões você precisa ir. Os que esperam há mais tempo ficam no alto.
+z3-gecmis|Histórico de visitas|Você não precisa anotar a visita à parte. Quando escreve um plano para um talhão, isso conta como visita. A página do talhão mostra quem foi e quando.
+z4-kutu|Mais → Mapa|Você vê a mesma informação no mapa. Toque em Mais e depois em Mapa.
+z5-harita|O que significam as cores?|Azul: visitado há pouco. Amarelo: passou do limite de visita. Vermelho: há muito tempo sem visita. Preto: nunca visitado. O responsável ou um sócio pode mudar os limites e as cores.
+z6-pin|Como chegar e rota|Ao tocar em um marcador, você vê como chegar ou adiciona o talhão à sua rota.
+#Relatórios
+r2-rapor|Mais → Relatórios|Em Relatórios, no menu Mais, você vê quantos agricultores foram visitados nas datas escolhidas e quais talhões não foram.
+r4-kisi|Quem escreveu quantos planos|Também mostra quantos planos cada um escreveu e os adubos mais usados. Escolha uma pessoa no alto para ver só os dela.
+r5-paylas|Compartilhar no WhatsApp|Lá embaixo, você pode compartilhar o relatório no WhatsApp.
+#Catálogo e mistura de adubos
+q3-ekle|Catálogo: adicione o seu produto|O Catálogo de adubos é dividido em seções. Em Adicionar meu produto, você pode incluir um produto que vende. Só o seu negócio vê.
+q6-sec|Mistura de adubos: escolha um|Mistura de adubos mostra quais não podem ir no mesmo tanque. Toque em um adubo.
+q7-sonuc|Não misturar, Atenção, Pode misturar|Mostra com quais ele não se mistura e por quê. Por exemplo, o nitrato de cálcio não vai no mesmo tanque que os adubos fosfatados.
+#Ajustes e ajuda
+a3-yazi|Aumente o texto|Se o texto estiver pequeno, vá em Mais, Ajustes, Tamanho do texto.
+a4-sik|Mais usados|Você também pode escolher quantos adubos aparecem em Mais usados.
+a5-yardim|Dúvidas? Toque em Ajuda|Se travar em algum ponto, toque em Ajuda, no alto do menu Mais. As perguntas mais comuns são explicadas passo a passo.
+a6-yardim@son|Tudo pronto|Tudo pronto. Adicione o seu primeiro agricultor e escreva o seu primeiro plano.
+n1-planlar@kapanis|Baixe grátis|Baixe grátis o aplicativo no seu iPhone ou celular Android. Você também pode usar no navegador. Os endereços estão na tela. Bom trabalho.

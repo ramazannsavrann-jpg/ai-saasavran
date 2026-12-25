@@ -1,0 +1,48 @@
+#Introdução
+p1-ilk@giris|Savran Field para agricultores|Olá. Neste vídeo, vamos percorrer o aplicativo Savran Field para agricultores, do começo ao fim.
+k1-roller|O botão verde é o seu|Ao abrir o aplicativo, você vê três botões. O verde, Agricultor, é o seu.
+#Criar a conta
+k2-ciftci|Toque em Agricultor|Toque em Agricultor.
+k3-giris|Toque em Criar conta|Se for a primeira vez, toque em Criar conta, lá embaixo. Você também pode entrar com a Apple ou o Google.
+k4-form|Escreva seus dados|Escreva seu nome, seu e-mail e uma senha, e toque em Criar conta.
+k5-kod|Digite o código do e-mail|Você recebe um código de seis dígitos por e-mail. Digite o código e toque em Confirmar. Se não chegar, olhe na pasta de spam.
+#Conectar ao revendedor/agrônomo
+b1-kodgir|Digitar código do revendedor/agrônomo|Para ver os seus planos, você precisa se conectar ao seu revendedor ou agrônomo. Peça a ele um código de conexão e depois toque neste botão azul.
+b2-kod-yaz|Digite o código de 4 dígitos, toque em Conectar|Digite o código de quatro dígitos que ele passou e toque em Conectar.
+b0-bayi-kod|Você também pode ler o quadrado|Em vez de digitar o código, você pode ler com a câmera do celular o quadrado que está na tela dele. O código vale trinta minutos e só pode ser usado uma vez.
+b3-baglandi|Você está conectado|Quando esta mensagem aparecer, está pronto. Basta se conectar uma vez.
+#Ler o plano
+p1-ilk@bildirim|Você recebe uma notificação|Quando um plano é enviado para você, chega uma notificação no celular. Por isso, permita as notificações quando o aplicativo perguntar.
+p1-ilk|Meus planos|Seus planos ficam em Meus planos. Se chegarem vários no mesmo dia, o alto da tela mostra para quais talhões são. Toque no nome do talhão para ir até o plano dele.
+p2-plan|Qual adubo em cada irrigação?|Primeiro, os adubos da primeira irrigação. Logo abaixo, a segunda irrigação. A quantidade à direita é para um hectare.
+p3-not|Leia também a nota|Se o seu revendedor ou agrônomo deixou uma nota, ela está no quadro amarelo.
+p4-guncellendi|Atualizado: o plano mudou|Se o plano mostra Atualizado, ele foi corrigido depois do envio. O que você vê é a versão mais recente.
+p6-eski|Lá embaixo: Planos antigos|Quando chega um plano novo para o mesmo talhão, o antigo não é apagado. Ele vai para Planos antigos, lá embaixo.
+p9-iptaller|Cancelados|Os planos cancelados também ficam embaixo, em Cancelados. Não aplique esses planos.
+#Seus talhões
+e1-sekme|Toque em Meus talhões|Toque em Meus talhões, embaixo.
+e2-arazi|Seus talhões e culturas|Aqui você vê os talhões cadastrados para você, com a cultura e a área. Se algo estiver errado, avise o seu revendedor ou agrônomo, e ele corrige.
+#Minhas vendas
+s1-profil|Toque em Perfil|No aplicativo, você também pode controlar o que vende. Toque em Perfil, embaixo.
+s2-satislarim|Minhas vendas|Toque em Minhas vendas, no alto. Só você vê o que escreve aqui. O seu revendedor ou agrônomo não vê.
+s3-sezon-ekle|Adicionar safra|Primeiro, toque em Adicionar safra.
+s4-sezon|Nome da cultura e data final|Escreva o nome da cultura, escolha a data em que a safra termina e salve.
+s6-satis-ekle|Adicionar venda|Quando vender, toque em Adicionar venda.
+s7-miktar|Quantidade e preço|Escreva quanto vendeu e o preço, e escolha a unidade.
+s8-komisyon|Por intermediário ou venda direta?|Se vendeu por um intermediário, escreva a comissão. Se você mesmo vendeu, escolha Venda direta.
+s9-kaydet|O aplicativo desconta a comissão|O aplicativo desconta a comissão e mostra quanto fica para você. Toque em Salvar.
+s10-toplam|Seu ganho total|O ganho total das safras em andamento aparece no alto.
+s12-ozet|Toque na cultura: todas as contas|Ao tocar em uma cultura, você vê a quantidade total, o preço médio e a comissão paga.
+s13-duzelt|Escreveu errado?|Toque na venda errada e corrija ou apague.
+s14-gecmis|Safras anteriores|Depois da data final, a safra desce para Safras anteriores. Seus registros não são apagados.
+#Mistura de adubos
+q1-sekme|Toque em Mistura|Quais adubos não podem ir no mesmo tanque? Toque em Mistura, embaixo.
+q6-sec|Toque em um adubo|Toque no adubo que você tem.
+q7-sonuc|Atenção ao aviso Não misturar|Mostra com quais ele não se mistura e por quê. Por exemplo, o nitrato de cálcio não vai no mesmo tanque que os adubos fosfatados.
+#Perfil e ajuda
+a1-baska|Adicionar outro revendedor/agrônomo|Se você trabalha com mais de um revendedor ou agrônomo, toque, em Perfil, em Adicionar outro revendedor, agrônomo. Os planos de todos ficam no mesmo lugar.
+a2-yazi|Tamanho do texto|Se o texto estiver pequeno, toque em Tamanho do texto, também em Perfil.
+a3-yazi|Grande ou Muito grande|Escolha Grande ou Muito grande.
+a5-yardim|Dúvidas? Toque em Ajuda|Se travar em algum ponto, toque em Ajuda. As perguntas mais comuns são explicadas passo a passo.
+a6-yardim@son|Tudo pronto|Tudo pronto. Peça o código ao seu revendedor ou agrônomo e receba os planos no seu celular.
+p1-ilk@kapanis|Baixe grátis|O aplicativo é gratuito para agricultores. Baixe grátis no seu iPhone ou celular Android. Você também pode usar no navegador. Os endereços estão na tela. Boa colheita.

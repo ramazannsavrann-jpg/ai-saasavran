@@ -1,0 +1,84 @@
+#Einführung
+n1-planlar@giris|So funktioniert Savran Field|Hallo. In diesem Video gehen wir die App Savran Field gemeinsam von Anfang bis Ende durch.
+k1-roller|Welche Taste ist Ihre?|Wenn Sie die App öffnen, sehen Sie drei Tasten. Haben Sie einen eigenen Betrieb, ist die blaue Ihre. Arbeiten Sie für einen Händler oder Berater, wählen Sie die violette. Die grüne ist für Landwirte.
+#Konto erstellen
+k2-bayi|Tippen Sie auf Händler/Berater|Sind Sie Händler oder Berater, tippen Sie auf die blaue Taste.
+k3-giris|Tippen Sie auf Konto erstellen|Beim ersten Mal tippen Sie ganz unten auf Konto erstellen. Sie können sich auch mit Apple oder Google anmelden.
+k4-form|Geben Sie Ihre Daten ein|Geben Sie Ihren Namen, Ihre E-Mail und ein Passwort ein und tippen Sie auf Konto erstellen.
+k5-kod|Code aus der E‑Mail eingeben|Sie bekommen per E-Mail einen sechsstelligen Code. Geben Sie ihn ein und tippen Sie auf Bestätigen. Kommt nichts an, schauen Sie im Spam-Ordner nach.
+k6-hangisi|Händler oder Berater?|Wählen Sie, ob Sie Händler oder Agrarberater sind.
+k7-basvuru|Stellen Sie Ihren Betrieb vor|Geben Sie den Namen Ihres Betriebs, die Telefonnummer und den Ort ein und senden Sie die Bewerbung ab.
+k8-ilk|Drei Schritte zum Start|Ihr Bildschirm öffnet sich und zeigt die ersten drei Schritte: Landwirt hinzufügen, sein Feld hinzufügen, Plan schreiben.
+#Mitarbeiter und Partner hinzufügen|Leitung / Partner
+c1-numara|Mitarbeiter: Mitgliedsnummer holen|Der Mitarbeiter erstellt mit der violetten Taste sein eigenes Konto. Es erscheint eine Mitgliedsnummer. Die gibt er seinem Chef.
+c2-kutu|Mehr → Mitarbeiter|Der Chef tippt unten auf Mehr und dann auf Mitarbeiter.
+c3-numara-yaz|Nummer eingeben, Mitarbeiter hinzufügen|Er gibt die Nummer ein und tippt auf Mitarbeiter hinzufügen. Die Einladung gilt sieben Tage.
+c5-onayla|Der Mitarbeiter tippt auf Annehmen|Der Mitarbeiter öffnet die App noch einmal und tippt auf Annehmen. Jetzt sieht auch er die Landwirte und Pläne.
+c6b-menu|Das Menü des Mitarbeiters|Im Menü des Mitarbeiters fehlen Mitarbeiter und die Betriebsdaten. Die sehen nur der Chef und seine Partner. Alles andere ist gleich.
+c7-ortak|Zum Partner machen|Haben Sie einen Partner, fügen Sie ihn zuerst als Mitarbeiter hinzu. Tippen Sie dann unter seinem Namen auf Zum Partner machen.
+#Landwirte und Felder hinzufügen
+f1-sekme|Tippen Sie auf Landwirte|Jetzt fügen wir den ersten Landwirt hinzu. Tippen Sie unten auf Landwirte.
+f2-ekle|Landwirt hinzufügen|Dann auf Landwirt hinzufügen.
+f3-form|Name und Telefon genügen|Name und Telefonnummer genügen. Alles andere ist freiwillig. Tippen Sie auf Speichern.
+f4-ciftci|Feld hinzufügen|Die Seite des Landwirts öffnet sich. Tippen Sie hier auf Feld hinzufügen.
+f5-arazi|Name, Fläche und Kultur|Geben Sie dem Feld einen Namen, tragen Sie die Fläche in Hektar ein und wählen Sie die Kultur. Bei mehreren Kulturen können Sie alle auswählen. Dann speichern.
+g1-konum|Vor Ort: Standort festlegen|Den Standort legen Sie fest, wenn Sie auf dem Feld sind. Öffnen Sie das Feld und tippen Sie auf Standort festlegen.
+g2-harita|Diesen Standort speichern|Die Karte öffnet sich dort, wo Sie stehen. Sitzt die blaue Nadel falsch, ziehen Sie sie zurecht. Dann tippen Sie auf Diesen Standort speichern.
+g4-pasif|Keine Zusammenarbeit mehr? Deaktivieren|Arbeiten Sie mit einem Landwirt nicht mehr zusammen, tippen Sie unten auf seiner Seite auf Deaktivieren. Er verschwindet aus der Liste, seine Daten bleiben erhalten. Im Menü Mehr unter Inaktive Landwirte holen Sie ihn zurück.
+#Den Landwirt mit der App verbinden
+b1-kod-olustur|Verbindungscode erstellen|Soll der Landwirt seine Pläne auf dem eigenen Handy sehen, tippen Sie auf seiner Seite auf Verbindungscode erstellen.
+b2-kod|Code nennen, QR zeigen oder per WhatsApp senden|Sie können den vierstelligen Code nennen, das Quadrat mit der Handykamera scannen lassen oder ihn per WhatsApp senden. Der Code gilt dreißig Minuten und nur einmal.
+b5-kod-yaz|Der Landwirt gibt den Code ein: Verbinden|Der Landwirt erstellt mit der grünen Taste sein Konto, gibt den Code ein und tippt auf Verbinden.
+b7-bagli|Mit der App verbunden|Steht auf Ihrem Bildschirm Mit der App verbunden, ist alles erledigt.
+#Einen Düngeplan schreiben
+p1-yeni|Die Taste + Neuer Plan|Nun zu dem, was Sie am häufigsten tun werden. Tippen Sie in der Mitte auf das blaue Plus, Neuer Plan.
+p2-ciftci|Landwirt auswählen|Wählen Sie den Landwirt aus, für den Sie den Plan schreiben.
+p2b-arazi|Mehrere Felder? Eines auswählen|Hat der Landwirt mehrere Felder, wählen Sie aus, für welches der Plan ist.
+p4-gubre-ekle|Dünger hinzufügen|Die erste Bewässerung ist schon da. Tippen Sie auf Dünger hinzufügen.
+p5-kategori|Suchen oder aus der Liste wählen|Sie können den Dünger nach Namen suchen oder in den Gruppen auswählen. Was Sie am meisten nutzen, steht oben unter Häufig verwendet.
+p6-secildi|Mehrere Dünger auswählen|Wählen Sie die gewünschten Dünger aus und fügen Sie sie mit der blauen Taste unten zur Bewässerung hinzu.
+p7-miktar|Menge pro Hektar eingeben|Geben Sie für jeden Dünger die Menge pro Hektar ein und wählen Sie die Einheit.
+p8-sulama-ekle|Bewässerung hinzufügen|Für die zweite Bewässerung tippen Sie auf Bewässerung hinzufügen und tragen den Dünger genauso ein.
+p10-listede-yok|Nicht in der Liste? Selbst eintragen|Steht der Dünger nicht in der Liste, tragen Sie den Namen selbst ein. Er erscheint auch bei den nächsten Plänen.
+p12-kaydet|Notiz schreiben und speichern|Haben Sie eine Notiz für den Landwirt, schreiben Sie sie ganz unten und tippen auf Speichern.
+#Den Plan an den Landwirt senden
+s2-gonder|An Landwirt senden|Der Plan ist gespeichert, aber noch nicht verschickt. Ist der Landwirt mit der App verbunden, tippen Sie auf An Landwirt senden.
+s4-ciftci-plan@bildirim|Auf dem Handy des Landwirts|Der Landwirt bekommt eine Mitteilung. Er öffnet den Plan unter Meine Pläne und sieht jede Bewässerung einzeln.
+s1b-whatsapp|Per WhatsApp teilen|Hat der Landwirt die App nicht, tippen Sie auf Per WhatsApp teilen und wählen die Person aus. Der Plan wird als Text verschickt.
+s5-kayitsiz|Nicht registrierter Landwirt|Möchten Sie den Landwirt gar nicht anlegen, tippen Sie auf Neuer Plan und wählen oben Nicht registrierter Landwirt. Diesen Plan können Sie nur per WhatsApp senden.
+#Einen Plan wiederfinden
+n1-planlar|Tippen Sie unten auf Pläne|Suchen Sie einen Plan, den Sie schon geschrieben haben? Tippen Sie unten auf Pläne. Hier stehen alle Pläne von Ihnen und Ihren Kollegen.
+n3-ara|Nach Name des Landwirts suchen|Am schnellsten geht es, wenn Sie den Namen des Landwirts in das Suchfeld schreiben.
+n5-ac|Auch ältere Pläne erscheinen|Sie sehen alle Pläne für diesen Landwirt, auch ältere. Welches Feld, wer ihn geschrieben hat, ob er verschickt wurde: alles steht dabei. Zum Öffnen antippen.
+n6-plan|Der ganze Plan|Im Plan sehen Sie jede Bewässerung, die Dünger und die Notiz.
+n8-aralik-acik|Heute, Gestern oder Zeitraum|Fällt Ihnen der Name nicht ein, tippen Sie auf Heute, Gestern oder Zeitraum. Wählen Sie den ersten und den letzten Tag.
+n9-bekleyen|Offen: noch nicht gesendet|Pläne, die geschrieben, aber nicht verschickt wurden, finden Sie im gelben Feld Offen. So wird keiner vergessen.
+n11-calisan|Name des Kollegen: seine Pläne von heute|Möchten Sie sehen, was ein Kollege heute geschrieben hat, tippen Sie auf seinen Namen.
+n14-arazi-planlari|Seite des Feldes: alle Pläne|Alle Pläne für ein Feld stehen auch auf der Seite des Feldes, unter Düngepläne.
+#Einen Plan ändern und stornieren
+d1-plan|Bearbeiten|Möchten Sie einen verschickten Plan ändern, öffnen Sie ihn und tippen auf Bearbeiten.
+d2-duzenle|Ändern und speichern|Ändern Sie die Menge und speichern Sie ganz unten.
+d4-tekrar-gonder|Noch einmal senden|Achtung: Sie müssen den Plan noch einmal senden. Sonst sieht der Landwirt weiterhin die alte Fassung.
+d5-kopya|Neuer Plan aus diesem Plan|Schreiben Sie denselben Plan nicht zweimal. Tippen Sie unten auf Neuer Plan aus diesem Plan, dann sind die Dünger schon eingetragen.
+d7-iptal-evet|Plan stornieren|Ist ein Plan falsch, tippen Sie auf Plan stornieren. Das lässt sich nicht rückgängig machen.
+d9-iptaller|Mehr → Storniert|Ein stornierter Plan wird nicht gelöscht. Er bleibt im Menü Mehr unter Storniert.
+#Besuche und Karte
+z2-liste|Zuerst besuchen|Der Bildschirm Besuche zeigt, zu welchen Feldern Sie fahren sollten. Was am längsten wartet, steht oben.
+z3-gecmis|Besuchsverlauf|Einen Besuch müssen Sie nicht extra eintragen. Schreiben Sie für ein Feld einen Plan, zählt das als Besuch. Wer wann dort war, steht auf der Seite des Feldes.
+z4-kutu|Mehr → Karte|Dasselbe sehen Sie auch auf der Karte. Tippen Sie auf Mehr und dann auf Karte.
+z5-harita|Was bedeuten die Farben?|Blau heißt: vor Kurzem besucht. Gelb: Besuchsfrist überschritten. Rot: lange nicht besucht. Schwarz: noch nie besucht. Der Chef oder ein Partner kann Fristen und Farben ändern.
+z6-pin|Route und Weg|Tippen Sie auf eine Nadel, um den Weg anzuzeigen oder das Feld zu Ihrer Route hinzuzufügen.
+#Berichte
+r2-rapor|Mehr → Berichte|Unter Mehr, Berichte sehen Sie, wie viele Landwirte im gewählten Zeitraum besucht wurden und welche Felder nicht.
+r4-kisi|Wer hat wie viele Pläne geschrieben?|Hier steht auch, wie viele Pläne jeder geschrieben hat und welche Dünger am häufigsten vorkommen. Wählen Sie oben eine Person, sehen Sie nur ihre Werte.
+r5-paylas|Per WhatsApp teilen|Ganz unten können Sie den Bericht per WhatsApp teilen.
+#Dünger-Katalog und Mischen
+q3-ekle|Katalog: eigenes Produkt hinzufügen|Im Dünger-Katalog sind alle Dünger nach Gruppen geordnet. Mit Eigenes Produkt hinzufügen tragen Sie ein Produkt ein, das Sie verkaufen. Nur Ihr Betrieb sieht es.
+q6-sec|Dünger mischen: einen auswählen|Unter Dünger mischen sehen Sie, welche Dünger nicht in denselben Tank dürfen. Tippen Sie auf einen Dünger.
+q7-sonuc|Nicht mischen, Vorsicht, Mischbar|Sie sehen, womit er sich nicht verträgt und warum. Kalziumnitrat zum Beispiel darf nicht mit phosphathaltigen Düngern in denselben Tank.
+#Einstellungen und Hilfe
+a3-yazi|Schrift größer stellen|Ist die Schrift zu klein, gehen Sie auf Mehr, Einstellungen, Schriftgröße.
+a4-sik|Häufig verwendet|Dort legen Sie auch fest, wie viele Dünger unter Häufig verwendet erscheinen.
+a5-yardim|Fragen? Tippen Sie auf Hilfe|Kommen Sie nicht weiter, tippen Sie oben im Menü Mehr auf Hilfe. Die häufigsten Fragen werden Schritt für Schritt beantwortet.
+a6-yardim@son|Jetzt kann es losgehen|Jetzt kann es losgehen. Fügen Sie Ihren ersten Landwirt hinzu und schreiben Sie Ihren ersten Plan.
+n1-planlar@kapanis|Kostenlos herunterladen|Laden Sie die App kostenlos auf Ihr iPhone oder Android-Handy. Sie können sie auch im Browser nutzen. Die Adressen sehen Sie auf dem Bildschirm. Viel Erfolg bei der Arbeit.

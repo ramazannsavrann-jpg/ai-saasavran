@@ -1,0 +1,10 @@
+import fs from 'node:fs';import { execSync } from 'node:child_process';import {D as DD} from './veri.mjs';const [,,LG,VID]=process.argv;if(LG==='tr')process.exit();const D=DD[LG];
+const src=fs.readFileSync('/home/claude/savran-arazi-takip/e2e/_cek.mjs','utf8');const EK=new Function('LG',src.slice(src.indexOf('const EK='),src.indexOf('const dolar'))+';return EK')(LG);
+const e=s=>s.replace(/'/g,"''"),f=LG==='en'?4.0468564:10,d=x=>LG==='en'?x/(4.0468564*2.2046226):x/10;
+let q=`set session_replication_role=replica;update public.profiles set full_name='${e(EK.elif)}' where full_name='Elif Aksoy';update public.profiles set full_name='${e(EK.ali)}' where full_name='Ali Yılmaz';`;
+if(VID==='c')q+=`update public.farmers set full_name='${e(EK.ali)}',phone='${EK.ph}',village='${e(D.v[0])}',district='${e(D.city)}' where id::text like '%a0';
+update public.fields set name='${e(EK.yeni)}',crop='${D.cr[0]}',area_decare=${((LG==='en'?5:2)*f).toFixed(3)},latitude=${D.c[0]},longitude=${D.c[1]} where id::text like '%a1';update public.fields set name='${e(EK.alt)}',crop='${D.cr[1]}',area_decare=${((LG==='en'?3:1)*f).toFixed(3)},latitude=${D.c[0]},longitude=${D.c[1]} where id::text like '%a2';
+update public.fertilization_plans p set crop=f.crop from public.fields f where f.id=p.field_id and p.id::text like '9a%a_';
+update public.plan_versions set note='${e(D.note)}' where note like '40 dakika%';
+update public.plan_items i set dose_per_decare=round((i.dose_per_decare*${d(10)})::numeric,3) from public.plan_versions v where v.id=i.version_id and v.plan_id::text like '9a%a_';`;
+execSync('docker exec -i supabase_db_savran-arazi-takip psql -U postgres -q -v ON_ERROR_STOP=1',{input:q+`set session_replication_role=origin;update public.farmers set full_name=full_name||' ';update public.farmers set full_name=trim(full_name);insert into public.dealer_subscriptions(dealer_id,kind,starts_on,ends_on) select id,'free',current_date-30,current_date+3000 from public.dealers;`});

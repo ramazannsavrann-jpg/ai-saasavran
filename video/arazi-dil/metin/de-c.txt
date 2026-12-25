@@ -1,0 +1,48 @@
+#Einführung
+p1-ilk@giris|Savran Field für Landwirte|Hallo. In diesem Video gehen wir die App Savran Field für Landwirte von Anfang bis Ende durch.
+k1-roller|Die grüne Taste ist Ihre|Wenn Sie die App öffnen, sehen Sie drei Tasten. Die grüne, Landwirt, ist Ihre.
+#Konto erstellen
+k2-ciftci|Tippen Sie auf Landwirt|Tippen Sie auf Landwirt.
+k3-giris|Tippen Sie auf Konto erstellen|Beim ersten Mal tippen Sie ganz unten auf Konto erstellen. Sie können sich auch mit Apple oder Google anmelden.
+k4-form|Geben Sie Ihre Daten ein|Geben Sie Ihren Namen, Ihre E-Mail und ein Passwort ein und tippen Sie auf Konto erstellen.
+k5-kod|Code aus der E‑Mail eingeben|Sie bekommen per E-Mail einen sechsstelligen Code. Geben Sie ihn ein und tippen Sie auf Bestätigen. Kommt nichts an, schauen Sie im Spam-Ordner nach.
+#Mit Händler/Berater verbinden
+b1-kodgir|Code des Händlers/Beraters eingeben|Um Ihre Pläne zu sehen, verbinden Sie sich mit Ihrem Händler oder Berater. Bitten Sie ihn um einen Verbindungscode und tippen Sie dann auf diese blaue Taste.
+b2-kod-yaz|4-stelligen Code eingeben: Verbinden|Geben Sie den vierstelligen Code ein, den Sie bekommen haben, und tippen Sie auf Verbinden.
+b0-bayi-kod|Oder das Quadrat scannen|Statt den Code einzugeben, können Sie mit der Handykamera das Quadrat auf seinem Bildschirm scannen. Der Code gilt dreißig Minuten und nur einmal.
+b3-baglandi|Sie sind verbunden|Erscheint diese Meldung, ist alles erledigt. Sie müssen sich nur einmal verbinden.
+#Den Plan lesen
+p1-ilk@bildirim|Sie bekommen eine Mitteilung|Wird Ihnen ein Plan geschickt, bekommen Sie eine Mitteilung aufs Handy. Erlauben Sie deshalb Mitteilungen, wenn die App danach fragt.
+p1-ilk|Meine Pläne|Ihre Pläne stehen unter Meine Pläne. Kommen am selben Tag mehrere, steht oben, für welche Felder sie sind. Tippen Sie auf den Namen des Feldes, um zu seinem Plan zu springen.
+p2-plan|Welcher Dünger bei welcher Bewässerung?|Zuerst die Dünger für die erste Bewässerung, darunter die zweite Bewässerung. Die Menge rechts gilt für einen Hektar.
+p3-not|Lesen Sie auch die Notiz|Hat Ihr Händler oder Berater eine Notiz geschrieben, steht sie im gelben Feld.
+p4-guncellendi|Aktualisiert: Der Plan wurde geändert|Steht im Plan Aktualisiert, wurde er nachträglich geändert. Sie sehen immer die neueste Fassung.
+p6-eski|Ganz unten: Ältere Pläne|Kommt für dasselbe Feld ein neuer Plan, wird der alte nicht gelöscht. Er steht dann ganz unten unter Ältere Pläne.
+p9-iptaller|Storniert|Auch stornierte Pläne finden Sie ganz unten, unter Storniert. Wenden Sie diese Pläne nicht an.
+#Ihre Felder
+e1-sekme|Tippen Sie auf Meine Felder|Tippen Sie unten auf Meine Felder.
+e2-arazi|Ihre Felder und Kulturen|Hier sehen Sie die für Sie angelegten Felder mit Kultur und Fläche. Stimmt etwas nicht, sagen Sie es Ihrem Händler oder Berater, er korrigiert es.
+#Meine Verkäufe
+s1-profil|Tippen Sie auf Profil|In der App können Sie auch über Ihre Verkäufe Buch führen. Tippen Sie unten auf Profil.
+s2-satislarim|Meine Verkäufe|Tippen Sie oben auf Meine Verkäufe. Was Sie hier eintragen, sehen nur Sie. Ihr Händler oder Berater sieht es nicht.
+s3-sezon-ekle|Saison hinzufügen|Tippen Sie zuerst auf Saison hinzufügen.
+s4-sezon|Name der Kultur und Enddatum|Geben Sie den Namen der Kultur ein, wählen Sie das Ende der Saison und speichern Sie.
+s6-satis-ekle|Verkauf hinzufügen|Wenn Sie etwas verkauft haben, tippen Sie auf Verkauf hinzufügen.
+s7-miktar|Menge und Preis|Geben Sie ein, wie viel Sie verkauft haben und zu welchem Preis, und wählen Sie die Einheit.
+s8-komisyon|Über Vermittler oder direkt?|Haben Sie über einen Vermittler verkauft, tragen Sie die Provision ein. Haben Sie selbst verkauft, wählen Sie Direktverkauf.
+s9-kaydet|Die App zieht die Provision ab|Die App zieht die Provision ab und zeigt, was Ihnen bleibt. Tippen Sie auf Speichern.
+s10-toplam|Ihr Gesamterlös|Was Sie in den laufenden Saisons insgesamt verdient haben, steht ganz oben.
+s12-ozet|Auf die Kultur tippen: alles im Blick|Tippen Sie auf eine Kultur, sehen Sie die Gesamtmenge, den Durchschnittspreis und die gezahlte Provision.
+s13-duzelt|Vertippt?|Tippen Sie auf den falschen Verkauf und ändern oder löschen Sie ihn.
+s14-gecmis|Frühere Saisons|Ist das Enddatum vorbei, rutscht die Saison nach unten zu Frühere Saisons. Ihre Einträge bleiben erhalten.
+#Dünger mischen
+q1-sekme|Tippen Sie auf Mischen|Welche Dünger dürfen nicht in denselben Tank? Tippen Sie unten auf Mischen.
+q6-sec|Tippen Sie auf einen Dünger|Tippen Sie auf den Dünger, den Sie haben.
+q7-sonuc|Achten Sie auf Nicht mischen|Sie sehen, womit er sich nicht verträgt und warum. Kalziumnitrat zum Beispiel darf nicht mit phosphathaltigen Düngern in denselben Tank.
+#Profil und Hilfe
+a1-baska|Weiteren Händler/Berater hinzufügen|Arbeiten Sie mit mehreren Händlern oder Beratern, tippen Sie im Profil auf Weiteren Händler, Berater hinzufügen. Alle Pläne stehen an einem Ort.
+a2-yazi|Schriftgröße|Ist die Schrift zu klein, tippen Sie ebenfalls im Profil auf Schriftgröße.
+a3-yazi|Groß oder Sehr groß|Wählen Sie Groß oder Sehr groß.
+a5-yardim|Fragen? Tippen Sie auf Hilfe|Kommen Sie nicht weiter, tippen Sie auf Hilfe. Die häufigsten Fragen werden Schritt für Schritt beantwortet.
+a6-yardim@son|Jetzt kann es losgehen|Jetzt kann es losgehen. Bitten Sie Ihren Händler oder Berater um den Code und holen Sie sich Ihre Pläne aufs Handy.
+p1-ilk@kapanis|Kostenlos herunterladen|Für Landwirte ist die App kostenlos. Laden Sie sie kostenlos auf Ihr iPhone oder Android-Handy. Sie können sie auch im Browser nutzen. Die Adressen sehen Sie auf dem Bildschirm. Wir wünschen eine gute Ernte.

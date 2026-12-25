@@ -1,0 +1,48 @@
+#Introduction
+p1-ilk@giris|Savran Field pour les agriculteurs|Bonjour. Dans cette vidéo, nous allons parcourir l'application Savran Field pour les agriculteurs, du début à la fin.
+k1-roller|Le bouton vert est le vôtre|En ouvrant l'application, vous voyez trois boutons. Le vert, Agriculteur, est le vôtre.
+#Créer un compte
+k2-ciftci|Touchez Agriculteur|Touchez Agriculteur.
+k3-giris|Touchez Créer un compte|La première fois, touchez Créer un compte, tout en bas. Vous pouvez aussi vous connecter avec Apple ou Google.
+k4-form|Saisissez vos informations|Saisissez votre nom, votre adresse e-mail et un mot de passe, puis touchez Créer un compte.
+k5-kod|Saisissez le code reçu par e-mail|Vous recevez un code à six chiffres par e-mail. Saisissez-le et touchez Vérifier. S'il n'arrive pas, regardez dans les courriers indésirables.
+#Se connecter à son distributeur/conseiller
+b1-kodgir|Saisir le code du distributeur/conseiller|Pour voir vos plans, vous devez vous connecter à votre distributeur ou à votre conseiller. Demandez-lui un code de connexion, puis touchez ce bouton bleu.
+b2-kod-yaz|Saisissez le code à 4 chiffres, touchez Connecter|Saisissez le code à quatre chiffres qu'il vous a donné et touchez Connecter.
+b0-bayi-kod|Vous pouvez aussi scanner le carré|Au lieu de saisir le code, vous pouvez scanner le carré affiché sur son écran avec votre téléphone. Le code est valable trente minutes et ne sert qu'une fois.
+b3-baglandi|Vous êtes connecté|Quand ce message s'affiche, c'est terminé. Il suffit de se connecter une fois.
+#Lire le plan
+p1-ilk@bildirim|Vous recevez une notification|Quand un plan vous est envoyé, votre téléphone reçoit une notification. Autorisez donc les notifications quand l'application vous le demande.
+p1-ilk|Mes plans|Vos plans sont dans Mes plans. Si plusieurs arrivent le même jour, le haut de l'écran indique pour quelles parcelles. Touchez le nom de la parcelle pour aller à son plan.
+p2-plan|Quel engrais à quelle irrigation ?|D'abord les engrais de la première irrigation, puis, en dessous, la deuxième irrigation. La quantité à droite est pour un hectare.
+p3-not|Lisez aussi la note|Si votre distributeur ou votre conseiller a laissé une note, elle est dans le cadre jaune.
+p4-guncellendi|Mis à jour : le plan a changé|Si le plan indique Mis à jour, il a été corrigé après l'envoi. Vous voyez toujours la dernière version.
+p6-eski|Tout en bas : Anciens plans|Quand un nouveau plan arrive pour la même parcelle, l'ancien n'est pas effacé. Il passe dans Anciens plans, tout en bas.
+p9-iptaller|Annulés|Les plans annulés sont aussi en bas, dans Annulés. N'appliquez pas ces plans.
+#Vos parcelles
+e1-sekme|Touchez Mes parcelles|Touchez Mes parcelles, en bas.
+e2-arazi|Vos parcelles et vos cultures|Vous voyez ici les parcelles enregistrées pour vous, avec la culture et la surface. En cas d'erreur, dites-le à votre distributeur ou à votre conseiller, il la corrigera.
+#Mes ventes
+s1-profil|Touchez Profil|Dans l'application, vous pouvez aussi suivre ce que vous vendez. Touchez Profil, en bas.
+s2-satislarim|Mes ventes|Touchez Mes ventes, en haut. Vous seul voyez ce que vous écrivez ici. Votre distributeur ou votre conseiller ne peut pas le voir.
+s3-sezon-ekle|Ajouter une saison|Touchez d'abord Ajouter une saison.
+s4-sezon|Nom de la culture et date de fin|Saisissez le nom de la culture, choisissez la date de fin de la saison et enregistrez.
+s6-satis-ekle|Ajouter une vente|Quand vous vendez, touchez Ajouter une vente.
+s7-miktar|Quantité et prix|Saisissez la quantité vendue et le prix, et choisissez l'unité.
+s8-komisyon|Par un intermédiaire ou en direct ?|Si vous avez vendu par un intermédiaire, saisissez la commission. Si vous avez vendu vous-même, choisissez Vente directe.
+s9-kaydet|L'application déduit la commission|L'application déduit la commission et affiche ce qui vous reste. Touchez Enregistrer.
+s10-toplam|Votre gain total|Le gain total des saisons en cours s'affiche tout en haut.
+s12-ozet|Touchez la culture : tout le détail|En touchant une culture, vous voyez la quantité totale, le prix moyen et la commission payée.
+s13-duzelt|Une erreur ?|Touchez la vente concernée, puis modifiez-la ou supprimez-la.
+s14-gecmis|Saisons passées|Après la date de fin, la saison descend dans Saisons passées. Vos données ne sont pas effacées.
+#Mélange d'engrais
+q1-sekme|Touchez Mélange|Quels engrais ne vont pas dans la même cuve ? Touchez Mélange, en bas.
+q6-sec|Touchez un engrais|Touchez l'engrais que vous avez.
+q7-sonuc|Attention à Ne pas mélanger|Vous voyez avec lesquels il ne se mélange pas, et pourquoi. Par exemple, le nitrate de calcium ne va pas dans la même cuve que les engrais phosphatés.
+#Profil et aide
+a1-baska|Ajouter un autre distributeur/conseiller|Si vous travaillez avec plusieurs distributeurs ou conseillers, touchez dans Profil Ajouter un autre distributeur, conseiller. Tous leurs plans sont au même endroit.
+a2-yazi|Taille du texte|Si le texte est trop petit, touchez Taille du texte, toujours dans Profil.
+a3-yazi|Grand ou Très grand|Choisissez Grand ou Très grand.
+a5-yardim|Une question ? Touchez Aide|Si vous êtes bloqué, touchez Aide. Les questions les plus fréquentes y sont expliquées étape par étape.
+a6-yardim@son|Vous êtes prêt|Vous êtes prêt. Demandez votre code à votre distributeur ou à votre conseiller, et recevez vos plans sur votre téléphone.
+p1-ilk@kapanis|Téléchargez gratuitement|L'application est gratuite pour les agriculteurs. Téléchargez-la gratuitement sur votre iPhone ou votre téléphone Android. Vous pouvez aussi l'utiliser dans votre navigateur. Les adresses sont à l'écran. Bonne récolte.

@@ -1,0 +1,84 @@
+#Introduction
+n1-planlar@giris|How to use Savran Field|Hello. In this video we'll go through the Savran Field app together, from start to finish.
+k1-roller|Which button is yours?|When you open the app you'll see three buttons. If you have your own business, the blue one is yours. If you work for a dealer or an agronomist, choose the purple one. The green one is for farmers.
+#Signing up
+k2-bayi|Tap Dealer/Agronomist|If you're a dealer or an agronomist, tap the blue button.
+k3-giris|Tap Create account|If this is your first time, tap Create account at the bottom. You can also sign in with Apple or Google.
+k4-form|Enter your details|Enter your name, your email and a password, then tap Create account.
+k5-kod|Enter the code from your email|You'll get a six-digit code by email. Enter it and tap Verify. If it hasn't arrived, check your spam folder.
+k6-hangisi|Dealer or agronomist?|Choose whether you're a dealer or an agronomist.
+k7-basvuru|Tell us about your business|Enter your business name, phone number and location, then send the application.
+k8-ilk|Three steps to get started|Your screen opens and shows the first three steps: add a farmer, add their field, and write a plan.
+#Adding employees and partners|Manager / partner
+c1-numara|Employee: get your member number|The employee creates their own account with the purple button. A member number appears. They give this number to their manager.
+c2-kutu|More → Employees|The manager taps More at the bottom, then Employees.
+c3-numara-yaz|Enter the number, tap Add employee|They enter the number and tap Add employee. The invitation is valid for seven days.
+c5-onayla|The employee taps Accept|The employee opens the app again and taps Accept. Now they can see the farmers and plans too.
+c6b-menu|The employee's menu|The employee's menu doesn't include Employees or the business details. Only the manager and partners see those. Everything else is the same.
+c7-ortak|Make partner|If you have a partner, add them as an employee first, then tap Make partner under their name.
+#Adding farmers and fields
+f1-sekme|Tap Farmers|Now let's add our first farmer. Tap Farmers at the bottom.
+f2-ekle|Add farmer|Then tap Add farmer.
+f3-form|Name and phone are enough|A name and a phone number are enough. The rest is optional. Tap Save.
+f4-ciftci|Add field|The farmer's page opens. Tap Add field here.
+f5-arazi|Name, area and crop|Give the field a name, enter its area in acres, and choose the crop. If there's more than one crop, you can select them all. Then save.
+g1-konum|At the field: Set location|You set the location when you're at the field. Open the field and tap Set location.
+g2-harita|Save this location|The map opens where you are. If the blue pin is in the wrong place, drag it, then tap Save this location.
+g4-pasif|No longer working together? Make inactive|If you no longer work with a farmer, tap Make inactive at the bottom of their page. They leave the list, but their records aren't deleted. You can bring them back from Inactive farmers in the More menu.
+#Connecting the farmer to the app
+b1-kod-olustur|Create connection code|If you want your farmer to see their plans on their own phone, tap Create connection code on their page.
+b2-kod|Share the code, the QR or a WhatsApp message|You can tell them the four-digit code, let them scan the square with their phone camera, or send it on WhatsApp. The code is valid for thirty minutes and works once.
+b5-kod-yaz|The farmer enters the code and taps Connect|The farmer creates an account with the green button, enters the code and taps Connect.
+b7-bagli|Connected to the app|When you see Connected to the app on your screen, you're done.
+#Writing a fertilization plan
+p1-yeni|The + New plan button|Now for what you'll do most often. Tap the blue plus button in the middle, New plan.
+p2-ciftci|Choose the farmer|Choose the farmer you're writing the plan for.
+p2b-arazi|More than one field? Choose one|If the farmer has more than one field, choose which one the plan is for.
+p4-gubre-ekle|Add fertilizer|The first irrigation is ready. Tap Add fertilizer.
+p5-kategori|Search or pick from the list|You can search for a fertilizer by name or pick it from the sections. The ones you use most are at the top, under Frequently used.
+p6-secildi|Select several fertilizers|Select the fertilizers you want and add them to the irrigation with the blue button at the bottom.
+p7-miktar|Enter the rate per acre|Enter the rate per acre for each fertilizer, and choose the unit.
+p8-sulama-ekle|Add irrigation|For the second irrigation, tap Add irrigation and add its fertilizer the same way.
+p10-listede-yok|Not on the list? Type it yourself|If the fertilizer isn't on the list, you can type its name yourself. It will be there for your next plans too.
+p12-kaydet|Add a note and save|If you have a note for the farmer, write it at the bottom, then tap Save.
+#Sending the plan to the farmer
+s2-gonder|Send to farmer|The plan is saved, but it hasn't gone out yet. If the farmer is connected to the app, tap Send to farmer.
+s4-ciftci-plan@bildirim|On the farmer's phone|The farmer gets a notification. They open the plan in My plans and see each irrigation one by one.
+s1b-whatsapp|Share on WhatsApp|If the farmer doesn't have the app, tap Share on WhatsApp and choose the person. The plan is sent as text.
+s5-kayitsiz|Unregistered farmer|If you don't want to register the farmer at all, tap New plan and choose Unregistered farmer at the top. You can send this plan on WhatsApp only.
+#Finding a plan
+n1-planlar|Tap Plans at the bottom|Looking for a plan you wrote earlier? Tap Plans at the bottom. All the plans written by you and your colleagues are here.
+n3-ara|Search by farmer's name|The quickest way is to type the farmer's name in the search box.
+n5-ac|Older plans show up too|You'll see every plan written for that farmer, older ones too. Which field, who wrote it, whether it was sent: it's all there. Tap to open it.
+n6-plan|The full plan|Inside the plan you see each irrigation, the fertilizers and the note.
+n8-aralik-acik|Today, Yesterday or Date range|If you don't remember the name, tap Today, Yesterday or Date range. Choose the first and last day.
+n9-bekleyen|Not sent: plans still waiting|For plans that were written but not sent, tap the yellow Not sent box. That way nothing is forgotten.
+n11-calisan|A colleague's name: today's plans|To see what a colleague wrote today, tap their name.
+n14-arazi-planlari|Field page: all its plans|All the plans for a field are on the field's own page, under Fertilization plans.
+#Editing and cancelling a plan
+d1-plan|Edit|To change something in a plan you've sent, open the plan and tap Edit.
+d2-duzenle|Make the change and save|Change the rate, then save at the bottom.
+d4-tekrar-gonder|Send it again|Be careful: you need to send the plan again. If you don't, the farmer keeps seeing the old version.
+d5-kopya|New plan from this plan|Don't write the same plan twice. Tap New plan from this plan below, and the fertilizers are already filled in.
+d7-iptal-evet|Cancel this plan|If a plan is wrong, tap Cancel this plan. This can't be undone.
+d9-iptaller|More → Cancelled|A cancelled plan isn't deleted. It stays under Cancelled in the More menu.
+#Visits and the map
+z2-liste|Visit these first|The Visits screen tells you which fields to go to. The ones waiting longest are at the top.
+z3-gecmis|Visit history|You don't need to log a visit separately. When you write a plan for a field, it counts as a visit. The field's page shows who went and when.
+z4-kutu|More → Map|You can see the same information on the map. Tap More, then Map.
+z5-harita|What do the colors mean?|Blue means visited recently. Yellow means it's past the visit limit. Red means no visit for a long time. Black means never visited. The manager or a partner can change the limits and colors.
+z6-pin|Directions and route|Tap a marker to get directions or add the field to your route.
+#Reports
+r2-rapor|More → Reports|In Reports, under More, you see how many farmers were visited in the dates you choose, and which fields weren't.
+r4-kisi|Who wrote how many plans|It also shows how many plans each person wrote and the fertilizers used most. Choose a person at the top to see only theirs.
+r5-paylas|Share on WhatsApp|You can share the report on WhatsApp from the bottom.
+#Fertilizer catalogue and mixing
+q3-ekle|Catalogue: add your own product|The Fertilizer catalogue lists all fertilizers by section. Tap Add your own product to add a product you sell. Only your business sees it.
+q6-sec|Fertilizer mixing: choose one|Fertilizer mixing tells you which fertilizers must not go in the same tank. Tap a fertilizer.
+q7-sonuc|Do not mix, Caution, Can be mixed|It shows which ones it can't be mixed with, and why. For example, calcium nitrate must not go in the same tank as phosphate fertilizers.
+#Settings and help
+a3-yazi|Make the text larger|If the text is too small, go to More, Settings, Text size.
+a4-sik|Frequently used|You can also choose how many fertilizers appear under Frequently used.
+a5-yardim|Need help? Tap Help|If you get stuck, tap Help at the top of the More menu. The most common questions are answered step by step.
+a6-yardim@son|You're ready|You're ready. Add your first farmer and write your first plan.
+n1-planlar@kapanis|Download for free|Download the app for free on your iPhone or Android phone. You can also use it in your browser. Our addresses are on the screen. Have a great season.
