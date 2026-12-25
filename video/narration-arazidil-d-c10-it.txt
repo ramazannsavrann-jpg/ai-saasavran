@@ -1,0 +1,9 @@
+La schermata Visite ti dice in quali campi devi andare. Quelli che aspettano da più tempo sono in alto.
+
+Non serve segnare la visita a parte. Quando scrivi un piano per un campo, vale come visita. Nella pagina del campo vedi chi è andato e quando.
+
+Puoi vedere le stesse informazioni sulla mappa. Tocca Altro e poi Mappa.
+
+Blu: visitato da poco. Giallo: è passato il limite di visita. Rosso: non visitato da molto tempo. Nero: mai visitato. Il responsabile o un socio può cambiare i limiti e i colori.
+
+Toccando un segnaposto puoi avere le indicazioni o aggiungere il campo al tuo percorso.

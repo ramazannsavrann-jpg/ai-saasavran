@@ -1,0 +1,9 @@
+A tela Visitas mostra a quais talhões você precisa ir. Os que esperam há mais tempo ficam no alto.
+
+Você não precisa anotar a visita à parte. Quando escreve um plano para um talhão, isso conta como visita. A página do talhão mostra quem foi e quando.
+
+Você vê a mesma informação no mapa. Toque em Mais e depois em Mapa.
+
+Azul: visitado há pouco. Amarelo: passou do limite de visita. Vermelho: há muito tempo sem visita. Preto: nunca visitado. O responsável ou um sócio pode mudar os limites e as cores.
+
+Ao tocar em um marcador, você vê como chegar ou adiciona o talhão à sua rota.

@@ -1,0 +1,13 @@
+Quand un plan vous est envoyé, votre téléphone reçoit une notification. Autorisez donc les notifications quand l'application vous le demande.
+
+Vos plans sont dans Mes plans. Si plusieurs arrivent le même jour, le haut de l'écran indique pour quelles parcelles. Touchez le nom de la parcelle pour aller à son plan.
+
+D'abord les engrais de la première irrigation, puis, en dessous, la deuxième irrigation. La quantité à droite est pour un hectare.
+
+Si votre distributeur ou votre conseiller a laissé une note, elle est dans le cadre jaune.
+
+Si le plan indique Mis à jour, il a été corrigé après l'envoi. Vous voyez toujours la dernière version.
+
+Quand un nouveau plan arrive pour la même parcelle, l'ancien n'est pas effacé. Il passe dans Anciens plans, tout en bas.
+
+Les plans annulés sont aussi en bas, dans Annulés. N'appliquez pas ces plans.

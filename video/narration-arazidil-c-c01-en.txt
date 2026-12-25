@@ -1,0 +1,3 @@
+Hello. In this video we'll go through the Savran Field app for farmers, from start to finish.
+
+When you open the app you'll see three buttons. The green one, Farmer, is yours.

@@ -1,0 +1,13 @@
+Quando um plano é enviado para você, chega uma notificação no celular. Por isso, permita as notificações quando o aplicativo perguntar.
+
+Seus planos ficam em Meus planos. Se chegarem vários no mesmo dia, o alto da tela mostra para quais talhões são. Toque no nome do talhão para ir até o plano dele.
+
+Primeiro, os adubos da primeira irrigação. Logo abaixo, a segunda irrigação. A quantidade à direita é para um hectare.
+
+Se o seu revendedor ou agrônomo deixou uma nota, ela está no quadro amarelo.
+
+Se o plano mostra Atualizado, ele foi corrigido depois do envio. O que você vê é a versão mais recente.
+
+Quando chega um plano novo para o mesmo talhão, o antigo não é apagado. Ele vai para Planos antigos, lá embaixo.
+
+Os planos cancelados também ficam embaixo, em Cancelados. Não aplique esses planos.

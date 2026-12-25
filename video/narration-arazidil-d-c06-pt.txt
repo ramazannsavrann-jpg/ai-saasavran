@@ -1,0 +1,19 @@
+Agora, o que você mais vai fazer. Toque no botão azul do meio, Novo plano.
+
+Escolha o agricultor para quem você vai escrever o plano.
+
+Se o agricultor tem mais de um talhão, escolha para qual é o plano.
+
+A primeira irrigação já vem pronta. Toque em Adicionar adubo.
+
+Você pode buscar o adubo pelo nome ou escolher nas seções. Os que você mais usa ficam no alto, em Mais usados.
+
+Marque os adubos que quiser e adicione à irrigação com o botão azul de baixo.
+
+Escreva a dose por hectare de cada adubo e escolha a unidade.
+
+Para a segunda irrigação, toque em Adicionar irrigação e coloque o adubo do mesmo jeito.
+
+Se o adubo não estiver na lista, escreva o nome você mesmo. Ele também vai aparecer nos próximos planos.
+
+Se tiver uma nota para o agricultor, escreva no final e toque em Salvar.

@@ -1,0 +1,7 @@
+If you want your farmer to see their plans on their own phone, tap Create connection code on their page.
+
+You can tell them the four-digit code, let them scan the square with their phone camera, or send it on WhatsApp. The code is valid for thirty minutes and works once.
+
+The farmer creates an account with the green button, enters the code and taps Connect.
+
+When you see Connected to the app on your screen, you're done.

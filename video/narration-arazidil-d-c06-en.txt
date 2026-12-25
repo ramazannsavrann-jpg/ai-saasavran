@@ -1,0 +1,19 @@
+Now for what you'll do most often. Tap the blue plus button in the middle, New plan.
+
+Choose the farmer you're writing the plan for.
+
+If the farmer has more than one field, choose which one the plan is for.
+
+The first irrigation is ready. Tap Add fertilizer.
+
+You can search for a fertilizer by name or pick it from the sections. The ones you use most are at the top, under Frequently used.
+
+Select the fertilizers you want and add them to the irrigation with the blue button at the bottom.
+
+Enter the rate per acre for each fertilizer, and choose the unit.
+
+For the second irrigation, tap Add irrigation and add its fertilizer the same way.
+
+If the fertilizer isn't on the list, you can type its name yourself. It will be there for your next plans too.
+
+If you have a note for the farmer, write it at the bottom, then tap Save.

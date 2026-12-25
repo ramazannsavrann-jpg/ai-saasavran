@@ -1,0 +1,3 @@
+Hola. En este vídeo vamos a recorrer juntos la aplicación Savran Field, de principio a fin.
+
+Al abrir la aplicación verá tres botones. Si tiene su propio negocio, el azul es el suyo. Si trabaja para un distribuidor o un asesor, elija el morado. El verde es para los agricultores.

@@ -1,0 +1,5 @@
+The Fertilizer catalogue lists all fertilizers by section. Tap Add your own product to add a product you sell. Only your business sees it.
+
+Fertilizer mixing tells you which fertilizers must not go in the same tank. Tap a fertilizer.
+
+It shows which ones it can't be mixed with, and why. For example, calcium nitrate must not go in the same tank as phosphate fertilizers.

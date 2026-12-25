@@ -1,0 +1,5 @@
+Le Catalogue d'engrais est classé par rubriques. Avec Ajouter mon produit, vous pouvez ajouter un produit que vous vendez. Seule votre entreprise le voit.
+
+Mélange d'engrais vous dit lesquels ne vont pas dans la même cuve. Touchez un engrais.
+
+Vous voyez avec lesquels il ne se mélange pas, et pourquoi. Par exemple, le nitrate de calcium ne va pas dans la même cuve que les engrais phosphatés.

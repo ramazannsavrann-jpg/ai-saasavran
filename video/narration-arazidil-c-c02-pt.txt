@@ -1,0 +1,7 @@
+Toque em Agricultor.
+
+Se for a primeira vez, toque em Criar conta, lá embaixo. Você também pode entrar com a Apple ou o Google.
+
+Escreva seu nome, seu e-mail e uma senha, e toque em Criar conta.
+
+Você recebe um código de seis dígitos por e-mail. Digite o código e toque em Confirmar. Se não chegar, olhe na pasta de spam.

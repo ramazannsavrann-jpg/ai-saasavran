@@ -1,0 +1,23 @@
+Nell'app puoi anche tenere il conto di quello che vendi. Tocca Profilo, in basso.
+
+Tocca Le mie vendite, in alto. Quello che scrivi qui lo vedi solo tu. Il tuo rivenditore o agronomo non può vederlo.
+
+Per prima cosa, tocca Aggiungi stagione.
+
+Scrivi il nome della coltura, scegli la data in cui finisce la stagione e salva.
+
+Quando vendi, tocca Aggiungi vendita.
+
+Scrivi quanto hai venduto e il prezzo, e scegli l'unità.
+
+Se hai venduto tramite un intermediario, scrivi la commissione. Se hai venduto tu, scegli Vendita diretta.
+
+L'app toglie la commissione e ti mostra quanto ti resta. Tocca Salva.
+
+Il guadagno totale delle stagioni in corso è in alto.
+
+Toccando una coltura vedi la quantità totale, il prezzo medio e la commissione pagata.
+
+Tocca la vendita sbagliata, poi correggila o eliminala.
+
+Dopo la data di fine, la stagione scende in Stagioni passate. I tuoi dati non vengono cancellati.

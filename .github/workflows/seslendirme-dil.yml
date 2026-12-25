@@ -1,0 +1,28 @@
+name: Seslendirme (yurt dışı kullanım videoları, ücretli Gemini)
+on:
+  push:
+    branches: [seslendirme]
+    paths: ["video/narration-arazidil-*.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: seslendirme-dil
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+      - name: Seslendir
+        env:
+          GEMINI_CANLI_API_KEY: ${{ secrets.GEMINI_CANLI_API_KEY }}
+          USD_TAVAN: "3"
+        run: python3 video/ses_dil.py $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'video/narration-arazidil-*.txt')
+      - name: Sesi dala kaydet
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add video/ses-out && git commit -qm "ses: yurt dışı kullanım videoları [skip ci]" || exit 0
+          for i in 1 2 3; do git push -q origin HEAD:seslendirme && break; git pull -q --rebase origin seslendirme; done

@@ -1,0 +1,7 @@
+Le plan est enregistré, mais pas encore envoyé. Si l'agriculteur est connecté à l'application, touchez Envoyer à l'agriculteur.
+
+L'agriculteur reçoit une notification. Il ouvre le plan dans Mes plans et voit chaque irrigation, une par une.
+
+Si l'agriculteur n'a pas l'application, touchez Partager sur WhatsApp et choisissez la personne. Le plan part sous forme de texte.
+
+Si vous ne voulez pas enregistrer l'agriculteur, touchez Nouveau plan, puis en haut Agriculteur non enregistré. Ce plan s'envoie uniquement par WhatsApp.

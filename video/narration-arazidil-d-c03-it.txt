@@ -1,0 +1,11 @@
+Il dipendente crea il proprio account con il pulsante viola. Compare un numero di membro, che dà al suo responsabile.
+
+Il responsabile tocca Altro, in basso, e poi Dipendenti.
+
+Scrive il numero e tocca Aggiungi dipendente. L'invito vale sette giorni.
+
+Il dipendente riapre l'app e tocca Accetta. Ora anche lui vede gli agricoltori e i piani.
+
+Nel menu del dipendente non ci sono Dipendenti e i dati dell'attività. Li vedono solo il responsabile e i soci. Tutto il resto è uguale.
+
+Se hai un socio, aggiungilo prima come dipendente, poi tocca Rendi socio sotto il suo nome.

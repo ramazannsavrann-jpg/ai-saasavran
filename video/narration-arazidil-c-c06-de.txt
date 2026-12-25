@@ -1,0 +1,23 @@
+In der App können Sie auch über Ihre Verkäufe Buch führen. Tippen Sie unten auf Profil.
+
+Tippen Sie oben auf Meine Verkäufe. Was Sie hier eintragen, sehen nur Sie. Ihr Händler oder Berater sieht es nicht.
+
+Tippen Sie zuerst auf Saison hinzufügen.
+
+Geben Sie den Namen der Kultur ein, wählen Sie das Ende der Saison und speichern Sie.
+
+Wenn Sie etwas verkauft haben, tippen Sie auf Verkauf hinzufügen.
+
+Geben Sie ein, wie viel Sie verkauft haben und zu welchem Preis, und wählen Sie die Einheit.
+
+Haben Sie über einen Vermittler verkauft, tragen Sie die Provision ein. Haben Sie selbst verkauft, wählen Sie Direktverkauf.
+
+Die App zieht die Provision ab und zeigt, was Ihnen bleibt. Tippen Sie auf Speichern.
+
+Was Sie in den laufenden Saisons insgesamt verdient haben, steht ganz oben.
+
+Tippen Sie auf eine Kultur, sehen Sie die Gesamtmenge, den Durchschnittspreis und die gezahlte Provision.
+
+Tippen Sie auf den falschen Verkauf und ändern oder löschen Sie ihn.
+
+Ist das Enddatum vorbei, rutscht die Saison nach unten zu Frühere Saisons. Ihre Einträge bleiben erhalten.

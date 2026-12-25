@@ -1,0 +1,7 @@
+Der Plan ist gespeichert, aber noch nicht verschickt. Ist der Landwirt mit der App verbunden, tippen Sie auf An Landwirt senden.
+
+Der Landwirt bekommt eine Mitteilung. Er öffnet den Plan unter Meine Pläne und sieht jede Bewässerung einzeln.
+
+Hat der Landwirt die App nicht, tippen Sie auf Per WhatsApp teilen und wählen die Person aus. Der Plan wird als Text verschickt.
+
+Möchten Sie den Landwirt gar nicht anlegen, tippen Sie auf Neuer Plan und wählen oben Nicht registrierter Landwirt. Diesen Plan können Sie nur per WhatsApp senden.

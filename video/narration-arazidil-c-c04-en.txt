@@ -1,0 +1,13 @@
+When a plan is sent to you, your phone gets a notification. So allow notifications when the app asks.
+
+Your plans are in My plans. If several arrived on the same day, the top shows which fields they're for. Tap a field's name to go to its plan.
+
+First, the fertilizers for the first irrigation. Below that, the second irrigation. The amount on the right is for one acre.
+
+If your dealer or agronomist left a note, it's in the yellow box.
+
+If a plan says Updated, it was changed after it was sent. What you see is the latest version.
+
+When a new plan arrives for the same field, the old one isn't deleted. It moves to Older plans at the bottom.
+
+Cancelled plans are at the bottom too, under Cancelled. Don't follow these plans.

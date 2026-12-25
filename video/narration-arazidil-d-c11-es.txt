@@ -1,0 +1,5 @@
+En Informes, dentro de Más, ve a cuántos agricultores se ha visitado en las fechas que elija y qué parcelas no se han visitado.
+
+También muestra cuántos planes ha escrito cada persona y los fertilizantes más usados. Si elige a una persona arriba, solo salen los suyos.
+
+Abajo del todo puede compartir el informe por WhatsApp.

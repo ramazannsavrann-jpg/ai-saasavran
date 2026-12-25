@@ -1,0 +1,19 @@
+Nun zu dem, was Sie am häufigsten tun werden. Tippen Sie in der Mitte auf das blaue Plus, Neuer Plan.
+
+Wählen Sie den Landwirt aus, für den Sie den Plan schreiben.
+
+Hat der Landwirt mehrere Felder, wählen Sie aus, für welches der Plan ist.
+
+Die erste Bewässerung ist schon da. Tippen Sie auf Dünger hinzufügen.
+
+Sie können den Dünger nach Namen suchen oder in den Gruppen auswählen. Was Sie am meisten nutzen, steht oben unter Häufig verwendet.
+
+Wählen Sie die gewünschten Dünger aus und fügen Sie sie mit der blauen Taste unten zur Bewässerung hinzu.
+
+Geben Sie für jeden Dünger die Menge pro Hektar ein und wählen Sie die Einheit.
+
+Für die zweite Bewässerung tippen Sie auf Bewässerung hinzufügen und tragen den Dünger genauso ein.
+
+Steht der Dünger nicht in der Liste, tragen Sie den Namen selbst ein. Er erscheint auch bei den nächsten Plänen.
+
+Haben Sie eine Notiz für den Landwirt, schreiben Sie sie ganz unten und tippen auf Speichern.

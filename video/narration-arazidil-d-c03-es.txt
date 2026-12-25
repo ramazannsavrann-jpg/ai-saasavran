@@ -1,0 +1,11 @@
+El empleado crea su propia cuenta con el botón morado. Le aparece un número de miembro y se lo da a su responsable.
+
+El responsable pulsa Más, abajo, y después Empleados.
+
+Escribe el número y pulsa Añadir empleado. La invitación vale siete días.
+
+El empleado vuelve a abrir la aplicación y pulsa Aceptar. Ahora también ve los agricultores y los planes.
+
+En el menú del empleado no aparecen Empleados ni los datos del negocio. Solo los ven el responsable y sus socios. Todo lo demás es igual.
+
+Si tiene un socio, añádalo primero como empleado y después pulse Hacer socio, debajo de su nombre.

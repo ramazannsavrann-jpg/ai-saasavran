@@ -1,0 +1,15 @@
+Vamos adicionar o primeiro agricultor. Toque em Agricultores, embaixo.
+
+Depois, em Adicionar agricultor.
+
+Basta o nome e o telefone. O resto é opcional. Toque em Salvar.
+
+A página do agricultor se abre. Toque aqui em Adicionar talhão.
+
+Dê um nome ao talhão, escreva a área em hectares e escolha a cultura. Se houver mais de uma, você pode escolher todas. Depois, salve.
+
+A localização é marcada quando você está no talhão. Abra o talhão e toque em Definir localização.
+
+O mapa abre onde você está. Se o marcador azul estiver no lugar errado, arraste e toque em Salvar esta localização.
+
+Se você não trabalha mais com um agricultor, toque em Tornar inativo, no fim da página dele. Ele sai da lista, mas os registros não são apagados. Você pode trazê-lo de volta em Agricultores inativos, no menu Mais.

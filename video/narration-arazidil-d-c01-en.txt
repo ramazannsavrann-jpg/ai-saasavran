@@ -1,0 +1,3 @@
+Hello. In this video we'll go through the Savran Field app together, from start to finish.
+
+When you open the app you'll see three buttons. If you have your own business, the blue one is yours. If you work for a dealer or an agronomist, choose the purple one. The green one is for farmers.

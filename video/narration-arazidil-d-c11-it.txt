@@ -1,0 +1,5 @@
+In Report, nel menu Altro, vedi quanti agricoltori sono stati visitati nelle date che scegli e quali campi no.
+
+Mostra anche quanti piani ha scritto ognuno e i concimi più usati. Scegli una persona in alto per vedere solo i suoi.
+
+In fondo puoi condividere il report su WhatsApp.

@@ -1,0 +1,5 @@
+Quais adubos não podem ir no mesmo tanque? Toque em Mistura, embaixo.
+
+Toque no adubo que você tem.
+
+Mostra com quais ele não se mistura e por quê. Por exemplo, o nitrato de cálcio não vai no mesmo tanque que os adubos fosfatados.

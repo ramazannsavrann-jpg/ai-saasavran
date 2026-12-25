@@ -1,0 +1,15 @@
+Now let's add our first farmer. Tap Farmers at the bottom.
+
+Then tap Add farmer.
+
+A name and a phone number are enough. The rest is optional. Tap Save.
+
+The farmer's page opens. Tap Add field here.
+
+Give the field a name, enter its area in acres, and choose the crop. If there's more than one crop, you can select them all. Then save.
+
+You set the location when you're at the field. Open the field and tap Set location.
+
+The map opens where you are. If the blue pin is in the wrong place, drag it, then tap Save this location.
+
+If you no longer work with a farmer, tap Make inactive at the bottom of their page. They leave the list, but their records aren't deleted. You can bring them back from Inactive farmers in the More menu.

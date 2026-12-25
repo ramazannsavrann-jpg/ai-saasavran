@@ -1,0 +1,13 @@
+Cuando le envían un plan, recibe un aviso en el teléfono. Por eso, permita las notificaciones cuando la aplicación se lo pregunte.
+
+Sus planes están en Mis planes. Si llegan varios el mismo día, arriba pone para qué parcelas son. Pulse el nombre de la parcela para ir a su plan.
+
+Primero, los fertilizantes del primer riego. Debajo, el segundo riego. La cantidad de la derecha es para una hectárea.
+
+Si su distribuidor o asesor le ha dejado una nota, está en el recuadro amarillo.
+
+Si en el plan pone Actualizado, se ha corregido después de enviarlo. Lo que ve es la última versión.
+
+Cuando llega un plan nuevo para la misma parcela, el anterior no se borra. Pasa a Planes anteriores, abajo del todo.
+
+Los planes anulados también están abajo, en Anulados. No aplique esos planes.

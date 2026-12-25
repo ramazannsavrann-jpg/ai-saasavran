@@ -1,0 +1,15 @@
+Aggiungiamo il primo agricoltore. Tocca Agricoltori, in basso.
+
+Poi Aggiungi agricoltore.
+
+Bastano il nome e il telefono. Il resto è facoltativo. Tocca Salva.
+
+Si apre la pagina dell'agricoltore. Tocca qui Aggiungi campo.
+
+Dai un nome al campo, scrivi la superficie in ettari e scegli la coltura. Se sono più di una, puoi sceglierle tutte. Poi salva.
+
+La posizione si imposta quando sei sul campo. Apri il campo e tocca Imposta posizione.
+
+La mappa si apre dove ti trovi. Se il segnaposto blu è nel punto sbagliato, trascinalo, poi tocca Salva questa posizione.
+
+Se non lavori più con un agricoltore, tocca Rendi inattivo in fondo alla sua pagina. Esce dall'elenco, ma i suoi dati non vengono cancellati. Lo ritrovi in Agricoltori inattivi, nel menu Altro.

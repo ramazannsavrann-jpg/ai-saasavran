@@ -1,0 +1,11 @@
+Möchten Sie einen verschickten Plan ändern, öffnen Sie ihn und tippen auf Bearbeiten.
+
+Ändern Sie die Menge und speichern Sie ganz unten.
+
+Achtung: Sie müssen den Plan noch einmal senden. Sonst sieht der Landwirt weiterhin die alte Fassung.
+
+Schreiben Sie denselben Plan nicht zweimal. Tippen Sie unten auf Neuer Plan aus diesem Plan, dann sind die Dünger schon eingetragen.
+
+Ist ein Plan falsch, tippen Sie auf Plan stornieren. Das lässt sich nicht rückgängig machen.
+
+Ein stornierter Plan wird nicht gelöscht. Er bleibt im Menü Mehr unter Storniert.

@@ -18,7 +18,7 @@ jobs:
         run: |
           mkdir -p out
           # Push'ta yalnız değişen anlatım dosyaları seslendirilir (ücretsiz günlük sınırı korumak için).
-          if [ "${{ github.event_name }}" = "push" ]; then files=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'video/narration-*.txt'); else files=$(ls video/narration-*.txt); fi
+          if [ "${{ github.event_name }}" = "push" ]; then files=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'video/narration-*.txt' | grep -v arazidil || true); else files=$(ls video/narration-*.txt | grep -v arazidil); fi # arazidil: seslendirme-dil.yml (ücretli)
           echo "Seslendirilecek: $files"
           for f in $files; do
             name=$(basename "$f" .txt | sed 's/narration-//'); lang="${name##*-}"

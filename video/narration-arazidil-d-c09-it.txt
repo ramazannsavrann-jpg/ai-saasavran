@@ -1,0 +1,11 @@
+Se vuoi cambiare qualcosa in un piano già inviato, apri il piano e tocca Modifica.
+
+Cambia la dose e salva in fondo.
+
+Attenzione: devi inviare di nuovo il piano. Altrimenti l'agricoltore continua a vedere la versione vecchia.
+
+Non scrivere due volte lo stesso piano. Tocca in basso Nuovo piano da questo: i concimi sono già inseriti.
+
+Se un piano è sbagliato, tocca Annulla piano. Non si può tornare indietro.
+
+Un piano annullato non viene cancellato. Resta in Annullati, nel menu Altro.

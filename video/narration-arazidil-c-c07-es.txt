@@ -1,0 +1,5 @@
+¿Qué fertilizantes no van en el mismo depósito? Pulse Mezcla, abajo.
+
+Pulse el fertilizante que tiene.
+
+Le muestra con cuáles no se mezcla y por qué. Por ejemplo, el nitrato cálcico no va en el mismo depósito que los fertilizantes con fósforo.

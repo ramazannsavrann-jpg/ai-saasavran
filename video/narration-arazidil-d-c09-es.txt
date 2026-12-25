@@ -1,0 +1,11 @@
+Si quiere cambiar algo en un plan ya enviado, abra el plan y pulse Editar.
+
+Cambie la dosis y guarde abajo.
+
+Atención: tiene que enviar el plan otra vez. Si no lo hace, el agricultor seguirá viendo la versión anterior.
+
+No escriba el mismo plan dos veces. Pulse abajo Nuevo plan a partir de este y los fertilizantes ya vienen puestos.
+
+Si un plan está mal, pulse Anular el plan. No se puede deshacer.
+
+Un plan anulado no se borra. Queda en Anulados, en el menú Más.

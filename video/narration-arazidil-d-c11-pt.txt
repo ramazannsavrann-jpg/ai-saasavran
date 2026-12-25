@@ -1,0 +1,5 @@
+Em Relatórios, no menu Mais, você vê quantos agricultores foram visitados nas datas escolhidas e quais talhões não foram.
+
+Também mostra quantos planos cada um escreveu e os adubos mais usados. Escolha uma pessoa no alto para ver só os dela.
+
+Lá embaixo, você pode compartilhar o relatório no WhatsApp.

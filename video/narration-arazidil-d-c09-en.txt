@@ -1,0 +1,11 @@
+To change something in a plan you've sent, open the plan and tap Edit.
+
+Change the rate, then save at the bottom.
+
+Be careful: you need to send the plan again. If you don't, the farmer keeps seeing the old version.
+
+Don't write the same plan twice. Tap New plan from this plan below, and the fertilizers are already filled in.
+
+If a plan is wrong, tap Cancel this plan. This can't be undone.
+
+A cancelled plan isn't deleted. It stays under Cancelled in the More menu.

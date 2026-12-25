@@ -1,0 +1,7 @@
+Tap Farmer.
+
+If this is your first time, tap Create account at the bottom. You can also sign in with Apple or Google.
+
+Enter your name, your email and a password, then tap Create account.
+
+You'll get a six-digit code by email. Enter it and tap Verify. If it hasn't arrived, check your spam folder.

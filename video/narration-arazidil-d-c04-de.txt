@@ -1,0 +1,15 @@
+Jetzt fügen wir den ersten Landwirt hinzu. Tippen Sie unten auf Landwirte.
+
+Dann auf Landwirt hinzufügen.
+
+Name und Telefonnummer genügen. Alles andere ist freiwillig. Tippen Sie auf Speichern.
+
+Die Seite des Landwirts öffnet sich. Tippen Sie hier auf Feld hinzufügen.
+
+Geben Sie dem Feld einen Namen, tragen Sie die Fläche in Hektar ein und wählen Sie die Kultur. Bei mehreren Kulturen können Sie alle auswählen. Dann speichern.
+
+Den Standort legen Sie fest, wenn Sie auf dem Feld sind. Öffnen Sie das Feld und tippen Sie auf Standort festlegen.
+
+Die Karte öffnet sich dort, wo Sie stehen. Sitzt die blaue Nadel falsch, ziehen Sie sie zurecht. Dann tippen Sie auf Diesen Standort speichern.
+
+Arbeiten Sie mit einem Landwirt nicht mehr zusammen, tippen Sie unten auf seiner Seite auf Deaktivieren. Er verschwindet aus der Liste, seine Daten bleiben erhalten. Im Menü Mehr unter Inaktive Landwirte holen Sie ihn zurück.

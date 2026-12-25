@@ -1,0 +1,9 @@
+Der Bildschirm Besuche zeigt, zu welchen Feldern Sie fahren sollten. Was am längsten wartet, steht oben.
+
+Einen Besuch müssen Sie nicht extra eintragen. Schreiben Sie für ein Feld einen Plan, zählt das als Besuch. Wer wann dort war, steht auf der Seite des Feldes.
+
+Dasselbe sehen Sie auch auf der Karte. Tippen Sie auf Mehr und dann auf Karte.
+
+Blau heißt: vor Kurzem besucht. Gelb: Besuchsfrist überschritten. Rot: lange nicht besucht. Schwarz: noch nie besucht. Der Chef oder ein Partner kann Fristen und Farben ändern.
+
+Tippen Sie auf eine Nadel, um den Weg anzuzeigen oder das Feld zu Ihrer Route hinzuzufügen.

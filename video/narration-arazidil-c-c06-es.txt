@@ -1,0 +1,23 @@
+En la aplicación también puede llevar la cuenta de lo que vende. Pulse Perfil, abajo.
+
+Pulse Mis ventas, arriba. Lo que escribe aquí solo lo ve usted. Su distribuidor o asesor no puede verlo.
+
+Primero pulse Añadir campaña.
+
+Escriba el nombre del cultivo, elija la fecha en que termina la campaña y guarde.
+
+Cuando venda, pulse Añadir venta.
+
+Escriba cuánto ha vendido y el precio, y elija la unidad.
+
+Si ha vendido con un intermediario, escriba la comisión. Si ha vendido usted mismo, elija Venta directa.
+
+La aplicación descuenta la comisión y le muestra lo que le queda. Pulse Guardar.
+
+Arriba ve la ganancia total de las campañas en curso.
+
+Al pulsar un cultivo ve la cantidad total, el precio medio y la comisión pagada.
+
+Pulse la venta equivocada y corríjala o bórrela.
+
+Cuando pasa la fecha final, la campaña baja a Campañas anteriores. Sus datos no se borran.

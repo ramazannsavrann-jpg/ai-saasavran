@@ -1,0 +1,9 @@
+The Visits screen tells you which fields to go to. The ones waiting longest are at the top.
+
+You don't need to log a visit separately. When you write a plan for a field, it counts as a visit. The field's page shows who went and when.
+
+You can see the same information on the map. Tap More, then Map.
+
+Blue means visited recently. Yellow means it's past the visit limit. Red means no visit for a long time. Black means never visited. The manager or a partner can change the limits and colors.
+
+Tap a marker to get directions or add the field to your route.

@@ -1,0 +1,5 @@
+In Reports, under More, you see how many farmers were visited in the dates you choose, and which fields weren't.
+
+It also shows how many plans each person wrote and the fertilizers used most. Choose a person at the top to see only theirs.
+
+You can share the report on WhatsApp from the bottom.

@@ -1,0 +1,7 @@
+El plan está guardado, pero todavía no se ha enviado. Si el agricultor está conectado a la aplicación, pulse Enviar al agricultor.
+
+Al agricultor le llega un aviso. Abre el plan en Mis planes y ve los riegos uno a uno.
+
+Si el agricultor no tiene la aplicación, pulse Compartir por WhatsApp y elija a la persona. El plan se envía como texto.
+
+Si no quiere registrar al agricultor, pulse Nuevo plan y elija arriba Agricultor sin registrar. Este plan solo se puede enviar por WhatsApp.

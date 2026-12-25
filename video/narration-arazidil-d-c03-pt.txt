@@ -1,0 +1,11 @@
+O funcionário cria a própria conta pelo botão roxo. Aparece um número de membro, e ele passa esse número ao responsável.
+
+O responsável toca em Mais, embaixo, e depois em Funcionários.
+
+Ele digita o número e toca em Adicionar funcionário. O convite vale por sete dias.
+
+O funcionário abre o aplicativo de novo e toca em Aceitar. Agora ele também vê os agricultores e os planos.
+
+No menu do funcionário não aparecem Funcionários nem os dados do negócio. Só o responsável e os sócios veem isso. Todo o resto é igual.
+
+Se você tem um sócio, adicione primeiro como funcionário e depois toque em Tornar sócio, embaixo do nome dele.

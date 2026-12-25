@@ -1,0 +1,23 @@
+No aplicativo, você também pode controlar o que vende. Toque em Perfil, embaixo.
+
+Toque em Minhas vendas, no alto. Só você vê o que escreve aqui. O seu revendedor ou agrônomo não vê.
+
+Primeiro, toque em Adicionar safra.
+
+Escreva o nome da cultura, escolha a data em que a safra termina e salve.
+
+Quando vender, toque em Adicionar venda.
+
+Escreva quanto vendeu e o preço, e escolha a unidade.
+
+Se vendeu por um intermediário, escreva a comissão. Se você mesmo vendeu, escolha Venda direta.
+
+O aplicativo desconta a comissão e mostra quanto fica para você. Toque em Salvar.
+
+O ganho total das safras em andamento aparece no alto.
+
+Ao tocar em uma cultura, você vê a quantidade total, o preço médio e a comissão paga.
+
+Toque na venda errada e corrija ou apague.
+
+Depois da data final, a safra desce para Safras anteriores. Seus registros não são apagados.

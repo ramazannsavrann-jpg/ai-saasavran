@@ -1,0 +1,7 @@
+Pulse Agricultor.
+
+Si es la primera vez, pulse Crear cuenta, abajo del todo. También puede entrar con Apple o con Google.
+
+Escriba su nombre, su correo y una contraseña, y pulse Crear cuenta.
+
+Recibirá un código de seis cifras por correo. Escríbalo y pulse Verificar. Si no llega, mire en la carpeta de spam.

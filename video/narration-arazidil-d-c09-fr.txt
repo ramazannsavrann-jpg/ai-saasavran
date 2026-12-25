@@ -1,0 +1,11 @@
+Pour changer quelque chose dans un plan envoyé, ouvrez le plan et touchez Modifier.
+
+Changez la dose, puis enregistrez tout en bas.
+
+Attention : vous devez envoyer le plan de nouveau. Sinon, l'agriculteur continue de voir l'ancienne version.
+
+N'écrivez pas deux fois le même plan. Touchez en bas Nouveau plan à partir de celui-ci : les engrais sont déjà remplis.
+
+Si un plan est faux, touchez Annuler le plan. C'est définitif.
+
+Un plan annulé n'est pas effacé. Il reste dans Annulés, dans le menu Plus.

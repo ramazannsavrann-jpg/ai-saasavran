@@ -1,0 +1,7 @@
+Si vous voulez que l'agriculteur voie ses plans sur son téléphone, touchez Créer un code de connexion sur sa page.
+
+Vous pouvez lui dire le code à quatre chiffres, lui faire scanner le carré avec son téléphone ou l'envoyer par WhatsApp. Le code est valable trente minutes et ne sert qu'une fois.
+
+L'agriculteur crée son compte avec le bouton vert, saisit le code et touche Connecter.
+
+Quand vous voyez Connecté à l'app sur votre écran, c'est terminé.

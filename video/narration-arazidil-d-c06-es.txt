@@ -1,0 +1,19 @@
+Vamos con lo que más hará. Pulse el botón azul del centro, Nuevo plan.
+
+Elija al agricultor para el que escribe el plan.
+
+Si el agricultor tiene varias parcelas, elija para cuál es el plan.
+
+El primer riego ya está preparado. Pulse Añadir fertilizante.
+
+Puede buscar el fertilizante por su nombre o elegirlo en las secciones. Los que más usa están arriba, en Más usados.
+
+Marque los fertilizantes que quiera y añádalos al riego con el botón azul de abajo.
+
+Escriba la dosis por hectárea de cada fertilizante y elija la unidad.
+
+Para el segundo riego, pulse Añadir riego y ponga su fertilizante de la misma manera.
+
+Si el fertilizante no está en la lista, puede escribir usted su nombre. También le saldrá en los próximos planes.
+
+Si quiere dejar una nota al agricultor, escríbala al final y pulse Guardar.

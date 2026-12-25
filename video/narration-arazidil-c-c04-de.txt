@@ -1,0 +1,13 @@
+Wird Ihnen ein Plan geschickt, bekommen Sie eine Mitteilung aufs Handy. Erlauben Sie deshalb Mitteilungen, wenn die App danach fragt.
+
+Ihre Pläne stehen unter Meine Pläne. Kommen am selben Tag mehrere, steht oben, für welche Felder sie sind. Tippen Sie auf den Namen des Feldes, um zu seinem Plan zu springen.
+
+Zuerst die Dünger für die erste Bewässerung, darunter die zweite Bewässerung. Die Menge rechts gilt für einen Hektar.
+
+Hat Ihr Händler oder Berater eine Notiz geschrieben, steht sie im gelben Feld.
+
+Steht im Plan Aktualisiert, wurde er nachträglich geändert. Sie sehen immer die neueste Fassung.
+
+Kommt für dasselbe Feld ein neuer Plan, wird der alte nicht gelöscht. Er steht dann ganz unten unter Ältere Pläne.
+
+Auch stornierte Pläne finden Sie ganz unten, unter Storniert. Wenden Sie diese Pläne nicht an.

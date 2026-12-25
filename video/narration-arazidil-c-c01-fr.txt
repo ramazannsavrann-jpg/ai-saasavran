@@ -1,0 +1,3 @@
+Bonjour. Dans cette vidéo, nous allons parcourir l'application Savran Field pour les agriculteurs, du début à la fin.
+
+En ouvrant l'application, vous voyez trois boutons. Le vert, Agriculteur, est le vôtre.

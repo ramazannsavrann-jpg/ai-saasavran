@@ -1,0 +1,7 @@
+Il piano è salvato, ma non è ancora partito. Se l'agricoltore è collegato all'app, tocca Invia all'agricoltore.
+
+All'agricoltore arriva una notifica. Apre il piano in I miei piani e vede ogni irrigazione, una per una.
+
+Se l'agricoltore non ha l'app, tocca Condividi su WhatsApp e scegli la persona. Il piano viene inviato come testo.
+
+Se non vuoi registrare l'agricoltore, tocca Nuovo piano e scegli in alto Agricoltore non registrato. Questo piano si può inviare solo su WhatsApp.

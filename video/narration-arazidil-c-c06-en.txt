@@ -1,0 +1,23 @@
+You can also keep track of what you sell in the app. Tap Profile at the bottom.
+
+Tap My sales at the top. Only you can see what you write here. Your dealer or agronomist can't.
+
+First tap Add crop season.
+
+Enter the crop's name, choose the date the season ends, and save.
+
+When you sell something, tap Add sale.
+
+Enter how much you sold and the price, and choose the unit.
+
+If you sold through a broker, enter the commission rate. If you sold it yourself, choose Direct sale.
+
+The app deducts the commission and shows what's left for you. Tap Save.
+
+The total earnings of your current seasons are at the top.
+
+Tap a crop to see the total quantity, the average price and the commission you paid.
+
+Tap the sale you got wrong, then edit or delete it.
+
+Once its end date has passed, a season moves down to Past seasons. Your records aren't deleted.

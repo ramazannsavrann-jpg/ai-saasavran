@@ -1,0 +1,15 @@
+Vamos a añadir el primer agricultor. Pulse Agricultores, abajo.
+
+Después, Añadir agricultor.
+
+Basta con el nombre y el teléfono. Lo demás es opcional. Pulse Guardar.
+
+Se abre la página del agricultor. Pulse aquí Añadir parcela.
+
+Ponga un nombre a la parcela, escriba cuántas hectáreas tiene y elija el cultivo. Si hay varios, puede elegirlos todos. Después, guarde.
+
+La ubicación se marca cuando está en la parcela. Abra la parcela y pulse Fijar ubicación.
+
+El mapa se abre donde usted está. Si el marcador azul no está en su sitio, arrástrelo y pulse Guardar esta ubicación.
+
+Si ya no trabaja con un agricultor, pulse Desactivar al final de su página. Sale de la lista, pero sus datos no se borran. Puede recuperarlo en Agricultores inactivos, en el menú Más.

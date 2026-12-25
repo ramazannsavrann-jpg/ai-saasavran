@@ -1,0 +1,9 @@
+L'écran Visites vous dit sur quelles parcelles aller. Celles qui attendent depuis le plus longtemps sont en haut.
+
+Pas besoin de noter la visite à part. Quand vous écrivez un plan pour une parcelle, cela compte comme une visite. La page de la parcelle indique qui est venu et quand.
+
+Vous retrouvez ces informations sur la carte. Touchez Plus, puis Carte.
+
+Bleu : visitée récemment. Jaune : le délai de visite est dépassé. Rouge : pas de visite depuis longtemps. Noir : jamais visitée. Le responsable ou un associé peut changer les délais et les couleurs.
+
+En touchant un repère, vous pouvez obtenir l'itinéraire ou ajouter la parcelle à votre trajet.

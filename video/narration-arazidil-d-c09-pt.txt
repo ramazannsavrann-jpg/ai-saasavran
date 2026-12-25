@@ -1,0 +1,11 @@
+Se quiser mudar algo em um plano já enviado, abra o plano e toque em Editar.
+
+Mude a dose e salve lá embaixo.
+
+Atenção: você precisa enviar o plano de novo. Se não enviar, o agricultor continua vendo a versão antiga.
+
+Não escreva o mesmo plano duas vezes. Toque embaixo em Novo plano a partir deste, e os adubos já vêm preenchidos.
+
+Se um plano estiver errado, toque em Cancelar plano. Isso não pode ser desfeito.
+
+Um plano cancelado não é apagado. Ele fica em Cancelados, no menu Mais.

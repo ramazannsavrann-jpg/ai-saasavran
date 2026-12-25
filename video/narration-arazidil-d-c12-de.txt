@@ -1,0 +1,5 @@
+Im Dünger-Katalog sind alle Dünger nach Gruppen geordnet. Mit Eigenes Produkt hinzufügen tragen Sie ein Produkt ein, das Sie verkaufen. Nur Ihr Betrieb sieht es.
+
+Unter Dünger mischen sehen Sie, welche Dünger nicht in denselben Tank dürfen. Tippen Sie auf einen Dünger.
+
+Sie sehen, womit er sich nicht verträgt und warum. Kalziumnitrat zum Beispiel darf nicht mit phosphathaltigen Düngern in denselben Tank.

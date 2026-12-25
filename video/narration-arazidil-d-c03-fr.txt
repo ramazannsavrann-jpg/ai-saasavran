@@ -1,0 +1,11 @@
+L'employé crée son propre compte avec le bouton violet. Un numéro de membre s'affiche. Il le donne à son responsable.
+
+Le responsable touche Plus, en bas, puis Employés.
+
+Il saisit le numéro et touche Ajouter un employé. L'invitation est valable sept jours.
+
+L'employé rouvre l'application et touche Accepter. Il voit maintenant, lui aussi, les agriculteurs et les plans.
+
+Le menu de l'employé ne contient ni Employés ni les informations de l'entreprise. Seuls le responsable et ses associés les voient. Tout le reste est identique.
+
+Si vous avez un associé, ajoutez-le d'abord comme employé, puis touchez Nommer associé sous son nom.

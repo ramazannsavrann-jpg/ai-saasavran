@@ -1,0 +1,19 @@
+Passons à ce que vous ferez le plus souvent. Touchez le bouton bleu au milieu, Nouveau plan.
+
+Choisissez l'agriculteur pour qui vous écrivez le plan.
+
+Si l'agriculteur a plusieurs parcelles, choisissez celle du plan.
+
+La première irrigation est déjà prête. Touchez Ajouter un engrais.
+
+Vous pouvez chercher l'engrais par son nom ou le choisir dans les rubriques. Ceux que vous utilisez le plus sont en haut, dans Les plus utilisés.
+
+Cochez les engrais voulus et ajoutez-les à l'irrigation avec le bouton bleu, en bas.
+
+Saisissez la dose par hectare de chaque engrais et choisissez l'unité.
+
+Pour la deuxième irrigation, touchez Ajouter une irrigation et ajoutez son engrais de la même façon.
+
+Si l'engrais n'est pas dans la liste, écrivez son nom vous-même. Il vous sera proposé dans les prochains plans.
+
+Si vous avez une note pour l'agriculteur, écrivez-la tout en bas, puis touchez Enregistrer.

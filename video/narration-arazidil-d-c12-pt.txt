@@ -1,0 +1,5 @@
+O Catálogo de adubos é dividido em seções. Em Adicionar meu produto, você pode incluir um produto que vende. Só o seu negócio vê.
+
+Mistura de adubos mostra quais não podem ir no mesmo tanque. Toque em um adubo.
+
+Mostra com quais ele não se mistura e por quê. Por exemplo, o nitrato de cálcio não vai no mesmo tanque que os adubos fosfatados.

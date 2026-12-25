@@ -1,0 +1,7 @@
+O plano está salvo, mas ainda não foi enviado. Se o agricultor estiver conectado ao aplicativo, toque em Enviar ao agricultor.
+
+O agricultor recebe uma notificação. Ele abre o plano em Meus planos e vê cada irrigação, uma por uma.
+
+Se o agricultor não tem o aplicativo, toque em Compartilhar no WhatsApp e escolha a pessoa. O plano vai em forma de texto.
+
+Se não quiser cadastrar o agricultor, toque em Novo plano e escolha, no alto, Agricultor não cadastrado. Esse plano só pode ser enviado pelo WhatsApp.

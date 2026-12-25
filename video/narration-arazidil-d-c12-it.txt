@@ -1,0 +1,5 @@
+Il Catalogo concimi è diviso in sezioni. Con Aggiungi un mio prodotto puoi inserire un prodotto che vendi. Lo vede solo la tua attività.
+
+Miscela concimi ti dice quali non vanno nella stessa vasca. Tocca un concime.
+
+Ti mostra con quali non si miscela e perché. Per esempio, il nitrato di calcio non va nella stessa vasca dei concimi fosfatici.

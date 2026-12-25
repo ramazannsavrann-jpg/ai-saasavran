@@ -1,0 +1,5 @@
+El Catálogo de fertilizantes está ordenado por secciones. Con Añadir producto propio puede añadir lo que usted vende. Solo lo ve su negocio.
+
+Mezcla de fertilizantes le dice cuáles no se pueden poner en el mismo depósito. Pulse un fertilizante.
+
+Le muestra con cuáles no se mezcla y por qué. Por ejemplo, el nitrato cálcico no va en el mismo depósito que los fertilizantes con fósforo.

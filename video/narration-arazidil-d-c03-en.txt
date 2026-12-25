@@ -1,0 +1,11 @@
+The employee creates their own account with the purple button. A member number appears. They give this number to their manager.
+
+The manager taps More at the bottom, then Employees.
+
+They enter the number and tap Add employee. The invitation is valid for seven days.
+
+The employee opens the app again and taps Accept. Now they can see the farmers and plans too.
+
+The employee's menu doesn't include Employees or the business details. Only the manager and partners see those. Everything else is the same.
+
+If you have a partner, add them as an employee first, then tap Make partner under their name.

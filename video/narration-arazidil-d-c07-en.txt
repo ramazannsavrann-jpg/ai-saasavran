@@ -1,0 +1,7 @@
+The plan is saved, but it hasn't gone out yet. If the farmer is connected to the app, tap Send to farmer.
+
+The farmer gets a notification. They open the plan in My plans and see each irrigation one by one.
+
+If the farmer doesn't have the app, tap Share on WhatsApp and choose the person. The plan is sent as text.
+
+If you don't want to register the farmer at all, tap New plan and choose Unregistered farmer at the top. You can send this plan on WhatsApp only.

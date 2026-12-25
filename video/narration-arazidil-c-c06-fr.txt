@@ -1,0 +1,23 @@
+Dans l'application, vous pouvez aussi suivre ce que vous vendez. Touchez Profil, en bas.
+
+Touchez Mes ventes, en haut. Vous seul voyez ce que vous écrivez ici. Votre distributeur ou votre conseiller ne peut pas le voir.
+
+Touchez d'abord Ajouter une saison.
+
+Saisissez le nom de la culture, choisissez la date de fin de la saison et enregistrez.
+
+Quand vous vendez, touchez Ajouter une vente.
+
+Saisissez la quantité vendue et le prix, et choisissez l'unité.
+
+Si vous avez vendu par un intermédiaire, saisissez la commission. Si vous avez vendu vous-même, choisissez Vente directe.
+
+L'application déduit la commission et affiche ce qui vous reste. Touchez Enregistrer.
+
+Le gain total des saisons en cours s'affiche tout en haut.
+
+En touchant une culture, vous voyez la quantité totale, le prix moyen et la commission payée.
+
+Touchez la vente concernée, puis modifiez-la ou supprimez-la.
+
+Après la date de fin, la saison descend dans Saisons passées. Vos données ne sont pas effacées.

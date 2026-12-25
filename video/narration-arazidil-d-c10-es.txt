@@ -1,0 +1,9 @@
+La pantalla Visitas le dice a qué parcelas tiene que ir. Las que más tiempo esperan están arriba.
+
+No hace falta anotar la visita aparte. Cuando escribe un plan para una parcela, cuenta como visita. En la página de la parcela se ve quién fue y cuándo.
+
+También puede ver esta información en el mapa. Pulse Más y después Mapa.
+
+Azul: visitada hace poco. Amarillo: ha pasado el límite de visita. Rojo: hace mucho que nadie va. Negro: nunca visitada. El responsable o un socio pueden cambiar los límites y los colores.
+
+Al pulsar un marcador puede ver cómo llegar o añadir la parcela a su ruta.

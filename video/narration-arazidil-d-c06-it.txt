@@ -1,0 +1,19 @@
+Passiamo a quello che farai più spesso. Tocca il pulsante blu al centro, Nuovo piano.
+
+Scegli l'agricoltore per cui scrivi il piano.
+
+Se l'agricoltore ha più campi, scegli per quale è il piano.
+
+La prima irrigazione è già pronta. Tocca Aggiungi concime.
+
+Puoi cercare il concime per nome o sceglierlo nelle sezioni. Quelli che usi di più sono in alto, in Più usati.
+
+Seleziona i concimi che vuoi e aggiungili all'irrigazione con il pulsante blu in basso.
+
+Scrivi la dose per ettaro di ogni concime e scegli l'unità.
+
+Per la seconda irrigazione, tocca Aggiungi irrigazione e inserisci il concime allo stesso modo.
+
+Se il concime non è nell'elenco, scrivi tu il nome. Lo ritroverai anche nei prossimi piani.
+
+Se hai una nota per l'agricoltore, scrivila in fondo e tocca Salva.

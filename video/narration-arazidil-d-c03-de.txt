@@ -1,0 +1,11 @@
+Der Mitarbeiter erstellt mit der violetten Taste sein eigenes Konto. Es erscheint eine Mitgliedsnummer. Die gibt er seinem Chef.
+
+Der Chef tippt unten auf Mehr und dann auf Mitarbeiter.
+
+Er gibt die Nummer ein und tippt auf Mitarbeiter hinzufügen. Die Einladung gilt sieben Tage.
+
+Der Mitarbeiter öffnet die App noch einmal und tippt auf Annehmen. Jetzt sieht auch er die Landwirte und Pläne.
+
+Im Menü des Mitarbeiters fehlen Mitarbeiter und die Betriebsdaten. Die sehen nur der Chef und seine Partner. Alles andere ist gleich.
+
+Haben Sie einen Partner, fügen Sie ihn zuerst als Mitarbeiter hinzu. Tippen Sie dann unter seinem Namen auf Zum Partner machen.

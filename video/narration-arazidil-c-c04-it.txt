@@ -1,0 +1,13 @@
+Quando ti inviano un piano, sul telefono arriva una notifica. Per questo, consenti le notifiche quando l'app te lo chiede.
+
+I tuoi piani sono in I miei piani. Se ne arrivano più di uno nello stesso giorno, in alto vedi per quali campi sono. Tocca il nome del campo per andare al suo piano.
+
+Prima i concimi della prima irrigazione. Sotto, la seconda irrigazione. La quantità a destra è per un ettaro.
+
+Se il tuo rivenditore o agronomo ha lasciato una nota, è nel riquadro giallo.
+
+Se il piano riporta Aggiornato, è stato corretto dopo l'invio. Quella che vedi è l'ultima versione.
+
+Quando arriva un nuovo piano per lo stesso campo, il vecchio non viene cancellato. Passa in Piani vecchi, in fondo.
+
+Anche i piani annullati sono in fondo, in Annullati. Non applicare questi piani.

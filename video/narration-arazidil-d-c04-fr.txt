@@ -1,0 +1,15 @@
+Ajoutons notre premier agriculteur. Touchez Agriculteurs, en bas.
+
+Puis Ajouter un agriculteur.
+
+Le nom et le téléphone suffisent. Le reste est facultatif. Touchez Enregistrer.
+
+La page de l'agriculteur s'ouvre. Touchez ici Ajouter une parcelle.
+
+Donnez un nom à la parcelle, indiquez sa surface en hectares et choisissez la culture. S'il y en a plusieurs, vous pouvez toutes les choisir. Puis enregistrez.
+
+L'emplacement se définit quand vous êtes sur la parcelle. Ouvrez la parcelle et touchez Définir l'emplacement.
+
+La carte s'ouvre là où vous êtes. Si le repère bleu est mal placé, déplacez-le, puis touchez Enregistrer cet emplacement.
+
+Si vous ne travaillez plus avec un agriculteur, touchez Rendre inactif en bas de sa page. Il quitte la liste, mais ses données ne sont pas effacées. Vous le retrouvez dans Agriculteurs inactifs, dans le menu Plus.
