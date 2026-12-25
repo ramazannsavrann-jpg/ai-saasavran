@@ -2,6 +2,10 @@
 
 > **TEK KALEM (21 Kasım):** Shorts üretimi `video/uret.sh` ile tek komuttur; ses/müzik/kapak/yayın saati sabitleri yalnız `video/stil.json`'da. Ayrıntı: `video/STIL.md`.
 
+## "ÜCRETSİZ İNDİRİN" (25 Aralık 2026, kullanıcı kuralı — KALICI, bundan sonraki TÜM videolar)
+- Kapanışta "Ücretsiz indirin" hem ekranda yazar hem okunur (diğer dillerde karşılığı). Örnek: `video/arazi-ciftci` son sahne.
+- "Çiftçiler için ücretsiz" yalnız çiftçi videosunda; bayi/zirai danışman videosunda yalnız "ücretsiz indirin" denir (abonelik 3 Şubat 2027'de başlıyor).
+
 ## UYARILAR SESTE YOK, EKRANDA YAZI (22 Kasım, kullanıcı kuralı — KALICI, tüm videolar)
 - "Bunlar yapay zekânın cevaplarıdır", "bağımsız ölçüm/araştırma", "yapay zekâ sorgusu" gibi uyarı ve yöntem cümleleri seslendirmede söylenmez; yalnız ekranda alt yazı/not olarak kalır (kapak sahnesindeki not, kapanıştaki küçük açıklama, YouTube açıklamasındaki bağımsızlık satırı).
 - Türkçe okunuş: ChatGPT = "Çet Ci Pi Ti" (Çet Ge Pe Te değil); airfryer = "Eyr Frayır". Xiaomi = "Şaomi"; Google Shopping = "Gugıl Şoping" (ek: "Şopingde"). Fakir için "yerli" ya da "Türk şirketi" denmez, yalnız "Fakir".
