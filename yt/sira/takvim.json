@@ -1,6 +1,26 @@
 {
-  "2026-12-26": [
-    "yt/sira/savran-field-kullanim-bayi-en.json",
-    "yt/sira/savran-field-kullanim-ciftci-en.json"
-  ]
+ "2026-12-26": [
+  "yt/sira/savran-field-kullanim-bayi-en.json",
+  "yt/sira/savran-field-kullanim-ciftci-en.json"
+ ],
+ "2026-12-27": [
+  "yt/sira/savran-field-kullanim-bayi-es.json",
+  "yt/sira/savran-field-kullanim-ciftci-es.json"
+ ],
+ "2026-12-28": [
+  "yt/sira/savran-field-kullanim-bayi-pt.json",
+  "yt/sira/savran-field-kullanim-ciftci-pt.json"
+ ],
+ "2026-12-29": [
+  "yt/sira/savran-field-kullanim-bayi-de.json",
+  "yt/sira/savran-field-kullanim-ciftci-de.json"
+ ],
+ "2026-12-30": [
+  "yt/sira/savran-field-kullanim-bayi-fr.json",
+  "yt/sira/savran-field-kullanim-ciftci-fr.json"
+ ],
+ "2026-12-31": [
+  "yt/sira/savran-field-kullanim-bayi-it.json",
+  "yt/sira/savran-field-kullanim-ciftci-it.json"
+ ]
 }
