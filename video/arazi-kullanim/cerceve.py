@@ -41,7 +41,8 @@ h1{font-size:74px;line-height:1.1;font-weight:800;letter-spacing:-1.5px;text-wra
 .not{position:absolute;right:28px;bottom:84px;font-size:22px;font-weight:500;color:#5b6f84}
 .bil{position:absolute;left:14px;right:14px;top:50px;background:#fffffff2;border-radius:24px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px #0004;font-size:16px;line-height:1.3}
 .bil img{width:46px;height:46px;border-radius:11px;background:#fff}.bil b{font-weight:700;display:block}
-.logo{height:190px;align-self:flex-start}'''
+  .mg{display:flex;gap:24px}.mg span{display:flex;align-items:center;gap:20px;background:#102A43;color:#fff;border-radius:22px;padding:0 40px;height:104px;font-size:44px;font-weight:700}
+.ad{border-top:3px solid #C9DAEE;padding-top:30px}.ad p{font-size:30px;font-weight:600;color:#526a82;margin-bottom:2px}.ad b{display:block;font-size:60px;font-weight:800;color:#1769D2;letter-spacing:-1.5px}.logo{height:190px;align-self:flex-start}'''
 LOGO='data:image/png;base64,'+base64.b64encode(open(K+'logo.png','rb').read()).decode()
 def sayfa(bi,si,mod='c'):
   b,rol,l=B[bi];ad,bas,_=l[si];ad,*et=ad.split('@');et=et[0] if et else ''
@@ -49,7 +50,7 @@ def sayfa(bi,si,mod='c'):
   c='#%02x%02x%02x'%im.getpixel((600,6));kara=sum(im.getpixel((600,6)))<420
   tel=f'<img class=s src="{enc(im)}">'
   over=''
-  intro=ad=='n1-planlar' and bi==0
+  intro=(ad=='n1-planlar' and bi==0) or et=='kapanis'
   if not intro and et!='son':
     if r.get('tap'):
       x,y,w,h=r['tap'];over+=f'<div class=halka style="left:{x*k-5}px;top:{y*k+44-5}px;width:{w*k+10}px;height:{h*k+10}px"></div><div class=dok style="left:{(x+w*.72)*k}px;top:{(y+h*.62)*k+44}px"></div>'
@@ -67,6 +68,10 @@ def sayfa(bi,si,mod='c'):
     yak=f'<div class=yak><img style="width:{(x1-x0)*o:.0f}px" src="{enc(cr)}"></div>'
   bar=''.join(f'<i><b style="width:{100 if i<bi else (100*(si+1)/len(l) if i==bi else 0):.0f}%"></b></i>' for i in range(len(B)))
   ust=f'<img class=logo src="{LOGO}">' if intro or et=='son' else f'<div class=bol>{b}'+(f'<span class=rol>{rol}</span>' if rol else '')+'</div>'
+  if et=='kapanis':
+    AP='<svg width="50" height="60" viewBox="0 0 384 512" fill="#fff"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>'
+    AN='<svg width="68" height="42" viewBox="0 0 68 42"><path d="M4 40a30 30 0 0 1 60 0z" fill="#3DDC84"/><path d="M18 14 11 3M50 14 57 3" stroke="#3DDC84" stroke-width="4" stroke-linecap="round"/><circle cx="21" cy="27" r="3.4" fill="#102A43"/><circle cx="47" cy="27" r="3.4" fill="#102A43"/></svg>'
+    yak=f'<div class=mg><span>{AP}iPhone</span><span>{AN}Android</span></div><div class=ad><p>Sitemiz</p><b>arazi.aisaasavran.com</b><p style="margin-top:26px">Uygulamayı tarayıcıdan açın</p><b>arazi.aisaasavran.com/uygulama</b></div>'
   no='<div class=not>İlaç adları ve süreler örnektir.</div>' if b=='İlaç Bilgisi' and ad not in('i1-kutu','i2-ilk') else ''
   return f'<!doctype html><meta charset=utf-8><style>{FONT}{CSS}</style><div class=sol><div class=tel><div class=ek style="background:{c};color:{"#fff" if kara else "#0f172a"}"><div class=sb><span>9:41</span><span>%100</span></div><div class=ada></div>{tel}{over}</div></div></div><div class=sag>{ust}<h1>{bas}</h1>{yak}</div>{no}<div class=alt>{bar}</div>'
 def bolum(i):

@@ -2,7 +2,7 @@ import html,base64,io,re,sys
 sys.path.insert(0,'/home/claude/kv');from senaryo import B
 from PIL import Image
 K='/home/claude/kv/';e=html.escape
-DEG={'2.2','2.3','2.5','2.6','3.1','3.2','3.3','3.5','3.6','6.2','6.3','10.4','12.5','12.6'}
+DEG={'14.4','14.5'}
 def im(i,j):
   b=io.BytesIO();Image.open(f'{K}kare/{i:02d}-{j:02d}.jpg').resize((1120,630),Image.LANCZOS).save(b,'JPEG',quality=80,optimize=True,progressive=True);return 'data:image/jpeg;base64,'+base64.b64encode(b.getvalue()).decode()
 n=sum(len(l) for _,_,l in B);nav=''.join(f'<a href="#b{i}">{e(b)}</a>' for i,(b,_,_) in enumerate(B,1))

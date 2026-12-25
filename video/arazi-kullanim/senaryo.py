@@ -107,7 +107,8 @@ B=[
 ("a3-yazi","Yazıları büyütün","Yazılar küçük geliyorsa Diğer, Ayarlar, Yazı boyutu'ndan büyütebilirsiniz."),
 ("a4-sik","Sık kullanılanlar","Sık kullanılanlar'da kaç gübre görüneceğini de buradan seçersiniz."),
 ("a5-yardim","Takılırsanız: Yardım","Takıldığınız yerde Diğer menüsünün üstündeki Yardım'a basın. En çok sorulanlar adım adım yazıyor."),
-("a6-yardim@son","İyi çalışmalar","Artık hazırsınız. İlk çiftçinizi ekleyin, ilk planınızı yazın. İyi çalışmalar."),
+("a6-yardim@son","Artık hazırsınız","Artık hazırsınız. İlk çiftçinizi ekleyin, ilk planınızı yazın."),
+("n1-planlar@kapanis","iPhone ve Android uygulamamız var","Uygulamamız iPhone'da ve Android'de var. Tarayıcıdan da kullanabilirsiniz, adreslerimiz ekranda. İyi çalışmalar."),
 ]),
 ]
 if __name__=='__main__':
