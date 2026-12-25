@@ -12,3 +12,7 @@ Elle: Actions → youtube-yukle → Run workflow → `is` = dosya yolu.
 ```
 Kurallar: `video/README.md` (seslendirme dalı). Yayın saati prime'dan 1 saat önce (TR Shorts 18:00, EN 02:00 TSİ).
 EN kanalı için bir kerelik izin: Actions → youtube-yetki (anahtar Supabase `yt_channel_tokens` tablosunda, log'a yazılmaz).
+
+## Sıra (günde ~2 yükleme kotası)
+Birden çok video varsa iş dosyaları `yt/sira/` altına konur (burada push yükleme başlatmaz) ve `yt/sira/takvim.json` içine güne göre yazılır.
+`youtube-sira` işi her gün 11:17 TSİ o günün işlerini `youtube-yukle` ile sırayla yükler. Yayın saati (`yayin`) o günün ilerisinde olmalı.
