@@ -60,11 +60,18 @@ def sayfa(bi,si,mod='c'):
   if mod=='a':over=''
   if mod=='b':over=over.split('<div class=dok')[0]
   if et=='bildirim' and mod!='a':over+=f'<div class=bil><img src="{LOGO}"><div><b>Yeni gübreleme planlamanız hazır</b>Yeni Sera · Yeşil Vadi Tarım</div></div>'
-  yak='';z=None if intro or et=='son' else ((160,756,70,84) if ad=='p1-yeni' else bolge(ad))
+  yak='';z=None if intro or et=='son' else ((164,756,62,84) if ad=='p1-yeni' else bolge(ad))
   if ad in('c1-numara','c5-onayla','c6b-menu'):rol='Çalışan'
   if z:
     x,y,w,h=z;p=4;x0,y0,x1,y1=max(0,x-p),max(0,y-p),min(390,x+w+p),min(844,y+h+p)
-    cr=im.crop([int(v*3) for v in (x0,y0,x1,y1)]);o=min(1000/(x1-x0),500/(y1-y0),3.0)
+    cr=im.crop([int(v*3) for v in (x0,y0,x1,y1)])
+    if ad=='p1-yeni':
+      px=cr.load()
+      for yy in range(int((770-y0)*3)):
+        for xx in range(cr.width):
+          a=px[xx,yy]
+          if yy<(760-y0)*3 or (a[0]<235 and a[2]-a[0]<75):px[xx,yy]=(255,255,255)
+    o=min(1000/(x1-x0),500/(y1-y0),3.0)
     yak=f'<div class=yak><img style="width:{(x1-x0)*o:.0f}px" src="{enc(cr)}"></div>'
   bar=''.join(f'<i><b style="width:{100 if i<bi else (100*(si+1)/len(l) if i==bi else 0):.0f}%"></b></i>' for i in range(len(B)))
   ust=f'<img class=logo src="{LOGO}">' if intro or et=='son' else f'<div class=bol>{b}'+(f'<span class=rol>{rol}</span>' if rol else '')+'</div>'
