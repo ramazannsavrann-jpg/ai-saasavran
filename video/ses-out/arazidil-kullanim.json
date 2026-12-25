@@ -518,5 +518,137 @@
   "g": 134,
   "c": 1199,
   "n": 1
+ },
+ "arazidil-d-c11-en": {
+  "g": 65,
+  "c": 450,
+  "n": 1,
+  "m": "gemini-2.5-flash-preview-tts"
+ },
+ "arazidil-d-c12-en": {
+  "g": 80,
+  "c": 747,
+  "n": 1,
+  "m": "gemini-2.5-pro-preview-tts"
+ },
+ "arazidil-d-c13-en": {
+  "g": 105,
+  "c": 904,
+  "n": 1,
+  "m": "gemini-2.5-pro-preview-tts"
+ },
+ "arazidil-d-c11-de": {
+  "g": 70,
+  "c": 549,
+  "n": 1,
+  "m": "gemini-2.5-pro-preview-tts"
+ },
+ "arazidil-d-c10-de": {
+  "g": 154,
+  "c": 1115,
+  "n": 1,
+  "m": "gemini-2.5-pro-preview-tts"
+ },
+ "arazidil-d-c12-de": {
+  "g": 99,
+  "c": 694,
+  "n": 1,
+  "m": "gemini-2.5-pro-preview-tts"
+ },
+ "arazidil-d-c11-es": {
+  "g": 76,
+  "c": 576,
+  "n": 1,
+  "m": "gemini-2.5-pro-preview-tts"
+ },
+ "arazidil-d-c13-de": {
+  "g": 125,
+  "c": 892,
+  "n": 1,
+  "m": "gemini-2.5-pro-preview-tts"
+ },
+ "arazidil-d-c12-es": {
+  "g": 89,
+  "c": 772,
+  "n": 1,
+  "m": "gemini-2.5-pro-preview-tts"
+ },
+ "arazidil-d-c11-fr": {
+  "g": 82,
+  "c": 523,
+  "n": 1,
+  "m": "gemini-2.5-pro-preview-tts"
+ },
+ "arazidil-d-c13-es": {
+  "g": 108,
+  "c": 953,
+  "n": 1,
+  "m": "gemini-2.5-pro-preview-tts"
+ },
+ "arazidil-d-c10-fr": {
+  "g": 152,
+  "c": 985,
+  "n": 1,
+  "m": "gemini-2.5-pro-preview-tts"
+ },
+ "arazidil-d-c12-fr": {
+  "g": 97,
+  "c": 602,
+  "n": 1,
+  "m": "gemini-2.5-pro-preview-tts"
+ },
+ "arazidil-d-c13-fr": {
+  "g": 121,
+  "c": 932,
+  "n": 1,
+  "m": "gemini-2.5-pro-preview-tts"
+ },
+ "arazidil-d-c10-it": {
+  "g": 148,
+  "c": 1051,
+  "n": 1,
+  "m": "gemini-2.5-pro-preview-tts"
+ },
+ "arazidil-d-c11-it": {
+  "g": 71,
+  "c": 512,
+  "n": 1,
+  "m": "gemini-2.5-pro-preview-tts"
+ },
+ "arazidil-d-c12-it": {
+  "g": 89,
+  "c": 641,
+  "n": 1,
+  "m": "gemini-2.5-pro-preview-tts"
+ },
+ "arazidil-d-c13-it": {
+  "g": 123,
+  "c": 889,
+  "n": 1,
+  "m": "gemini-2.5-pro-preview-tts"
+ },
+ "arazidil-d-c11-pt": {
+  "g": 69,
+  "c": 532,
+  "n": 1,
+  "m": "gemini-2.5-pro-preview-tts"
+ },
+ "arazidil-d-c10-pt": {
+  "g": 147,
+  "c": 994,
+  "n": 1,
+  "m": "gemini-2.5-pro-preview-tts"
+ },
+ "arazidil-d-c12-pt": {
+  "g": 92,
+  "c": 646,
+  "n": 1,
+  "m": "gemini-2.5-pro-preview-tts"
+ },
+ "arazidil-d-c13-pt": {
+  "g": 115,
+  "c": 801,
+  "n": 1,
+  "m": "gemini-2.5-pro-preview-tts"
  }
 }
