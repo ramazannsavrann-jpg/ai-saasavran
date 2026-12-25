@@ -1,0 +1,2 @@
+TAMAM
+seste duyulan: Ziyaret ekranı hangi araziye gitmeniz gerektiğini söyler. En çok bekleyenler en üstdedir.  Ziyaret için ayrıca bir şey yazmazsınız. Araziye plan yazınca ziyaret de sayılır.  Kimin ne zaman gittiği arazinin sayfasında durur.  Aynı bilgiyi haritada da görebilirsiniz. Diğere sonra haritaya basın.  Mavi yakın zamanda gidildi. Sarı ziyaret sınırını haştı.  Kırmızı uzun süredir gidilmedi. Siyah hiç gidilmedi.  Gün sınırlarını ve renkleri sahip ya da ortağa değiştirebilir.  Bir işarete dokununca yol tarifi alabilir, araziyi rutanıza ekleyebilirsiniz.

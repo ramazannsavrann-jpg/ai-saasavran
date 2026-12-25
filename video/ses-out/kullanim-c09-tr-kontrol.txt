@@ -1,0 +1,2 @@
+TAMAM
+seste duyulan: Gönderdiğiniz planda bir şey değiştireceksiniz, planı açın, düzenleye basın.  Miktarı değiştirin, en alttan kaydedin.  Dikkat, planı yeniden göndermeniz gerekir.  Göndermezsiniz, çiftçi eski halini görmeye devam eder.  Aynı planı bir daha yazmayın.  Aşağıdaki bu plandan yeni plana basın, gübreler dolu gelir.  Yanlış yazılan plan için planı iptalete basın.  İptal geri alınamaz.  İptal edilen plan silinmez, değer menüsünde iptal edilenlerde durur.

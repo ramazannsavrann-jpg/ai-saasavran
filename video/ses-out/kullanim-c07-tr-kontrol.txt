@@ -1,0 +1,2 @@
+TAMAM
+seste duyulan: Plan kaydedildi ama henüz gitmedi.  Çiftçi uygulamaya bağlıysa çiftçiye göndere basın.  Çiftçinin telefonuna bildirim düşer.  Planı planlarımda açar, her sulamayı tek tek görür.  Çiftçi de uygulama yoksa, WhatsApp ile paylaşa basın.  Kişiyi seçin.  Plan yazı olarak gider.  Çiftçiyi hiç kaydetmek istemiyorsanız, yeni plandan sonra en üstteki kayıtsız çiftçiyi seçin.  Bu planı yalnız WhatsApp'tan gönderirsiniz.
