@@ -1,0 +1,15 @@
+Şimdi ilk çiftçimizi ekleyelim. Alttan Çiftçiler'e basın.
+
+Sonra Çiftçi ekle'ye.
+
+Adını ve telefonunu yazmanız yeterli. Köy ve ilçe isteğe bağlı. Kaydet'e basın.
+
+Çiftçinin sayfası açıldı. Buradan Arazi ekle'ye basın.
+
+Araziye bir ad verin, kaç dekar olduğunu yazın, ekili ürünü seçin. Birden çok ürün varsa hepsini seçebilirsiniz. Sonra kaydedin.
+
+Konumu araziye gittiğinizde işaretlersiniz. Araziyi açın, Konumu belirle'ye basın.
+
+Harita bulunduğunuz yerde açılır. Mavi iğne yanlış yerdeyse sürükleyin, sonra Bu konumu kaydet'e basın.
+
+Bir çiftçiyle artık çalışmıyorsanız sayfasının altındaki Pasife al'a basın. Listeden kalkar ama kayıtları silinmez. Diğer menüsündeki Pasif çiftçiler'den geri alabilirsiniz.

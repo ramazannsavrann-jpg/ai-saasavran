@@ -1,0 +1,7 @@
+Plan kaydedildi ama henüz gitmedi. Çiftçi uygulamaya bağlıysa Çiftçiye gönder'e basın.
+
+Çiftçinin telefonuna bildirim düşer. Planı Planlarım'da açar, her sulamayı tek tek görür.
+
+Çiftçide uygulama yoksa WhatsApp ile Paylaş'a basın, kişiyi seçin. Plan yazı olarak gider.
+
+Çiftçiyi hiç kaydetmek istemiyorsanız, Yeni plan'dan sonra en üstteki Kayıtsız çiftçi'yi seçin. Bu planı yalnız WhatsApp'tan gönderirsiniz.

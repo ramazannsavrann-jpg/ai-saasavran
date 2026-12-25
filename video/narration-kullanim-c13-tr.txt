@@ -1,0 +1,5 @@
+Gübre kataloğunda bütün gübreler bölüm bölüm durur. Kendi ürününü ekle'ye basarak sattığınız ürünü de ekleyebilirsiniz. Onu yalnız sizin işyeriniz görür.
+
+Gübre Karışımı bölümü, hangi gübrelerin aynı tanka konmayacağını söyler. Bir gübreye dokunun.
+
+Hangileriyle karışmayacağını nedeniyle birlikte gösterir. Örneğin kalsiyum nitrat, fosforlu gübrelerle aynı tanka konmaz.

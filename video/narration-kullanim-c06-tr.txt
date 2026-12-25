@@ -1,0 +1,17 @@
+Gelelim en çok yapacağınız işe. Ortadaki mavi artı düğmesine, Yeni plan'a basın.
+
+Çiftçiyi seçin. Birden çok arazisi varsa araziyi de sorar.
+
+Birinci sulama hazır gelir. Gübre ekle'ye basın.
+
+Gübreyi adıyla arayabilir ya da bölümlerden seçebilirsiniz. En çok kullandıklarınız üstte, Sık kullanılanlar'da durur.
+
+İstediğiniz gübreleri işaretleyin, alttaki mavi düğmeyle sulamaya ekleyin.
+
+Her gübrenin dekar başına miktarını yazın. Kilo, gram ya da litre seçebilirsiniz.
+
+İkinci sulama için Sulama ekle'ye basın, gübresini aynı şekilde ekleyin.
+
+Aradığınız gübre listede yoksa Kendim yazayım'a basıp adını yazın. Sonraki planlarda da karşınıza çıkar.
+
+Çiftçiye notunuz varsa en alta yazın, sonra Kaydet'e basın.

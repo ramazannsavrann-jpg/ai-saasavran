@@ -1,0 +1,3 @@
+Merhaba. Bu videoda Savran Arazi Takip uygulamasını baştan sona birlikte kullanacağız.
+
+Uygulamayı açınca üç düğme görürsünüz. Kendi işyeriniz varsa mavi düğme sizin. Bir bayinin ya da danışmanın yanında çalışıyorsanız mor düğme. Yeşil düğme çiftçiler için.

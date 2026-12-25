@@ -1,0 +1,11 @@
+Gönderdiğiniz planda bir şey değiştirecekseniz planı açın, Düzenle'ye basın.
+
+Miktarı değiştirin, en alttan kaydedin.
+
+Dikkat: planı yeniden göndermeniz gerekir. Göndermezseniz çiftçi eski hâlini görmeye devam eder.
+
+Aynı planı bir daha yazmayın. Aşağıdaki Bu plandan yeni plan'a basın, gübreler dolu gelir.
+
+Yanlış yazılan plan için Planı iptal et'e basın. İptal geri alınamaz.
+
+İptal edilen plan silinmez, Diğer menüsünde İptal Edilenler'de durur.
