@@ -2,7 +2,7 @@
 p1-ilk@giris|Savran Field per gli agricoltori|Ciao. In questo video vediamo l'app Savran Field per gli agricoltori, dall'inizio alla fine.
 k1-roller|Il pulsante verde è il tuo|Quando apri l'app vedi tre pulsanti. Quello verde, Agricoltore, è il tuo.
 #Creare l'account
-k2-ciftci|Tocca Agricoltore|Tocca Agricoltore.
+k2-ciftci|Tocca Agricoltore|Nella prima schermata, tocca il pulsante Agricoltore.
 k3-giris|Tocca Crea account|Se è la prima volta, tocca Crea account, in fondo. Puoi accedere anche con Apple o Google.
 k4-form|Scrivi i tuoi dati|Scrivi il tuo nome, la tua e-mail e una password, poi tocca Crea account.
 k5-kod|Inserisci il codice ricevuto via e-mail|Ricevi un codice di sei cifre via e-mail. Inseriscilo e tocca Conferma. Se non arriva, guarda nella cartella spam.
