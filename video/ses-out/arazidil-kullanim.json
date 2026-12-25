@@ -1,0 +1,522 @@
+{
+ "arazidil-c-c01-de": {
+  "g": 46,
+  "c": 303,
+  "n": 1
+ },
+ "arazidil-c-c01-en": {
+  "g": 45,
+  "c": 309,
+  "n": 1
+ },
+ "arazidil-c-c01-es": {
+  "g": 41,
+  "c": 302,
+  "n": 1
+ },
+ "arazidil-c-c01-fr": {
+  "g": 53,
+  "c": 316,
+  "n": 1
+ },
+ "arazidil-c-c01-it": {
+  "g": 49,
+  "c": 260,
+  "n": 1
+ },
+ "arazidil-c-c01-pt": {
+  "g": 44,
+  "c": 303,
+  "n": 1
+ },
+ "arazidil-c-c02-de": {
+  "g": 96,
+  "c": 590,
+  "n": 1
+ },
+ "arazidil-c-c02-en": {
+  "g": 75,
+  "c": 506,
+  "n": 1
+ },
+ "arazidil-c-c02-es": {
+  "g": 77,
+  "c": 611,
+  "n": 1
+ },
+ "arazidil-c-c02-fr": {
+  "g": 102,
+  "c": 552,
+  "n": 1
+ },
+ "arazidil-c-c02-it": {
+  "g": 85,
+  "c": 499,
+  "n": 1
+ },
+ "arazidil-c-c02-pt": {
+  "g": 88,
+  "c": 551,
+  "n": 1
+ },
+ "arazidil-c-c03-de": {
+  "g": 117,
+  "c": 618,
+  "n": 1
+ },
+ "arazidil-c-c03-en": {
+  "g": 94,
+  "c": 593,
+  "n": 1
+ },
+ "arazidil-c-c03-es": {
+  "g": 96,
+  "c": 672,
+  "n": 1
+ },
+ "arazidil-c-c03-fr": {
+  "g": 112,
+  "c": 680,
+  "n": 1
+ },
+ "arazidil-c-c03-it": {
+  "g": 109,
+  "c": 642,
+  "n": 1
+ },
+ "arazidil-c-c03-pt": {
+  "g": 104,
+  "c": 768,
+  "n": 1
+ },
+ "arazidil-c-c04-de": {
+  "g": 209,
+  "c": 1242,
+  "n": 1
+ },
+ "arazidil-c-c04-en": {
+  "g": 178,
+  "c": 1139,
+  "n": 1
+ },
+ "arazidil-c-c04-es": {
+  "g": 188,
+  "c": 1230,
+  "n": 1
+ },
+ "arazidil-c-c04-fr": {
+  "g": 200,
+  "c": 1093,
+  "n": 1
+ },
+ "arazidil-c-c04-it": {
+  "g": 204,
+  "c": 1230,
+  "n": 1
+ },
+ "arazidil-c-c04-pt": {
+  "g": 195,
+  "c": 1131,
+  "n": 1
+ },
+ "arazidil-c-c05-de": {
+  "g": 45,
+  "c": 259,
+  "n": 1
+ },
+ "arazidil-c-c05-en": {
+  "g": 43,
+  "c": 263,
+  "n": 1
+ },
+ "arazidil-c-c05-es": {
+  "g": 45,
+  "c": 293,
+  "n": 1
+ },
+ "arazidil-c-c05-fr": {
+  "g": 51,
+  "c": 310,
+  "n": 1
+ },
+ "arazidil-c-c05-it": {
+  "g": 50,
+  "c": 343,
+  "n": 1
+ },
+ "arazidil-c-c05-pt": {
+  "g": 50,
+  "c": 321,
+  "n": 1
+ },
+ "arazidil-c-c06-de": {
+  "g": 259,
+  "c": 1500,
+  "n": 1
+ },
+ "arazidil-c-c06-en": {
+  "g": 207,
+  "c": 1308,
+  "n": 1
+ },
+ "arazidil-c-c06-es": {
+  "g": 214,
+  "c": 1527,
+  "n": 1
+ },
+ "arazidil-c-c06-fr": {
+  "g": 244,
+  "c": 1606,
+  "n": 1
+ },
+ "arazidil-c-c06-it": {
+  "g": 248,
+  "c": 1437,
+  "n": 1
+ },
+ "arazidil-c-c06-pt": {
+  "g": 231,
+  "c": 1630,
+  "n": 1
+ },
+ "arazidil-c-c07-de": {
+  "g": 69,
+  "c": 379,
+  "n": 1
+ },
+ "arazidil-c-c07-en": {
+  "g": 55,
+  "c": 383,
+  "n": 1
+ },
+ "arazidil-c-c07-es": {
+  "g": 60,
+  "c": 445,
+  "n": 1
+ },
+ "arazidil-c-c07-fr": {
+  "g": 68,
+  "c": 407,
+  "n": 1
+ },
+ "arazidil-c-c07-it": {
+  "g": 61,
+  "c": 400,
+  "n": 1
+ },
+ "arazidil-c-c07-pt": {
+  "g": 66,
+  "c": 390,
+  "n": 1
+ },
+ "arazidil-c-c08-de": {
+  "g": 161,
+  "c": 1000,
+  "n": 1
+ },
+ "arazidil-c-c08-en": {
+  "g": 141,
+  "c": 943,
+  "n": 1
+ },
+ "arazidil-c-c08-es": {
+  "g": 143,
+  "c": 1170,
+  "n": 1
+ },
+ "arazidil-c-c08-fr": {
+  "g": 157,
+  "c": 949,
+  "n": 1
+ },
+ "arazidil-c-c08-it": {
+  "g": 159,
+  "c": 938,
+  "n": 1
+ },
+ "arazidil-c-c08-pt": {
+  "g": 160,
+  "c": 1077,
+  "n": 1
+ },
+ "arazidil-d-c01-de": {
+  "g": 70,
+  "c": 513,
+  "n": 1
+ },
+ "arazidil-d-c01-en": {
+  "g": 72,
+  "c": 382,
+  "n": 1
+ },
+ "arazidil-d-c01-es": {
+  "g": 65,
+  "c": 524,
+  "n": 1
+ },
+ "arazidil-d-c01-fr": {
+  "g": 76,
+  "c": 487,
+  "n": 1
+ },
+ "arazidil-d-c01-it": {
+  "g": 71,
+  "c": 459,
+  "n": 1
+ },
+ "arazidil-d-c01-pt": {
+  "g": 71,
+  "c": 485,
+  "n": 1
+ },
+ "arazidil-d-c02-de": {
+  "g": 169,
+  "c": 1039,
+  "n": 1
+ },
+ "arazidil-d-c02-en": {
+  "g": 143,
+  "c": 863,
+  "n": 1
+ },
+ "arazidil-d-c02-es": {
+  "g": 144,
+  "c": 1120,
+  "n": 1
+ },
+ "arazidil-d-c02-fr": {
+  "g": 173,
+  "c": 1121,
+  "n": 1
+ },
+ "arazidil-d-c02-it": {
+  "g": 166,
+  "c": 979,
+  "n": 1
+ },
+ "arazidil-d-c02-pt": {
+  "g": 161,
+  "c": 1057,
+  "n": 1
+ },
+ "arazidil-d-c03-de": {
+  "g": 142,
+  "c": 1132,
+  "n": 1
+ },
+ "arazidil-d-c03-en": {
+  "g": 127,
+  "c": 871,
+  "n": 1
+ },
+ "arazidil-d-c03-es": {
+  "g": 138,
+  "c": 1049,
+  "n": 1
+ },
+ "arazidil-d-c03-fr": {
+  "g": 157,
+  "c": 918,
+  "n": 1
+ },
+ "arazidil-d-c03-it": {
+  "g": 150,
+  "c": 988,
+  "n": 1
+ },
+ "arazidil-d-c03-pt": {
+  "g": 152,
+  "c": 977,
+  "n": 1
+ },
+ "arazidil-d-c04-de": {
+  "g": 224,
+  "c": 1288,
+  "n": 1
+ },
+ "arazidil-d-c04-en": {
+  "g": 183,
+  "c": 1245,
+  "n": 1
+ },
+ "arazidil-d-c04-es": {
+  "g": 191,
+  "c": 1693,
+  "n": 1
+ },
+ "arazidil-d-c04-fr": {
+  "g": 229,
+  "c": 1233,
+  "n": 1
+ },
+ "arazidil-d-c04-it": {
+  "g": 218,
+  "c": 1139,
+  "n": 1
+ },
+ "arazidil-d-c04-pt": {
+  "g": 204,
+  "c": 1359,
+  "n": 1
+ },
+ "arazidil-d-c05-de": {
+  "g": 104,
+  "c": 649,
+  "n": 1
+ },
+ "arazidil-d-c05-en": {
+  "g": 95,
+  "c": 583,
+  "n": 1
+ },
+ "arazidil-d-c05-es": {
+  "g": 97,
+  "c": 749,
+  "n": 1
+ },
+ "arazidil-d-c05-fr": {
+  "g": 113,
+  "c": 608,
+  "n": 1
+ },
+ "arazidil-d-c05-it": {
+  "g": 121,
+  "c": 697,
+  "n": 1
+ },
+ "arazidil-d-c05-pt": {
+  "g": 98,
+  "c": 641,
+  "n": 1
+ },
+ "arazidil-d-c06-de": {
+  "g": 232,
+  "c": 1405,
+  "n": 1
+ },
+ "arazidil-d-c06-en": {
+  "g": 193,
+  "c": 1206,
+  "n": 1
+ },
+ "arazidil-d-c06-es": {
+  "g": 197,
+  "c": 1384,
+  "n": 1
+ },
+ "arazidil-d-c06-fr": {
+  "g": 232,
+  "c": 1296,
+  "n": 1
+ },
+ "arazidil-d-c06-it": {
+  "g": 228,
+  "c": 1212,
+  "n": 1
+ },
+ "arazidil-d-c06-pt": {
+  "g": 203,
+  "c": 1350,
+  "n": 1
+ },
+ "arazidil-d-c07-de": {
+  "g": 131,
+  "c": 810,
+  "n": 1
+ },
+ "arazidil-d-c07-en": {
+  "g": 112,
+  "c": 647,
+  "n": 1
+ },
+ "arazidil-d-c07-es": {
+  "g": 113,
+  "c": 805,
+  "n": 1
+ },
+ "arazidil-d-c07-fr": {
+  "g": 137,
+  "c": 740,
+  "n": 1
+ },
+ "arazidil-d-c07-it": {
+  "g": 138,
+  "c": 816,
+  "n": 1
+ },
+ "arazidil-d-c07-pt": {
+  "g": 120,
+  "c": 844,
+  "n": 1
+ },
+ "arazidil-d-c08-de": {
+  "g": 212,
+  "c": 1269,
+  "n": 1
+ },
+ "arazidil-d-c08-en": {
+  "g": 179,
+  "c": 1145,
+  "n": 1
+ },
+ "arazidil-d-c08-es": {
+  "g": 180,
+  "c": 1339,
+  "n": 1
+ },
+ "arazidil-d-c08-fr": {
+  "g": 215,
+  "c": 1079,
+  "n": 1
+ },
+ "arazidil-d-c08-it": {
+  "g": 214,
+  "c": 1237,
+  "n": 1
+ },
+ "arazidil-d-c08-pt": {
+  "g": 187,
+  "c": 1372,
+  "n": 1
+ },
+ "arazidil-d-c09-de": {
+  "g": 137,
+  "c": 872,
+  "n": 1
+ },
+ "arazidil-d-c09-en": {
+  "g": 119,
+  "c": 796,
+  "n": 1
+ },
+ "arazidil-d-c09-es": {
+  "g": 120,
+  "c": 1011,
+  "n": 1
+ },
+ "arazidil-d-c09-fr": {
+  "g": 135,
+  "c": 760,
+  "n": 1
+ },
+ "arazidil-d-c09-it": {
+  "g": 128,
+  "c": 745,
+  "n": 1
+ },
+ "arazidil-d-c09-pt": {
+  "g": 126,
+  "c": 849,
+  "n": 1
+ },
+ "arazidil-d-c10-en": {
+  "g": 132,
+  "c": 842,
+  "n": 1
+ },
+ "arazidil-d-c10-es": {
+  "g": 134,
+  "c": 1199,
+  "n": 1
+ }
+}
