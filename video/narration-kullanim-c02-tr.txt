@@ -1,11 +1,13 @@
 Bayi ya da zirai danışmansanız mavi düğmeye basın.
 
-İlk kez giriyorsanız en alttaki Hesap oluştur'a basın. İsterseniz Google ile de girebilirsiniz.
+İlk kez giriyorsanız en alttaki Hesap oluştur'a basın. İsterseniz Apple ya da Google ile de girebilirsiniz.
 
 Adınızı, e-postanızı ve bir şifre yazın, Hesap oluştur'a basın.
 
 E-postanıza altı haneli bir kod gelir. Kodu yazıp Doğrula'ya basın. Kod gelmediyse gereksiz posta klasörüne bakın.
 
-Bayi mi, zirai danışman mı olduğunuzu seçin. İşyerinizin adını, telefonunu, ilini ve ilçesini yazıp başvuruyu gönderin.
+Bayi mi, zirai danışman mı olduğunuzu seçin.
+
+İşyerinizin adını, telefonunu, ilini ve ilçesini yazıp başvuruyu gönderin.
 
 Ekranınız açılır ve ilk üç adımı size gösterir: çiftçiyi ekleyin, arazisini ekleyin, planı yazın.

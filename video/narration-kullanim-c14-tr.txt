@@ -4,4 +4,6 @@ Sık kullanılanlar'da kaç gübre görüneceğini de buradan seçersiniz.
 
 Takıldığınız yerde Diğer menüsünün üstündeki Yardım'a basın. En çok sorulanlar adım adım yazıyor.
 
-Artık hazırsınız. İlk çiftçinizi ekleyin, ilk planınızı yazın. İyi çalışmalar.
+Artık hazırsınız. İlk çiftçinizi ekleyin, ilk planınızı yazın.
+
+Uygulamamız iPhone'da ve Android'de var. Tarayıcıdan da kullanabilirsiniz, adreslerimiz ekranda. İyi çalışmalar.

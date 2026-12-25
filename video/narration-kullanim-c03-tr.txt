@@ -1,11 +1,11 @@
-Çalışan, mor düğmeyle kendi hesabını açar. Karşısına üye numarası çıkar. Bu numarayı işyeri sahibine söyler.
+Çalışan, mor düğmeyle kendi hesabını açar. Karşısına üye numarası çıkar. Bu numarayı yöneticisine söyler.
 
-Sahip, alttaki Diğer düğmesine, sonra Çalışanlar'a basar.
+Yönetici, alttaki Diğer düğmesine, sonra Çalışanlar'a basar.
 
 Numarayı yazar ve Çalışan ekle'ye basar. Davet yedi gün geçerlidir.
 
 Çalışan uygulamayı yeniden açar, Onayla'ya basar. Artık çiftçileri ve planları o da görür.
 
-Çalışanın menüsünde Çalışanlar ve işyeri bilgileri bulunmaz. Onları yalnız sahip ve ortağı görür. Geri kalan her şey aynıdır.
+Çalışanın menüsünde Çalışanlar ve işyeri bilgileri bulunmaz. Onları yalnız yönetici ve ortağı görür. Geri kalan her şey aynıdır.
 
 Ortağınız varsa önce çalışan olarak ekleyin, sonra adının altındaki Ortak yap'a basın.

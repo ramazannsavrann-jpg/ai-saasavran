@@ -1,6 +1,8 @@
 Gelelim en çok yapacağınız işe. Ortadaki mavi artı düğmesine, Yeni plan'a basın.
 
-Çiftçiyi seçin. Birden çok arazisi varsa araziyi de sorar.
+Plan yazacağınız çiftçiyi seçin.
+
+Çiftçinin birden çok arazisi varsa, planı hangisine yazacağınızı seçin.
 
 Birinci sulama hazır gelir. Gübre ekle'ye basın.
 
