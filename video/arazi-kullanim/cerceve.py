@@ -3,7 +3,7 @@ from PIL import Image
 sys.path.insert(0,'/home/claude/kv');from senaryo import B
 K='/home/claude/kv/';R=json.load(open(K+'s/r.json'))
 # vurgusu ölçülmemiş sahnelerin yakın çekim alanı (x,y,g,y) ekran pikseli
-Z={'k1-roller':(20,120,350,270),'k4-form':(20,165,350,270),'k7-basvuru':(20,196,350,262),'k8-ilk':(20,120,350,250),'c6b-menu':(12,310,366,524),'f5-arazi':(20,355,350,160),'g2-harita':(100,360,190,130),
+Z={'k3-giris':(20,576,350,220),'k6-hangisi':(20,358,350,86),'p2b-arazi':(20,166,350,184),'k1-roller':(20,120,350,270),'k4-form':(20,165,350,270),'k7-basvuru':(20,196,350,262),'k8-ilk':(20,120,350,250),'c6b-menu':(12,310,366,524),'f5-arazi':(20,355,350,160),'g2-harita':(100,360,190,130),
 'b2-kod':(60,335,270,370),'p6-secildi':(20,250,350,235),'p7-miktar':(36,207,322,420),'p12-kaydet':(20,500,350,235),'s4-ciftci-plan':(28,342,340,345),'n6-plan':(28,376,344,365),'n8-aralik-acik':(20,466,350,112),
 'd2-duzenle':(36,308,322,220),'d9-iptaller':(20,302,350,130),'z2-liste':(20,376,350,340),'z3-gecmis':(20,250,350,236),'z5-harita':(20,120,350,162),'z6-pin':(20,426,350,262),'r2-rapor':(20,398,350,200),'r4-kisi':(20,470,350,150),
 'i2-ilk':(20,262,350,140),'i7-hasat':(28,430,340,195),'i8-bombus':(28,430,340,195),'i9-biber':(20,430,350,115),'i10-secili':(28,306,340,254),'i12-sikilabilir':(20,470,350,56),'q7-sonuc':(20,418,350,245),'a3-yazi':(20,200,350,225),'a4-sik':(20,232,350,236),'n14-arazi-planlari':(20,304,350,245)}
@@ -43,7 +43,7 @@ h1{font-size:74px;line-height:1.1;font-weight:800;letter-spacing:-1.5px;text-wra
 .bil img{width:46px;height:46px;border-radius:11px;background:#fff}.bil b{font-weight:700;display:block}
 .logo{height:190px;align-self:flex-start}'''
 LOGO='data:image/png;base64,'+base64.b64encode(open(K+'logo.png','rb').read()).decode()
-def sayfa(bi,si):
+def sayfa(bi,si,mod='c'):
   b,rol,l=B[bi];ad,bas,_=l[si];ad,*et=ad.split('@');et=et[0] if et else ''
   im=Image.open(f'{K}s/{ad}.png').convert('RGB');k=412/390;r=R.get(ad,{})
   c='#%02x%02x%02x'%im.getpixel((600,6));kara=sum(im.getpixel((600,6)))<420
@@ -56,7 +56,9 @@ def sayfa(bi,si):
     else:
       m=[bolge(ad)] if (ad in Z and Z[ad]) else [q for q in r.get('mark',[]) if q]
       for x,y,w,h in [q for q in m if q]:over+=f'<div class=halka style="left:{x*k-8}px;top:{y*k+44-6}px;width:{w*k+16}px;height:{h*k+12}px"></div>'
-  if et=='bildirim':over+=f'<div class=bil><img src="{LOGO}"><div><b>Yeni gübreleme planlamanız hazır</b>Yeni Sera · Yeşil Vadi Tarım</div></div>'
+  if mod=='a':over=''
+  if mod=='b':over=over.split('<div class=dok')[0]
+  if et=='bildirim' and mod!='a':over+=f'<div class=bil><img src="{LOGO}"><div><b>Yeni gübreleme planlamanız hazır</b>Yeni Sera · Yeşil Vadi Tarım</div></div>'
   yak='';z=None if intro or et=='son' else ((160,756,70,84) if ad=='p1-yeni' else bolge(ad))
   if ad in('c1-numara','c5-onayla','c6b-menu'):rol='Çalışan'
   if z:
@@ -67,6 +69,9 @@ def sayfa(bi,si):
   ust=f'<img class=logo src="{LOGO}">' if intro or et=='son' else f'<div class=bol>{b}'+(f'<span class=rol>{rol}</span>' if rol else '')+'</div>'
   no='<div class=not>İlaç adları ve süreler örnektir.</div>' if b=='İlaç Bilgisi' and ad not in('i1-kutu','i2-ilk') else ''
   return f'<!doctype html><meta charset=utf-8><style>{FONT}{CSS}</style><div class=sol><div class=tel><div class=ek style="background:{c};color:{"#fff" if kara else "#0f172a"}"><div class=sb><span>9:41</span><span>%100</span></div><div class=ada></div>{tel}{over}</div></div></div><div class=sag>{ust}<h1>{bas}</h1>{yak}</div>{no}<div class=alt>{bar}</div>'
+def bolum(i):
+  bar=''.join(f'<i><b style="width:{100 if k<i else 0}%"></b></i>' for k in range(len(B)))
+  return f'<!doctype html><meta charset=utf-8><style>{FONT}{CSS}.bb{{position:absolute;inset:0 0 70px 0;background:#1769D2;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 150px;gap:26px}}.bb p{{font-size:40px;font-weight:600;color:#cfe3ff}}.bb h1{{font-size:120px;line-height:1.05;letter-spacing:-3px;max-width:1500px}}</style><div class=bb><p>Bölüm {i+1} / {len(B)}</p><h1>{B[i][0]}</h1></div><div class=alt>{bar}</div>'
 if __name__=='__main__':
   from playwright.sync_api import sync_playwright
   os.makedirs(K+'kare',exist_ok=True);sec=sys.argv[1:]

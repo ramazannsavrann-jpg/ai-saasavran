@@ -6,18 +6,19 @@ B=[
 ]),
 ("Kayıt olma",None,[
 ("k2-bayi","Bayi/Zirai danışman girişi'ne basın","Bayi ya da zirai danışmansanız mavi düğmeye basın."),
-("k3-giris","Hesap oluştur'a basın","İlk kez giriyorsanız en alttaki Hesap oluştur'a basın. İsterseniz Google ile de girebilirsiniz."),
+("k3-giris","Hesap oluştur'a basın","İlk kez giriyorsanız en alttaki Hesap oluştur'a basın. İsterseniz Apple ya da Google ile de girebilirsiniz."),
 ("k4-form","Bilgilerinizi yazın","Adınızı, e-postanızı ve bir şifre yazın, Hesap oluştur'a basın."),
 ("k5-kod","E-postanıza gelen kodu yazın","E-postanıza altı haneli bir kod gelir. Kodu yazıp Doğrula'ya basın. Kod gelmediyse gereksiz posta klasörüne bakın."),
-("k7-basvuru","İşyerinizi tanıtın","Bayi mi, zirai danışman mı olduğunuzu seçin. İşyerinizin adını, telefonunu, ilini ve ilçesini yazıp başvuruyu gönderin."),
+("k6-hangisi","Bayi mi, zirai danışman mı?","Bayi mi, zirai danışman mı olduğunuzu seçin."),
+("k7-basvuru","İşyerinizi tanıtın","İşyerinizin adını, telefonunu, ilini ve ilçesini yazıp başvuruyu gönderin."),
 ("k8-ilk","Başlamak için 3 adım","Ekranınız açılır ve ilk üç adımı size gösterir: çiftçiyi ekleyin, arazisini ekleyin, planı yazın."),
 ]),
-("Çalışan ve ortak ekleme","Sahip / ortak",[
-("c1-numara","Çalışan: üye numaranızı alın","Çalışan, mor düğmeyle kendi hesabını açar. Karşısına üye numarası çıkar. Bu numarayı işyeri sahibine söyler."),
-("c2-kutu","Diğer → Çalışanlar","Sahip, alttaki Diğer düğmesine, sonra Çalışanlar'a basar."),
+("Çalışan ve ortak ekleme","Yönetici / ortak",[
+("c1-numara","Çalışan: üye numaranızı alın","Çalışan, mor düğmeyle kendi hesabını açar. Karşısına üye numarası çıkar. Bu numarayı yöneticisine söyler."),
+("c2-kutu","Diğer → Çalışanlar","Yönetici, alttaki Diğer düğmesine, sonra Çalışanlar'a basar."),
 ("c3-numara-yaz","Numarayı yazın, Çalışan ekle'ye basın","Numarayı yazar ve Çalışan ekle'ye basar. Davet yedi gün geçerlidir."),
 ("c5-onayla","Çalışan Onayla'ya basar","Çalışan uygulamayı yeniden açar, Onayla'ya basar. Artık çiftçileri ve planları o da görür."),
-("c6b-menu","Çalışanın menüsü","Çalışanın menüsünde Çalışanlar ve işyeri bilgileri bulunmaz. Onları yalnız sahip ve ortağı görür. Geri kalan her şey aynıdır."),
+("c6b-menu","Çalışanın menüsü","Çalışanın menüsünde Çalışanlar ve işyeri bilgileri bulunmaz. Onları yalnız yönetici ve ortağı görür. Geri kalan her şey aynıdır."),
 ("c7-ortak","Ortak yap","Ortağınız varsa önce çalışan olarak ekleyin, sonra adının altındaki Ortak yap'a basın."),
 ]),
 ("Çiftçi ve arazi ekleme",None,[
@@ -38,7 +39,8 @@ B=[
 ]),
 ("Gübreleme planı yazma",None,[
 ("p1-yeni","Ortadaki + Yeni plan","Gelelim en çok yapacağınız işe. Ortadaki mavi artı düğmesine, Yeni plan'a basın."),
-("p2-ciftci","Çiftçiyi seçin","Çiftçiyi seçin. Birden çok arazisi varsa araziyi de sorar."),
+("p2-ciftci","Çiftçiyi seçin","Plan yazacağınız çiftçiyi seçin."),
+("p2b-arazi","Birden çok arazisi varsa araziyi seçin","Çiftçinin birden çok arazisi varsa, planı hangisine yazacağınızı seçin."),
 ("p4-gubre-ekle","Gübre ekle","Birinci sulama hazır gelir. Gübre ekle'ye basın."),
 ("p5-kategori","Arayın ya da listeden seçin","Gübreyi adıyla arayabilir ya da bölümlerden seçebilirsiniz. En çok kullandıklarınız üstte, Sık kullanılanlar'da durur."),
 ("p6-secildi","Birden çok gübre işaretleyin","İstediğiniz gübreleri işaretleyin, alttaki mavi düğmeyle sulamaya ekleyin."),
@@ -75,7 +77,7 @@ B=[
 ("z2-liste","Önce bunlara gidin","Ziyaret ekranı hangi araziye gitmeniz gerektiğini söyler. En çok bekleyenler en üsttedir."),
 ("z3-gecmis","Ziyaret geçmişi","Ziyaret için ayrıca bir şey yazmazsınız. Araziye plan yazınca ziyaret de sayılır. Kimin, ne zaman gittiği arazinin sayfasında durur."),
 ("z4-kutu","Diğer → Harita","Aynı bilgiyi haritada da görebilirsiniz. Diğer'e, sonra Harita'ya basın."),
-("z5-harita","Renkler ne demek?","Mavi yakın zamanda gidildi. Sarı ziyaret sınırını aştı. Kırmızı uzun süredir gidilmedi. Siyah hiç gidilmedi. Gün sınırlarını ve renkleri sahip ya da ortağı değiştirebilir."),
+("z5-harita","Renkler ne demek?","Mavi yakın zamanda gidildi. Sarı ziyaret sınırını aştı. Kırmızı uzun süredir gidilmedi. Siyah hiç gidilmedi. Gün sınırlarını ve renkleri yönetici ya da ortağı değiştirebilir."),
 ("z6-pin","Yol tarifi ve rota","Bir işarete dokununca yol tarifi alabilir, araziyi rotanıza ekleyebilirsiniz."),
 ]),
 ("Raporlar",None,[

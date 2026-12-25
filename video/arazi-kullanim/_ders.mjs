@@ -19,14 +19,15 @@ const login=async(role,mail)=>{const p=await(await ctx()).newPage();p.setDefault
 const code=async m=>{for(let i=0;i<30;i++){const l=await(await fetch('http://127.0.0.1:54324/api/v1/search?query=to:'+encodeURIComponent(m))).json();if(l.messages?.[0]){const f=await(await fetch('http://127.0.0.1:54324/api/v1/message/'+l.messages[0].ID)).json();const c=/\b(\d{6})\b/.exec(f.Text??'')?.[1];if(c)return c}await new Promise(r=>setTimeout(r,500))}};
 const blur=p=>p.evaluate(()=>document.activeElement.blur());
 const more=async(p,x,n)=>{await T(p,n+'-diger',tab(p,'Diğer'));await T(p,n+'-kutu',B(p,x),[],2500)};
+const maskele=(p,m)=>p.evaluate(m=>{const k=document.createTreeWalker(document.body,4);let n;while(n=k.nextNode())if(n.data.includes(m))n.data=n.data.replace(m,'hasan@ornek.com')},m);
 const scenes={
 async kayit(){const p=await(await ctx()).newPage();p.setDefaultTimeout(9000);const m='yeni'+Date.now()+'@ornek.test';await p.goto(APP);await w(p,2500);
  await S(p,'k1-roller',null,[p.getByText('Bayi/Zirai danışman girişi'),p.getByText('Bayi/zirai danışman çalışanıyım'),p.getByText('Çiftçi girişi')]);
- await T(p,'k2-bayi',B(p,/Zirai danışman girişi/));await T(p,'k3-giris',B(p,/Hesap oluştur|Hesabınız yok/));
+ await T(p,'k2-bayi',B(p,/Zirai danışman girişi/));await p.mouse.move(195,500);await p.mouse.wheel(0,2000);await w(p,600);await T(p,'k3-giris',B(p,/Hesap oluştur|Hesabınız yok/));
  await v(p.getByLabel('Adınız soyadınız')).fill('Hasan Yıldız');await v(p.getByLabel('E-posta adresiniz')).fill('hasan@ornek.com');await v(p.getByLabel(/ifreniz/)).fill('12345678');await blur(p);
  await S(p,'k4-form',B(p,'Hesap oluştur'));await v(p.getByLabel('E-posta adresiniz')).fill(m);await v(p.getByLabel(/ifreniz/)).fill(PW);await v(B(p,'Hesap oluştur')).last().click();await w(p,2500);
  const c=await code(m);await v(p.getByLabel(/6 haneli/)).fill(c);await p.evaluate(m=>{const k=document.createTreeWalker(document.body,4);let n;while(n=k.nextNode())if(n.data.includes(m))n.data=n.data.replace(m,'hasan@ornek.com')},m);await blur(p);await T(p,'k5-kod',B(p,'Doğrula'),[],4000);
- await S(p,'k6-hangisi',null,[p.getByText('Hangisi sizsiniz?')]);
+ await maskele(p,m);await v(p.getByText('Zirai danışman',{exact:true})).first().waitFor();await S(p,'k6-hangisi',null,[p.getByText('Bayi',{exact:true}),p.getByText('Zirai danışman',{exact:true})]);
  const f=async(l,x)=>{try{await v(p.getByLabel(l)).first().fill(x,{timeout:3000})}catch{console.log('alan yok',l)}};
  await f('Bayi adı','Yeşil Vadi Tarım');await p.evaluate(m=>{const k=document.createTreeWalker(document.body,4);let n;while(n=k.nextNode())if(n.data.includes(m))n.data=n.data.replace(m,'hasan@ornek.com')},m);await f('Bayi telefonu','0242 000 00 00');await f('İl','Antalya');await f('İlçe','Kumluca');await blur(p);await T(p,'k7-basvuru',B(p,'Başvuruyu gönder'),[],4000);await S(p,'k8-ilk')},
 async calisan(){const p=await login('Bayi/zirai danışman çalışanıyım','yeni-calisan@ornek.test');await S(p,'c1-numara',null,[p.getByText(/^ST\d+/)]);const no=await v(p.getByText(/^ST\d+/)).last().innerText();
@@ -71,6 +72,8 @@ async bilgi(){const p=await login(/danışman girişi/i,'calisan@ornek.test');aw
  await p.goto(APP+'/dealer/plans');await w(p,2500);await more(p,'Ayarlar','a1');await S(p,'a2-ayarlar');await v(p.getByText('Yazı boyutu')).first().click();await w(p,1500);await S(p,'a3-yazi');await p.goto(APP+'/frequent-settings');await w(p,2500);await S(p,'a4-sik');
  await p.goto(APP+'/dealer/plans');await w(p,2500);await v(tab(p,'Diğer')).click();await w(p,1200);await T(p,'a5-yardim',B(p,'Yardım'),[],2000);await S(p,'a6-yardim')},
 async ek(){const p=await login(/danışman girişi/i,'calisan@ornek.test');await p.goto(APP+'/fields/f1000000-0000-0000-0000-000000000000');await w(p,3000);await p.mouse.move(195,500);await p.mouse.wheel(0,420);await S(p,'n14-arazi-planlari',null,[p.getByText('Gübreleme planları')]);await p.mouse.wheel(0,2500);await S(p,'z3-gecmis');await p.goto(APP+'/dealer/plans');await w(p,2500);await v(tab(p,'Diğer')).click();await w(p,1200);await S(p,'c6b-menu')},
+async ikiarazi(){const p=await login(/danışman girişi/i,'calisan@ornek.test');await v(B(p,'Yeni plan')).click();await w(p,2500);await T(p,'p2-ciftci',B(p,/Ali Yılmaz/),[],2500);await S(p,'p2b-arazi',B(p,/Yeni Sera/),[p.getByText('Hangi arazi?')]);
+ const f=await sql("select id from public.farmers where full_name='Ali Yılmaz'");const q=await login(/danışman girişi/i,'sahip@ornek.test');await q.goto(APP+'/farmers/'+f);await w(q,3000);await S(q,'b7-bagli',null,[q.getByText(/Uygulamaya bağlı/)])},
 };
 for(const k of only.length?only:Object.keys(scenes)){try{await scenes[k]()}catch(e){console.log('HATA',k,e.message.split('\n').slice(0,3).join(' | '));for(const c of b.contexts())for(const p of c.pages())await p.screenshot({path:O+'hata-'+k+'.png'}).catch(()=>{})}
  for(const c of b.contexts())await c.close();fs.writeFileSync(O+'r.json',JSON.stringify(R))}
