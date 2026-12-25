@@ -1,0 +1,23 @@
+Uygulamada sattığınız ürünün hesabını da tutabilirsiniz. Alttan Profil'e basın.
+
+En üstteki Satışlarım'a basın. Buraya yazdıklarınızı yalnız siz görürsünüz. Bayiniz ya da zirai danışmanınız göremez.
+
+Önce Ürün sezonu ekle'ye basın.
+
+Ürünün adını yazın, sezonun biteceği tarihi seçin ve kaydedin.
+
+Ürün sattığınızda Satış ekle'ye basın.
+
+Ne kadar sattığınızı ve fiyatını yazın. Kilo, kasa ya da adet seçebilirsiniz.
+
+Komisyoncuya sattıysanız komisyon oranını yazın. Kendiniz sattıysanız Direkt satış'ı seçin.
+
+Komisyonu uygulama düşer, elinize kalan parayı gösterir. Kaydet'e basın.
+
+Devam eden sezonların toplam kazancı en üstte yazar.
+
+Ürünün adına dokununca toplam miktarı, ortalama fiyatı ve ödediğiniz komisyonu görürsünüz.
+
+Yanlış yazdığınız satışa dokunun, düzeltin ya da silin.
+
+Bitiş tarihi geçen sezon Geçmiş sezonlar'a iner. Kayıtlarınız silinmez.

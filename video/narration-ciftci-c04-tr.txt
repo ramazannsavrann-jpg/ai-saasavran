@@ -1,0 +1,13 @@
+Size plan gönderilince telefonunuza bildirim düşer. Bunun için uygulama sorduğunda bildirimlere izin verin.
+
+Planlarınız Planlarım'da durur. Aynı gün birden çok plan geldiyse en üstte hangi araziler için geldiği yazar. Arazinin adına basınca o plana inersiniz.
+
+Birinci sulamada hangi gübreleri vereceğiniz, altında ikinci sulama. Sağdaki miktar bir dekar içindir.
+
+Bayinizin ya da zirai danışmanınızın notu varsa sarı kutuda yazar.
+
+Planda Güncellendi yazıyorsa plan sonradan düzeltilmiştir. Gördüğünüz, en son hâlidir.
+
+Aynı araziye yeni plan gelince eskisi silinmez. En alttaki Eski planlar'a geçer.
+
+İptal edilen planlar da en alttaki İptal Edilenler'de durur. Bu planları uygulamayın.

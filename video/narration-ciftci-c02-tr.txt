@@ -1,0 +1,7 @@
+Çiftçi girişi'ne basın.
+
+İlk kez giriyorsanız en alttaki Hesap oluştur'a basın. İsterseniz Apple ya da Google ile de girebilirsiniz.
+
+Adınızı, e-postanızı ve bir şifre yazın, Hesap oluştur'a basın.
+
+E-postanıza altı haneli bir kod gelir. Kodu yazıp Doğrula'ya basın. Kod gelmediyse gereksiz posta klasörüne bakın.

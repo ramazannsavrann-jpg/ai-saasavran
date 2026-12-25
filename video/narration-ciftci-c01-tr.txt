@@ -1,0 +1,3 @@
+Merhaba. Bu videoda Savran Arazi Takip uygulamasını çiftçiler için baştan sona birlikte kullanacağız.
+
+Uygulamayı açınca üç düğme görürsünüz. Yeşil olan Çiftçi girişi sizin.
