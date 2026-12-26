@@ -4,37 +4,21 @@
   "costUsd": 0,
   "capUsd": 0.4,
   "pages": 279,
-  "pagesWithIssues": 2,
+  "pagesWithIssues": 0,
   "auditPassed": 13,
   "auditTotal": 13,
   "indexnow": {
-    "sent": 0,
-    "status": 0,
-    "note": "değişen sayfa yok"
+    "sent": 4,
+    "status": 200,
+    "note": "kabul edildi"
   },
   "engines": {},
   "engineStatus": {},
   "competitorCount": 0,
   "topSources": [],
-  "forClaude": [
-    "Sayfa /blog/which-sneakers-does-ai-recommend-in-turkey/: açıklama uzun (197)",
-    "Sayfa /tr/blog/yapay-zeka-hangi-spor-ayakkabiyi-oneriyor/: açıklama uzun (188)"
-  ],
+  "forClaude": [],
   "forUser": [],
-  "pageIssues": [
-    {
-      "url": "https://aisaasavran.com/blog/which-sneakers-does-ai-recommend-in-turkey/",
-      "issues": [
-        "açıklama uzun (197)"
-      ]
-    },
-    {
-      "url": "https://aisaasavran.com/tr/blog/yapay-zeka-hangi-spor-ayakkabiyi-oneriyor/",
-      "issues": [
-        "açıklama uzun (188)"
-      ]
-    }
-  ],
+  "pageIssues": [],
   "answers": [],
   "questions": [
     {
