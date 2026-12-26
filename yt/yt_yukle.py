@@ -58,8 +58,14 @@ def istek(tok, method, url, body=None, ctype="application/json", raw=None, zorun
 
 
 def indir(yol):
-    with urllib.request.urlopen(RAW + yol, timeout=300) as r:
-        return r.read()
+    # YouTube'a dokunmadan önceki indirme: geçici hatada (26 Aralık'ta 503) yeniden denemek güvenli.
+    for t in range(5):
+        try:
+            with urllib.request.urlopen(RAW + yol, timeout=300) as r:
+                return r.read()
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if t == 4 or getattr(e, "code", 500) == 404: raise
+            print(f"indirme tekrar deneniyor ({e})"); time.sleep(20 * (t + 1))
 
 
 def kapak_koy(tok, vid, kapak):
