@@ -34,11 +34,8 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: node scripts/export-measurements.ts
-      - name: Kendi ölçümümüz (çift haftalarda)
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: node scripts/self-measure.ts
+      # Kendi ölçümümüz KAPALI (26 Aralık 2026, sahip kararı). Geri açmak için bu adımı geri ekle:
+      #   run: node scripts/self-measure.ts  (env: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
       - name: Değiştiyse depoya yaz ve yayını başlat
         env:
           GH_TOKEN: ${{ github.token }}

@@ -524,7 +524,7 @@ const FOUNDER = {
   <h2>Why AI SaaSavran</h2>
   <p>More and more customers ask AI assistants which product, shop or service to choose. Years of answering customers' questions showed him how much the first answer matters. AI SaaSavran lets businesses see whether they are part of that answer, measured with real questions and real answers, never simulated data shown as real.</p>
   <h2>What he publishes</h2>
-  <p>Besides the product, Ramazan publishes AI SaaSavran's own measurements openly: weekly <a href="/measurements/">real measurements</a> of which brands AI assistants recommend, the <a href="/ai-visibility-index/">AI Visibility Index</a> summarised by sector, and a written <a href="/methodology/">methodology</a> that explains every metric. AI SaaSavran also measures its own brand every two weeks and shows the result on the home page, including when it is not mentioned yet. Simulated results appear only in the Demo Lab, labelled as simulation.</p>
+  <p>Besides the product, Ramazan publishes AI SaaSavran's own measurements openly: weekly <a href="/measurements/">real measurements</a> of which brands AI assistants recommend, the <a href="/ai-visibility-index/">AI Visibility Index</a> summarised by sector, and a written <a href="/methodology/">methodology</a> that explains every metric. AI SaaSavran has also measured its own brand and shows the latest result on the home page, including when it is not mentioned yet. Simulated results appear only in the Demo Lab, labelled as simulation.</p>
   <h2>About the name</h2>
   <p>AI SaaSavran = SaaS + Savran, the founder's surname. It is not affiliated with Savran AI (savran.ai) or any other similarly named company.</p>
   <p>Contact: <a href="mailto:${SITE.email}">${SITE.email}</a></p>
@@ -539,7 +539,7 @@ const FOUNDER = {
   <h2>Neden AI SaaSavran?</h2>
   <p>Müşteriler artık hangi ürünü, mağazayı veya hizmeti seçeceklerini yapay zekâ asistanlarına soruyor. Yıllarca müşteri sorularını cevaplamak, ilk cevabın ne kadar önemli olduğunu gösterdi. AI SaaSavran, işletmelerin o cevapta yer alıp almadığını gerçek sorular ve gerçek cevaplarla gösterir; simülasyon asla gerçek gibi sunulmaz.</p>
   <h2>Neler yayımlıyor?</h2>
-  <p>Ürünün yanında AI SaaSavran'ın kendi ölçümlerini de açıkça yayımlıyor: yapay zekâ asistanlarının hangi markaları önerdiğini gösteren haftalık <a href="/tr/olcumler/">gerçek ölçümler</a>, sektör sektör özet veren <a href="/tr/yapay-zeka-gorunurluk-endeksi/">Yapay Zekâ Görünürlük Endeksi</a> ve her metriği açıklayan <a href="/tr/metodoloji/">metodoloji</a> sayfası. AI SaaSavran kendi markasını da iki haftada bir ölçer ve sonucu, henüz anılmadığı dönemler dahil, ana sayfada gösterir. Simüle sonuçlar yalnız Demo Lab'de, "simülasyon" etiketiyle yer alır.</p>
+  <p>Ürünün yanında AI SaaSavran'ın kendi ölçümlerini de açıkça yayımlıyor: yapay zekâ asistanlarının hangi markaları önerdiğini gösteren haftalık <a href="/tr/olcumler/">gerçek ölçümler</a>, sektör sektör özet veren <a href="/tr/yapay-zeka-gorunurluk-endeksi/">Yapay Zekâ Görünürlük Endeksi</a> ve her metriği açıklayan <a href="/tr/metodoloji/">metodoloji</a> sayfası. AI SaaSavran kendi markasını da ölçtü ve son sonucu, henüz anılmadığı dönemler dahil, ana sayfada gösterir. Simüle sonuçlar yalnız Demo Lab'de, "simülasyon" etiketiyle yer alır.</p>
   <h2>Adın hikâyesi</h2>
   <p>AI SaaSavran = SaaS + Savran (kurucunun soyadı). Savran AI (savran.ai) veya benzer adlı başka bir şirketle bağlantısı yoktur.</p>
   <p>İletişim: <a href="mailto:${SITE.email}">${SITE.email}</a></p>
