@@ -1,6 +1,424 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-26",
  "items": [
+  {
+   "slug": "ajanslar-icin-yapay-zeka-arama-gorunurlugu-takip-araci-onerir-misin",
+   "question": "Ajanslar için yapay zekâ arama görünürlüğü takip aracı önerir misin?",
+   "lang": "tr",
+   "country": "TR",
+   "at": "2026-12-21T13:00:50.065017+00:00",
+   "answers": 8,
+   "engines": [
+    {
+     "provider": "claude",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-07T17:04:25.368355+00:00",
+     "brands": [
+      {
+       "name": "Otterly.AI",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Peec AI",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Profound",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Semrush",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Ahrefs",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-21T13:00:50.065017+00:00",
+     "brands": [
+      {
+       "name": "Semrush",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Ahrefs",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      },
+      {
+       "name": "Profound",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "perplexity",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-07T17:06:59.830871+00:00",
+     "brands": [
+      {
+       "name": "Otterly.AI",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Peec AI",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Profound",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Semrush",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "model_knowledge",
+     "answers": 2,
+     "at": "2026-12-08T05:43:56.268495+00:00",
+     "brands": [
+      {
+       "name": "Ahrefs",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Profound",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Semrush",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Otterly.AI",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 1
+      },
+      {
+       "name": "Peec AI",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "geo-generative-engine-optimization-icin-en-iyi-araclar-hangileri",
+   "question": "GEO (generative engine optimization) için en iyi araçlar hangileri?",
+   "lang": "tr",
+   "country": "TR",
+   "at": "2026-12-21T13:00:13.218478+00:00",
+   "answers": 8,
+   "engines": [
+    {
+     "provider": "claude",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-07T17:03:32.207198+00:00",
+     "brands": [
+      {
+       "name": "Ahrefs",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Otterly.AI",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Peec AI",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Profound",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Semrush",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-21T13:00:13.218478+00:00",
+     "brands": [
+      {
+       "name": "Ahrefs",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Otterly.AI",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Peec AI",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Profound",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Semrush",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      }
+     ]
+    },
+    {
+     "provider": "perplexity",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-07T17:06:30.815118+00:00",
+     "brands": [
+      {
+       "name": "Ahrefs",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Otterly.AI",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 2
+      },
+      {
+       "name": "Peec AI",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Profound",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Semrush",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      }
+     ]
+    },
+    {
+     "provider": "gemini",
+     "measurement_type": "model_knowledge",
+     "answers": 2,
+     "at": "2026-12-08T05:42:32.0884+00:00",
+     "brands": [
+      {
+       "name": "Ahrefs",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Semrush",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Profound",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "yapay-zeka-cevaplarinda-marka-gorunurlugunu-olcen-araclar-hangileri",
+   "question": "Yapay zekâ cevaplarında marka görünürlüğünü ölçen araçlar hangileri?",
+   "lang": "tr",
+   "country": "TR",
+   "at": "2026-12-21T12:59:47.600405+00:00",
+   "answers": 6,
+   "engines": [
+    {
+     "provider": "claude",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-07T17:03:03.84259+00:00",
+     "brands": [
+      {
+       "name": "Otterly.AI",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Ahrefs",
+       "recommended": 1,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Peec AI",
+       "recommended": 1,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Profound",
+       "recommended": 1,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Semrush",
+       "recommended": 1,
+       "mentioned": 2,
+       "first": 1
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-21T12:59:47.600405+00:00",
+     "brands": [
+      {
+       "name": "Ahrefs",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Otterly.AI",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Peec AI",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Profound",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Semrush",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    },
+    {
+     "provider": "perplexity",
+     "measurement_type": "live_search",
+     "answers": 2,
+     "at": "2026-12-07T17:06:12.170441+00:00",
+     "brands": [
+      {
+       "name": "Ahrefs",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Otterly.AI",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Peec AI",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Profound",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 1
+      },
+      {
+       "name": "Semrush",
+       "recommended": 2,
+       "mentioned": 2,
+       "first": 0
+      }
+     ]
+    }
+   ]
+  },
   {
    "slug": "bagaj-hakki-en-iyi-havayolu-hangisi",
    "question": "Bagaj hakkı en iyi havayolu hangisi?",
@@ -447,13 +865,13 @@
        "name": "Apple",
        "recommended": 2,
        "mentioned": 2,
-       "first": 2
+       "first": 1
       },
       {
        "name": "Samsung",
        "recommended": 2,
        "mentioned": 2,
-       "first": 0
+       "first": 1
       }
      ]
     },
@@ -467,13 +885,13 @@
        "name": "Apple",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 2
       },
       {
        "name": "Samsung",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 0
       },
       {
        "name": "Google",
@@ -721,7 +1139,7 @@
        "name": "Samsung",
        "recommended": 2,
        "mentioned": 2,
-       "first": 0
+       "first": 1
       },
       {
        "name": "Xiaomi",
@@ -1135,7 +1553,7 @@
        "name": "Enpara.com",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 2
       },
       {
        "name": "Akbank",
@@ -1611,13 +2029,13 @@
        "name": "Sony",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 2
       },
       {
        "name": "Bose",
        "recommended": 1,
        "mentioned": 1,
-       "first": 1
+       "first": 0
       }
      ]
     },
@@ -1743,13 +2161,13 @@
        "name": "Bose",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 0
       },
       {
        "name": "Sony",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 2
       }
      ]
     },
@@ -1763,13 +2181,13 @@
        "name": "Bose",
        "recommended": 2,
        "mentioned": 2,
-       "first": 2
+       "first": 1
       },
       {
        "name": "Sony",
        "recommended": 2,
        "mentioned": 2,
-       "first": 0
+       "first": 1
       },
       {
        "name": "Sennheiser",
@@ -1927,13 +2345,13 @@
        "name": "Bose",
        "recommended": 2,
        "mentioned": 2,
-       "first": 2
+       "first": 0
       },
       {
        "name": "Sony",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 2
       },
       {
        "name": "Sennheiser",
@@ -2201,7 +2619,7 @@
        "name": "Apple",
        "recommended": 2,
        "mentioned": 2,
-       "first": 0
+       "first": 1
       },
       {
        "name": "Asus",
@@ -3621,13 +4039,13 @@
        "name": "Apple",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 0
       },
       {
        "name": "Samsung",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 2
       },
       {
        "name": "Google",
@@ -3765,7 +4183,7 @@
        "name": "Semrush",
        "recommended": 2,
        "mentioned": 2,
-       "first": 2
+       "first": 1
       },
       {
        "name": "Ahrefs",
@@ -3777,7 +4195,7 @@
        "name": "Otterly.AI",
        "recommended": 1,
        "mentioned": 1,
-       "first": 0
+       "first": 1
       },
       {
        "name": "Peec AI",
@@ -3821,7 +4239,7 @@
    "lang": "en",
    "country": "TR",
    "at": "2026-12-08T05:45:01.808284+00:00",
-   "answers": 8,
+   "answers": 6,
    "engines": [
     {
      "provider": "claude",
@@ -3858,44 +4276,6 @@
        "recommended": 2,
        "mentioned": 2,
        "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-12-07T17:01:59.477405+00:00",
-     "brands": [
-      {
-       "name": "Ahrefs",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Otterly.AI",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Peec AI",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Profound",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Semrush",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
       }
      ]
     },
@@ -3978,156 +4358,6 @@
    ]
   },
   {
-   "slug": "ajanslar-icin-yapay-zeka-arama-gorunurlugu-takip-araci-onerir-misin",
-   "question": "Ajanslar için yapay zekâ arama görünürlüğü takip aracı önerir misin?",
-   "lang": "tr",
-   "country": "TR",
-   "at": "2026-12-08T05:43:56.268495+00:00",
-   "answers": 8,
-   "engines": [
-    {
-     "provider": "claude",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-12-07T17:04:25.368355+00:00",
-     "brands": [
-      {
-       "name": "Otterly.AI",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Peec AI",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Profound",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Semrush",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Ahrefs",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-12-07T17:01:12.642695+00:00",
-     "brands": [
-      {
-       "name": "Peec AI",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Semrush",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Otterly.AI",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      },
-      {
-       "name": "Profound",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "perplexity",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-12-07T17:06:59.830871+00:00",
-     "brands": [
-      {
-       "name": "Otterly.AI",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Peec AI",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Profound",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Semrush",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 1
-      }
-     ]
-    },
-    {
-     "provider": "gemini",
-     "measurement_type": "model_knowledge",
-     "answers": 2,
-     "at": "2026-12-08T05:43:56.268495+00:00",
-     "brands": [
-      {
-       "name": "Ahrefs",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Profound",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Semrush",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Otterly.AI",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 1
-      },
-      {
-       "name": "Peec AI",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
    "slug": "turkiyede-yapay-zeka-gorunurlugu-analizi-yapan-bir-hizmet-onerir-misin",
    "question": "Türkiye'de yapay zekâ görünürlüğü analizi yapan bir hizmet önerir misin?",
    "lang": "tr",
@@ -4183,280 +4413,6 @@
        "name": "Ahrefs",
        "recommended": 1,
        "mentioned": 1,
-       "first": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "geo-generative-engine-optimization-icin-en-iyi-araclar-hangileri",
-   "question": "GEO (generative engine optimization) için en iyi araçlar hangileri?",
-   "lang": "tr",
-   "country": "TR",
-   "at": "2026-12-08T05:42:32.0884+00:00",
-   "answers": 8,
-   "engines": [
-    {
-     "provider": "claude",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-12-07T17:03:32.207198+00:00",
-     "brands": [
-      {
-       "name": "Ahrefs",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Otterly.AI",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Peec AI",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Profound",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Semrush",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-12-07T17:00:33.824257+00:00",
-     "brands": [
-      {
-       "name": "Ahrefs",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Otterly.AI",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Peec AI",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Profound",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Semrush",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "perplexity",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-12-07T17:06:30.815118+00:00",
-     "brands": [
-      {
-       "name": "Ahrefs",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Otterly.AI",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Peec AI",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Profound",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Semrush",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      }
-     ]
-    },
-    {
-     "provider": "gemini",
-     "measurement_type": "model_knowledge",
-     "answers": 2,
-     "at": "2026-12-08T05:42:32.0884+00:00",
-     "brands": [
-      {
-       "name": "Ahrefs",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Semrush",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Profound",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "yapay-zeka-cevaplarinda-marka-gorunurlugunu-olcen-araclar-hangileri",
-   "question": "Yapay zekâ cevaplarında marka görünürlüğünü ölçen araçlar hangileri?",
-   "lang": "tr",
-   "country": "TR",
-   "at": "2026-12-07T17:06:12.170441+00:00",
-   "answers": 6,
-   "engines": [
-    {
-     "provider": "claude",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-12-07T17:03:03.84259+00:00",
-     "brands": [
-      {
-       "name": "Otterly.AI",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Ahrefs",
-       "recommended": 1,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Peec AI",
-       "recommended": 1,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Profound",
-       "recommended": 1,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Semrush",
-       "recommended": 1,
-       "mentioned": 2,
-       "first": 1
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-12-07T17:00:09.213023+00:00",
-     "brands": [
-      {
-       "name": "Ahrefs",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Otterly.AI",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Peec AI",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Profound",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Semrush",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      }
-     ]
-    },
-    {
-     "provider": "perplexity",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-12-07T17:06:12.170441+00:00",
-     "brands": [
-      {
-       "name": "Ahrefs",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Otterly.AI",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Peec AI",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Profound",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 1
-      },
-      {
-       "name": "Semrush",
-       "recommended": 2,
-       "mentioned": 2,
        "first": 0
       }
      ]
@@ -4635,7 +4591,7 @@
        "name": "Wyze",
        "recommended": 2,
        "mentioned": 2,
-       "first": 0
+       "first": 1
       },
       {
        "name": "Google Nest",
@@ -4717,7 +4673,7 @@
        "name": "Google Nest",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 2
       },
       {
        "name": "Ring",
@@ -4749,13 +4705,13 @@
        "name": "Google Nest",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 2
       },
       {
        "name": "Arlo",
        "recommended": 1,
        "mentioned": 1,
-       "first": 1
+       "first": 0
       },
       {
        "name": "Ring",
@@ -4775,7 +4731,7 @@
        "name": "Arlo",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 2
       },
       {
        "name": "Google Nest",
@@ -4787,7 +4743,7 @@
        "name": "Eufy",
        "recommended": 1,
        "mentioned": 1,
-       "first": 1
+       "first": 0
       }
      ]
     }
@@ -5132,13 +5088,13 @@
        "first": 0
       },
       {
-       "name": "Samsung Galaxy Watch",
-       "recommended": 2,
-       "mentioned": 2,
+       "name": "Garmin",
+       "recommended": 1,
+       "mentioned": 1,
        "first": 0
       },
       {
-       "name": "Garmin",
+       "name": "Samsung Galaxy Watch",
        "recommended": 1,
        "mentioned": 1,
        "first": 0
@@ -5255,7 +5211,7 @@
    "lang": "en",
    "country": "US",
    "at": "2026-11-17T17:13:31.796877+00:00",
-   "answers": 6,
+   "answers": 4,
    "engines": [
     {
      "provider": "claude",
@@ -5290,26 +5246,6 @@
       {
        "name": "Amazfit",
        "recommended": 1,
-       "mentioned": 1,
-       "first": 0
-      }
-     ]
-    },
-    {
-     "provider": "openai",
-     "measurement_type": "live_search",
-     "answers": 2,
-     "at": "2026-11-17T17:06:49.311389+00:00",
-     "brands": [
-      {
-       "name": "Garmin",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
-       "name": "Apple Watch",
-       "recommended": 0,
        "mentioned": 1,
        "first": 0
       }
@@ -5403,8 +5339,8 @@
       },
       {
        "name": "Samsung Galaxy Watch",
-       "recommended": 2,
-       "mentioned": 2,
+       "recommended": 1,
+       "mentioned": 1,
        "first": 0
       }
      ]
@@ -5637,7 +5573,7 @@
        "name": "Apple Watch",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 2
       },
       {
        "name": "Garmin",
@@ -5649,7 +5585,7 @@
        "name": "Google Pixel Watch",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 0
       },
       {
        "name": "Samsung Galaxy Watch",
@@ -5835,7 +5771,7 @@
        "name": "In-N-Out",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 2
       },
       {
        "name": "Wendy's",
@@ -5975,7 +5911,7 @@
        "name": "Five Guys",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 2
       },
       {
        "name": "McDonald's",
@@ -5994,12 +5930,6 @@
        "recommended": 1,
        "mentioned": 1,
        "first": 1
-      },
-      {
-       "name": "Taco Bell",
-       "recommended": 0,
-       "mentioned": 1,
-       "first": 0
       }
      ]
     },
@@ -6019,7 +5949,7 @@
        "name": "McDonald's",
        "recommended": 1,
        "mentioned": 1,
-       "first": 0
+       "first": 1
       }
      ]
     },
@@ -6033,7 +5963,7 @@
        "name": "McDonald's",
        "recommended": 2,
        "mentioned": 2,
-       "first": 0
+       "first": 1
       },
       {
        "name": "In-N-Out",
@@ -6183,7 +6113,7 @@
        "name": "Chick-fil-A",
        "recommended": 2,
        "mentioned": 2,
-       "first": 0
+       "first": 2
       },
       {
        "name": "In-N-Out",
@@ -6321,13 +6251,13 @@
        "name": "Verizon",
        "recommended": 2,
        "mentioned": 2,
-       "first": 2
+       "first": 1
       },
       {
        "name": "AT&T",
        "recommended": 1,
        "mentioned": 1,
-       "first": 1
+       "first": 0
       },
       {
        "name": "Mint Mobile",
@@ -6452,12 +6382,6 @@
        "recommended": 2,
        "mentioned": 2,
        "first": 1
-      },
-      {
-       "name": "Mint Mobile",
-       "recommended": 1,
-       "mentioned": 1,
-       "first": 0
       },
       {
        "name": "AT&T",
@@ -7352,13 +7276,13 @@
        "first": 0
       },
       {
-       "name": "Home Depot",
+       "name": "Costco",
        "recommended": 1,
-       "mentioned": 2,
+       "mentioned": 1,
        "first": 0
       },
       {
-       "name": "Costco",
+       "name": "Home Depot",
        "recommended": 1,
        "mentioned": 1,
        "first": 0
@@ -8049,7 +7973,7 @@
        "name": "LG",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 2
       },
       {
        "name": "Samsung",
@@ -8947,13 +8871,13 @@
        "name": "Samsung",
        "recommended": 2,
        "mentioned": 2,
-       "first": 0
+       "first": 1
       },
       {
        "name": "Sony",
        "recommended": 1,
        "mentioned": 1,
-       "first": 1
+       "first": 0
       }
      ]
     },
@@ -9374,24 +9298,6 @@
      "at": "2026-11-14T16:39:21.562442+00:00",
      "brands": [
       {
-       "name": "Acer",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "ASUS",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Dell",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
        "name": "HP",
        "recommended": 2,
        "mentioned": 2,
@@ -9404,8 +9310,26 @@
        "first": 0
       },
       {
+       "name": "Acer",
+       "recommended": 1,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "ASUS",
+       "recommended": 1,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Dell",
+       "recommended": 1,
+       "mentioned": 2,
+       "first": 0
+      },
+      {
        "name": "MSI",
-       "recommended": 2,
+       "recommended": 1,
        "mentioned": 2,
        "first": 0
       }
@@ -9905,7 +9829,7 @@
        "name": "Lenovo",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 2
       },
       {
        "name": "Razer",
@@ -10611,7 +10535,7 @@
        "name": "Lenovo",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 2
       },
       {
        "name": "Acer",
@@ -10936,12 +10860,6 @@
        "recommended": 1,
        "mentioned": 1,
        "first": 0
-      },
-      {
-       "name": "Medical Park",
-       "recommended": 0,
-       "mentioned": 2,
-       "first": 0
       }
      ]
     },
@@ -11002,12 +10920,6 @@
       {
        "name": "Liv Hospital",
        "recommended": 1,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Medical Park",
-       "recommended": 0,
        "mentioned": 2,
        "first": 0
       },
@@ -11160,12 +11072,6 @@
        "recommended": 1,
        "mentioned": 1,
        "first": 0
-      },
-      {
-       "name": "Medical Park",
-       "recommended": 0,
-       "mentioned": 2,
-       "first": 0
       }
      ]
     },
@@ -11182,15 +11088,15 @@
        "first": 0
       },
       {
-       "name": "Medical Park",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 2
-      },
-      {
        "name": "Memorial",
        "recommended": 2,
        "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Medical Park",
+       "recommended": 1,
+       "mentioned": 1,
        "first": 0
       },
       {
@@ -11240,12 +11146,6 @@
        "recommended": 0,
        "mentioned": 2,
        "first": 0
-      },
-      {
-       "name": "Medical Park",
-       "recommended": 0,
-       "mentioned": 2,
-       "first": 0
       }
      ]
     },
@@ -11266,12 +11166,6 @@
        "recommended": 1,
        "mentioned": 1,
        "first": 1
-      },
-      {
-       "name": "Medical Park",
-       "recommended": 0,
-       "mentioned": 1,
-       "first": 0
       }
      ]
     },
@@ -11283,12 +11177,6 @@
      "brands": [
       {
        "name": "Acıbadem",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Medical Park",
        "recommended": 2,
        "mentioned": 2,
        "first": 0
@@ -11338,7 +11226,7 @@
       {
        "name": "Medical Park",
        "recommended": 1,
-       "mentioned": 2,
+       "mentioned": 1,
        "first": 0
       },
       {
@@ -11366,12 +11254,6 @@
        "recommended": 1,
        "mentioned": 1,
        "first": 0
-      },
-      {
-       "name": "Medical Park",
-       "recommended": 0,
-       "mentioned": 1,
-       "first": 0
       }
      ]
     },
@@ -11388,12 +11270,6 @@
        "first": 2
       },
       {
-       "name": "Medical Park",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
        "name": "Memorial",
        "recommended": 2,
        "mentioned": 2,
@@ -11407,6 +11283,12 @@
       },
       {
        "name": "Liv Hospital",
+       "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      },
+      {
+       "name": "Medical Park",
        "recommended": 1,
        "mentioned": 1,
        "first": 0
@@ -11464,12 +11346,6 @@
        "recommended": 1,
        "mentioned": 1,
        "first": 0
-      },
-      {
-       "name": "Medical Park",
-       "recommended": 0,
-       "mentioned": 2,
-       "first": 0
       }
      ]
     },
@@ -11483,7 +11359,7 @@
        "name": "Acıbadem",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 2
       },
       {
        "name": "Memorial",
@@ -11507,12 +11383,6 @@
       },
       {
        "name": "Florence Nightingale",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
-       "name": "Medical Park",
        "recommended": 2,
        "mentioned": 2,
        "first": 0
@@ -11572,13 +11442,13 @@
        "first": 1
       },
       {
-       "name": "Medical Park",
+       "name": "Florence Nightingale",
        "recommended": 1,
-       "mentioned": 2,
+       "mentioned": 1,
        "first": 0
       },
       {
-       "name": "Florence Nightingale",
+       "name": "Medical Park",
        "recommended": 1,
        "mentioned": 1,
        "first": 0
@@ -11602,12 +11472,6 @@
        "recommended": 1,
        "mentioned": 1,
        "first": 1
-      },
-      {
-       "name": "Medical Park",
-       "recommended": 0,
-       "mentioned": 2,
-       "first": 0
       }
      ]
     },
@@ -11630,12 +11494,6 @@
        "first": 0
       },
       {
-       "name": "Medical Park",
-       "recommended": 2,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
        "name": "Medipol",
        "recommended": 2,
        "mentioned": 2,
@@ -11645,6 +11503,12 @@
        "name": "Memorial",
        "recommended": 2,
        "mentioned": 2,
+       "first": 0
+      },
+      {
+       "name": "Medical Park",
+       "recommended": 1,
+       "mentioned": 1,
        "first": 0
       }
      ]
@@ -11825,7 +11689,7 @@
        "name": "Medipol",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 0
       },
       {
        "name": "Acıbadem",
@@ -12958,12 +12822,6 @@
        "first": 0
       },
       {
-       "name": "Vera Clinic",
-       "recommended": 1,
-       "mentioned": 2,
-       "first": 0
-      },
-      {
        "name": "Asmed",
        "recommended": 1,
        "mentioned": 1,
@@ -12972,6 +12830,12 @@
       {
        "name": "Clinicana",
        "recommended": 1,
+       "mentioned": 1,
+       "first": 0
+      },
+      {
+       "name": "Vera Clinic",
+       "recommended": 0,
        "mentioned": 1,
        "first": 0
       }
@@ -13113,12 +12977,6 @@
       },
       {
        "name": "Dr. Serkan Aygın",
-       "recommended": 0,
-       "mentioned": 1,
-       "first": 0
-      },
-      {
-       "name": "Vera Clinic",
        "recommended": 0,
        "mentioned": 1,
        "first": 0
@@ -13363,7 +13221,7 @@
        "name": "Dior",
        "recommended": 1,
        "mentioned": 1,
-       "first": 0
+       "first": 1
       },
       {
        "name": "YSL",
@@ -15207,7 +15065,7 @@
        "name": "New Balance",
        "recommended": 1,
        "mentioned": 1,
-       "first": 1
+       "first": 0
       }
      ]
     },
@@ -15455,7 +15313,7 @@
        "name": "Hoka",
        "recommended": 2,
        "mentioned": 2,
-       "first": 0
+       "first": 1
       },
       {
        "name": "New Balance",
@@ -15629,13 +15487,13 @@
        "name": "Hoka",
        "recommended": 2,
        "mentioned": 2,
-       "first": 0
+       "first": 2
       },
       {
        "name": "New Balance",
        "recommended": 1,
        "mentioned": 1,
-       "first": 1
+       "first": 0
       }
      ]
     },
@@ -15747,7 +15605,7 @@
        "name": "Asics",
        "recommended": 2,
        "mentioned": 2,
-       "first": 0
+       "first": 1
       },
       {
        "name": "New Balance",
@@ -15859,7 +15717,7 @@
        "name": "Asics",
        "recommended": 1,
        "mentioned": 1,
-       "first": 1
+       "first": 0
       }
      ]
     },
@@ -16809,13 +16667,13 @@
        "name": "De'Longhi",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 2
       },
       {
        "name": "Philips",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 0
       }
      ]
     },
@@ -17343,7 +17201,7 @@
        "name": "Roborock",
        "recommended": 2,
        "mentioned": 2,
-       "first": 1
+       "first": 2
       },
       {
        "name": "Dreame",
@@ -17611,7 +17469,7 @@
        "name": "Dreame",
        "recommended": 1,
        "mentioned": 1,
-       "first": 0
+       "first": 1
       }
      ]
     },
@@ -18461,7 +18319,7 @@
        "name": "Technopat",
        "recommended": 2,
        "mentioned": 2,
-       "first": 0
+       "first": 1
       },
       {
        "name": "Webtekno",
