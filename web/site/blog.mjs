@@ -726,7 +726,7 @@ export const POSTS = [
     realNames: true,
     title: "Yapay zekâ hangi spor ayakkabıyı öneriyor? 3 motor, 42 cevap",
     short: "Yapay zekâ hangi spor ayakkabıyı öneriyor?",
-    description: "Claude, ChatGPT ve Gemini'ye spor ayakkabı sorduk. İnternette arayan motorlar en çok New Balance ve Hoka'yı önerdi; hafızasından cevap veren Gemini ise Nike ve Adidas'ı 16 cevabın 15'inde.",
+    description: "Claude, ChatGPT ve Gemini'ye spor ayakkabı sorduk. İnternette arayanlar New Balance ve Hoka'yı, hafızadan cevap veren Gemini Nike ve Adidas'ı önerdi.",
     cover: "/og.png",
     names: "Adidas, Asics, Hoka, New Balance, Nike, Puma, Skechers",
     body: `
@@ -782,7 +782,7 @@ export const POSTS = [
     realNames: true,
     title: "Which sneakers does AI recommend in Turkey? 3 engines, 42 answers",
     short: "Which sneakers does AI recommend?",
-    description: "We asked Claude, ChatGPT and Gemini about sneakers in Turkish. Engines with web search mostly picked New Balance and Hoka; Gemini, answering from memory, picked Nike and Adidas in 15 of 16 answers.",
+    description: "We asked Claude, ChatGPT and Gemini about sneakers in Turkish. Web-search engines picked New Balance and Hoka; Gemini, from memory, picked Nike and Adidas.",
     cover: "/og.png",
     names: "Adidas, Asics, Hoka, New Balance, Nike, Puma, Skechers",
     body: `
