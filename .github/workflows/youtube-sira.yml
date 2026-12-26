@@ -3,12 +3,18 @@ name: youtube-sira
 # YouTube günlük kotası iki kanala ortak (günde ~2 yükleme, 11:00 TSİ yenilenir); takvim boş günde iş yapmaz.
 on:
   schedule:
+    # GitHub zamanlanmış işi geciktirebiliyor ya da atlıyor (26 Aralık'ta 11:17 çalışmadı): üç deneme, günde yalnız ilki iş yapar.
     - cron: "17 8 * * *"
+    - cron: "43 9 * * *"
+    - cron: "11 11 * * *"
   workflow_dispatch:
     inputs:
       gun:
         description: "Gün (YYYY-AA-GG); boş = bugün"
         default: ""
+concurrency:
+  group: youtube-sira
+  cancel-in-progress: false
 permissions:
   actions: write
   contents: read
@@ -22,6 +28,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GUN: ${{ inputs.gun }}
         run: |
+          # Aynı video iki kez yüklenmesin: bugün başka bir sıra çalışması olduysa zamanlanmış çalışma durur.
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            N=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/youtube-sira.yml/runs?per_page=50&created=%3E%3D$(date -u +%F)" --jq "[.workflow_runs[]|select(.run_number < $GITHUB_RUN_NUMBER)]|length")
+            [ "$N" = 0 ] || { echo "Bugün sıra zaten çalıştı ($N)"; exit 0; }
+          fi
           G=${GUN:-$(TZ=Europe/Istanbul date +%F)}
           LISTE=$(jq -r --arg g "$G" '.[$g][]?' yt/sira/takvim.json)
           [ -z "$LISTE" ] && { echo "$G için iş yok"; exit 0; }
