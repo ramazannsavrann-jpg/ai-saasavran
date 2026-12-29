@@ -830,4 +830,134 @@ export const POSTS = [
       ["Do these results show which sneakers are better?", "No. They only show what AI answered that day, in a small sample of 42 answers. Check the model and return policy on the maker's or seller's site."],
     ],
   },
+  {
+    pair: "oyun-laptopu-2026-12",
+    lang: "tr",
+    slug: "yapay-zeka-hangi-oyun-laptopunu-oneriyor",
+    date: "2026-12-29",
+    realNames: true,
+    title: "Yapay zekâ hangi oyun laptopunu öneriyor? Soru değişince lider de değişiyor",
+    short: "Yapay zekâ hangi oyun laptopunu öneriyor?",
+    description: "ChatGPT, Claude ve Gemini'ye oyun laptopu sorduk. Lenovo 44 cevabın 37'sinde önerildi; taşınabilirlik sorulunca ise ASUS öne geçti, Dell yalnız 4 cevapta kaldı.",
+    cover: "/blog/laptop-tr.jpg",
+    names: "Acer, ASUS, Dell, HP, Lenovo, MSI, Razer",
+    body: `
+<p class="lede">Oyun laptopu almadan önce yapay zekâya danışan biri hangi markaları duyuyor? Üç motora sekiz Türkçe soru sorduk ve yedi markanın kaç cevapta önerildiğini saydık. Kısa cevap: <b>Lenovo 44 cevabın 37'sinde önerildi, Dell ise yalnız 4'ünde. Ama "hem oyun hem iş için taşınabilir" sorusunda Lenovo canlı aramalı 4 cevabın hiçbirinde yoktu; ASUS 4'ünde de vardı.</b></p>
+
+<h2>Nasıl ölçtük?</h2>
+<p>Ölçüm 14 Kasım 2026'da yapıldı. Sekiz Türkçe soru sorduk: en iyi oyuncu laptopu markası, en yüksek performanslı oyun laptopu, en güvenilir ve uzun ömürlü marka, fiyat performans, öğrenciler için uygun fiyatlı model, en iyi soğutma, hem oyun hem iş için taşınabilir laptop ve Kasım indirimlerinde alınabilecek en iyi oyun laptopu. Her motor her soruya en fazla iki kez cevap verdi.</p>
+<p>ChatGPT sekiz sorunun hepsine (16 cevap), Claude altısına (12 cevap) canlı web aramasıyla cevap verdi: 28 cevap. Gemini aynı sekiz soruya internete bakmadan, "hafızasından" 16 cevap verdi. Toplam 44 cevap. Bu sektörde Perplexity ölçülmedi.</p>
+<p>Yedi markayı saydık: Acer, ASUS, Dell, HP, Lenovo, MSI ve Razer. Model değil marka düzeyinde saydık: bir cevapta markanın herhangi bir modeli önerildiyse marka önerilmiş sayıldı.</p>
+
+<h2>1. Lenovo açık ara önde, Dell neredeyse yok</h2>
+<table><thead><tr><th>Marka</th><th>Canlı arama (/28)</th><th>Oran</th><th>Gemini, aramasız (/16)</th><th>Toplam (/44)</th></tr></thead><tbody>
+<tr><td>Lenovo</td><td><b>21</b></td><td>%75</td><td><b>16</b></td><td><b>37</b></td></tr><tr><td>ASUS</td><td><b>17</b></td><td>%61</td><td>14</td><td>31</td></tr><tr><td>Acer</td><td>10</td><td>%36</td><td>12</td><td>22</td></tr><tr><td>HP</td><td>10</td><td>%36</td><td>10</td><td>20</td></tr><tr><td>MSI</td><td>8</td><td>%29</td><td>8</td><td>16</td></tr><tr><td>Razer</td><td>7</td><td>%25</td><td>4</td><td>11</td></tr><tr><td>Dell</td><td>2</td><td>%7</td><td>2</td><td>4</td></tr>
+</tbody></table>
+<p>Lenovo canlı aramalı 28 cevabın 21'inde önerildi; Gemini ise Lenovo'yu 16 cevabın 16'sında da saydı. Dell ise 44 cevabın yalnız 4'ünde önerildi. Acer ile HP canlı aramada başa baş (10 ve 10).</p>
+
+<h2>2. Motorlar aynı düşünmüyor: Acer'de 2'ye 12</h2>
+<table><thead><tr><th>Marka</th><th>ChatGPT (/16)</th><th>Claude (/12)</th><th>Gemini (/16)</th></tr></thead><tbody>
+<tr><td>Lenovo</td><td>11</td><td>10</td><td>16</td></tr><tr><td>ASUS</td><td>8</td><td>9</td><td>14</td></tr><tr><td>Acer</td><td><b>2</b></td><td>8</td><td><b>12</b></td></tr><tr><td>HP</td><td>4</td><td>6</td><td>10</td></tr><tr><td>MSI</td><td>3</td><td>5</td><td>8</td></tr><tr><td>Razer</td><td>1</td><td>6</td><td>4</td></tr><tr><td>Dell</td><td>0</td><td>2</td><td>2</td></tr>
+</tbody></table>
+<p>En büyük fark Acer'de: ChatGPT 16 cevabın yalnız 2'sinde önerdi, Gemini 12'sinde. Claude daha az cevap verdiği hâlde (12) Acer'i 8 kez önerdi. Razer'ı da Claude 6 kez, ChatGPT 1 kez önerdi. Dell'i ChatGPT hiç önermedi. Yani "yapay zekâda görünürlük" tek bir sayı değil; müşterinizin hangi asistanı kullandığına göre değişiyor.</p>
+
+<h2>3. Soru değişince lider değişiyor</h2>
+<table><thead><tr><th>Soru</th><th>Canlı cevap</th><th>Öne çıkan</th><th>Geride kalan</th></tr></thead><tbody>
+<tr><td>Hem oyun hem iş için taşınabilir</td><td>4</td><td>ASUS 4/4</td><td>Lenovo 0/4</td></tr>
+<tr><td>En yüksek performans</td><td>2</td><td>MSI 2/2</td><td>Lenovo 0/2</td></tr>
+<tr><td>En iyi soğutma</td><td>4</td><td>Lenovo 4/4, ASUS 4/4</td><td>MSI 0/4</td></tr>
+<tr><td>Öğrenciler için uygun fiyatlı</td><td>4</td><td>Lenovo 4/4</td><td>ASUS 1/4</td></tr>
+<tr><td>Kasım indirimleri</td><td>4</td><td>Lenovo 4/4</td><td>Razer 0/4, Dell 0/4</td></tr>
+</tbody></table>
+<p>Genel lider Lenovo, taşınabilirlik ve performans sorularında canlı aramalı cevaplarda hiç önerilmedi. Performans sorusunda MSI hem canlı aramada (2/2) hem Gemini'de (2/2) her cevaptaydı; aynı MSI soğutma sorusunda canlı aramalı 4 cevabın hiçbirinde yoktu. ASUS ise taşınabilirlikte tam puan aldı ama öğrenci bütçesi sorusunda 4 cevabın yalnız 1'inde geçti.</p>
+<p>Gemini aramasız cevaplarda daha uzun listeler verdi ve Lenovo'yu taşınabilirlik ile performans sorularında da (2/2) saydı. Bu yüzden internette arayan motorların ve hafızadan cevap veren motorun sonuçlarını ayrı okumak gerekiyor.</p>
+
+<h2>4. Türkçe sorulara çoğunlukla yabancı inceleme siteleri</h2>
+<p>Canlı aramalı 28 cevapta en çok kaynak gösterilen siteler:</p>
+<table><thead><tr><th>Site</th><th>Kaynak gösteren cevap (/28)</th></tr></thead><tbody>
+<tr><td>tomsguide.com</td><td>5</td></tr><tr><td>akakce.com</td><td>4</td></tr><tr><td>pcgamer.com</td><td>4</td></tr><tr><td>donanimhaber.com</td><td>3</td></tr><tr><td>eniyisinde.com.tr</td><td>3</td></tr><tr><td>trendyol.com</td><td>3</td></tr><tr><td>ultrabookreview.com</td><td>3</td></tr>
+</tbody></table>
+<p>Sorular Türkçe olduğu hâlde en çok kaynak gösterilen site İngilizce bir inceleme sitesi. Listedeki Türk siteleri fiyat karşılaştırma ve alışveriş siteleri (akakce.com, trendyol.com), bir teknoloji forumu (donanimhaber.com) ve bir liste sitesi (eniyisinde.com.tr). Hiçbir site 28 cevabın 5'inden fazlasında geçmedi; kaynaklar dağınık.</p>
+
+<h2>Markanız için ne anlama geliyor?</h2>
+<p>Bu ölçüm laptopların kalitesini ya da fiyatını karşılaştırmıyor; yalnız yapay zekânın ne cevap verdiğini gösteriyor. Üç ders çıkıyor:</p>
+<ul>
+<li><b>Genel sıralama yetmez, soru bazında bakın.</b> Lenovo genelde açık ara önde olsa da taşınabilirlik ve performans sorularında canlı aramalı cevaplarda yoktu. Sizin müşteriniz hangi soruyu soruyorsa sonuç ona göre.</li>
+<li><b>Motorları ayrı ölçün.</b> Acer'i ChatGPT 16 cevabın 2'sinde, Gemini 12'sinde önerdi. Tek bir motora bakıp karar vermek yanıltır.</li>
+<li><b>Türkçe kaynak boşluğu bir fırsat.</b> Türkçe sorulara bile en çok yabancı inceleme siteleri kaynak gösterildi. Ürününüzü Türkçe, somut ihtiyaçlarla (soğutma, taşınabilirlik, öğrenci bütçesi) anlatan sayfalar ve incelemeler bu boşluğu doldurabilir.</li>
+</ul>
+<p>Bugün yapabileceğiniz somut adım: müşterinizin soracağı beş soruyu yazın; biri fiyatla, biri kullanım amacıyla (oyun, iş, okul) ilgili olsun. Her birini en az iki motora sorun ve önerilip önerilmediğinizi not edin. Sonucun nasıl raporlandığını <a href="/tr/ornek-rapor/">örnek raporda</a> görebilirsiniz; kendi markanızı düzenli ölçmek isterseniz <a href="/tr/fiyatlar/">paketlere</a> bakabilirsiniz.</p>
+<p>Soruların ayrıntısı ölçüm sayfalarında: <a href="/tr/olcumler/hem-oyun-hem-is-icin-tasinabilir-bir-laptop-onerir-misin/">taşınabilir laptop</a>, <a href="/tr/olcumler/en-yuksek-performansli-oyun-laptopu-hangisi/">en yüksek performans</a>, <a href="/tr/olcumler/sogutmasi-en-iyi-olan-oyun-laptopu-hangisi/">soğutma</a>, <a href="/tr/olcumler/ogrenciler-icin-uygun-fiyatli-bir-oyun-laptopu-onerir-misin/">öğrenci bütçesi</a>, <a href="/tr/olcumler/en-iyi-oyuncu-laptopu-markasi-hangisi/">en iyi oyuncu laptopu markası</a> ve <a href="/tr/olcumler/kasim-indirimlerinde-alinabilecek-en-iyi-oyun-laptopu-hangisi/">Kasım indirimleri</a>. Diğer sektörler <a href="/tr/olcumler/">ölçümler</a> sayfasında.</p>
+<p><b>Not:</b> Her soruda motor başına en fazla 2 cevap var; bu küçük bir örneklemdir, başka bir gün sonuç değişebilir ve tüm pazarı temsil etmez. Cevaplar 14 Kasım 2026'da alındı. Almadan önce modeli, fiyatı ve garanti koşullarını üreticinin ya da satıcının kendi sitesinden kontrol edin.</p>`,
+    faq: [
+      ["Yapay zekâ en çok hangi oyun laptopu markasını öneriyor?", "14 Kasım 2026 ölçümünde Lenovo, ChatGPT, Claude ve Gemini'nin 44 cevabının 37'sinde önerildi; ASUS 31'inde. Dell yalnız 4 cevapta önerildi."],
+      ["Yapay zekâ oyun ve iş için taşınabilir laptop olarak hangi markayı öneriyor?", "Aynı ölçümde ASUS, ChatGPT ve Claude'un canlı aramalı 4 cevabının 4'ünde de önerildi; Lenovo bu 4 cevabın hiçbirinde önerilmedi."],
+      ["Bu sonuçlar hangi laptopun daha iyi olduğunu gösterir mi?", "Hayır. Yalnız yapay zekânın o gün verdiği cevapları gösterir; 44 cevaplık küçük bir örneklemdir. Model, fiyat ve garantiyi üreticinin ya da satıcının sitesinden kontrol edin."],
+    ],
+  },
+  {
+    pair: "oyun-laptopu-2026-12",
+    lang: "en",
+    slug: "which-gaming-laptop-does-ai-recommend",
+    date: "2026-12-29",
+    realNames: true,
+    title: "Which gaming laptop does AI recommend? Change the question, change the winner",
+    short: "Which gaming laptop does AI recommend?",
+    description: "We asked ChatGPT, Claude and Gemini 8 gaming laptop questions in English. Lenovo was recommended in 35 of 43 answers, but Acer won on value for money.",
+    cover: "/blog/laptop-en.jpg",
+    names: "Acer, ASUS, Dell, HP, Lenovo, MSI, Razer",
+    body: `
+<p class="lede">What does a buyer hear when they ask AI which gaming laptop to get? We asked three AI engines eight questions in English and counted how often seven brands were recommended. Short answer: <b>Lenovo was recommended in 35 of 43 answers and Dell in only 5. But on the value-for-money question, Acer was in all 4 live-search answers, while ASUS, second overall, was in none of them.</b></p>
+
+<h2>How we measured</h2>
+<p>The measurement ran on 14 November 2026. We asked eight questions in English: which brand makes the best gaming laptops, the most powerful gaming laptop, the most reliable and long-lasting laptop brand, best value for money, an affordable gaming laptop for students, the best cooling, a portable laptop for both gaming and work, and the best gaming laptop to buy on Black Friday. Each engine answered each question at most twice.</p>
+<p>ChatGPT answered all eight questions (16 answers) and Claude six of them (11 answers) with live web search: 27 answers. Gemini answered the same eight questions without web search, from memory: 16 answers. That makes 43 answers. Perplexity was not measured in this sector.</p>
+<p>We counted seven brands: Acer, ASUS, Dell, HP, Lenovo, MSI and Razer. We counted brands, not models: if any model from a brand was recommended in an answer, the brand counted as recommended.</p>
+
+<h2>1. Lenovo and ASUS lead, Dell is barely there</h2>
+<table><thead><tr><th>Brand</th><th>Live search (/27)</th><th>Share</th><th>Gemini, no search (/16)</th><th>Total (/43)</th></tr></thead><tbody>
+<tr><td>Lenovo</td><td><b>19</b></td><td>70%</td><td><b>16</b></td><td><b>35</b></td></tr><tr><td>ASUS</td><td><b>17</b></td><td>63%</td><td>15</td><td>32</td></tr><tr><td>Acer</td><td>12</td><td>44%</td><td>8</td><td>20</td></tr><tr><td>Razer</td><td>11</td><td>41%</td><td>7</td><td>18</td></tr><tr><td>HP</td><td>9</td><td>33%</td><td>7</td><td>16</td></tr><tr><td>MSI</td><td>8</td><td>30%</td><td>6</td><td>14</td></tr><tr><td>Dell</td><td>3</td><td>11%</td><td>2</td><td>5</td></tr>
+</tbody></table>
+<p>Lenovo was recommended in 19 of 27 live-search answers, and Gemini named it in all 16 of its answers. ASUS is close behind (17 live, 15 Gemini). Dell was recommended in only 5 of 43 answers.</p>
+
+<h2>2. The engines disagree: MSI gets 0 from ChatGPT, 8 from Claude</h2>
+<table><thead><tr><th>Brand</th><th>ChatGPT (/16)</th><th>Claude (/11)</th><th>Gemini (/16)</th></tr></thead><tbody>
+<tr><td>Lenovo</td><td>11</td><td>8</td><td>16</td></tr><tr><td>ASUS</td><td>8</td><td>9</td><td>15</td></tr><tr><td>Acer</td><td>3</td><td>9</td><td>8</td></tr><tr><td>Razer</td><td>4</td><td>7</td><td>7</td></tr><tr><td>HP</td><td>4</td><td>5</td><td>7</td></tr><tr><td>MSI</td><td><b>0</b></td><td><b>8</b></td><td>6</td></tr><tr><td>Dell</td><td>2</td><td>1</td><td>2</td></tr>
+</tbody></table>
+<p>ChatGPT did not recommend MSI in any of its 16 answers; Claude recommended it in 8 of 11. Acer shows the same pattern: 3 of 16 on ChatGPT, 9 of 11 on Claude. Claude also recommended ASUS more often than Lenovo (9 against 8). "AI visibility" is not one number; it depends on which assistant your customer uses.</p>
+
+<h2>3. Change the question, change the winner</h2>
+<table><thead><tr><th>Question</th><th>Live answers</th><th>Leads</th><th>Falls behind</th></tr></thead><tbody>
+<tr><td>Best value for money</td><td>4</td><td>Acer 4/4</td><td>ASUS 0/4</td></tr>
+<tr><td>Best cooling</td><td>4</td><td>ASUS 4/4</td><td>MSI 0/4, HP 0/4</td></tr>
+<tr><td>Portable for gaming and work</td><td>3</td><td>ASUS 3/3</td><td>Lenovo 0/3</td></tr>
+<tr><td>Most powerful</td><td>2</td><td>HP 2/2</td><td>Lenovo 0/2</td></tr>
+<tr><td>Best on Black Friday</td><td>4</td><td>Lenovo 4/4, Razer 3/4</td><td>Dell 0/4</td></tr>
+</tbody></table>
+<p>The overall leader, Lenovo, was not recommended in any live-search answer to the portable or most-powerful questions. ASUS, second overall, missed every live answer on value for money, where Acer was in all four. On the most-powerful question, HP was in both live answers, even though it is fifth overall.</p>
+<p>Gemini, without search, gave longer lists and still named Lenovo on the portable and most-powerful questions (2 of 2 each). That is why answers from memory and answers with live search should be read separately.</p>
+
+<h2>4. A few review sites carry most of the weight</h2>
+<p>Sites cited most often in the 27 live-search answers:</p>
+<table><thead><tr><th>Site</th><th>Answers citing it (/27)</th></tr></thead><tbody>
+<tr><td>tomshardware.com</td><td><b>11</b></td></tr><tr><td>pcgamer.com</td><td>9</td></tr><tr><td>tomsguide.com</td><td>6</td></tr><tr><td>gamesradar.com</td><td>3</td></tr><tr><td>notebookcheck.net</td><td>3</td></tr><tr><td>pcworld.com</td><td>3</td></tr><tr><td>techradar.com</td><td>3</td></tr>
+</tbody></table>
+<p>One review site was cited in 11 of 27 live answers, and the next one in 9. If those sites don't cover your laptop well, AI assistants probably won't either.</p>
+
+<h2>What it means for your brand</h2>
+<p>This measurement does not compare the quality or prices of these laptops. It only shows what AI answered. Three lessons stand out:</p>
+<ul>
+<li><b>Look per question, not just overall.</b> Lenovo led overall, yet was absent from live answers on portability and raw power. Your result depends on the question your customer asks.</li>
+<li><b>Measure each engine separately.</b> ChatGPT recommended MSI in 0 of 16 answers, Claude in 8 of 11. One engine does not tell you the whole story.</li>
+<li><b>Know which reviewers the AI trusts.</b> A handful of review sites shaped most live answers. Being reviewed there, for the concrete needs buyers ask about (cooling, portability, value), matters.</li>
+</ul>
+<p>One concrete step for today: write down five questions your customers would ask, including one about price and one about what they will use it for (gaming, work, school). Ask each one to at least two engines and note whether you are recommended. The <a href="/sample-report/">sample report</a> shows how we report the result; to measure your own brand regularly, see the <a href="/pricing/">plans</a>.</p>
+<p>The question pages have the details: <a href="/measurements/which-gaming-laptop-offers-the-best-value-for-money/">value for money</a>, <a href="/measurements/which-gaming-laptop-has-the-best-cooling/">cooling</a>, <a href="/measurements/can-you-recommend-a-portable-laptop-for-both-gaming-and-work/">portable for gaming and work</a>, <a href="/measurements/what-is-the-most-powerful-gaming-laptop/">most powerful</a>, <a href="/measurements/what-is-the-best-gaming-laptop-to-buy-this-black-friday/">Black Friday</a>, <a href="/measurements/can-you-recommend-an-affordable-gaming-laptop-for-students/">students</a>, <a href="/measurements/which-brand-makes-the-best-gaming-laptops/">best brand</a> and <a href="/measurements/which-laptop-brand-is-the-most-reliable-and-long-lasting/">reliability</a>. Other sectors are on the <a href="/measurements/">measurements</a> page.</p>
+<p><b>Note:</b> there are at most 2 answers per engine for each question. This is a small sample, results could differ on another day, and it does not represent the whole market. The answers were collected on 14 November 2026. Check the model, price and warranty on the maker's or seller's own site before you buy.</p>`,
+    faq: [
+      ["Which gaming laptop brand does AI recommend most?", "In our 14 November 2026 measurement, Lenovo was recommended in 35 of 43 answers from ChatGPT, Claude and Gemini, and ASUS in 32. Dell was recommended in only 5."],
+      ["Which gaming laptop does AI recommend for value for money?", "In the same measurement, Acer was recommended in all 4 live-search answers from ChatGPT and Claude to the value-for-money question, and Lenovo in 3. ASUS was not recommended in any of them."],
+      ["Do these results show which gaming laptop is better?", "No. They only show what AI answered that day, in a small sample of 43 answers. Check the model, price and warranty on the maker's or seller's site."],
+    ],
+  },
 ];
