@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-29",
   "mode": "light",
   "costUsd": 0,
   "capUsd": 0.4,
-  "pages": 279,
+  "pages": 281,
   "pagesWithIssues": 0,
   "auditPassed": 13,
   "auditTotal": 13,
   "indexnow": {
-    "sent": 0,
-    "status": 0,
-    "note": "değişen sayfa yok"
+    "sent": 85,
+    "status": 200,
+    "note": "kabul edildi"
   },
   "engines": {},
   "engineStatus": {},
