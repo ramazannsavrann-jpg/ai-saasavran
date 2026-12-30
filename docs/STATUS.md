@@ -2,6 +2,8 @@
 
 **Son güncelleme:** 2026-12-30 · haftalık blog (televizyon) · önce 2026-12-29 · haftalık blog (oyun laptopu) · önce 2026-12-23 · haftalık blog (spor ayakkabı) · önce 2026-12-20 · SSS sayfası (kendi raporumuzun önerileri) · ürün doğruluğu eski kontrol düzeltmesi + zor kelimelere "?" açıklaması · önce 2026-12-13 · mobil tasarım yenilemesi 1. adım · önce 2026-12-09 · haftalık blog (banka) · önce 2026-12-01 · Site + mobil tam denetim (2 bağımsız inceleyici + tartışma masası), kart taslağı, 0080–0083
 
+> **30 Aralık (Blokazzle sayfaları, `blokazzle-sayfalari`, sahip onayıyla):** Sahibin Blokazzle adlı bulmaca oyununun İngilizce destek ve gizlilik sayfaları `web/public/blokazzle/` altında. Adresler App Store'da ve oyunun içinde yazılı: `/blokazzle/`, `/blokazzle/privacy` ve oyunun açılışta okuduğu `/blokazzle/tuning.json` (bölüm süreleri ve altın ayarı) değiştirilmez, silinmez. Kaynağı `slidazzle` deposunda `magaza/site/`. Sitenin öbür sayfalarına dokunulmadı.
+>
 > **26 Aralık (Mevzor sayfaları, `mevzor-sayfalari`, sahip onayıyla):** Sahibin Mevzor adlı oyununun destek ve gizlilik sayfaları `web/public/mevzor/` altında (TR ve EN aynı dosyada, `#tr` / `#en`). Adresler App Store'da ve oyunun içinde yazılı: `/mevzor/` ve `/mevzor/privacy` değiştirilmez. Kaynağı `mevzi-oyun` deposunda `magaza/site/`. Sitenin öbür sayfalarına dokunulmadı.
 >
 > **26 Aralık (kendi ölçümümüz kapalı, sahip kararı):** `visibility.yml` artık `scripts/self-measure.ts`'i çalıştırmaz; AI SaaSavran markası için yeni ücretli ölçüm sıraya konmaz. `web/site/data/self.json` son ölçümde (21 Aralık) kalır. Geri açmak için workflow'daki adım geri eklenir.
