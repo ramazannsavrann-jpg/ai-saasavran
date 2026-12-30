@@ -50,7 +50,7 @@ export const BOT_META: Record<string, { owner: string; kind: BotKind }> = {
   "meta-externalfetcher": { owner: "Meta", kind: "user" }, "meta-externalagent": { owner: "Meta", kind: "training" },
   Amazonbot: { owner: "Amazon", kind: "training" }, Bytespider: { owner: "ByteDance", kind: "training" }, CCBot: { owner: "Common Crawl", kind: "training" },
   // Alışveriş/görev ajanı: kullanıcı aracısından değil Web Bot Auth imzasından tanınır (functions/api/_bot-lib.js AGENTS)
-  "ChatGPT-Agent": { owner: "OpenAI", kind: "agent" },
+  "ChatGPT-Agent": { owner: "OpenAI", kind: "agent" }, "Meta-Muse": { owner: "Meta", kind: "agent" },
 };
 /** Görünürlük için en önemli arama botları: hiç gelmiyorsa uyarı. */
 export const KEY_SEARCH_BOTS = ["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"];

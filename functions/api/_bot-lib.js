@@ -25,9 +25,13 @@ export const BOTS = [
 // kind "agent" = alışveriş/görev ajanı: biri asistana iş verince (ürün karşılaştırma, sepet) siteyi kendi tarayıcısıyla gezer.
 // Normal bir Chrome gibi görünür; kullanıcı aracısından değil, Web Bot Auth imzasından (RFC 9421) tanınır.
 // Kaynak (30 Aralık 2026): developers.openai.com/commerce/agent-access — ChatGPT Agent / Dots, Signature-Agent "https://chatgpt.com",
-// anahtar listesi chatgpt.com/.well-known/http-message-signatures-directory. Meta Muse'un resmî tanıtma yolu doğrulanmadı, eklenmedi.
+// anahtar listesi chatgpt.com/.well-known/http-message-signatures-directory.
+// Meta Muse (30 Aralık 2026): Meta'nın yazılı belgesi yok; Signature-Agent "https://muse.ai" bilgisi Arcjet ve DataDome'dan
+// (9 Kasım'dan beri yalnız bu adres). Anahtar listesi Muse'un kendi alan adında yayımlı (iki Ed25519 anahtarı), doğrulama ona karşı.
+// İmzasız Muse ziyaretleri normal Chrome gibi görünür ve sayılamaz.
 export const AGENTS = [
   { name: "ChatGPT-Agent", owner: "OpenAI", kind: "agent", origin: "https://chatgpt.com", directory: "https://chatgpt.com/.well-known/http-message-signatures-directory" },
+  { name: "Meta-Muse", owner: "Meta", kind: "agent", origin: "https://muse.ai", directory: "https://muse.ai/.well-known/http-message-signatures-directory" },
 ];
 
 /** Kullanıcı aracısından bot; tanınmazsa null. Sıra önemli: "ChatGPT-User" GPTBot'tan, "Claude-User" ClaudeBot'tan önce. */
