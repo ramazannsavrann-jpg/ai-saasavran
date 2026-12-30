@@ -377,7 +377,7 @@ export function RivalTraits({ brand }: { brand: Brand }) {
 
 // ── Ziyaretçi ve botlar ──────────────────────────────────────────────────────
 const AI_SOURCE: Record<AiSource, string> = { chatgpt: "ChatGPT", perplexity: "Perplexity", gemini: "Gemini", claude: "Claude", copilot: "Copilot", deepseek: "DeepSeek", grok: "Grok", meta: "Meta AI", other_ai: L("Diğer", "Other") };
-const BOT_KIND: Record<BotKind, [string, string]> = { search: ["Arama botları", "Search bots"], user: ["Kullanıcı isteğiyle gelenler", "On a user's request"], training: ["Eğitim botları", "Training bots"] };
+const BOT_KIND: Record<BotKind, [string, string]> = { search: ["Arama botları", "Search bots"], agent: ["Alışveriş ajanları", "Shopping agents"], user: ["Kullanıcı isteğiyle gelenler", "On a user's request"], training: ["Eğitim botları", "Training bots"] };
 
 export function Traffic() {
   return <Frame title={L("Ziyaretçi ve botlar", "Visitors and bots")}>{(b) => <TrafficBody brand={b} />}</Frame>;
@@ -441,10 +441,10 @@ function TrafficBody({ brand }: { brand: Brand }) {
               <>
                 {bs.missingSearch.length > 0 && <p className="card" style={{ margin: 0, color: "var(--warn)" }}>{L(`30 gündür hiç gelmedi: ${bs.missingSearch.join(", ")}. Bu botlar sitenizi okuyamazsa o yapay zekâ sizi kaynak gösteremez.`, `Not seen in 30 days: ${bs.missingSearch.join(", ")}. If these bots can't read your site, that AI can't cite it.`)}</p>}
                 {bs.errors > 0 && <p className="card" style={{ margin: 0, color: "var(--warn)" }}>{L(`${bs.errors} bot isteği hata aldı. Engellenen bot sayfayı okuyamaz.`, `${bs.errors} bot requests got an error. A blocked bot can't read the page.`)}</p>}
-                {(["search", "user", "training"] as BotKind[]).map((k) => {
+                {(["search", "agent", "user", "training"] as BotKind[]).map((k) => {
                   const list = bs.bots.filter((x) => x.kind === k);
                   if (!list.length) return null;
-                  return <div key={k} style={{ display: "flex", flexDirection: "column", gap: 6 }}><span className="small" style={{ fontWeight: 600 }}>{isEn() ? BOT_KIND[k][1] : BOT_KIND[k][0]}</span>
+                  return <div key={k} style={{ display: "flex", flexDirection: "column", gap: 6 }}><span className="small" style={{ fontWeight: 600 }}>{isEn() ? BOT_KIND[k][1] : BOT_KIND[k][0]}{k === "agent" && <> <Term k="ajan" /></>}</span>
                     <div className="list">{list.map((x) => <div key={x.bot} className="row"><span>{x.bot} <span className="muted small">· {x.owner}</span></span><span className="num">{x.hits}</span></div>)}</div></div>;
                 })}
               </>
