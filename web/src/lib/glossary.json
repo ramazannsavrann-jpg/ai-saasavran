@@ -180,6 +180,16 @@
         "AI crawlers",
         "Automated programs AI companies send to read your site. An AI that can't read your site can't use what's on it."
       ]
+    },
+    "ajan": {
+      "tr": [
+        "Alışveriş ajanı",
+        "Müşteri adına siteleri kendi tarayıcısıyla gezip ürün karşılaştıran yapay zekâ. ChatGPT'nin ajanı kendini imzalı bir başlıkla tanıtır."
+      ],
+      "en": [
+        "Shopping agent",
+        "An AI that browses sites in its own browser to compare products for a customer. ChatGPT's agent identifies itself with a signed header."
+      ]
     }
   }
 }

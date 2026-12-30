@@ -1411,6 +1411,7 @@ function SourceNetworkPanel({ answers, brands }: { answers: { id: string; provid
 
 const BOT_KIND: Record<BotKind, [string, string, string, string]> = {
   search: ["Arama botları", "Search bots", "Yapay zekâ aramasında görünmenizi sağlar; en önemlisi bunlar.", "They make you visible in AI search; these matter most."],
+  agent: ["Alışveriş ajanları", "Shopping agents", "Biri asistana bir iş verdiğinde (ürün karşılaştırma, sepet hazırlama) sitenizi kendi tarayıcısıyla gezer. Şimdilik ChatGPT'nin ajanı (Dots dahil) tanınır.", "Browse your site in their own browser when someone gives an assistant a task (compare products, build a basket). For now ChatGPT's agent (including Dots) is recognized."],
   user: ["Kullanıcı isteğiyle gelenler", "Fetched on a user's request", "Biri asistana sitenizle ilgili soru sorduğunda sayfayı anlık okur.", "Read a page live when someone asks an assistant about you."],
   training: ["Eğitim botları", "Training bots", "Model eğitimi için veri toplar; görünürlüğe doğrudan etkisi azdır.", "Collect data for model training; little direct effect on visibility."],
 };
@@ -1436,22 +1437,22 @@ function AiBotsPanel({ brand, paid }: { brand: Brand; paid: boolean }) {
             <>
               {s.missingSearch.length > 0 && <p className="caution">{isEn() ? `Not seen in 30 days: ${s.missingSearch.join(", ")}. If these search bots can't read your site, that engine can't cite it. Check robots.txt and your firewall.` : `30 gündür hiç gelmedi: ${s.missingSearch.join(", ")}. Bu arama botları sitenizi okuyamazsa o motor sizi kaynak gösteremez. robots.txt ve güvenlik duvarı ayarlarınızı kontrol edin.`}</p>}
               {s.errors > 0 && <p className="caution">{isEn() ? `${s.errors} bot requests got an error (403/404/5xx). A blocked bot can't read the page.` : `${s.errors} bot isteği hata aldı (403/404/5xx). Engellenen bot sayfayı okuyamaz.`}</p>}
-              {(["search", "user", "training"] as BotKind[]).map((k) => {
+              {(["search", "agent", "user", "training"] as BotKind[]).map((k) => {
                 const list = s.bots.filter((b) => b.kind === k);
                 if (!list.length) return null;
                 return (
                   <div key={k}>
-                    <h3>{isEn() ? BOT_KIND[k][1] : BOT_KIND[k][0]}</h3>
+                    <h3>{isEn() ? BOT_KIND[k][1] : BOT_KIND[k][0]}{k === "agent" && <> <Term k="ajan" /></>}</h3>
                     <p className="src-sup muted">{isEn() ? BOT_KIND[k][3] : BOT_KIND[k][2]}</p>
                     <ol className="domains">{list.map((b) => (
-                      <li key={b.bot}><span>{b.bot} <span className="muted">· {b.owner}{b.verified > 0 ? L(" · IP doğrulandı", " · IP verified") : ""}{b.errors > 0 ? ` · ${b.errors} ${L("hata", "errors")}` : ""}</span></span><span className="num">{b.hits}</span></li>
+                      <li key={b.bot}><span>{b.bot} <span className="muted">· {b.owner}{b.verified > 0 ? (b.kind === "agent" ? L(" · imza doğrulandı", " · signature verified") : L(" · IP doğrulandı", " · IP verified")) : ""}{b.errors > 0 ? ` · ${b.errors} ${L("hata", "errors")}` : ""}</span></span><span className="num">{b.hits}</span></li>
                     ))}</ol>
                   </div>
                 );
               })}
               <h3>{L("En çok okunan sayfalar", "Most-read pages")}</h3>
               <ol className="domains">{s.topPages.map((p) => <li key={p.path}><span className="src-url">{p.path}</span><span className="num">{p.hits}</span></li>)}</ol>
-              <p className="src-sup muted">{L("Bot adı kendini tanıtma metninden okunur; \"IP doğrulandı\" yazanlar, şirketin yayımladığı IP listesiyle eşleşti. Diğerleri taklit olabilir.", "The bot name comes from its user agent; \"IP verified\" ones matched the company's published IP list. Others could be imitations.")}</p>
+              <p className="src-sup muted">{L("Bot adı kendini tanıtma metninden okunur; \"IP doğrulandı\" yazanlar, şirketin yayımladığı IP listesiyle eşleşti. Alışveriş ajanı imzalı başlığından tanınır; \"imza doğrulandı\" yazanların imzası şirketin yayımladığı anahtarla doğru çıktı. Diğerleri taklit olabilir.", "The bot name comes from its user agent; \"IP verified\" ones matched the company's published IP list. Shopping agents are recognized from a signed header; \"signature verified\" ones matched the company's published key. Others could be imitations.")}</p>
             </>
           )}
         </>
@@ -1464,7 +1465,7 @@ function AiBotsPanel({ brand, paid }: { brand: Brand; paid: boolean }) {
               <p><strong>{L("Site anahtarınız", "Your site key")}:</strong></p>
               <pre className="code-snippet">{brand.track_key}</pre>
               <button className="link-btn" onClick={() => copy("key", brand.track_key!)}>{copied === "key" ? L("Kopyalandı", "Copied") : L("Anahtarı kopyala", "Copy key")}</button>
-              <p><strong>WordPress:</strong> {L("eklentiyi indirin → WordPress paneli → Eklentiler → Yeni ekle → Eklenti yükle → Etkinleştir → Ayarlar → AI SaaSavran → anahtarı yapıştırıp kaydedin. Eklenti ziyaretçi sayacını da kurar.", "download the plugin → WordPress admin → Plugins → Add new → Upload → Activate → Settings → AI SaaSavran → paste the key and save. It also installs the visitor counter.")}</p>
+              <p><strong>WordPress:</strong> {L("eklentiyi indirin (eski sürümü kuruluysa yenisini yükleyip değiştirin) → WordPress paneli → Eklentiler → Yeni ekle → Eklenti yükle → Etkinleştir → Ayarlar → AI SaaSavran → anahtarı yapıştırıp kaydedin. Eklenti ziyaretçi sayacını da kurar.", "download the plugin (if an older version is installed, upload the new one to replace it) → WordPress admin → Plugins → Add new → Upload → Activate → Settings → AI SaaSavran → paste the key and save. It also installs the visitor counter.")}</p>
               <p><a href="/downloads/ai-saasavran-bot-sayaci.zip" download>{L("WordPress eklentisini indir (.zip)", "Download the WordPress plugin (.zip)")}</a></p>
               <p><strong>Cloudflare:</strong> {L("siteniz Cloudflare üzerindeyse bu kodu bir Worker olarak ekleyin:", "if your site is on Cloudflare, add this code as a Worker:")}</p>
               <pre className="code-snippet">{workerCode(brand.track_key)}</pre>

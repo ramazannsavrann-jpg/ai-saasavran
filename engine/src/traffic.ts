@@ -39,7 +39,7 @@ export function snippet(trackKey: string, site = "https://aisaasavran.com"): str
 }
 
 // ---------------- Yapay zekâ botları ----------------
-export type BotKind = "search" | "user" | "training";
+export type BotKind = "search" | "agent" | "user" | "training";
 /** functions/api/_bot-lib.js'teki listeyle aynı (test eşitliği kontrol eder). */
 export const BOT_META: Record<string, { owner: string; kind: BotKind }> = {
   "OAI-SearchBot": { owner: "OpenAI", kind: "search" }, "ChatGPT-User": { owner: "OpenAI", kind: "user" }, GPTBot: { owner: "OpenAI", kind: "training" },
@@ -49,6 +49,8 @@ export const BOT_META: Record<string, { owner: string; kind: BotKind }> = {
   DuckAssistBot: { owner: "DuckDuckGo", kind: "search" }, "MistralAI-User": { owner: "Mistral", kind: "user" },
   "meta-externalfetcher": { owner: "Meta", kind: "user" }, "meta-externalagent": { owner: "Meta", kind: "training" },
   Amazonbot: { owner: "Amazon", kind: "training" }, Bytespider: { owner: "ByteDance", kind: "training" }, CCBot: { owner: "Common Crawl", kind: "training" },
+  // Alışveriş/görev ajanı: kullanıcı aracısından değil Web Bot Auth imzasından tanınır (functions/api/_bot-lib.js AGENTS)
+  "ChatGPT-Agent": { owner: "OpenAI", kind: "agent" },
 };
 /** Görünürlük için en önemli arama botları: hiç gelmiyorsa uyarı. */
 export const KEY_SEARCH_BOTS = ["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"];
@@ -87,9 +89,10 @@ const BOT_RE = /OAI-SearchBot|ChatGPT-User|GPTBot|Claude-SearchBot|Claude-User|C
 export default {
   async fetch(request, env, ctx) {
     const res = await fetch(request);
-    const ua = request.headers.get("user-agent") || "";
-    if (BOT_RE.test(ua)) ctx.waitUntil(fetch("https://aisaasavran.com/api/ai-bot", { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ k: SITE_KEY, ua: ua.slice(0, 500), ip: request.headers.get("cf-connecting-ip") || "", path: new URL(request.url).pathname, status: res.status }) }).catch(() => {}));
+    const h = request.headers, ua = h.get("user-agent") || "", agent = h.get("signature-agent") || "";
+    const sig = agent ? { agent, input: h.get("signature-input") || "", signature: h.get("signature") || "", method: request.method, url: request.url } : undefined;
+    if (BOT_RE.test(ua) || agent) ctx.waitUntil(fetch("https://aisaasavran.com/api/ai-bot", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ k: SITE_KEY, ua: ua.slice(0, 500), ip: h.get("cf-connecting-ip") || "", path: new URL(request.url).pathname, status: res.status, sig }) }).catch(() => {}));
     return res;
   },
 };`;

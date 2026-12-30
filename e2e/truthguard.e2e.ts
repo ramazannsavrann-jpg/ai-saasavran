@@ -86,6 +86,7 @@ test("TruthGuard: ücretli pakette bilgi kartı, yanlış iddialar, kaynak türl
     { workspace_id: ws, brand_id: brand.id, day: d(2), bot: "ChatGPT-User", path: "/menu", hits: 5, verified: 5, errors: 0 },
     { workspace_id: ws, brand_id: brand.id, day: d(4), bot: "GPTBot", path: "/", hits: 20, verified: 0, errors: 3 },
     { workspace_id: ws, brand_id: brand.id, day: d(6), bot: "ClaudeBot", path: "/iletisim", hits: 7, verified: 0, errors: 0 },
+    { workspace_id: ws, brand_id: brand.id, day: d(3), bot: "ChatGPT-Agent", path: "/menu", hits: 2, verified: 2, errors: 0 },
   ]));
   // Free: yalnız tanıtım ve toplam ziyaret
   await page.goto(`/marka/${brand.id}?sekme=rapor&tur=canli`);
@@ -138,7 +139,9 @@ test("TruthGuard: ücretli pakette bilgi kartı, yanlış iddialar, kaynak türl
   await expect(tr.locator(".code-snippet")).toContainText('data-site="');
   await tr.screenshot({ path: `${SHOTS}/34-ai-ziyaretci.png` });
   const bt = page.locator("#ai-botlar");
-  await expect(bt).toContainText("44 kez okudu");
+  await expect(bt).toContainText("46 kez okudu");
+  await expect(bt).toContainText("Alışveriş ajanları");
+  await expect(bt).toContainText("imza doğrulandı");
   await expect(bt).toContainText("30 gündür hiç gelmedi: Claude-SearchBot, PerplexityBot");
   await expect(bt).toContainText("3 bot isteği hata aldı");
   await expect(bt).toContainText("IP doğrulandı");
