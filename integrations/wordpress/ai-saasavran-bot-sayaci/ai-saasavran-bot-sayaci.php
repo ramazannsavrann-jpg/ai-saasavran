@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AI SaaSavran Bot ve Ziyaretçi Sayacı
  * Plugin URI: https://aisaasavran.com/
- * Description: Yapay zekâ botlarının (OAI-SearchBot, ClaudeBot, PerplexityBot…) ve imzalı alışveriş ajanlarının (ChatGPT Agent) sitenizde hangi sayfaları okuduğunu ve yapay zekâ asistanlarından gelen ziyaretçileri AI SaaSavran raporunuza bildirir. Çerez kullanmaz, ziyaretçilerin kişisel verisini saklamaz.
+ * Description: Yapay zekâ botlarının (OAI-SearchBot, ClaudeBot, PerplexityBot…) ve imzalı alışveriş ajanlarının (ChatGPT Agent, Meta Muse) sitenizde hangi sayfaları okuduğunu ve yapay zekâ asistanlarından gelen ziyaretçileri AI SaaSavran raporunuza bildirir. Çerez kullanmaz, ziyaretçilerin kişisel verisini saklamaz.
  * Version: 1.1.0
  * Author: AI SaaSavran
  * License: GPLv2 or later
@@ -23,7 +23,7 @@ add_action('shutdown', function () {
   $key = aisv_key();
   if (!$key || is_admin()) { return; }
   $ua = isset($_SERVER['HTTP_USER_AGENT']) ? (string) $_SERVER['HTTP_USER_AGENT'] : '';
-  // İmzalı alışveriş ajanı (ChatGPT Agent / Dots) normal tarayıcı gibi görünür; Signature-Agent başlığından tanınır.
+  // İmzalı alışveriş ajanı (ChatGPT Agent / Dots, Meta Muse) normal tarayıcı gibi görünür; Signature-Agent başlığından tanınır.
   $agent = isset($_SERVER['HTTP_SIGNATURE_AGENT']) ? (string) $_SERVER['HTTP_SIGNATURE_AGENT'] : '';
   if ($agent === '' && ($ua === '' || !preg_match(AISV_BOT_RE, $ua))) { return; }
   $uri = isset($_SERVER['REQUEST_URI']) ? (string) $_SERVER['REQUEST_URI'] : '/';

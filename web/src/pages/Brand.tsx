@@ -1411,7 +1411,7 @@ function SourceNetworkPanel({ answers, brands }: { answers: { id: string; provid
 
 const BOT_KIND: Record<BotKind, [string, string, string, string]> = {
   search: ["Arama botları", "Search bots", "Yapay zekâ aramasında görünmenizi sağlar; en önemlisi bunlar.", "They make you visible in AI search; these matter most."],
-  agent: ["Alışveriş ajanları", "Shopping agents", "Biri asistana bir iş verdiğinde (ürün karşılaştırma, sepet hazırlama) sitenizi kendi tarayıcısıyla gezer. Şimdilik ChatGPT'nin ajanı (Dots dahil) tanınır.", "Browse your site in their own browser when someone gives an assistant a task (compare products, build a basket). For now ChatGPT's agent (including Dots) is recognized."],
+  agent: ["Alışveriş ajanları", "Shopping agents", "Biri asistana bir iş verdiğinde (ürün karşılaştırma, sepet hazırlama) sitenizi kendi tarayıcısıyla gezer. İmzayla kendini tanıtan ajanlar sayılır: ChatGPT'nin ajanı (Dots dahil) ve Meta'nın Muse'u.", "Browse your site in their own browser when someone gives an assistant a task (compare products, build a basket). Agents that sign their requests are counted: ChatGPT's agent (including Dots) and Meta's Muse."],
   user: ["Kullanıcı isteğiyle gelenler", "Fetched on a user's request", "Biri asistana sitenizle ilgili soru sorduğunda sayfayı anlık okur.", "Read a page live when someone asks an assistant about you."],
   training: ["Eğitim botları", "Training bots", "Model eğitimi için veri toplar; görünürlüğe doğrudan etkisi azdır.", "Collect data for model training; little direct effect on visibility."],
 };

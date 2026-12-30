@@ -150,6 +150,8 @@ test("Ajan tanıma: imza başlığından ChatGPT-Agent; adını söyleyen bot ö
   assert.equal(detectRequestBot(chrome, '"https://chatgpt.com"')?.name, "ChatGPT-Agent");
   assert.equal(detectRequestBot(chrome, 'sig1="https://chatgpt.com/", sig2="https://x.test"')?.name, "ChatGPT-Agent");
   assert.equal(detectRequestBot("ChatGPT-User/1.0", '"https://chatgpt.com"')?.name, "ChatGPT-User");
+  assert.equal(detectRequestBot(chrome, '"https://muse.ai"')?.name, "Meta-Muse");
+  assert.equal(detectRequestBot(chrome, '"https://www.meta.com"'), null, "Muse'un Kasım öncesi eski adresi sayılmaz");
   assert.equal(detectRequestBot(chrome, '"https://bot.example"'), null);
   assert.equal(detectRequestBot(chrome, null), null);
   assert.deepEqual(signatureAgents('sig1="https://a.test", sig2="https://b.test"').map((a) => [a.key, a.value]), [["sig1", "https://a.test"], ["sig2", "https://b.test"]]);
@@ -170,6 +172,9 @@ test("Ajan imzası: doğru anahtar → doğrulandı; süresi geçmiş, yanlış 
   const host = await signed(k); host.url = "https://kotu.example/urun/1";
   assert.equal(await verifyAgentSignature(A, host, dirFetch(k.jwk), NOW), false, "başka siteye tekrar gönderilen imza");
   assert.equal(await verifyAgentSignature(A, await signed(k, { origin: "https://bot.example" }), dirFetch(k.jwk), NOW), false, "imza başka ajanın");
+  const Muse = AGENTS.find((a) => a.name === "Meta-Muse")!;
+  assert.equal(await verifyAgentSignature(Muse, await signed(k, { origin: "https://muse.ai", dict: true }), dirFetch(k.jwk), NOW), true, "Muse imzası");
+  assert.equal(await verifyAgentSignature(Muse, await signed(k), dirFetch(k.jwk), NOW), false, "ChatGPT imzası Muse sayılmaz");
   assert.equal(await verifyAgentSignature(A, await signed(k), (async () => new Response("", { status: 500 })) as never, NOW), false, "anahtar listesi alınamadı");
   const noTag = await signed(k); noTag.headers["signature-input"] = noTag.headers["signature-input"].replace('tag="web-bot-auth"', 'tag="x"');
   assert.equal(await verifyAgentSignature(A, noTag, dirFetch(k.jwk), NOW), false, "etiket yanlış");

@@ -1,6 +1,6 @@
 // AI SaaSavran: Cloudflare Worker ile yapay zekâ botu sayacı. Sitenizin önüne bir Worker rotası olarak ekleyin
 // ve SITE_KEY değerini raporunuzdaki site anahtarıyla değiştirin. Bot olmayan isteklere dokunmaz, cevabı geciktirmez.
-// İmzalı alışveriş ajanları (ChatGPT Agent / Dots) normal tarayıcı gibi görünür; Signature-Agent başlığından tanınır.
+// İmzalı alışveriş ajanları (ChatGPT Agent / Dots, Meta Muse) normal tarayıcı gibi görünür; Signature-Agent başlığından tanınır.
 const SITE_KEY = "BURAYA-SITE-ANAHTARINIZ";
 const BOT_RE = /OAI-SearchBot|ChatGPT-User|GPTBot|Claude-SearchBot|Claude-User|ClaudeBot|anthropic-ai|PerplexityBot|Perplexity-User|Google-CloudVertexBot|Applebot|bingbot|DuckAssistBot|MistralAI-User|meta-external|Amazonbot|Bytespider|CCBot/i;
 
