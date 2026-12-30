@@ -3,22 +3,38 @@
   "mode": "light",
   "costUsd": 0,
   "capUsd": 0.4,
-  "pages": 283,
-  "pagesWithIssues": 0,
+  "pages": 285,
+  "pagesWithIssues": 2,
   "auditPassed": 13,
   "auditTotal": 13,
   "indexnow": {
-    "sent": 0,
-    "status": 0,
-    "note": "değişen sayfa yok"
+    "sent": 285,
+    "status": 200,
+    "note": "kabul edildi"
   },
   "engines": {},
   "engineStatus": {},
   "competitorCount": 0,
   "topSources": [],
-  "forClaude": [],
+  "forClaude": [
+    "Sayfa /apps/: az metin (~169 kelime)",
+    "Sayfa /uygulamalarimiz/: az metin (~172 kelime)"
+  ],
   "forUser": [],
-  "pageIssues": [],
+  "pageIssues": [
+    {
+      "url": "https://aisaasavran.com/apps/",
+      "issues": [
+        "az metin (~169 kelime)"
+      ]
+    },
+    {
+      "url": "https://aisaasavran.com/uygulamalarimiz/",
+      "issues": [
+        "az metin (~172 kelime)"
+      ]
+    }
+  ],
   "answers": [],
   "questions": [
     {
