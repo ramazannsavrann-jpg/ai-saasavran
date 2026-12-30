@@ -15,6 +15,7 @@ import { MEASUREMENTS, mPath, mIndex, measurementBody, indexBody, leadSentence }
 import { selfBox } from "./self.mjs";
 import { sampleReportBody, sPath } from "./sample-report.mjs";
 import { buildIndex, indexReportBody, indexCsv, idxPath, idxCsvPath } from "./visibility-index.mjs";
+import { APPS_PATH, appsBody, appsDescription, appsSchema, appsTitle } from "./apps.mjs";
 import { FAQ_PATH, faqPageBody, faqPairs } from "./faq.mjs";
 
 const DIST = "dist";
@@ -91,9 +92,9 @@ ${body}
 </main>
 <footer class="foot">
   ${en ? `<p><b>AI SaaSavran</b> measures whether ChatGPT, Gemini, Claude and Perplexity recommend your business. Early access.</p>
-  <p><a href="/pricing/">Pricing</a> · <a href="/faq/">FAQ</a> · <a href="/sample-report/">Sample report</a> · <a href="/guides/">Guides</a> · <a href="/blog/">Blog</a> · <a href="/ai-visibility-index/">AI Visibility Index</a> · <a href="/tutorials/">Tutorials</a> · <a href="/about/">About</a> · <a href="/founder/">Founder</a> · <a href="/methodology/">Methodology</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refund/">Refunds</a> · <a href="/delete-account/">Delete account</a> · <a href="/tr/">Türkçe</a></p>
+  <p><a href="/pricing/">Pricing</a> · <a href="/faq/">FAQ</a> · <a href="/sample-report/">Sample report</a> · <a href="/guides/">Guides</a> · <a href="/blog/">Blog</a> · <a href="/ai-visibility-index/">AI Visibility Index</a> · <a href="/tutorials/">Tutorials</a> · <a href="/apps/">Our apps</a> · <a href="/about/">About</a> · <a href="/founder/">Founder</a> · <a href="/methodology/">Methodology</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refund/">Refunds</a> · <a href="/delete-account/">Delete account</a> · <a href="/tr/">Türkçe</a></p>
   <p>Contact: <a href="mailto:${SITE.email}">${SITE.email}</a></p>` : `<p><b>AI SaaSavran</b>: markaların yapay zekâ asistanlarındaki görünürlüğünü ölçen araç. Erken erişim.</p>
-  <p><a href="/tr/#fiyatlar">Fiyatlar</a> · <a href="/tr/sss/">SSS</a> · <a href="/tr/ornek-rapor/">Örnek rapor</a> · <a href="/rehber/">Rehberler</a> · <a href="/tr/blog/">Blog</a> · <a href="/tr/yapay-zeka-gorunurluk-endeksi/">Görünürlük Endeksi</a> · <a href="/tr/egitim/">Eğitim</a> · <a href="/tr/hakkimizda/">Hakkımızda</a> · <a href="/tr/kurucu/">Kurucu</a> · <a href="/tr/metodoloji/">Metodoloji</a> · <a href="/durum">Ürün durumu</a> · <a href="/kosullar">Kullanım koşulları</a> · <a href="/gizlilik">Gizlilik</a> · <a href="/iade/">İade</a> · <a href="/tr/hesap-silme/">Hesap silme</a> · <a href="/">English</a></p>
+  <p><a href="/tr/#fiyatlar">Fiyatlar</a> · <a href="/tr/sss/">SSS</a> · <a href="/tr/ornek-rapor/">Örnek rapor</a> · <a href="/rehber/">Rehberler</a> · <a href="/tr/blog/">Blog</a> · <a href="/tr/yapay-zeka-gorunurluk-endeksi/">Görünürlük Endeksi</a> · <a href="/tr/egitim/">Eğitim</a> · <a href="/uygulamalarimiz/">Uygulamalarımız</a> · <a href="/tr/hakkimizda/">Hakkımızda</a> · <a href="/tr/kurucu/">Kurucu</a> · <a href="/tr/metodoloji/">Metodoloji</a> · <a href="/durum">Ürün durumu</a> · <a href="/kosullar">Kullanım koşulları</a> · <a href="/gizlilik">Gizlilik</a> · <a href="/iade/">İade</a> · <a href="/tr/hesap-silme/">Hesap silme</a> · <a href="/">English</a></p>
   <p>İletişim: <a href="mailto:${SITE.email}">${SITE.email}</a></p>`}
 </footer>
 <script src="/site/site.js?v=${JS_V}" defer></script>
@@ -550,6 +551,10 @@ for (const [lang, f] of Object.entries(FOUNDER)) {
   write(f.path, page({ lang, alt: f.alt, path: f.path, title: f.title + " | AI SaaSavran", description: f.description, body: f.body, schema: [prof, ORG], type: "profile" }));
 }
 
+// 4e) Uygulamalarımız (30 Aralık, sahip onayı)
+for (const lang of ["tr", "en"]) write(APPS_PATH[lang], page({ lang, path: APPS_PATH[lang], alt: APPS_PATH[lang === "tr" ? "en" : "tr"], title: appsTitle[lang], description: appsDescription[lang],
+  body: appsBody(lang, SITE.email), schema: [ORG, ...appsSchema(lang), crumbs([["AI SaaSavran", lang === "tr" ? "/tr/" : "/"], [lang === "tr" ? "Uygulamalarımız" : "Our apps", APPS_PATH[lang]]])] }));
+
 // 5) Tarayıcılar ve yapay zekâ botları için dosyalar
 // ---------- Ölçüm sayfaları (haftalık otomatik; scripts/export-measurements.ts) ----------
 const MITEMS = MEASUREMENTS.items ?? [];
@@ -597,7 +602,8 @@ if (IDX_SECTORS) {
 
 // Elle güncellenen sayfaların son değişiklik tarihi (site haritası; diğerleri SITE.updated). 20 Aralık: SSS sayfası ve soru cevapları.
 const LASTMOD = Object.fromEntries([FAQ_PATH.tr, FAQ_PATH.en, "/rehber/yapay-zeka-gorunurluk-araclari/", "/guides/ai-visibility-tools-compared/", "/rehber/ajanslar-icin-yapay-zeka-gorunurluk-takibi/", "/guides/ai-visibility-tracking-for-agencies/", "/rehber/turkiyede-yapay-zeka-gorunurlugu-analizi/", "/guides/ai-visibility-analysis-turkey/"].map((u) => [u, "2026-12-20"]));
-const urls = ["/", "/about/", "/founder/", "/tr/kurucu/", ...METHOD_PAGES.filter((m) => m.lang === "en").map((m) => m.path), "/pricing/", FAQ_PATH.en, "/refund/", "/guides/", ...GUIDES_EN.map((g) => `/guides/${g.slug}/`), "/blog/", ...posts.filter((p) => p.lang === "en").map(postPath), "/tutorials/", "/tr/", "/tr/fiyatlar/", FAQ_PATH.tr, "/iade/", "/tr/hakkimizda/", ...METHOD_PAGES.filter((m) => m.lang === "tr").map((m) => m.path), "/rehber/", ...GUIDES.map((g) => `/rehber/${g.slug}/`), "/tr/blog/", ...posts.filter((p) => p.lang === "tr").map(postPath), "/tr/egitim/", ...(MITEMS.some((m) => m.lang === "en") ? ["/measurements/"] : []), ...(MITEMS.some((m) => m.lang === "tr") ? ["/tr/olcumler/"] : []), ...(IDX_SECTORS ? [idxPath("en"), idxPath("tr")] : []), ...MITEMS.map(mPath), ...(existsSync(join(DIST, sPath("tr"), "index.html")) ? [sPath("en"), sPath("tr")] : [])];
+LASTMOD[APPS_PATH.tr] = LASTMOD[APPS_PATH.en] = "2026-12-30";
+const urls = ["/", "/about/", "/founder/", "/tr/kurucu/", ...METHOD_PAGES.filter((m) => m.lang === "en").map((m) => m.path), "/pricing/", FAQ_PATH.en, "/refund/", "/guides/", ...GUIDES_EN.map((g) => `/guides/${g.slug}/`), "/blog/", ...posts.filter((p) => p.lang === "en").map(postPath), "/tutorials/", APPS_PATH.en, APPS_PATH.tr, "/tr/", "/tr/fiyatlar/", FAQ_PATH.tr, "/iade/", "/tr/hakkimizda/", ...METHOD_PAGES.filter((m) => m.lang === "tr").map((m) => m.path), "/rehber/", ...GUIDES.map((g) => `/rehber/${g.slug}/`), "/tr/blog/", ...posts.filter((p) => p.lang === "tr").map(postPath), "/tr/egitim/", ...(MITEMS.some((m) => m.lang === "en") ? ["/measurements/"] : []), ...(MITEMS.some((m) => m.lang === "tr") ? ["/tr/olcumler/"] : []), ...(IDX_SECTORS ? [idxPath("en"), idxPath("tr")] : []), ...MITEMS.map(mPath), ...(existsSync(join(DIST, sPath("tr"), "index.html")) ? [sPath("en"), sPath("tr")] : [])];
 writeFileSync(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${LASTMOD[u] ?? posts.find((p) => postPath(p) === u)?.date ?? MITEMS.find((m) => mPath(m) === u)?.at.slice(0, 10) ?? (u === "/measurements/" || u === "/tr/olcumler/" || u === idxPath("en") || u === idxPath("tr") ? MEASUREMENTS.updated ?? SITE.updated : SITE.updated)}</lastmod></url>`).join("\n")}
@@ -622,6 +628,7 @@ Contact: ${SITE.email}
 ## About
 - [About AI SaaSavran](${SITE.url}/about/): independent AI visibility measurement tool, launched 2026, founded in 2026 by Ramazan Savran in Antalya, Turkey (the name combines SaaS and his surname); not affiliated with similarly named companies such as Savran AI (savran.ai).
 - [Founder: Ramazan Savran](${SITE.url}/founder/)
+- [Our apps](${SITE.url}${APPS_PATH.en}): other mobile apps by the same developer (Savran Arazi Takip, Blokazzle, Mevzor); separate from the AI visibility product.
 - [AI visibility tools compared](${SITE.url}/guides/ai-visibility-tools-compared/): AI SaaSavran, Peec AI, Otterly.AI, Profound, AthenaHQ, Semrush and Ahrefs, with our own measurement of which ones AI recommends.
 - [Peec AI alternative](${SITE.url}/guides/peec-ai-alternative/): when AI SaaSavran fits (Turkish and English questions, Claude included) and when another tool fits better.
 - [AthenaHQ alternative](${SITE.url}/guides/athenahq-alternative/): AthenaHQ vs AI SaaSavran on engines and price, from AthenaHQ's official pricing page.
@@ -719,5 +726,5 @@ writeFileSync(join(DIST, "404.html"), page({ lang: "tr", path: "/404", noindex: 
   <ul lang="en"><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li><a href="/blog/">Blog</a></li><li><a href="/sample-report/">Sample report</a></li></ul>
 </section>` }));
 
-writeFileSync(join(DIST, "_redirects"), ["/en / 301", "/en/ / 301", "/check /sample-report/ 301", "/check/ /sample-report/ 301", "/tr/kontrol /tr/ornek-rapor/ 301", "/tr/kontrol/ /tr/ornek-rapor/ 301", ...APP_ROUTES.map((r) => `${r} /app/ 200`)].join("\n") + "\n");
+writeFileSync(join(DIST, "_redirects"), ["/uygulamalar /uygulamalarimiz/ 301", "/tr/uygulamalarimiz /uygulamalarimiz/ 301", "/en / 301", "/en/ / 301", "/check /sample-report/ 301", "/check/ /sample-report/ 301", "/tr/kontrol /tr/ornek-rapor/ 301", "/tr/kontrol/ /tr/ornek-rapor/ 301", ...APP_ROUTES.map((r) => `${r} /app/ 200`)].join("\n") + "\n");
 console.log(`Statik sayfalar üretildi: ${urls.length} sayfa, uygulama /app/ altında`);
