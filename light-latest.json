@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "mode": "light",
   "costUsd": 0,
   "capUsd": 0.4,
-  "pages": 281,
+  "pages": 283,
   "pagesWithIssues": 0,
   "auditPassed": 13,
   "auditTotal": 13,
   "indexnow": {
-    "sent": 85,
+    "sent": 22,
     "status": 200,
     "note": "kabul edildi"
   },
