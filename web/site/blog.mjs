@@ -960,4 +960,134 @@ export const POSTS = [
       ["Do these results show which gaming laptop is better?", "No. They only show what AI answered that day, in a small sample of 43 answers. Check the model, price and warranty on the maker's or seller's site."],
     ],
   },
+  {
+    pair: "televizyon-2026-12",
+    lang: "tr",
+    slug: "yapay-zeka-hangi-televizyonu-oneriyor",
+    date: "2026-12-30",
+    realNames: true,
+    title: "Yapay zekâ hangi televizyonu öneriyor? Türkçe soruda bile yerli marka geride",
+    short: "Yapay zekâ hangi televizyonu öneriyor?",
+    description: "ChatGPT, Claude ve Gemini'ye sekiz Türkçe televizyon sorusu sorduk. LG 43 cevabın 29'unda önerildi; Vestel ise yalnız 5'inde, canlı aramalı cevaplarda yalnız 1 kez.",
+    cover: "/og.png",
+    names: "Hisense, LG, Philips, Samsung, Sony, TCL, Vestel",
+    body: `
+<p class="lede">Televizyon almadan önce yapay zekâya danışan biri hangi markaları duyuyor? Üç motora sekiz Türkçe soru sorduk ve yedi markanın kaç cevapta önerildiğini saydık. Kısa cevap: <b>LG 43 cevabın 29'unda, Samsung ve TCL 27'şer cevapta önerildi. Yerli marka Vestel ise yalnız 5 cevapta önerildi; internette arayan motorların 27 cevabında yalnız 1 kez.</b></p>
+
+<h2>Nasıl ölçtük?</h2>
+<p>Ölçüm 14 Kasım 2026'da yapıldı. Sekiz Türkçe soru sorduk: en iyi televizyon markası, en güvenilir ve uzun ömürlü marka, fiyat performans, uygun fiyatlı bütçe dostu model, film ve dizi için görüntü kalitesi, oyun için televizyon, Kasım indirimlerinde alınabilecek televizyon ve "OLED mi QLED mi?". Her motor her soruya en fazla iki kez cevap verdi.</p>
+<p>ChatGPT sekiz sorunun hepsine (16 cevap), Claude altısına (11 cevap) canlı web aramasıyla cevap verdi: 27 cevap. Gemini aynı sekiz soruya internete bakmadan, "hafızasından" 16 cevap verdi. Toplam 43 cevap. Bu sektörde Perplexity ölçülmedi.</p>
+<p>Yedi markayı saydık: Hisense, LG, Philips, Samsung, Sony, TCL ve Vestel. Model değil marka düzeyinde saydık: bir cevapta markanın herhangi bir modeli önerildiyse marka önerilmiş sayıldı.</p>
+
+<h2>1. Üstte üç marka başa baş, Vestel ve Philips geride</h2>
+<table><thead><tr><th>Marka</th><th>Canlı arama (/27)</th><th>Oran</th><th>Gemini, aramasız (/16)</th><th>Toplam (/43)</th></tr></thead><tbody>
+<tr><td>LG</td><td><b>19</b></td><td>%70</td><td>10</td><td><b>29</b></td></tr><tr><td>Samsung</td><td><b>17</b></td><td>%63</td><td>10</td><td>27</td></tr><tr><td>TCL</td><td><b>17</b></td><td>%63</td><td>10</td><td>27</td></tr><tr><td>Sony</td><td>9</td><td>%33</td><td>8</td><td>17</td></tr><tr><td>Hisense</td><td>8</td><td>%30</td><td>4</td><td>12</td></tr><tr><td>Philips</td><td>1</td><td>%4</td><td>5</td><td>6</td></tr><tr><td>Vestel</td><td>1</td><td>%4</td><td>4</td><td>5</td></tr>
+</tbody></table>
+<p>Canlı aramalı cevaplarda LG, Samsung ve TCL arasındaki fark 10 puandan küçük; üçü başa baş. Asıl dikkat çeken alt sıra: Vestel ve Philips canlı aramalı 27 cevabın yalnız birer tanesinde önerildi. İkisini de daha çok Gemini, yani internete bakmadan cevap veren motor saydı. ChatGPT, 16 cevabın hiçbirinde Vestel'i önermedi.</p>
+<p>Cevapta ilk sırada önerilen markaya bakınca LG daha belirgin öne çıkıyor: ChatGPT 16 cevabın 8'inde ilk sıraya LG'yi koydu.</p>
+
+<h2>2. Motorlar aynı düşünmüyor: Samsung'da 6'ya 11</h2>
+<table><thead><tr><th>Marka</th><th>ChatGPT (/16)</th><th>Claude (/11)</th><th>Gemini (/16)</th></tr></thead><tbody>
+<tr><td>LG</td><td>10</td><td>9</td><td>10</td></tr><tr><td>Samsung</td><td><b>6</b></td><td><b>11</b></td><td>10</td></tr><tr><td>TCL</td><td>7</td><td>10</td><td>10</td></tr><tr><td>Sony</td><td>4</td><td>5</td><td>8</td></tr><tr><td>Hisense</td><td>3</td><td>5</td><td>4</td></tr><tr><td>Philips</td><td>0</td><td>1</td><td>5</td></tr><tr><td>Vestel</td><td>0</td><td>1</td><td>4</td></tr>
+</tbody></table>
+<p>Claude, 11 cevabının 11'inde de Samsung'u önerdi; ChatGPT ise 16 cevabın 6'sında. Daha az cevap veren Claude, TCL'yi de ChatGPT'den daha sık önerdi (10'a 7). Yani "yapay zekâda görünürlük" tek bir sayı değil; müşterinizin hangi asistanı kullandığına göre değişiyor.</p>
+
+<h2>3. Soru değişince lider değişiyor</h2>
+<table><thead><tr><th>Soru</th><th>Canlı cevap</th><th>Öne çıkan</th><th>Geride kalan</th></tr></thead><tbody>
+<tr><td>Fiyat performans</td><td>4</td><td>TCL 4/4</td><td>LG 1/4</td></tr>
+<tr><td>Uygun fiyatlı, bütçe dostu</td><td>3</td><td>TCL 2/3</td><td>LG 0/3</td></tr>
+<tr><td>Film ve dizi için görüntü</td><td>4</td><td>LG 4/4, Samsung 4/4</td><td>Hisense 1/4</td></tr>
+<tr><td>Oyun için</td><td>4</td><td>LG 4/4, Samsung 4/4</td><td>Sony 1/4</td></tr>
+<tr><td>Kasım indirimleri</td><td>4</td><td>LG 4/4</td><td>Sony 0/4</td></tr>
+</tbody></table>
+<p>Genel lider LG, fiyat sorulunca geri çekiliyor: fiyat performans sorusunda 4 cevabın 1'inde, bütçe dostu model sorusunda 3 cevabın hiçbirinde yoktu. Bu sorularda öne TCL çıktı. Görüntü kalitesi ve oyun sorularında ise LG ile Samsung her canlı cevaptaydı.</p>
+<p>Vestel'in en çok görüldüğü yer fiyat performans sorusu, ama yalnız Gemini'de: Gemini iki cevabın ikisinde de Vestel'i önerdi, internette arayan iki motorun dört cevabında Vestel hiç yoktu. "OLED mi QLED mi?" sorusunda ise hiçbir motor marka önermedi; cevaplar teknolojiyi anlattı.</p>
+
+<h2>4. Türkçe sorulara yabancı test sitesi</h2>
+<p>Canlı aramalı 27 cevapta en çok kaynak gösterilen siteler:</p>
+<table><thead><tr><th>Site</th><th>Kaynak gösteren cevap (/27)</th></tr></thead><tbody>
+<tr><td>rtings.com</td><td><b>11</b></td></tr><tr><td>akakce.com</td><td>6</td></tr><tr><td>techradar.com</td><td>5</td></tr><tr><td>forbes.com</td><td>4</td></tr><tr><td>donanimhaber.com</td><td>3</td></tr><tr><td>oggusto.com</td><td>3</td></tr>
+</tbody></table>
+<p>Sorular Türkçe olduğu hâlde bir İngilizce televizyon test sitesi 27 cevabın 11'inde kaynak gösterildi. Listedeki Türk siteleri bir fiyat karşılaştırma sitesi (akakce.com), bir teknoloji forumu (donanimhaber.com) ve bir yaşam tarzı dergisi (oggusto.com). Yapay zekâ Türkiye'deki televizyonları anlatırken bile ağırlıklı olarak yabancı testlere dayanıyor.</p>
+
+<h2>Markanız için ne anlama geliyor?</h2>
+<p>Bu ölçüm televizyonların kalitesini ya da fiyatını karşılaştırmıyor; yalnız yapay zekânın ne cevap verdiğini gösteriyor. Üç ders çıkıyor:</p>
+<ul>
+<li><b>Yerli marka olmak otomatik görünürlük getirmiyor.</b> Sorular Türkçe olsa da Vestel canlı aramalı cevaplarda neredeyse yoktu. Yapay zekânın okuduğu kaynaklarda yer almayan marka, kendi pazarında da duyulmuyor.</li>
+<li><b>Soru bazında bakın.</b> LG genelde önde, ama fiyat sorulunca TCL öne geçti. Müşteriniz "en iyi" yerine "fiyat performans" sorarsa sonuç değişiyor.</li>
+<li><b>Motorları ayrı ölçün.</b> Samsung'u Claude 11 cevabın 11'inde, ChatGPT 16'nın 6'sında önerdi. Tek motora bakıp karar vermek yanıltır.</li>
+</ul>
+<p>Bugün yapabileceğiniz somut adım: müşterinizin soracağı beş soruyu yazın; biri fiyatla, biri kullanım amacıyla (film, oyun, bütçe) ilgili olsun. Her birini en az iki motora sorun, önerilip önerilmediğinizi ve hangi sitelerin kaynak gösterildiğini not edin. Ürününüz o sitelerde Türkçe ve somut bilgilerle anlatılmıyorsa ilk iş orası. Sonucun nasıl raporlandığını <a href="/tr/ornek-rapor/">örnek raporda</a> görebilirsiniz; kendi markanızı düzenli ölçmek isterseniz <a href="/tr/fiyatlar/">paketlere</a> bakabilirsiniz.</p>
+<p>Soruların ayrıntısı ölçüm sayfalarında: <a href="/tr/olcumler/en-iyi-televizyon-markasi-hangisi/">en iyi televizyon markası</a>, <a href="/tr/olcumler/fiyat-performans-acisindan-en-iyi-televizyon-hangisi/">fiyat performans</a>, <a href="/tr/olcumler/film-ve-dizi-izlemek-icin-en-iyi-goruntu-kalitesine-sahip-televizyon-h/">film ve dizi</a>, <a href="/tr/olcumler/oyun-icin-en-iyi-televizyon-hangisi/">oyun</a>, <a href="/tr/olcumler/kasim-indirimlerinde-alinabilecek-en-iyi-televizyon-hangisi/">Kasım indirimleri</a> ve <a href="/tr/olcumler/en-guvenilir-ve-uzun-omurlu-televizyon-markasi-hangisi/">güvenilirlik</a>. Diğer sektörler <a href="/tr/olcumler/">ölçümler</a> sayfasında.</p>
+<p><b>Not:</b> Her soruda motor başına en fazla 2 cevap var; bu küçük bir örneklemdir, başka bir gün sonuç değişebilir ve tüm pazarı temsil etmez. Cevaplar 14 Kasım 2026'da alındı. Almadan önce modeli, fiyatı ve garanti koşullarını üreticinin ya da satıcının kendi sitesinden kontrol edin.</p>`,
+    faq: [
+      ["Yapay zekâ en çok hangi televizyon markasını öneriyor?", "14 Kasım 2026 ölçümünde LG, ChatGPT, Claude ve Gemini'nin 43 cevabının 29'unda önerildi; Samsung ve TCL 27'şer cevapta. Canlı aramalı cevaplarda üçü başa baş."],
+      ["Yapay zekâ Vestel'i öneriyor mu?", "Aynı ölçümde Vestel 43 cevabın 5'inde önerildi: Gemini'nin aramasız 16 cevabında 4, ChatGPT ve Claude'un canlı aramalı 27 cevabında 1 kez."],
+      ["Bu sonuçlar hangi televizyonun daha iyi olduğunu gösterir mi?", "Hayır. Yalnız yapay zekânın o gün verdiği cevapları gösterir; 43 cevaplık küçük bir örneklemdir. Model, fiyat ve garantiyi üreticinin ya da satıcının sitesinden kontrol edin."],
+    ],
+  },
+  {
+    pair: "televizyon-2026-12",
+    lang: "en",
+    slug: "which-tv-does-ai-recommend",
+    date: "2026-12-30",
+    realNames: true,
+    title: "Which TV does AI recommend? One test site shapes most answers",
+    short: "Which TV does AI recommend?",
+    description: "We asked ChatGPT, Claude and Gemini 8 TV questions in English. LG was recommended in 35 of 45 answers, and one TV test site was cited in 21 of 29 live-search answers.",
+    cover: "/og.png",
+    names: "Hisense, LG, Philips, Samsung, Sony, TCL, Vestel",
+    body: `
+<p class="lede">What does a buyer hear when they ask AI which TV to get? We asked three AI engines eight questions in English and counted how often seven brands were recommended. Short answer: <b>LG was recommended in 35 of 45 answers. And one TV test site, rtings.com, was cited in 21 of the 29 answers that used live web search.</b></p>
+
+<h2>How we measured</h2>
+<p>The measurement ran on 14 November 2026. We asked eight questions in English: which TV brand is the best, the most reliable and long-lasting brand, best value for money, a good budget TV, the best picture quality for movies and shows, the best TV for gaming, the best TV to buy on Black Friday, and "OLED or QLED?". Each engine answered each question at most twice.</p>
+<p>ChatGPT answered all eight questions (16 answers) and Claude seven of them (13 answers) with live web search: 29 answers. Gemini answered the same eight questions without web search, from memory: 16 answers. That makes 45 answers. Perplexity was not measured in this sector.</p>
+<p>We counted seven brands: Hisense, LG, Philips, Samsung, Sony, TCL and Vestel. We counted brands, not models: if any model from a brand was recommended in an answer, the brand counted as recommended.</p>
+
+<h2>1. LG leads, Philips and Vestel are almost absent</h2>
+<table><thead><tr><th>Brand</th><th>Live search (/29)</th><th>Share</th><th>Gemini, no search (/16)</th><th>Total (/45)</th></tr></thead><tbody>
+<tr><td>LG</td><td><b>21</b></td><td>72%</td><td><b>14</b></td><td><b>35</b></td></tr><tr><td>TCL</td><td>17</td><td>59%</td><td>12</td><td>29</td></tr><tr><td>Samsung</td><td>16</td><td>55%</td><td>13</td><td>29</td></tr><tr><td>Hisense</td><td>13</td><td>45%</td><td>13</td><td>26</td></tr><tr><td>Sony</td><td>10</td><td>34%</td><td>13</td><td>23</td></tr><tr><td>Philips</td><td>0</td><td>0%</td><td>1</td><td>1</td></tr><tr><td>Vestel</td><td>0</td><td>0%</td><td>0</td><td>0</td></tr>
+</tbody></table>
+<p>LG was recommended in 21 of 29 live-search answers, more than 10 points ahead of the next brand. TCL and Samsung are neck and neck (17 and 16). Philips appeared once, only in Gemini, and the Turkish brand Vestel was not recommended in any English answer.</p>
+
+<h2>2. The engines disagree: Sony gets 3 from ChatGPT, 13 from Gemini</h2>
+<table><thead><tr><th>Brand</th><th>ChatGPT (/16)</th><th>Claude (/13)</th><th>Gemini (/16)</th></tr></thead><tbody>
+<tr><td>LG</td><td>11</td><td>10</td><td>14</td></tr><tr><td>TCL</td><td>6</td><td>11</td><td>12</td></tr><tr><td>Samsung</td><td>8</td><td>8</td><td>13</td></tr><tr><td>Hisense</td><td><b>4</b></td><td>9</td><td><b>13</b></td></tr><tr><td>Sony</td><td><b>3</b></td><td>7</td><td><b>13</b></td></tr><tr><td>Philips</td><td>0</td><td>0</td><td>1</td></tr><tr><td>Vestel</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody></table>
+<p>ChatGPT recommended Sony in only 3 of 16 answers; Gemini, answering from memory, in 13 of 16. Hisense shows the same pattern (4 against 13). Claude recommended TCL more often than LG (11 against 10). "AI visibility" is not one number; it depends on which assistant your customer uses.</p>
+
+<h2>3. Change the question, change the winner</h2>
+<table><thead><tr><th>Question</th><th>Live answers</th><th>Leads</th><th>Falls behind</th></tr></thead><tbody>
+<tr><td>Good budget TV</td><td>4</td><td>Hisense 3/4, TCL 3/4</td><td>LG 0/4, Samsung 0/4</td></tr>
+<tr><td>Best value for money</td><td>4</td><td>Hisense 3/4, LG 3/4, TCL 3/4</td><td>Samsung 0/4</td></tr>
+<tr><td>Picture for movies and shows</td><td>4</td><td>LG 4/4, Samsung 3/4</td><td>Hisense 0/4</td></tr>
+<tr><td>Best for gaming</td><td>4</td><td>LG 4/4, Samsung 4/4</td><td>TCL 2/4, Sony 2/4</td></tr>
+<tr><td>Best on Black Friday</td><td>4</td><td>LG 4/4, Samsung 4/4, TCL 4/4</td><td>Sony 0/4</td></tr>
+</tbody></table>
+<p>The overall leader, LG, was in none of the live answers to the budget question, where Hisense and TCL led. Samsung, in every live answer on gaming and Black Friday, missed every live answer on value for money. Hisense, strong on price, was in none of the live answers about picture quality. On "OLED or QLED?", none of the 3 live answers recommended a brand; they explained the technology instead.</p>
+
+<h2>4. One test site carries most of the weight</h2>
+<p>Sites cited most often in the 29 live-search answers:</p>
+<table><thead><tr><th>Site</th><th>Answers citing it (/29)</th></tr></thead><tbody>
+<tr><td>rtings.com</td><td><b>21</b></td></tr><tr><td>techradar.com</td><td>8</td></tr><tr><td>tomsguide.com</td><td>7</td></tr><tr><td>forbes.com</td><td>5</td></tr><tr><td>trustedreviews.com</td><td>4</td></tr><tr><td>cabletv.com</td><td>3</td></tr>
+</tbody></table>
+<p>One test site was cited in 21 of 29 live answers, more than twice as often as the next one. In our Turkish-language measurement the same site was also the most cited (11 of 27 answers). If that site has not tested your TV, AI assistants are less likely to bring it up.</p>
+
+<h2>What it means for your brand</h2>
+<p>This measurement does not compare the quality or prices of these TVs. It only shows what AI answered. Three lessons stand out:</p>
+<ul>
+<li><b>Find the source the AI trusts.</b> In this category, one test site shaped most live answers. Every category has its own; knowing it tells you where coverage matters most.</li>
+<li><b>Look per question, not just overall.</b> LG led overall but was absent from live answers on budget TVs. Your result depends on the question your customer asks.</li>
+<li><b>Measure each engine separately.</b> Sony got 3 of 16 on ChatGPT and 13 of 16 on Gemini. One engine does not tell you the whole story.</li>
+</ul>
+<p>One concrete step for today: write down five questions your customers would ask, including one about price and one about use (movies, gaming, budget). Ask each one to at least two engines, and note whether you are recommended and which sites are cited. The <a href="/sample-report/">sample report</a> shows how we report the result; to measure your own brand regularly, see the <a href="/pricing/">plans</a>.</p>
+<p>The question pages have the details: <a href="/measurements/which-tv-brand-is-the-best/">best brand</a>, <a href="/measurements/can-you-recommend-a-good-budget-tv/">budget TV</a>, <a href="/measurements/which-tv-offers-the-best-value-for-money/">value for money</a>, <a href="/measurements/which-tv-has-the-best-picture-quality-for-movies-and-shows/">picture quality</a>, <a href="/measurements/what-is-the-best-tv-for-gaming/">gaming</a>, <a href="/measurements/what-is-the-best-tv-to-buy-this-black-friday/">Black Friday</a> and <a href="/measurements/which-tv-brand-is-the-most-reliable-and-long-lasting/">reliability</a>. Other sectors are on the <a href="/measurements/">measurements</a> page.</p>
+<p><b>Note:</b> there are at most 2 answers per engine for each question. This is a small sample, results could differ on another day, and it does not represent the whole market. The answers were collected on 14 November 2026. Check the model, price and warranty on the maker's or seller's own site before you buy.</p>`,
+    faq: [
+      ["Which TV brand does AI recommend most?", "In our 14 November 2026 measurement, LG was recommended in 35 of 45 answers from ChatGPT, Claude and Gemini; TCL and Samsung in 29 each."],
+      ["Which TV does AI recommend on a budget?", "In the same measurement, Hisense and TCL were each recommended in 3 of 4 live-search answers from ChatGPT and Claude to the budget question. LG and Samsung were in none of them."],
+      ["Do these results show which TV is better?", "No. They only show what AI answered that day, in a small sample of 45 answers. Check the model, price and warranty on the maker's or seller's site."],
+    ],
+  },
 ];
