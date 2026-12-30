@@ -1,0 +1,10 @@
+@font-face{font-family:Lilita;src:url(lilita.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1d0830;color:#f1e6ff;font:400 18px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+header{background:radial-gradient(90% 140% at 50% 20%,#7a1f80,#4a1163 55%,#1d0830);text-align:center;padding:16px 20px 36px}
+nav{display:flex;justify-content:center;gap:28px}nav a{color:#fff;padding:12px 4px;text-decoration:none;font-weight:600}nav a[aria-current]{color:#ffd27a}nav a:hover{text-decoration:underline}
+header img{width:min(440px,88%);height:auto;margin-top:18px}
+main,footer{max-width:720px;margin:0 auto;padding:8px 20px 24px}
+h1,h2{font-family:Lilita,system-ui;font-weight:400;line-height:1.2;text-wrap:balance}h1{color:#ffe08a;font-size:clamp(34px,8vw,48px);margin:28px 0 8px}h2{font-size:25px;margin:34px 0 4px}
+p,ul,ol{margin:8px 0}li{margin:4px 0}a{color:#ffd27a}a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.posta{display:inline-block;margin:10px 0;padding:13px 24px;border-radius:16px;background:#1c9c3a;color:#fff;text-decoration:none;font-weight:700}.not{color:#c9a9e6;font-size:16px}footer{color:#c9a9e6;font-size:15px;border-top:1px solid #4a1f6e;margin-top:24px}
