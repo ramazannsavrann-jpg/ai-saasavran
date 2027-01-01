@@ -685,7 +685,7 @@ function CompetitorRow({ c, onChange }: { c: Brand; onChange: () => void }) {
         <span><strong>{c.name}</strong>{c.aliases.length > 0 && <span className="q-meta">{c.aliases.join(", ")}</span>}{c.website && <span className="q-meta">{c.website}</span>}</span>
         <span className="row-actions">
           <button className="link-btn" onClick={() => setEditing(true)}>{L("Düzenle", "Edit")}</button>
-          <Confirm label={`${c.name} silinsin mi?`} onConfirm={async () => { await api.deleteBrand(c.id); onChange(); }}>Sil</Confirm>
+          <Confirm label={L(`${c.name} silinsin mi?`, `Delete ${c.name}?`)} onConfirm={async () => { await api.deleteBrand(c.id); onChange(); }}>{L("Sil", "Delete")}</Confirm>
         </span>
       </li>
     );
@@ -821,7 +821,7 @@ function WeeklyTodo({ brand, type, runs }: { brand: Brand; type: MeasurementType
       <p className="eyebrow">{L("Bu hafta yapılacak iş", "This week's task")}</p>
       <h2>{r.title}</h2>
       <p>{r.action}</p>
-      {r.check && <p className="muted">{L("Sonraki ölçümde bakın: ", "Check in the next measurement: ")}{r.check}</p>}
+      {r.check && <p className="muted">{r.check}</p>}
       <p><Link to="?sekme=oneriler">{isEn() ? `See all ${recs.length} recommendations` : `Tüm önerileri gör (${recs.length})`}</Link></p>
     </section>
   );
@@ -1178,7 +1178,7 @@ function Report({ brand, type, onBrandChange, paid = false, runs = [] }: { brand
                     <p className="q-meta">{INTENT_LABEL[p.intent]}{promptKind(p.prompt_text, { name: brand.name, aliases: brand.aliases ?? [] }) === "branded" && L(", markalı soru", ", branded question")}</p>
                     <p className={`q-verdict ${p.target_recommended ? "yes" : p.target_mentioned ? "partial" : "no"}`}>
                       {p.target_recommended ? (isEn() ? `Recommended${p.best_rank ? `, best position ${p.best_rank}` : ""}` : `Önerildiniz${p.best_rank ? `, en iyi sıra ${p.best_rank}` : ""}`) : p.target_mentioned ? L("Anıldınız ama önerilmediniz", "Mentioned, not recommended") : L("Cevapta yoksunuz", "Not in the answer")}
-                      <span className="muted"> ({p.answers} cevap)</span>
+                      <span className="muted"> ({isEn() ? `${p.answers} answer${p.answers === 1 ? "" : "s"}` : `${p.answers} cevap`})</span>
                     </p>
                     {p.top_competitor && <p className="q-comp">{p.target_recommended ? L("Sizinle birlikte en çok önerilen rakip", "Competitor most recommended alongside you") : L("Sizin yerinize önerilen rakip", "Competitor recommended instead")}: {p.top_competitor}</p>}
                     {losses.get(p.prompt_id) && <LossCardView card={losses.get(p.prompt_id)!} brand={brand.name} hasSite={!!brand.website} />}
@@ -2257,7 +2257,7 @@ function Questions({ brand }: { brand: Brand }) {
     <div className="stack">
       <section className="panel">
         <div className="panel-head"><h2>{L("Sorular", "Questions")}</h2><span className="muted num">{active} / {limit} {L("aktif", "active")}</span></div>
-        <p className="muted">{L("Müşterilerinizin yapay zekâya soracağı soruları yazın. Her ölçümde bu sorular Gemini'ye sorulur.", "Write the questions your customers would ask an AI assistant. Every measurement asks these questions.")}</p>
+        <p className="muted">{L("Müşterilerinizin yapay zekâya soracağı soruları yazın. Her ölçümde bu sorular seçtiğiniz yapay zekâlara sorulur.", "Write the questions your customers would ask an AI assistant. Every measurement asks these questions.")}</p>
         {prompts.loading ? <Loading /> : list.length === 0 ? <p className="muted">{L("Henüz soru yok.", "No questions yet.")}</p> : (
           <ul className="rows">
             {list.map((p) => <PromptRow key={p.id} p={p} onChange={prompts.reload} onError={setErr} branded={promptKind(p.text, { name: brand.name, aliases: brand.aliases ?? [] }) === "branded"} />)}
@@ -2345,7 +2345,7 @@ function PromptRow({ p, onChange, onError, branded = false }: { p: Prompt; onCha
       <span className="row-actions">
         <button className="link-btn" onClick={() => setEditing(true)}>{L("Düzenle", "Edit")}</button>
         <button className="link-btn" onClick={async () => { try { await api.setPromptActive(p.id, !p.active); onChange(); } catch (e) { onError(friendlyError(e)); } }}>{p.active ? L("Pasifleştir", "Deactivate") : L("Etkinleştir", "Activate")}</button>
-        <Confirm label="Silinsin mi?" onConfirm={async () => { await api.deletePrompt(p.id); onChange(); }}>Sil</Confirm>
+        <Confirm label={L("Silinsin mi?", "Delete?")} onConfirm={async () => { await api.deletePrompt(p.id); onChange(); }}>{L("Sil", "Delete")}</Confirm>
       </span>
     </li>
   );

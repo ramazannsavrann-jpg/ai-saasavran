@@ -143,7 +143,7 @@ function WorkspaceView() {
                 : <>{L("Paket seçince ChatGPT, Gemini, Claude ve Perplexity", "ChatGPT, Gemini, Claude and Perplexity once you choose a plan")} <Term k="aramasiz" /></>}</dd></div>
               <div><dt>{L("Otomatik ölçüm", "Automatic measurement")}</dt><dd>{ws.paid_live_allowed
                 ? L("Her hafta", "Every week")
-                : L("Ayda 1 ölçüm", "1 measurement a month")}</dd></div>
+                : L("Paket seçince her hafta", "Weekly, once you choose a plan")}</dd></div>
             </dl>
           )}
         </section>

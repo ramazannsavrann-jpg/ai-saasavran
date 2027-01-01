@@ -60,3 +60,12 @@ test("Türkçe ek ses uyumuna uyar; elle yazılan sorunun türü doğru bulunur 
   for (const [t, i] of [["En iyi kahve makinesi hangisi?", "comparison"], ["Antalya'da en iyi dişçi kim?", "local"], ["Yakınımda iyi bir kuaför var mı?", "local"], ["Kahve makinesi nereden alınır?", "purchase"], ["Arçelik garanti süresi kaç yıl?", "post_purchase"], ["Kahve nasıl demlenir?", "informational"], ["Which coffee machine is best?", "comparison"], ["Garanti BBVA kredi kartı en iyisi mi?", "comparison"]]) assert.equal(m.guessIntent(t), i, t);
   for (const t of ["Finansçı olmak için hangi bölüm okunmalı?", "Kredi kartı başvurus"]) assert.equal(m.classifyPoolQuestion(t, "informational"), null, t);
 });
+
+test("havuzdan başka şehri anan soru gelmez (1 Ocak 2027: İzmir'deki kafeye \"İstanbul'da en iyi kafeler\" ekleniyordu)", () => {
+  const izmir = m.starterQuestions("Kafe / pastane", "İzmir", "Kafe", 15).map((x: { text: string }) => x.text);
+  assert.ok(!izmir.some((t: string) => /İstanbul/.test(t)), izmir.join(" | "));
+  assert.ok(m.allQuestionIdeas("Kafe / pastane", "İstanbul", "Kafe").some((x: { text: string }) => /İstanbul'da en iyi kafeler/.test(x.text)));
+  assert.equal(m.namesOtherPlace("İstanbul'da en iyi kafeler hangileridir?", "İzmir"), true);
+  assert.equal(m.namesOtherPlace("İstanbul'da en iyi kafeler hangileridir?", "Kadıköy, İstanbul"), false);
+  assert.equal(m.namesOtherPlace("En iyi kafeler hangileridir?", null), false);
+});

@@ -814,9 +814,18 @@ export function classifyPoolQuestion(text: string, intent: string): Intent | nul
 }
 
 /** Soru havuzu (19 Kasım): sektör için Google'da sorulan gerçek sorular (scripts/question-pool.ts ile toplanır). */
-export function poolQuestions(sector: string | null | undefined): { text: string; intent: Intent }[] {
+/** Havuz sorularında geçen il/ilçe adları (1 Ocak 2027: İzmir'deki kafeye "İstanbul'da en iyi kafeler" sorusu ekleniyordu). */
+const TR_PLACES = "Adana Adıyaman Afyon Ağrı Aksaray Amasya Ankara Antalya Ardahan Artvin Aydın Balıkesir Bartın Batman Bayburt Bilecik Bingöl Bitlis Bolu Burdur Bursa Çanakkale Çankırı Çorum Denizli Diyarbakır Düzce Edirne Elazığ Erzincan Erzurum Eskişehir Gaziantep Giresun Gümüşhane Hakkari Hatay Iğdır Isparta İstanbul İzmir Kahramanmaraş Karabük Karaman Kars Kastamonu Kayseri Kilis Kırıkkale Kırklareli Kırşehir Kocaeli Konya Kütahya Malatya Manisa Mardin Mersin Muğla Muş Nevşehir Niğde Ordu Osmaniye Rize Sakarya Samsun Siirt Sinop Sivas Şanlıurfa Şırnak Tekirdağ Tokat Trabzon Tunceli Uşak Van Yalova Yozgat Zonguldak Alanya Bodrum Kadıköy Beşiktaş Çankaya".split(" ");
+/** Soru markanın şehrinden başka bir yeri adıyla anıyorsa true. */
+export function namesOtherPlace(text: string, city: string | null | undefined): boolean {
+  const c = (city ?? "").toLocaleLowerCase("tr");
+  return TR_PLACES.some((p) => new RegExp(`(^|[^\\p{L}])${p}(?![a-zçğıöşü])`, "u").test(text) && !c.includes(p.toLocaleLowerCase("tr")));
+}
+
+export function poolQuestions(sector: string | null | undefined, city?: string | null): { text: string; intent: Intent }[] {
   const out: { text: string; intent: Intent }[] = [];
   for (const q of sector ? QUESTION_POOL[sector] ?? [] : []) {
+    if (namesOtherPlace(q.t, city)) continue;
     const intent = classifyPoolQuestion(q.t, q.i);
     if (intent) out.push({ text: q.t, intent });
   }
@@ -826,7 +835,7 @@ export function poolQuestions(sector: string | null | undefined): { text: string
 /** Marka sayfasındaki tüm hazır soru fikirleri: sektör + Google havuzu + genel + satın alma sonrası (tekrarsız). */
 export function allQuestionIdeas(sector: string | null, city: string | null, brand: string, offering?: string | null): { text: string; intent: Intent }[] {
   const en = sectorIsEn(sector), seen = new Set<string>(), out: { text: string; intent: Intent }[] = [];
-  for (const q of [...offeringTemplates(offering, city, sector), ...questionTemplates(sector, city, brand), ...poolQuestions(sector), ...genericTemplates(brand, en), ...postPurchaseTemplates(brand, en)]) {
+  for (const q of [...offeringTemplates(offering, city, sector), ...questionTemplates(sector, city, brand), ...poolQuestions(sector, city), ...genericTemplates(brand, en), ...postPurchaseTemplates(brand, en)]) {
     // "döner için hangi firmayı…" gibi küçük harfle başlayan soru büyük harfle başlasın (13 Aralık)
     const text = q.text.charAt(0).toLocaleUpperCase(sectorIsEn(sector) && !looksTurkish(q.text) ? "en" : "tr") + q.text.slice(1);
     if (!seen.has(text)) { seen.add(text); out.push({ ...q, text }); }
@@ -839,7 +848,7 @@ export function starterQuestions(sector: string | null, city: string | null, bra
   const seen = new Set<string>(), out: { text: string; intent: Intent }[] = [];
   // Otomatik eklemede havuzdan yalnız öneri/karşılaştırma/satın alma soruları ("Döner hangi ülkenin?" gibi bilgi soruları fikir olarak kalır)
   // "Seçerken nelere dikkat edilmeli?" sorusunda da yapay zekâ marka önermez: hak harcar, oranı düşürür (22 Aralık). Fikir listesinde kalır.
-  const all = [...offeringTemplates(offering, city, sector), ...questionTemplates(sector, city, brand), ...poolQuestions(sector)].filter((q) => q.intent !== "informational");
+  const all = [...offeringTemplates(offering, city, sector), ...questionTemplates(sector, city, brand), ...poolQuestions(sector, city)].filter((q) => q.intent !== "informational");
   for (const q of all) {
     if (out.length >= n) break;
     const text = q.text.charAt(0).toLocaleUpperCase(sectorIsEn(sector) && !looksTurkish(q.text) ? "en" : "tr") + q.text.slice(1);
